@@ -1,0 +1,15 @@
+{
+ "mice": [
+  "At every habituation → odour → post switch both v1 and v2 find a neuron at round 1 and stop there (the selected neuron changes in nearly every pool, so NES has nothing left to condition on).",
+  "v1's switch neurons are #49 (the odour bag, an object) and #123. v2 cannot have a bag neuron: its dictionary is trained only on animal tokens. Its switch neurons describe the mice instead: #50 resting huddle in the nesting material (down when the odour arrives), #66 / #70 mouse rearing at the odour-side wall (up), #73 / #67 mouse back and rear, #14 / #6 tails.",
+  "The behaviour neurons are not selected: NES picks by |effect|, and their effects are small. nose-tail #1780 still passes Bonferroni at round 1 on 4 switches (strongest: wt fear habituation → odour, p 3e-11); nose-nose #3461 on one (wt fear habituation → odour, p 8e-7).",
+  "het vs wt (family B): v1 selects one neuron at 5 of 6 stages; v2 at the full 4096 dictionary selects only at stage 6 (#15 tails near the food grille, #1364, #3146). With the first 128-2048 neurons v2 also finds stage 3 (#54 / #26 mouse at the food grille, #375) and stage 5 (#119 mouse back, #1100), which vanish at 4096: there the extra neurons cost Bonferroni power.",
+  "Eligibility filter (POST HOC): mice v1 keeps 1022 of 1024 neurons and its results are unchanged."
+ ],
+ "ants": [
+  "v2 t=1 vs 2, v3 t=2 vs 6, v4 t=2 vs 6, v4_infested t=2 vs 6: nothing selected, in v1 or v2, with or without the filter. Grooming-to-focal does not differ in these contrasts (v2 #33: p 0.15-0.39; v1 #90: p 0.08-0.98).",
+  "v3 t=2 vs 8 (confounded with recording day): v1 selects 5 neurons, v2 selects 2 (#256 two ants in contact, #3922 ant at the arena rim).",
+  "Infested vs healthy colonies (not day-matched): v2's top neuron is #52 'all three ants clumped together', lower in infested colonies; its bout-rate pick #55 'one ant on its own' is higher. Grooming-to-focal #33 is also lower (p 2e-10 at t=2+6) but not selected (rank 35 by |effect|); v1's #90 shows the same (p 1e-12, rank 17).",
+  "Eligibility filter (POST HOC): ants v1 keeps 833 of 1024, ants v2 3300 of 4096; the selected neurons are unchanged except one extra round-4 neuron (#750) on infested vs healthy t=2+6."
+ ]
+}

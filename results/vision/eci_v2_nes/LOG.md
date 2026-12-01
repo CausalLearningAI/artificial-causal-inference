@@ -71,3 +71,8 @@ the representation, and stage a "v2-temporary" atlas section (draft, not publish
   NES drops them before testing (Bonferroni over the survivors), ids and prefixes unchanged. Jobs: see jobs.txt.
 - Eligible neurons: ants v1 833 / 1024 (prefix 128: 119, 256: 226); ants v2 3300 / 4096 (128: 128, 256: 256, 512: 508,
   2048: 1798); mice v1 1022 / 1024.
+- Filtered results so far (mean activation, full dictionary): ants v1 and v2 and mice v1 select the same neurons as
+  unfiltered, except ants v2 infested vs healthy t=2+6 gains a round-4 neuron (#750). Mice v2 filtered runs (jobs
+  3517132 mean, 3517133 bouts, 3517134 latency) were still running at this commit.
+- Page notes: page_notes.json; draft: atlas/draft_v2_temporary/ (index.html + manifest committed; v2t/*.webp rebuilt by
+  scripts/eci/v2/v2nes_page.py).

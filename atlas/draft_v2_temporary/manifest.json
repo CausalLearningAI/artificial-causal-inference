@@ -4,13 +4,13 @@
  "base_sha256": "2189c4722629a1ef3f3a0bbcc684ee2215978d8cbe3ee166f2ac27e94f0e5c78",
  "artifact": "https://claude.ai/artifact/JfJnP4CqjYWoprEq9dM8Qa",
  "build_command": "python scripts/eci/v2/v2nes_page.py",
- "code_commit_at_build": "cf4a5d0b80a96c1e3d236914d649680435e72af2",
+ "code_commit_at_build": "4707728ea3bf1799ccca9713f540a68a30fc5b74",
  "inputs": [
   "results/vision/eci_v2_nes/compare.json",
   "results/vision/eci_v2_nes/neuron_names.json"
  ],
  "files": {
-  "index.html": 1079540,
+  "index.html": 1135511,
   "v2t/mice_n6.webp": 121900,
   "v2t/mice_n8.webp": 101672,
   "v2t/mice_n11.webp": 102926,
@@ -123,5 +123,5 @@
   "v2t/ants_n3922.webp": 50520
  },
  "publish_plan": "Artifact publish url=JfJnP4CqjYWoprEq9dM8Qa file_path=atlas/draft_v2_temporary/index.html with files {v2t/*.webp}; then copy into atlas/ and update atlas/manifest.json",
- "time": "2026-12-01T08:04:25"
+ "time": "2026-12-01T08:15:31"
 }

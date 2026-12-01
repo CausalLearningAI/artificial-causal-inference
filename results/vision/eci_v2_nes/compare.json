@@ -870,6 +870,124 @@
        }
       }
      }
+    },
+    "v1f": {
+     "128": {
+      "n_units": 36,
+      "n_tested": 128,
+      "n_sig_round1": 6,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 119,
+        "tau": 389.1166666666666,
+        "se": 61.32723332760942,
+        "ci": [
+         264.6157640706281,
+         513.6175692627052
+        ],
+        "p": 2.719402425854601e-07,
+        "threshold": 0.000390625
+       }
+      ],
+      "behaviour": {}
+     },
+     "256": {
+      "n_units": 36,
+      "n_tested": 256,
+      "n_sig_round1": 5,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 119,
+        "tau": 389.1166666666666,
+        "se": 61.32723332760942,
+        "ci": [
+         264.6157640706281,
+         513.6175692627052
+        ],
+        "p": 2.719402425854601e-07,
+        "threshold": 0.0001953125
+       },
+       {
+        "round": 2,
+        "neuron": 234,
+        "tau": -89.69418437142707,
+        "se": 17.433936038743607,
+        "ci": [
+         -125.16379393700426,
+         -54.22457480584988
+        ],
+        "p": 1.2036641960988189e-05,
+        "threshold": 0.00019607843137254904
+       }
+      ],
+      "behaviour": {}
+     },
+     "1024": {
+      "n_units": 36,
+      "n_tested": 1022,
+      "n_sig_round1": 19,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 119,
+        "tau": 389.1166666666666,
+        "se": 61.32723332760942,
+        "ci": [
+         264.6157640706281,
+         513.6175692627052
+        ],
+        "p": 2.719402425854601e-07,
+        "threshold": 4.892367906066536e-05
+       },
+       {
+        "round": 2,
+        "neuron": 234,
+        "tau": -89.69418437142707,
+        "se": 17.433936038743607,
+        "ci": [
+         -125.16379393700426,
+         -54.22457480584988
+        ],
+        "p": 1.2036641960988189e-05,
+        "threshold": 4.897159647404506e-05
+       }
+      ],
+      "behaviour": {
+       "nose-nose": {
+        "neuron": 611,
+        "tested": true,
+        "tau": -4.388888888888888,
+        "se": 2.2909891735444887,
+        "ci": [
+         -9.039844173637254,
+         0.26206639585947755
+        ],
+        "p": 0.06359887003557871,
+        "bonf_threshold_round1": 4.892367906066536e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 828
+       },
+       "nose-tail": {
+        "neuron": 414,
+        "tested": true,
+        "tau": -4.216666666666667,
+        "se": 3.5255023282741798,
+        "ci": [
+         -11.37381689436112,
+         2.9404835610277873
+        ],
+        "p": 0.23971836217495876,
+        "bonf_threshold_round1": 4.892367906066536e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 837
+       }
+      }
+     }
     }
    }
   },
@@ -1767,6 +1885,100 @@
        }
       }
      }
+    },
+    "v1f": {
+     "128": {
+      "n_units": 36,
+      "n_tested": 128,
+      "n_sig_round1": 18,
+      "stopped": "round 2: no overlap on conditioning column 0 (1 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 49,
+        "tau": 856.7722222222221,
+        "se": 24.93016806083437,
+        "ci": [
+         806.1612903893088,
+         907.3831540551355
+        ],
+        "p": 1.469380714663985e-28,
+        "threshold": 0.000390625
+       }
+      ],
+      "behaviour": {}
+     },
+     "256": {
+      "n_units": 36,
+      "n_tested": 256,
+      "n_sig_round1": 21,
+      "stopped": "round 2: no overlap on conditioning column 0 (1 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 49,
+        "tau": 856.7722222222221,
+        "se": 24.93016806083437,
+        "ci": [
+         806.1612903893088,
+         907.3831540551355
+        ],
+        "p": 1.469380714663985e-28,
+        "threshold": 0.0001953125
+       }
+      ],
+      "behaviour": {}
+     },
+     "1024": {
+      "n_units": 36,
+      "n_tested": 1022,
+      "n_sig_round1": 33,
+      "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 285,
+        "tau": 857.6777777777778,
+        "se": 24.773870358854293,
+        "ci": [
+         807.3841471488215,
+         907.9714084067341
+        ],
+        "p": 1.144417586824344e-28,
+        "threshold": 4.892367906066536e-05
+       }
+      ],
+      "behaviour": {
+       "nose-nose": {
+        "neuron": 611,
+        "tested": true,
+        "tau": 8.855555555555554,
+        "se": 2.8728351254202393,
+        "ci": [
+         3.02339019088386,
+         14.68772092022725
+        ],
+        "p": 0.00398725863354013,
+        "bonf_threshold_round1": 4.892367906066536e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 671
+       },
+       "nose-tail": {
+        "neuron": 414,
+        "tested": true,
+        "tau": 9.533333333333331,
+        "se": 2.8051426696026347,
+        "ci": [
+         3.838590959899692,
+         15.22807570676697
+        ],
+        "p": 0.001704751943371502,
+        "bonf_threshold_round1": 4.892367906066536e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 642
+       }
+      }
+     }
     }
    }
   },
@@ -2601,6 +2813,100 @@
         "bonf_threshold_round1": 1.2218963831867058e-05,
         "selected": false,
         "rank_by_abs_tau_round1": 1119
+       }
+      }
+     }
+    },
+    "v1f": {
+     "128": {
+      "n_units": 36,
+      "n_tested": 128,
+      "n_sig_round1": 109,
+      "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 77,
+        "tau": -712.9888888888889,
+        "se": 50.99006996041388,
+        "ci": [
+         -816.5042341775647,
+         -609.4735436002131
+        ],
+        "p": 6.826983018064636e-16,
+        "threshold": 0.000390625
+       }
+      ],
+      "behaviour": {}
+     },
+     "256": {
+      "n_units": 36,
+      "n_tested": 256,
+      "n_sig_round1": 197,
+      "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 77,
+        "tau": -712.9888888888889,
+        "se": 50.99006996041388,
+        "ci": [
+         -816.5042341775647,
+         -609.4735436002131
+        ],
+        "p": 6.826983018064636e-16,
+        "threshold": 0.0001953125
+       }
+      ],
+      "behaviour": {}
+     },
+     "1024": {
+      "n_units": 36,
+      "n_tested": 1022,
+      "n_sig_round1": 687,
+      "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 483,
+        "tau": -738.6500000000001,
+        "se": 46.140241964812326,
+        "ci": [
+         -832.3196710241548,
+         -644.9803289758454
+        ],
+        "p": 1.1187201561290141e-17,
+        "threshold": 4.892367906066536e-05
+       }
+      ],
+      "behaviour": {
+       "nose-nose": {
+        "neuron": 611,
+        "tested": true,
+        "tau": -261.2888888888889,
+        "se": 54.46834493214629,
+        "ci": [
+         -371.8655077743134,
+         -150.71227000346437
+        ],
+        "p": 2.956914009570338e-05,
+        "bonf_threshold_round1": 4.892367906066536e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 696
+       },
+       "nose-tail": {
+        "neuron": 414,
+        "tested": true,
+        "tau": -366.65555555555545,
+        "se": 62.461639585853696,
+        "ci": [
+         -493.4594252903125,
+         -239.85168582079842
+        ],
+        "p": 1.1450902065341948e-06,
+        "bonf_threshold_round1": 4.892367906066536e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 476
        }
       }
      }
@@ -3570,6 +3876,100 @@
         "bonf_threshold_round1": 1.2218963831867058e-05,
         "selected": false,
         "rank_by_abs_tau_round1": 2428
+       }
+      }
+     }
+    },
+    "v1f": {
+     "128": {
+      "n_units": 36,
+      "n_tested": 128,
+      "n_sig_round1": 13,
+      "stopped": "round 2: no overlap on conditioning column 0 (2 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 49,
+        "tau": 817.3277777777778,
+        "se": 34.40469989375785,
+        "ci": [
+         747.4825237543862,
+         887.1730318011694
+        ],
+        "p": 3.554575725908718e-23,
+        "threshold": 0.000390625
+       }
+      ],
+      "behaviour": {}
+     },
+     "256": {
+      "n_units": 36,
+      "n_tested": 256,
+      "n_sig_round1": 15,
+      "stopped": "round 2: no overlap on conditioning column 0 (2 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 49,
+        "tau": 817.3277777777778,
+        "se": 34.40469989375785,
+        "ci": [
+         747.4825237543862,
+         887.1730318011694
+        ],
+        "p": 3.554575725908718e-23,
+        "threshold": 0.0001953125
+       }
+      ],
+      "behaviour": {}
+     },
+     "1024": {
+      "n_units": 36,
+      "n_tested": 1022,
+      "n_sig_round1": 26,
+      "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 285,
+        "tau": 871.3388888888887,
+        "se": 4.879037242035673,
+        "ci": [
+         861.4339167016034,
+         881.2438610761741
+        ],
+        "p": 2.1136393384570962e-53,
+        "threshold": 4.892367906066536e-05
+       }
+      ],
+      "behaviour": {
+       "nose-nose": {
+        "neuron": 611,
+        "tested": true,
+        "tau": 12.716666666666665,
+        "se": 3.0002050194495307,
+        "ci": [
+         6.6259266703057,
+         18.80740666302763
+        ],
+        "p": 0.00015570946686473795,
+        "bonf_threshold_round1": 4.892367906066536e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 669
+       },
+       "nose-tail": {
+        "neuron": 414,
+        "tested": true,
+        "tau": 16.066666666666666,
+        "se": 4.407734904021222,
+        "ci": [
+         7.118489092387421,
+         25.014844240945912
+        ],
+        "p": 0.0008595943040742417,
+        "bonf_threshold_round1": 4.892367906066536e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 548
        }
       }
      }
@@ -4626,6 +5026,100 @@
        }
       }
      }
+    },
+    "v1f": {
+     "128": {
+      "n_units": 36,
+      "n_tested": 128,
+      "n_sig_round1": 5,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 119,
+        "tau": 433.4555555555556,
+        "se": 57.207854167791034,
+        "ci": [
+         317.3174372513336,
+         549.5936738597776
+        ],
+        "p": 6.990184877594083e-09,
+        "threshold": 0.000390625
+       }
+      ],
+      "behaviour": {}
+     },
+     "256": {
+      "n_units": 36,
+      "n_tested": 256,
+      "n_sig_round1": 9,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 119,
+        "tau": 433.4555555555556,
+        "se": 57.207854167791034,
+        "ci": [
+         317.3174372513336,
+         549.5936738597776
+        ],
+        "p": 6.990184877594083e-09,
+        "threshold": 0.0001953125
+       }
+      ],
+      "behaviour": {}
+     },
+     "1024": {
+      "n_units": 36,
+      "n_tested": 1022,
+      "n_sig_round1": 11,
+      "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 691,
+        "tau": 455.3055555555555,
+        "se": 51.36824693104641,
+        "ci": [
+         351.02247020051686,
+         559.5886409105941
+        ],
+        "p": 1.8042262151700876e-10,
+        "threshold": 4.892367906066536e-05
+       }
+      ],
+      "behaviour": {
+       "nose-nose": {
+        "neuron": 611,
+        "tested": true,
+        "tau": -6.044444444444444,
+        "se": 2.936611924370713,
+        "ci": [
+         -12.006083594303924,
+         -0.08280529458496488
+        ],
+        "p": 0.047066416018214347,
+        "bonf_threshold_round1": 4.892367906066536e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 921
+       },
+       "nose-tail": {
+        "neuron": 414,
+        "tested": true,
+        "tau": -12.81666666666667,
+        "se": 11.920888363082652,
+        "ci": [
+         -37.01735664434801,
+         11.38402331101467
+        ],
+        "p": 0.28966651519775216,
+        "bonf_threshold_round1": 4.892367906066536e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 821
+       }
+      }
+     }
     }
    }
   },
@@ -5547,6 +6041,100 @@
        }
       }
      }
+    },
+    "v1f": {
+     "128": {
+      "n_units": 36,
+      "n_tested": 128,
+      "n_sig_round1": 34,
+      "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 49,
+        "tau": 852.8000000000001,
+        "se": 15.650729482466089,
+        "ci": [
+         821.0273299947443,
+         884.5726700052559
+        ],
+        "p": 1.9516106776285094e-35,
+        "threshold": 0.000390625
+       }
+      ],
+      "behaviour": {}
+     },
+     "256": {
+      "n_units": 36,
+      "n_tested": 256,
+      "n_sig_round1": 51,
+      "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 49,
+        "tau": 852.8000000000001,
+        "se": 15.650729482466089,
+        "ci": [
+         821.0273299947443,
+         884.5726700052559
+        ],
+        "p": 1.9516106776285094e-35,
+        "threshold": 0.0001953125
+       }
+      ],
+      "behaviour": {}
+     },
+     "1024": {
+      "n_units": 36,
+      "n_tested": 1022,
+      "n_sig_round1": 104,
+      "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 49,
+        "tau": 852.8000000000001,
+        "se": 15.650729482466089,
+        "ci": [
+         821.0273299947443,
+         884.5726700052559
+        ],
+        "p": 1.9516106776285094e-35,
+        "threshold": 4.892367906066536e-05
+       }
+      ],
+      "behaviour": {
+       "nose-nose": {
+        "neuron": 611,
+        "tested": true,
+        "tau": 16.516666666666666,
+        "se": 4.226525271782469,
+        "ci": [
+         7.936364203470642,
+         25.09696912986269
+        ],
+        "p": 0.0004072169353295342,
+        "bonf_threshold_round1": 4.892367906066536e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 520
+       },
+       "nose-tail": {
+        "neuron": 414,
+        "tested": true,
+        "tau": 7.199999999999999,
+        "se": 3.5284062682251873,
+        "ci": [
+         0.03695446078784226,
+         14.363045539212155
+        ],
+        "p": 0.04889221016873424,
+        "bonf_threshold_round1": 4.892367906066536e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 785
+       }
+      }
+     }
     }
    }
   },
@@ -6453,6 +7041,100 @@
         "bonf_threshold_round1": 1.2215978499877842e-05,
         "selected": false,
         "rank_by_abs_tau_round1": 680
+       }
+      }
+     }
+    },
+    "v1f": {
+     "128": {
+      "n_units": 36,
+      "n_tested": 128,
+      "n_sig_round1": 110,
+      "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 77,
+        "tau": -788.0111111111111,
+        "se": 39.92369861070461,
+        "ci": [
+         -869.0605281857797,
+         -706.9616940364424
+        ],
+        "p": 1.5004850586974963e-20,
+        "threshold": 0.000390625
+       }
+      ],
+      "behaviour": {}
+     },
+     "256": {
+      "n_units": 36,
+      "n_tested": 256,
+      "n_sig_round1": 212,
+      "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 77,
+        "tau": -788.0111111111111,
+        "se": 39.92369861070461,
+        "ci": [
+         -869.0605281857797,
+         -706.9616940364424
+        ],
+        "p": 1.5004850586974963e-20,
+        "threshold": 0.0001953125
+       }
+      ],
+      "behaviour": {}
+     },
+     "1024": {
+      "n_units": 36,
+      "n_tested": 1022,
+      "n_sig_round1": 755,
+      "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 1 with change >= 0, < 3 on a side of 0)",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 410,
+        "tau": -828.7,
+        "se": 27.510619594552765,
+        "ci": [
+         -884.5495269499809,
+         -772.8504730500192
+        ],
+        "p": 1.2785744992458829e-26,
+        "threshold": 4.892367906066536e-05
+       }
+      ],
+      "behaviour": {
+       "nose-nose": {
+        "neuron": 611,
+        "tested": true,
+        "tau": -322.35,
+        "se": 56.440014722754654,
+        "ci": [
+         -436.9293213592303,
+         -207.77067864076975
+        ],
+        "p": 1.854254472777808e-06,
+        "bonf_threshold_round1": 4.892367906066536e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 688
+       },
+       "nose-tail": {
+        "neuron": 414,
+        "tested": true,
+        "tau": -441.58888888888885,
+        "se": 62.57701892915613,
+        "ci": [
+         -568.6269911432405,
+         -314.55078663453725
+        ],
+        "p": 3.2283478257523915e-08,
+        "bonf_threshold_round1": 4.892367906066536e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 492
        }
       }
      }
@@ -7545,6 +8227,100 @@
        }
       }
      }
+    },
+    "v1f": {
+     "128": {
+      "n_units": 36,
+      "n_tested": 128,
+      "n_sig_round1": 15,
+      "stopped": "round 2: no overlap on conditioning column 0 (2 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 49,
+        "tau": 816.5166666666667,
+        "se": 33.73993006739019,
+        "ci": [
+         748.0209671382457,
+         885.0123661950876
+        ],
+        "p": 1.927625656476691e-23,
+        "threshold": 0.000390625
+       }
+      ],
+      "behaviour": {}
+     },
+     "256": {
+      "n_units": 36,
+      "n_tested": 256,
+      "n_sig_round1": 25,
+      "stopped": "round 2: no overlap on conditioning column 0 (2 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 49,
+        "tau": 816.5166666666667,
+        "se": 33.73993006739019,
+        "ci": [
+         748.0209671382457,
+         885.0123661950876
+        ],
+        "p": 1.927625656476691e-23,
+        "threshold": 0.0001953125
+       }
+      ],
+      "behaviour": {}
+     },
+     "1024": {
+      "n_units": 36,
+      "n_tested": 1022,
+      "n_sig_round1": 32,
+      "stopped": "round 2: no overlap on conditioning column 0 (2 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 49,
+        "tau": 816.5166666666667,
+        "se": 33.73993006739019,
+        "ci": [
+         748.0209671382457,
+         885.0123661950876
+        ],
+        "p": 1.927625656476691e-23,
+        "threshold": 4.892367906066536e-05
+       }
+      ],
+      "behaviour": {
+       "nose-nose": {
+        "neuron": 611,
+        "tested": true,
+        "tau": 17.488888888888887,
+        "se": 5.161360989730706,
+        "ci": [
+         7.0107690230745465,
+         27.96700875470323
+        ],
+        "p": 0.0017525443319736556,
+        "bonf_threshold_round1": 4.892367906066536e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 463
+       },
+       "nose-tail": {
+        "neuron": 414,
+        "tested": true,
+        "tau": 12.86111111111111,
+        "se": 3.427811736087611,
+        "ci": [
+         5.902283329130081,
+         19.81993889309214
+        ],
+        "p": 0.0006355918565792826,
+        "bonf_threshold_round1": 4.892367906066536e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 619
+       }
+      }
+     }
     }
    }
   },
@@ -8158,6 +8934,61 @@
         "bonf_threshold_round1": 1.2215978499877842e-05,
         "selected": false,
         "rank_by_abs_tau_round1": 3423
+       }
+      }
+     }
+    },
+    "v1f": {
+     "128": {
+      "n_units": 72,
+      "n_tested": 128,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {}
+     },
+     "256": {
+      "n_units": 72,
+      "n_tested": 256,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {}
+     },
+     "1024": {
+      "n_units": 72,
+      "n_tested": 1022,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "nose-nose": {
+        "neuron": 611,
+        "tested": true,
+        "tau": -4.894444444444446,
+        "se": 3.76422159251164,
+        "ci": [
+         -12.41085737758316,
+         2.621968488694269
+        ],
+        "p": 0.19806521782619727,
+        "bonf_threshold_round1": 4.892367906066536e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 883
+       },
+       "nose-tail": {
+        "neuron": 414,
+        "tested": true,
+        "tau": -13.022222222222233,
+        "se": 12.446664484516461,
+        "ci": [
+         -38.17894019837497,
+         12.134495753930501
+        ],
+        "p": 0.30173923610254105,
+        "bonf_threshold_round1": 4.892367906066536e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 724
        }
       }
      }
@@ -8797,6 +9628,61 @@
         "bonf_threshold_round1": 1.2263919548687762e-05,
         "selected": false,
         "rank_by_abs_tau_round1": 3109
+       }
+      }
+     }
+    },
+    "v1f": {
+     "128": {
+      "n_units": 72,
+      "n_tested": 128,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {}
+     },
+     "256": {
+      "n_units": 72,
+      "n_tested": 256,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {}
+     },
+     "1024": {
+      "n_units": 72,
+      "n_tested": 1022,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "nose-nose": {
+        "neuron": 611,
+        "tested": true,
+        "tau": -3.238888888888889,
+        "se": 1.8009254430706225,
+        "ci": [
+         -6.835781185551663,
+         0.35800340777388495
+        ],
+        "p": 0.07676110366667115,
+        "bonf_threshold_round1": 4.892367906066536e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 739
+       },
+       "nose-tail": {
+        "neuron": 414,
+        "tested": true,
+        "tau": -4.422222222222219,
+        "se": 2.3773916761143608,
+        "ci": [
+         -9.182511144791867,
+         0.3380667003474285
+        ],
+        "p": 0.06801368829400538,
+        "bonf_threshold_round1": 4.892367906066536e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 662
        }
       }
      }
@@ -9493,6 +10379,74 @@
        }
       }
      }
+    },
+    "v1f": {
+     "128": {
+      "n_units": 72,
+      "n_tested": 127,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {}
+     },
+     "256": {
+      "n_units": 72,
+      "n_tested": 255,
+      "n_sig_round1": 1,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 235,
+        "tau": -21.588888888888896,
+        "se": 5.177719530975602,
+        "ci": [
+         -31.943020898802402,
+         -11.23475687897539
+        ],
+        "p": 9.832626731052229e-05,
+        "threshold": 0.00019607843137254904
+       }
+      ],
+      "behaviour": {}
+     },
+     "1024": {
+      "n_units": 72,
+      "n_tested": 1021,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "nose-nose": {
+        "neuron": 611,
+        "tested": true,
+        "tau": -10.9,
+        "se": 4.957388621041855,
+        "ci": [
+         -20.809466033233345,
+         -0.9905339667666553
+        ],
+        "p": 0.031632708191182995,
+        "bonf_threshold_round1": 4.897159647404506e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 545
+       },
+       "nose-tail": {
+        "neuron": 414,
+        "tested": true,
+        "tau": -2.0888888888888886,
+        "se": 3.8666709998151227,
+        "ci": [
+         -9.801877043331968,
+         5.624099265554191
+        ],
+        "p": 0.5907682090797339,
+        "bonf_threshold_round1": 4.897159647404506e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 923
+       }
+      }
+     }
     }
    }
   },
@@ -10041,6 +10995,61 @@
         "bonf_threshold_round1": 1.2215978499877842e-05,
         "selected": false,
         "rank_by_abs_tau_round1": 357
+       }
+      }
+     }
+    },
+    "v1f": {
+     "128": {
+      "n_units": 72,
+      "n_tested": 128,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {}
+     },
+     "256": {
+      "n_units": 72,
+      "n_tested": 256,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {}
+     },
+     "1024": {
+      "n_units": 72,
+      "n_tested": 1022,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "nose-nose": {
+        "neuron": 611,
+        "tested": true,
+        "tau": -67.43888888888887,
+        "se": 78.40598438336974,
+        "ci": [
+         -223.8175473127879,
+         88.93976953501016
+        ],
+        "p": 0.3926599216928286,
+        "bonf_threshold_round1": 4.892367906066536e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 615
+       },
+       "nose-tail": {
+        "neuron": 414,
+        "tested": true,
+        "tau": -78.58333333333337,
+        "se": 88.36357407384591,
+        "ci": [
+         -254.81893706616708,
+         97.65227039950034
+        ],
+        "p": 0.3768781765442746,
+        "bonf_threshold_round1": 4.892367906066536e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 544
        }
       }
      }
@@ -10735,6 +11744,61 @@
         "bonf_threshold_round1": 1.2221950623319483e-05,
         "selected": false,
         "rank_by_abs_tau_round1": 2391
+       }
+      }
+     }
+    },
+    "v1f": {
+     "128": {
+      "n_units": 72,
+      "n_tested": 128,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {}
+     },
+     "256": {
+      "n_units": 72,
+      "n_tested": 256,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {}
+     },
+     "1024": {
+      "n_units": 72,
+      "n_tested": 1022,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "nose-nose": {
+        "neuron": 611,
+        "tested": true,
+        "tau": -6.37777777777778,
+        "se": 2.552287420303157,
+        "ci": [
+         -11.505763708727251,
+         -1.2497918468283098
+        ],
+        "p": 0.015833220173009727,
+        "bonf_threshold_round1": 4.892367906066536e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 586
+       },
+       "nose-tail": {
+        "neuron": 414,
+        "tested": true,
+        "tau": -3.649999999999997,
+        "se": 2.101743418408964,
+        "ci": [
+         -7.847967207475729,
+         0.5479672074757351
+        ],
+        "p": 0.08721520999934791,
+        "bonf_threshold_round1": 4.892367906066536e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 760
        }
       }
      }
@@ -11568,6 +12632,61 @@
        }
       }
      }
+    },
+    "v1f": {
+     "128": {
+      "n_units": 72,
+      "n_tested": 127,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {}
+     },
+     "256": {
+      "n_units": 72,
+      "n_tested": 255,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {}
+     },
+     "1024": {
+      "n_units": 72,
+      "n_tested": 1021,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "nose-nose": {
+        "neuron": 611,
+        "tested": true,
+        "tau": -11.150000000000002,
+        "se": 5.965343694777813,
+        "ci": [
+         -23.086644712916815,
+         0.7866447129168126
+        ],
+        "p": 0.06657109602802307,
+        "bonf_threshold_round1": 4.897159647404506e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 490
+       },
+       "nose-tail": {
+        "neuron": 414,
+        "tested": true,
+        "tau": -0.4444444444444464,
+        "se": 5.517980869374189,
+        "ci": [
+         -11.457110683683018,
+         10.568221794794125
+        ],
+        "p": 0.9360426068029978,
+        "bonf_threshold_round1": 4.897159647404506e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 994
+       }
+      }
+     }
     }
    }
   }
@@ -11833,6 +12952,123 @@
        }
       }
      }
+    },
+    "v2f": {
+     "128": {
+      "n_units": 44,
+      "n_tested": 128,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": 0.2827773735894097,
+        "se": 0.25664152981249533,
+        "ci": [
+         -0.2354026930007178,
+         0.8009574401795372
+        ],
+        "p": 0.27691057866417723,
+        "bonf_threshold_round1": 0.000390625,
+        "selected": false,
+        "rank_by_abs_tau_round1": 29
+       }
+      }
+     },
+     "256": {
+      "n_units": 44,
+      "n_tested": 256,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": 0.2827773735894097,
+        "se": 0.25664152981249533,
+        "ci": [
+         -0.2354026930007178,
+         0.8009574401795372
+        ],
+        "p": 0.27691057866417723,
+        "bonf_threshold_round1": 0.0001953125,
+        "selected": false,
+        "rank_by_abs_tau_round1": 31
+       }
+      }
+     },
+     "512": {
+      "n_units": 44,
+      "n_tested": 508,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": 0.2827773735894097,
+        "se": 0.25664152981249533,
+        "ci": [
+         -0.2354026930007178,
+         0.8009574401795372
+        ],
+        "p": 0.27691057866417723,
+        "bonf_threshold_round1": 9.842519685039371e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 34
+       }
+      }
+     },
+     "2048": {
+      "n_units": 44,
+      "n_tested": 1796,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": 0.2827773735894097,
+        "se": 0.25664152981249533,
+        "ci": [
+         -0.2354026930007178,
+         0.8009574401795372
+        ],
+        "p": 0.27691057866417723,
+        "bonf_threshold_round1": 2.7839643652561248e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 34
+       }
+      }
+     },
+     "4096": {
+      "n_units": 44,
+      "n_tested": 3297,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": 0.2827773735894097,
+        "se": 0.25664152981249533,
+        "ci": [
+         -0.2354026930007178,
+         0.8009574401795372
+        ],
+        "p": 0.27691057866417723,
+        "bonf_threshold_round1": 1.5165301789505612e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 34
+       }
+      }
+     }
     }
    },
    "bouts": {
@@ -12020,6 +13256,77 @@
         "bonf_threshold_round1": 1.2248897599216071e-05,
         "selected": false,
         "rank_by_abs_tau_round1": 1435
+       }
+      }
+     }
+    },
+    "v1f": {
+     "128": {
+      "n_units": 44,
+      "n_tested": 119,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 90,
+        "tested": true,
+        "tau": 0.1166666666666667,
+        "se": 0.6327212104715029,
+        "ci": [
+         -1.1697371880547265,
+         1.4030705213880599
+        ],
+        "p": 0.8548167992647413,
+        "bonf_threshold_round1": 0.0004201680672268908,
+        "selected": false,
+        "rank_by_abs_tau_round1": 111
+       }
+      }
+     },
+     "256": {
+      "n_units": 44,
+      "n_tested": 226,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 90,
+        "tested": true,
+        "tau": 0.1166666666666667,
+        "se": 0.6327212104715029,
+        "ci": [
+         -1.1697371880547265,
+         1.4030705213880599
+        ],
+        "p": 0.8548167992647413,
+        "bonf_threshold_round1": 0.00022123893805309737,
+        "selected": false,
+        "rank_by_abs_tau_round1": 214
+       }
+      }
+     },
+     "1024": {
+      "n_units": 44,
+      "n_tested": 833,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 90,
+        "tested": true,
+        "tau": 0.1166666666666667,
+        "se": 0.6327212104715029,
+        "ci": [
+         -1.1697371880547265,
+         1.4030705213880599
+        ],
+        "p": 0.8548167992647413,
+        "bonf_threshold_round1": 6.002400960384154e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 745
        }
       }
      }
@@ -12286,6 +13593,123 @@
        }
       }
      }
+    },
+    "v2f": {
+     "128": {
+      "n_units": 72,
+      "n_tested": 128,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": 0.3429778343492007,
+        "se": 0.2371204116974308,
+        "ci": [
+         -0.12999931242201906,
+         0.8159549811204205
+        ],
+        "p": 0.15254959967370024,
+        "bonf_threshold_round1": 0.000390625,
+        "selected": false,
+        "rank_by_abs_tau_round1": 35
+       }
+      }
+     },
+     "256": {
+      "n_units": 72,
+      "n_tested": 256,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": 0.3429778343492007,
+        "se": 0.2371204116974308,
+        "ci": [
+         -0.12999931242201906,
+         0.8159549811204205
+        ],
+        "p": 0.15254959967370024,
+        "bonf_threshold_round1": 0.0001953125,
+        "selected": false,
+        "rank_by_abs_tau_round1": 37
+       }
+      }
+     },
+     "512": {
+      "n_units": 72,
+      "n_tested": 508,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": 0.3429778343492007,
+        "se": 0.2371204116974308,
+        "ci": [
+         -0.12999931242201906,
+         0.8159549811204205
+        ],
+        "p": 0.15254959967370024,
+        "bonf_threshold_round1": 9.842519685039371e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 37
+       }
+      }
+     },
+     "2048": {
+      "n_units": 72,
+      "n_tested": 1798,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": 0.3429778343492007,
+        "se": 0.2371204116974308,
+        "ci": [
+         -0.12999931242201906,
+         0.8159549811204205
+        ],
+        "p": 0.15254959967370024,
+        "bonf_threshold_round1": 2.7808676307007788e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 38
+       }
+      }
+     },
+     "4096": {
+      "n_units": 72,
+      "n_tested": 3300,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": 0.3429778343492007,
+        "se": 0.2371204116974308,
+        "ci": [
+         -0.12999931242201906,
+         0.8159549811204205
+        ],
+        "p": 0.15254959967370024,
+        "bonf_threshold_round1": 1.5151515151515153e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 38
+       }
+      }
+     }
     }
    },
    "bouts": {
@@ -12473,6 +13897,77 @@
         "bonf_threshold_round1": 1.220703125e-05,
         "selected": false,
         "rank_by_abs_tau_round1": 573
+       }
+      }
+     }
+    },
+    "v1f": {
+     "128": {
+      "n_units": 72,
+      "n_tested": 119,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 90,
+        "tested": true,
+        "tau": 0.8964396284829719,
+        "se": 0.8204454827332812,
+        "ci": [
+         -0.7399821521633094,
+         2.532861409129253
+        ],
+        "p": 0.2783167111092362,
+        "bonf_threshold_round1": 0.0004201680672268908,
+        "selected": false,
+        "rank_by_abs_tau_round1": 45
+       }
+      }
+     },
+     "256": {
+      "n_units": 72,
+      "n_tested": 226,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 90,
+        "tested": true,
+        "tau": 0.8964396284829719,
+        "se": 0.8204454827332812,
+        "ci": [
+         -0.7399821521633094,
+         2.532861409129253
+        ],
+        "p": 0.2783167111092362,
+        "bonf_threshold_round1": 0.00022123893805309737,
+        "selected": false,
+        "rank_by_abs_tau_round1": 77
+       }
+      }
+     },
+     "1024": {
+      "n_units": 72,
+      "n_tested": 833,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 90,
+        "tested": true,
+        "tau": 0.8964396284829719,
+        "se": 0.8204454827332812,
+        "ci": [
+         -0.7399821521633094,
+         2.532861409129253
+        ],
+        "p": 0.2783167111092362,
+        "bonf_threshold_round1": 6.002400960384154e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 289
        }
       }
      }
@@ -13158,6 +14653,296 @@
        }
       }
      }
+    },
+    "v2f": {
+     "128": {
+      "n_units": 73,
+      "n_tested": 128,
+      "n_sig_round1": 5,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 39,
+        "tau": 1.9194615852783006,
+        "se": 0.4779479376291832,
+        "ci": [
+         0.9664369778013373,
+         2.8724861927552636
+        ],
+        "p": 0.00014533069574171852,
+        "threshold": 0.000390625
+       },
+       {
+        "round": 2,
+        "neuron": 57,
+        "tau": 0.9090377486984595,
+        "se": 0.20981849679446882,
+        "ci": [
+         0.4903514571057848,
+         1.3277240402911343
+        ],
+        "p": 4.9774678915677374e-05,
+        "threshold": 0.00039370078740157485
+       },
+       {
+        "round": 3,
+        "neuron": 99,
+        "tau": -0.519863241343524,
+        "se": 0.11683636331379066,
+        "ci": [
+         -0.7530695985717848,
+         -0.28665688411526324
+        ],
+        "p": 3.329910564941022e-05,
+        "threshold": 0.0003968253968253968
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": -0.2843190169434002,
+        "se": 0.24085835618657056,
+        "ci": [
+         -0.7646548277364785,
+         0.19601679384967807
+        ],
+        "p": 0.2418013331623378,
+        "bonf_threshold_round1": 0.000390625,
+        "selected": false,
+        "rank_by_abs_tau_round1": 50
+       }
+      }
+     },
+     "256": {
+      "n_units": 73,
+      "n_tested": 256,
+      "n_sig_round1": 5,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 39,
+        "tau": 1.9194615852783006,
+        "se": 0.4779479376291832,
+        "ci": [
+         0.9664369778013373,
+         2.8724861927552636
+        ],
+        "p": 0.00014533069574171852,
+        "threshold": 0.0001953125
+       },
+       {
+        "round": 2,
+        "neuron": 57,
+        "tau": 0.9090377486984595,
+        "se": 0.20981849679446882,
+        "ci": [
+         0.4903514571057848,
+         1.3277240402911343
+        ],
+        "p": 4.9774678915677374e-05,
+        "threshold": 0.00019607843137254904
+       },
+       {
+        "round": 3,
+        "neuron": 99,
+        "tau": -0.519863241343524,
+        "se": 0.11683636331379066,
+        "ci": [
+         -0.7530695985717848,
+         -0.28665688411526324
+        ],
+        "p": 3.329910564941022e-05,
+        "threshold": 0.00019685039370078743
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": -0.2843190169434002,
+        "se": 0.24085835618657056,
+        "ci": [
+         -0.7646548277364785,
+         0.19601679384967807
+        ],
+        "p": 0.2418013331623378,
+        "bonf_threshold_round1": 0.0001953125,
+        "selected": false,
+        "rank_by_abs_tau_round1": 69
+       }
+      }
+     },
+     "512": {
+      "n_units": 73,
+      "n_tested": 508,
+      "n_sig_round1": 5,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 16,
+        "tau": 1.3486871675445062,
+        "se": 0.31299176401190487,
+        "ci": [
+         0.7245355840225789,
+         1.9728387510664336
+        ],
+        "p": 5.210969479770897e-05,
+        "threshold": 9.842519685039371e-05
+       },
+       {
+        "round": 2,
+        "neuron": 213,
+        "tau": 0.5576368998034665,
+        "se": 0.10009872986453203,
+        "ci": [
+         0.35789299428320426,
+         0.7573808053237288
+        ],
+        "p": 4.698060383741472e-07,
+        "threshold": 9.861932938856017e-05
+       },
+       {
+        "round": 3,
+        "neuron": 76,
+        "tau": 2.0765044991971333,
+        "se": 0.4746856835172793,
+        "ci": [
+         1.129027909360436,
+         3.0239810890338306
+        ],
+        "p": 4.354406667898796e-05,
+        "threshold": 9.881422924901186e-05
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": -0.2843190169434002,
+        "se": 0.24085835618657056,
+        "ci": [
+         -0.7646548277364785,
+         0.19601679384967807
+        ],
+        "p": 0.2418013331623378,
+        "bonf_threshold_round1": 9.842519685039371e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 77
+       }
+      }
+     },
+     "2048": {
+      "n_units": 73,
+      "n_tested": 1798,
+      "n_sig_round1": 4,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 57,
+        "tau": 0.8524418239609433,
+        "se": 0.18736051936801254,
+        "ci": [
+         0.47824757347152447,
+         1.226636074450362
+        ],
+        "p": 2.412052997384463e-05,
+        "threshold": 2.7808676307007788e-05
+       },
+       {
+        "round": 2,
+        "neuron": 99,
+        "tau": -0.6454993298056965,
+        "se": 0.10880878639079107,
+        "ci": [
+         -0.8626238825151065,
+         -0.4283747770962865
+        ],
+        "p": 1.1156240616144201e-07,
+        "threshold": 2.782415136338342e-05
+       },
+       {
+        "round": 3,
+        "neuron": 1779,
+        "tau": 0.1778641922847361,
+        "se": 0.039044344758005445,
+        "ci": [
+         0.09993135397031346,
+         0.25579703059915876
+        ],
+        "p": 2.2717406923039365e-05,
+        "threshold": 2.7839643652561248e-05
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": -0.2843190169434002,
+        "se": 0.24085835618657056,
+        "ci": [
+         -0.7646548277364785,
+         0.19601679384967807
+        ],
+        "p": 0.2418013331623378,
+        "bonf_threshold_round1": 2.7808676307007788e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 81
+       }
+      }
+     },
+     "4096": {
+      "n_units": 73,
+      "n_tested": 3300,
+      "n_sig_round1": 6,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 256,
+        "tau": 0.3581793663847119,
+        "se": 0.06501621520375027,
+        "ci": [
+         0.2274147031918776,
+         0.4889440295775461
+        ],
+        "p": 1.4417952680134023e-06,
+        "threshold": 1.5151515151515153e-05
+       },
+       {
+        "round": 2,
+        "neuron": 3922,
+        "tau": 0.3348156507637943,
+        "se": 0.06486898903276923,
+        "ci": [
+         0.20537159853564008,
+         0.4642597029919486
+        ],
+        "p": 2.309182360337065e-06,
+        "threshold": 1.515610791148833e-05
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": -0.2843190169434002,
+        "se": 0.24085835618657056,
+        "ci": [
+         -0.7646548277364785,
+         0.19601679384967807
+        ],
+        "p": 0.2418013331623378,
+        "bonf_threshold_round1": 1.5151515151515153e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 82
+       }
+      }
+     }
     }
    },
    "bouts": {
@@ -13608,6 +15393,164 @@
        }
       }
      }
+    },
+    "v1f": {
+     "128": {
+      "n_units": 73,
+      "n_tested": 119,
+      "n_sig_round1": 5,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 74,
+        "tau": 10.054686716791974,
+        "se": 1.6193601149383823,
+        "ci": [
+         6.811671912388675,
+         13.297701521195272
+        ],
+        "p": 6.61978778163701e-08,
+        "threshold": 0.0004201680672268908
+       },
+       {
+        "round": 2,
+        "neuron": 37,
+        "tau": 4.760184269942147,
+        "se": 1.090695506384022,
+        "ci": [
+         2.58373527330269,
+         6.9366332665816035
+        ],
+        "p": 4.443310625535108e-05,
+        "threshold": 0.0004237288135593221
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 90,
+        "tested": true,
+        "tau": -0.6118796992481199,
+        "se": 0.8240964767796737,
+        "ci": [
+         -2.255156415252294,
+         1.031397016756054
+        ],
+        "p": 0.46024910996064583,
+        "bonf_threshold_round1": 0.0004201680672268908,
+        "selected": false,
+        "rank_by_abs_tau_round1": 75
+       }
+      }
+     },
+     "256": {
+      "n_units": 73,
+      "n_tested": 226,
+      "n_sig_round1": 12,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 240,
+        "tau": 10.822706766917294,
+        "se": 1.8580311911671794,
+        "ci": [
+         7.09912964630637,
+         14.546283887528219
+        ],
+        "p": 3.081394142378839e-07,
+        "threshold": 0.00022123893805309737
+       },
+       {
+        "round": 2,
+        "neuron": 133,
+        "tau": -4.271815591161864,
+        "se": 0.7858728509320166,
+        "ci": [
+         -5.8400004492508995,
+         -2.7036307330728278
+        ],
+        "p": 7.981913214708776e-07,
+        "threshold": 0.00022222222222222223
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 90,
+        "tested": true,
+        "tau": -0.6118796992481199,
+        "se": 0.8240964767796737,
+        "ci": [
+         -2.255156415252294,
+         1.031397016756054
+        ],
+        "p": 0.46024910996064583,
+        "bonf_threshold_round1": 0.00022123893805309737,
+        "selected": false,
+        "rank_by_abs_tau_round1": 146
+       }
+      }
+     },
+     "1024": {
+      "n_units": 73,
+      "n_tested": 833,
+      "n_sig_round1": 27,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 240,
+        "tau": 10.822706766917294,
+        "se": 1.8580311911671794,
+        "ci": [
+         7.09912964630637,
+         14.546283887528219
+        ],
+        "p": 3.081394142378839e-07,
+        "threshold": 6.002400960384154e-05
+       },
+       {
+        "round": 2,
+        "neuron": 275,
+        "tau": -5.997383533431052,
+        "se": 1.1632992033797043,
+        "ci": [
+         -8.318710951732339,
+         -3.6760561151297657
+        ],
+        "p": 2.362185461508273e-06,
+        "threshold": 6.009615384615385e-05
+       },
+       {
+        "round": 3,
+        "neuron": 896,
+        "tau": 6.606238372095329,
+        "se": 1.5205989607600792,
+        "ci": [
+         3.5711101432960275,
+         9.641366600894631
+        ],
+        "p": 4.8443313348348574e-05,
+        "threshold": 6.0168471720818295e-05
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 90,
+        "tested": true,
+        "tau": -0.6118796992481199,
+        "se": 0.8240964767796737,
+        "ci": [
+         -2.255156415252294,
+         1.031397016756054
+        ],
+        "p": 0.46024910996064583,
+        "bonf_threshold_round1": 6.002400960384154e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 556
+       }
+      }
+     }
     }
    }
   },
@@ -13871,6 +15814,123 @@
        }
       }
      }
+    },
+    "v2f": {
+     "128": {
+      "n_units": 40,
+      "n_tested": 128,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": -0.2595463107638891,
+        "se": 0.28923491949418,
+        "ci": [
+         -0.8456959300571276,
+         0.3266033085293494
+        ],
+        "p": 0.3753620917408995,
+        "bonf_threshold_round1": 0.000390625,
+        "selected": false,
+        "rank_by_abs_tau_round1": 53
+       }
+      }
+     },
+     "256": {
+      "n_units": 40,
+      "n_tested": 256,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": -0.2595463107638891,
+        "se": 0.28923491949418,
+        "ci": [
+         -0.8456959300571276,
+         0.3266033085293494
+        ],
+        "p": 0.3753620917408995,
+        "bonf_threshold_round1": 0.0001953125,
+        "selected": false,
+        "rank_by_abs_tau_round1": 61
+       }
+      }
+     },
+     "512": {
+      "n_units": 40,
+      "n_tested": 508,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": -0.2595463107638891,
+        "se": 0.28923491949418,
+        "ci": [
+         -0.8456959300571276,
+         0.3266033085293494
+        ],
+        "p": 0.3753620917408995,
+        "bonf_threshold_round1": 9.842519685039371e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 72
+       }
+      }
+     },
+     "2048": {
+      "n_units": 40,
+      "n_tested": 1797,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": -0.2595463107638891,
+        "se": 0.28923491949418,
+        "ci": [
+         -0.8456959300571276,
+         0.3266033085293494
+        ],
+        "p": 0.3753620917408995,
+        "bonf_threshold_round1": 2.782415136338342e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 80
+       }
+      }
+     },
+     "4096": {
+      "n_units": 40,
+      "n_tested": 3299,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": -0.2595463107638891,
+        "se": 0.28923491949418,
+        "ci": [
+         -0.8456959300571276,
+         0.3266033085293494
+        ],
+        "p": 0.3753620917408995,
+        "bonf_threshold_round1": 1.515610791148833e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 82
+       }
+      }
+     }
     }
    },
    "bouts": {
@@ -14058,6 +16118,77 @@
         "bonf_threshold_round1": 1.2221950623319483e-05,
         "selected": false,
         "rank_by_abs_tau_round1": 375
+       }
+      }
+     }
+    },
+    "v1f": {
+     "128": {
+      "n_units": 40,
+      "n_tested": 119,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 90,
+        "tested": true,
+        "tau": 0.19666666666666544,
+        "se": 1.3085747346855319,
+        "ci": [
+         -2.452891014613802,
+         2.8462243479471327
+        ],
+        "p": 0.8813345897026239,
+        "bonf_threshold_round1": 0.0004201680672268908,
+        "selected": false,
+        "rank_by_abs_tau_round1": 101
+       }
+      }
+     },
+     "256": {
+      "n_units": 40,
+      "n_tested": 226,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 90,
+        "tested": true,
+        "tau": 0.19666666666666544,
+        "se": 1.3085747346855319,
+        "ci": [
+         -2.452891014613802,
+         2.8462243479471327
+        ],
+        "p": 0.8813345897026239,
+        "bonf_threshold_round1": 0.00022123893805309737,
+        "selected": false,
+        "rank_by_abs_tau_round1": 190
+       }
+      }
+     },
+     "1024": {
+      "n_units": 40,
+      "n_tested": 833,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 90,
+        "tested": true,
+        "tau": 0.19666666666666544,
+        "se": 1.3085747346855319,
+        "ci": [
+         -2.452891014613802,
+         2.8462243479471327
+        ],
+        "p": 0.8813345897026239,
+        "bonf_threshold_round1": 6.002400960384154e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 678
        }
       }
      }
@@ -14324,6 +16455,123 @@
        }
       }
      }
+    },
+    "v2f": {
+     "128": {
+      "n_units": 41,
+      "n_tested": 128,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": -0.2261060678970408,
+        "se": 0.26127752955329386,
+        "ci": [
+         -0.7549450063906038,
+         0.3027328705965222
+        ],
+        "p": 0.39222949296013154,
+        "bonf_threshold_round1": 0.000390625,
+        "selected": false,
+        "rank_by_abs_tau_round1": 42
+       }
+      }
+     },
+     "256": {
+      "n_units": 41,
+      "n_tested": 256,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": -0.2261060678970408,
+        "se": 0.26127752955329386,
+        "ci": [
+         -0.7549450063906038,
+         0.3027328705965222
+        ],
+        "p": 0.39222949296013154,
+        "bonf_threshold_round1": 0.0001953125,
+        "selected": false,
+        "rank_by_abs_tau_round1": 50
+       }
+      }
+     },
+     "512": {
+      "n_units": 41,
+      "n_tested": 508,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": -0.2261060678970408,
+        "se": 0.26127752955329386,
+        "ci": [
+         -0.7549450063906038,
+         0.3027328705965222
+        ],
+        "p": 0.39222949296013154,
+        "bonf_threshold_round1": 9.842519685039371e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 55
+       }
+      }
+     },
+     "2048": {
+      "n_units": 41,
+      "n_tested": 1798,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": -0.2261060678970408,
+        "se": 0.26127752955329386,
+        "ci": [
+         -0.7549450063906038,
+         0.3027328705965222
+        ],
+        "p": 0.39222949296013154,
+        "bonf_threshold_round1": 2.7808676307007788e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 63
+       }
+      }
+     },
+     "4096": {
+      "n_units": 41,
+      "n_tested": 3300,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": -0.2261060678970408,
+        "se": 0.26127752955329386,
+        "ci": [
+         -0.7549450063906038,
+         0.3027328705965222
+        ],
+        "p": 0.39222949296013154,
+        "bonf_threshold_round1": 1.5151515151515153e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 65
+       }
+      }
+     }
     }
    },
    "bouts": {
@@ -14511,6 +16759,77 @@
         "bonf_threshold_round1": 1.221001221001221e-05,
         "selected": false,
         "rank_by_abs_tau_round1": 1059
+       }
+      }
+     }
+    },
+    "v1f": {
+     "128": {
+      "n_units": 41,
+      "n_tested": 119,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 90,
+        "tested": true,
+        "tau": -0.4624798711755229,
+        "se": 0.5210910351738025,
+        "ci": [
+         -1.516491489176071,
+         0.5915317468250252
+        ],
+        "p": 0.38023957874911085,
+        "bonf_threshold_round1": 0.0004201680672268908,
+        "selected": false,
+        "rank_by_abs_tau_round1": 78
+       }
+      }
+     },
+     "256": {
+      "n_units": 41,
+      "n_tested": 226,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 90,
+        "tested": true,
+        "tau": -0.4624798711755229,
+        "se": 0.5210910351738025,
+        "ci": [
+         -1.516491489176071,
+         0.5915317468250252
+        ],
+        "p": 0.38023957874911085,
+        "bonf_threshold_round1": 0.00022123893805309737,
+        "selected": false,
+        "rank_by_abs_tau_round1": 133
+       }
+      }
+     },
+     "1024": {
+      "n_units": 41,
+      "n_tested": 833,
+      "n_sig_round1": 0,
+      "stopped": "",
+      "selected": [],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 90,
+        "tested": true,
+        "tau": -0.4624798711755229,
+        "se": 0.5210910351738025,
+        "ci": [
+         -1.516491489176071,
+         0.5915317468250252
+        ],
+        "p": 0.38023957874911085,
+        "bonf_threshold_round1": 6.002400960384154e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 441
        }
       }
      }
@@ -14980,6 +17299,224 @@
        }
       }
      }
+    },
+    "v2f": {
+     "128": {
+      "n_units": 38,
+      "n_tested": 128,
+      "n_sig_round1": 36,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 52,
+        "tau": -3.113731099898726,
+        "se": 0.6515177137137639,
+        "ci": [
+         -4.446750944170576,
+         -1.7807112556268758
+        ],
+        "p": 4.779304027452689e-05,
+        "threshold": 0.000390625
+       },
+       {
+        "round": 2,
+        "neuron": 95,
+        "tau": 1.0246718641563755,
+        "se": 0.22170435069129452,
+        "ci": [
+         0.573610971163864,
+         1.475732757148887
+        ],
+        "p": 5.597195662893333e-05,
+        "threshold": 0.00039370078740157485
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": -1.424299159071181,
+        "se": 0.2898694158653223,
+        "ci": [
+         -2.0124734165433047,
+         -0.8361249015990577
+        ],
+        "p": 2.0183219627563995e-05,
+        "bonf_threshold_round1": 0.000390625,
+        "selected": false,
+        "rank_by_abs_tau_round1": 24
+       }
+      }
+     },
+     "256": {
+      "n_units": 38,
+      "n_tested": 256,
+      "n_sig_round1": 58,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 52,
+        "tau": -3.113731099898726,
+        "se": 0.6515177137137639,
+        "ci": [
+         -4.446750944170576,
+         -1.7807112556268758
+        ],
+        "p": 4.779304027452689e-05,
+        "threshold": 0.0001953125
+       },
+       {
+        "round": 2,
+        "neuron": 95,
+        "tau": 1.0246718641563755,
+        "se": 0.22170435069129452,
+        "ci": [
+         0.573610971163864,
+         1.475732757148887
+        ],
+        "p": 5.597195662893333e-05,
+        "threshold": 0.00019607843137254904
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": -1.424299159071181,
+        "se": 0.2898694158653223,
+        "ci": [
+         -2.0124734165433047,
+         -0.8361249015990577
+        ],
+        "p": 2.0183219627563995e-05,
+        "bonf_threshold_round1": 0.0001953125,
+        "selected": false,
+        "rank_by_abs_tau_round1": 24
+       }
+      }
+     },
+     "512": {
+      "n_units": 38,
+      "n_tested": 508,
+      "n_sig_round1": 66,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 52,
+        "tau": -3.113731099898726,
+        "se": 0.6515177137137639,
+        "ci": [
+         -4.446750944170576,
+         -1.7807112556268758
+        ],
+        "p": 4.779304027452689e-05,
+        "threshold": 9.842519685039371e-05
+       },
+       {
+        "round": 2,
+        "neuron": 95,
+        "tau": 1.0246718641563755,
+        "se": 0.22170435069129452,
+        "ci": [
+         0.573610971163864,
+         1.475732757148887
+        ],
+        "p": 5.597195662893333e-05,
+        "threshold": 9.861932938856017e-05
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": -1.424299159071181,
+        "se": 0.2898694158653223,
+        "ci": [
+         -2.0124734165433047,
+         -0.8361249015990577
+        ],
+        "p": 2.0183219627563995e-05,
+        "bonf_threshold_round1": 9.842519685039371e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 24
+       }
+      }
+     },
+     "2048": {
+      "n_units": 38,
+      "n_tested": 1797,
+      "n_sig_round1": 90,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 113,
+        "tau": 2.093206710551698,
+        "se": 0.3687825893464587,
+        "ci": [
+         1.3422895605917962,
+         2.8441238605115995
+        ],
+        "p": 2.694653991874923e-06,
+        "threshold": 2.782415136338342e-05
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": -1.424299159071181,
+        "se": 0.2898694158653223,
+        "ci": [
+         -2.0124734165433047,
+         -0.8361249015990577
+        ],
+        "p": 2.0183219627563995e-05,
+        "bonf_threshold_round1": 2.782415136338342e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 24
+       }
+      }
+     },
+     "4096": {
+      "n_units": 38,
+      "n_tested": 3299,
+      "n_sig_round1": 104,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 113,
+        "tau": 2.093206710551698,
+        "se": 0.3687825893464587,
+        "ci": [
+         1.3422895605917962,
+         2.8441238605115995
+        ],
+        "p": 2.694653991874923e-06,
+        "threshold": 1.515610791148833e-05
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": -1.424299159071181,
+        "se": 0.2898694158653223,
+        "ci": [
+         -2.0124734165433047,
+         -0.8361249015990577
+        ],
+        "p": 2.0183219627563995e-05,
+        "bonf_threshold_round1": 1.515610791148833e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 24
+       }
+      }
+     }
     }
    },
    "bouts": {
@@ -15331,6 +17868,176 @@
         "bonf_threshold_round1": 1.2212994626282365e-05,
         "selected": false,
         "rank_by_abs_tau_round1": 248
+       }
+      }
+     }
+    },
+    "v1f": {
+     "128": {
+      "n_units": 38,
+      "n_tested": 119,
+      "n_sig_round1": 27,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 86,
+        "tau": 8.76777777777778,
+        "se": 1.7326718867519662,
+        "ci": [
+         5.212048542550193,
+         12.323507013005369
+        ],
+        "p": 2.6144963284596677e-05,
+        "threshold": 0.0004201680672268908
+       },
+       {
+        "round": 2,
+        "neuron": 62,
+        "tau": 3.7707540221845943,
+        "se": 0.6849922303346789,
+        "ci": [
+         2.3771268509347494,
+         5.164381193434439
+        ],
+        "p": 4.156263270368006e-06,
+        "threshold": 0.0004237288135593221
+       },
+       {
+        "round": 3,
+        "neuron": 22,
+        "tau": 3.576598825033968,
+        "se": 0.8501997383160755,
+        "ci": [
+         1.8447986294569012,
+         5.308399020611034
+        ],
+        "p": 0.00019524082282096634,
+        "threshold": 0.00042735042735042735
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 90,
+        "tested": true,
+        "tau": -4.642592592592593,
+        "se": 1.0199496892657973,
+        "ci": [
+         -6.748465613598139,
+         -2.536719571587047
+        ],
+        "p": 0.00013182362923622884,
+        "bonf_threshold_round1": 0.0004201680672268908,
+        "selected": false,
+        "rank_by_abs_tau_round1": 23
+       }
+      }
+     },
+     "256": {
+      "n_units": 38,
+      "n_tested": 226,
+      "n_sig_round1": 31,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 86,
+        "tau": 8.76777777777778,
+        "se": 1.7326718867519662,
+        "ci": [
+         5.212048542550193,
+         12.323507013005369
+        ],
+        "p": 2.6144963284596677e-05,
+        "threshold": 0.00022123893805309737
+       },
+       {
+        "round": 2,
+        "neuron": 62,
+        "tau": 3.7707540221845943,
+        "se": 0.6849922303346789,
+        "ci": [
+         2.3771268509347494,
+         5.164381193434439
+        ],
+        "p": 4.156263270368006e-06,
+        "threshold": 0.00022222222222222223
+       },
+       {
+        "round": 3,
+        "neuron": 22,
+        "tau": 3.576598825033968,
+        "se": 0.8501997383160755,
+        "ci": [
+         1.8447986294569012,
+         5.308399020611034
+        ],
+        "p": 0.00019524082282096634,
+        "threshold": 0.00022321428571428573
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 90,
+        "tested": true,
+        "tau": -4.642592592592593,
+        "se": 1.0199496892657973,
+        "ci": [
+         -6.748465613598139,
+         -2.536719571587047
+        ],
+        "p": 0.00013182362923622884,
+        "bonf_threshold_round1": 0.00022123893805309737,
+        "selected": false,
+        "rank_by_abs_tau_round1": 33
+       }
+      }
+     },
+     "1024": {
+      "n_units": 38,
+      "n_tested": 833,
+      "n_sig_round1": 59,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 86,
+        "tau": 8.76777777777778,
+        "se": 1.7326718867519662,
+        "ci": [
+         5.212048542550193,
+         12.323507013005369
+        ],
+        "p": 2.6144963284596677e-05,
+        "threshold": 6.002400960384154e-05
+       },
+       {
+        "round": 2,
+        "neuron": 62,
+        "tau": 3.7707540221845943,
+        "se": 0.6849922303346789,
+        "ci": [
+         2.3771268509347494,
+         5.164381193434439
+        ],
+        "p": 4.156263270368006e-06,
+        "threshold": 6.009615384615385e-05
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 90,
+        "tested": true,
+        "tau": -4.642592592592593,
+        "se": 1.0199496892657973,
+        "ci": [
+         -6.748465613598139,
+         -2.536719571587047
+        ],
+        "p": 0.00013182362923622884,
+        "bonf_threshold_round1": 6.002400960384154e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 109
        }
       }
      }
@@ -15836,6 +18543,236 @@
        }
       }
      }
+    },
+    "v2f": {
+     "128": {
+      "n_units": 43,
+      "n_tested": 128,
+      "n_sig_round1": 49,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 52,
+        "tau": -4.248167554536534,
+        "se": 0.5766486561245784,
+        "ci": [
+         -5.425634062123557,
+         -3.070701046949511
+        ],
+        "p": 3.2239766522276625e-08,
+        "threshold": 0.000390625
+       },
+       {
+        "round": 2,
+        "neuron": 26,
+        "tau": 1.9948691325389558,
+        "se": 0.46324007711915893,
+        "ci": [
+         1.0586260128698437,
+         2.931112252208068
+        ],
+        "p": 0.000104526575170937,
+        "threshold": 0.00039370078740157485
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": -1.3908589162043328,
+        "se": 0.2605734212274421,
+        "ci": [
+         -1.9172093796469052,
+         -0.8645084527617604
+        ],
+        "p": 3.8321949139996895e-06,
+        "bonf_threshold_round1": 0.000390625,
+        "selected": false,
+        "rank_by_abs_tau_round1": 40
+       }
+      }
+     },
+     "256": {
+      "n_units": 43,
+      "n_tested": 256,
+      "n_sig_round1": 82,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 52,
+        "tau": -4.248167554536534,
+        "se": 0.5766486561245784,
+        "ci": [
+         -5.425634062123557,
+         -3.070701046949511
+        ],
+        "p": 3.2239766522276625e-08,
+        "threshold": 0.0001953125
+       },
+       {
+        "round": 2,
+        "neuron": 26,
+        "tau": 1.9948691325389558,
+        "se": 0.46324007711915893,
+        "ci": [
+         1.0586260128698437,
+         2.931112252208068
+        ],
+        "p": 0.000104526575170937,
+        "threshold": 0.00019607843137254904
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": -1.3908589162043328,
+        "se": 0.2605734212274421,
+        "ci": [
+         -1.9172093796469052,
+         -0.8645084527617604
+        ],
+        "p": 3.8321949139996895e-06,
+        "bonf_threshold_round1": 0.0001953125,
+        "selected": false,
+        "rank_by_abs_tau_round1": 45
+       }
+      }
+     },
+     "512": {
+      "n_units": 43,
+      "n_tested": 508,
+      "n_sig_round1": 115,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 52,
+        "tau": -4.248167554536534,
+        "se": 0.5766486561245784,
+        "ci": [
+         -5.425634062123557,
+         -3.070701046949511
+        ],
+        "p": 3.2239766522276625e-08,
+        "threshold": 9.842519685039371e-05
+       },
+       {
+        "round": 2,
+        "neuron": 286,
+        "tau": 0.47950659895389275,
+        "se": 0.09785352590054443,
+        "ci": [
+         0.28173724590160487,
+         0.6772759520061806
+        ],
+        "p": 1.6262276441840574e-05,
+        "threshold": 9.861932938856017e-05
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": -1.3908589162043328,
+        "se": 0.2605734212274421,
+        "ci": [
+         -1.9172093796469052,
+         -0.8645084527617604
+        ],
+        "p": 3.8321949139996895e-06,
+        "bonf_threshold_round1": 9.842519685039371e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 45
+       }
+      }
+     },
+     "2048": {
+      "n_units": 43,
+      "n_tested": 1798,
+      "n_sig_round1": 211,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 52,
+        "tau": -4.248167554536534,
+        "se": 0.5766486561245784,
+        "ci": [
+         -5.425634062123557,
+         -3.070701046949511
+        ],
+        "p": 3.2239766522276625e-08,
+        "threshold": 2.7808676307007788e-05
+       },
+       {
+        "round": 2,
+        "neuron": 286,
+        "tau": 0.47950659895389275,
+        "se": 0.09785352590054443,
+        "ci": [
+         0.28173724590160487,
+         0.6772759520061806
+        ],
+        "p": 1.6262276441840574e-05,
+        "threshold": 2.782415136338342e-05
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": -1.3908589162043328,
+        "se": 0.2605734212274421,
+        "ci": [
+         -1.9172093796469052,
+         -0.8645084527617604
+        ],
+        "p": 3.8321949139996895e-06,
+        "bonf_threshold_round1": 2.7808676307007788e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 45
+       }
+      }
+     },
+     "4096": {
+      "n_units": 43,
+      "n_tested": 3300,
+      "n_sig_round1": 294,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 52,
+        "tau": -4.248167554536534,
+        "se": 0.5766486561245784,
+        "ci": [
+         -5.425634062123557,
+         -3.070701046949511
+        ],
+        "p": 3.2239766522276625e-08,
+        "threshold": 1.5151515151515153e-05
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": -1.3908589162043328,
+        "se": 0.2605734212274421,
+        "ci": [
+         -1.9172093796469052,
+         -0.8645084527617604
+        ],
+        "p": 3.8321949139996895e-06,
+        "bonf_threshold_round1": 1.5151515151515153e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 45
+       }
+      }
+     }
     }
    },
    "bouts": {
@@ -16187,6 +19124,140 @@
         "bonf_threshold_round1": 1.221001221001221e-05,
         "selected": false,
         "rank_by_abs_tau_round1": 590
+       }
+      }
+     }
+    },
+    "v1f": {
+     "128": {
+      "n_units": 43,
+      "n_tested": 119,
+      "n_sig_round1": 46,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 99,
+        "tau": 10.995289855072464,
+        "se": 1.52226267641491,
+        "ci": [
+         7.9209791239290155,
+         14.069600586215913
+        ],
+        "p": 8.016393460518676e-09,
+        "threshold": 0.0004201680672268908
+       },
+       {
+        "round": 2,
+        "neuron": 81,
+        "tau": 4.789760304020771,
+        "se": 1.149431355690903,
+        "ci": [
+         2.462858175742684,
+         7.116662432298857
+        ],
+        "p": 0.00017147967312647355,
+        "threshold": 0.0004237288135593221
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 90,
+        "tested": true,
+        "tau": -5.301739130434782,
+        "se": 0.9713940161244655,
+        "ci": [
+         -7.297967410395537,
+         -3.3055108504740263
+        ],
+        "p": 9.912199233613793e-06,
+        "bonf_threshold_round1": 0.0004201680672268908,
+        "selected": false,
+        "rank_by_abs_tau_round1": 30
+       }
+      }
+     },
+     "256": {
+      "n_units": 43,
+      "n_tested": 226,
+      "n_sig_round1": 65,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 99,
+        "tau": 10.995289855072464,
+        "se": 1.52226267641491,
+        "ci": [
+         7.9209791239290155,
+         14.069600586215913
+        ],
+        "p": 8.016393460518676e-09,
+        "threshold": 0.00022123893805309737
+       },
+       {
+        "round": 2,
+        "neuron": 81,
+        "tau": 4.789760304020771,
+        "se": 1.149431355690903,
+        "ci": [
+         2.462858175742684,
+         7.116662432298857
+        ],
+        "p": 0.00017147967312647355,
+        "threshold": 0.00022222222222222223
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 90,
+        "tested": true,
+        "tau": -5.301739130434782,
+        "se": 0.9713940161244655,
+        "ci": [
+         -7.297967410395537,
+         -3.3055108504740263
+        ],
+        "p": 9.912199233613793e-06,
+        "bonf_threshold_round1": 0.00022123893805309737,
+        "selected": false,
+        "rank_by_abs_tau_round1": 41
+       }
+      }
+     },
+     "1024": {
+      "n_units": 43,
+      "n_tested": 833,
+      "n_sig_round1": 154,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 99,
+        "tau": 10.995289855072464,
+        "se": 1.52226267641491,
+        "ci": [
+         7.9209791239290155,
+         14.069600586215913
+        ],
+        "p": 8.016393460518676e-09,
+        "threshold": 6.002400960384154e-05
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 90,
+        "tested": true,
+        "tau": -5.301739130434782,
+        "se": 0.9713940161244655,
+        "ci": [
+         -7.297967410395537,
+         -3.3055108504740263
+        ],
+        "p": 9.912199233613793e-06,
+        "bonf_threshold_round1": 6.002400960384154e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 135
        }
       }
      }
@@ -16788,6 +19859,296 @@
        }
       }
      }
+    },
+    "v2f": {
+     "128": {
+      "n_units": 81,
+      "n_tested": 128,
+      "n_sig_round1": 74,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 52,
+        "tau": -3.6940588227393496,
+        "se": 0.4357319582155324,
+        "ci": [
+         -4.565747036759626,
+         -2.8223706087190736
+        ],
+        "p": 7.838432740785748e-12,
+        "threshold": 0.000390625
+       },
+       {
+        "round": 2,
+        "neuron": 113,
+        "tau": 1.6974025101453867,
+        "se": 0.3769495826959365,
+        "ci": [
+         0.9466423510729037,
+         2.4481626692178695
+        ],
+        "p": 2.3799696468049757e-05,
+        "threshold": 0.00039370078740157485
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": -1.4213659929973326,
+        "se": 0.19483274729290787,
+        "ci": [
+         -1.8092426321161634,
+         -1.0334893538785017
+        ],
+        "p": 2.1402484516312976e-10,
+        "bonf_threshold_round1": 0.000390625,
+        "selected": false,
+        "rank_by_abs_tau_round1": 32
+       }
+      }
+     },
+     "256": {
+      "n_units": 81,
+      "n_tested": 256,
+      "n_sig_round1": 123,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 52,
+        "tau": -3.6940588227393496,
+        "se": 0.4357319582155324,
+        "ci": [
+         -4.565747036759626,
+         -2.8223706087190736
+        ],
+        "p": 7.838432740785748e-12,
+        "threshold": 0.0001953125
+       },
+       {
+        "round": 2,
+        "neuron": 113,
+        "tau": 1.6974025101453867,
+        "se": 0.3769495826959365,
+        "ci": [
+         0.9466423510729037,
+         2.4481626692178695
+        ],
+        "p": 2.3799696468049757e-05,
+        "threshold": 0.00019607843137254904
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": -1.4213659929973326,
+        "se": 0.19483274729290787,
+        "ci": [
+         -1.8092426321161634,
+         -1.0334893538785017
+        ],
+        "p": 2.1402484516312976e-10,
+        "bonf_threshold_round1": 0.0001953125,
+        "selected": false,
+        "rank_by_abs_tau_round1": 35
+       }
+      }
+     },
+     "512": {
+      "n_units": 81,
+      "n_tested": 508,
+      "n_sig_round1": 180,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 52,
+        "tau": -3.6940588227393496,
+        "se": 0.4357319582155324,
+        "ci": [
+         -4.565747036759626,
+         -2.8223706087190736
+        ],
+        "p": 7.838432740785748e-12,
+        "threshold": 9.842519685039371e-05
+       },
+       {
+        "round": 2,
+        "neuron": 113,
+        "tau": 1.6974025101453867,
+        "se": 0.3769495826959365,
+        "ci": [
+         0.9466423510729037,
+         2.4481626692178695
+        ],
+        "p": 2.3799696468049757e-05,
+        "threshold": 9.861932938856017e-05
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": -1.4213659929973326,
+        "se": 0.19483274729290787,
+        "ci": [
+         -1.8092426321161634,
+         -1.0334893538785017
+        ],
+        "p": 2.1402484516312976e-10,
+        "bonf_threshold_round1": 9.842519685039371e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 35
+       }
+      }
+     },
+     "2048": {
+      "n_units": 81,
+      "n_tested": 1798,
+      "n_sig_round1": 364,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 52,
+        "tau": -3.6940588227393496,
+        "se": 0.4357319582155324,
+        "ci": [
+         -4.565747036759626,
+         -2.8223706087190736
+        ],
+        "p": 7.838432740785748e-12,
+        "threshold": 2.7808676307007788e-05
+       },
+       {
+        "round": 2,
+        "neuron": 113,
+        "tau": 1.6974025101453867,
+        "se": 0.37694958269593654,
+        "ci": [
+         0.9466423510729036,
+         2.4481626692178695
+        ],
+        "p": 2.3799696468049676e-05,
+        "threshold": 2.782415136338342e-05
+       },
+       {
+        "round": 3,
+        "neuron": 1399,
+        "tau": -0.12191508646170461,
+        "se": 0.024183159640136287,
+        "ci": [
+         -0.1700904108714002,
+         -0.07373976205200904
+        ],
+        "p": 3.114283709830947e-06,
+        "threshold": 2.7839643652561248e-05
+       },
+       {
+        "round": 4,
+        "neuron": 1347,
+        "tau": 0.18929747122055224,
+        "se": 0.0406978487139591,
+        "ci": [
+         0.10820523749769537,
+         0.2703897049434091
+        ],
+        "p": 1.41143966477628e-05,
+        "threshold": 2.785515320334262e-05
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": -1.4213659929973326,
+        "se": 0.19483274729290787,
+        "ci": [
+         -1.8092426321161634,
+         -1.0334893538785017
+        ],
+        "p": 2.1402484516312976e-10,
+        "bonf_threshold_round1": 2.7808676307007788e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 35
+       }
+      }
+     },
+     "4096": {
+      "n_units": 81,
+      "n_tested": 3300,
+      "n_sig_round1": 503,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 52,
+        "tau": -3.6940588227393496,
+        "se": 0.4357319582155324,
+        "ci": [
+         -4.565747036759626,
+         -2.8223706087190736
+        ],
+        "p": 7.838432740785748e-12,
+        "threshold": 1.5151515151515153e-05
+       },
+       {
+        "round": 2,
+        "neuron": 59,
+        "tau": 1.1356252795738713,
+        "se": 0.23321819129846694,
+        "ci": [
+         0.6711309958938452,
+         1.6001195632538974
+        ],
+        "p": 5.948192303870414e-06,
+        "threshold": 1.515610791148833e-05
+       },
+       {
+        "round": 3,
+        "neuron": 1399,
+        "tau": -0.11908366644724021,
+        "se": 0.024549499469982028,
+        "ci": [
+         -0.1679887772210683,
+         -0.07017855567341212
+        ],
+        "p": 6.50863944760493e-06,
+        "threshold": 1.5160703456640388e-05
+       },
+       {
+        "round": 4,
+        "neuron": 750,
+        "tau": -0.1316310119763201,
+        "se": 0.02836447375846976,
+        "ci": [
+         -0.18814845965798926,
+         -0.07511356429465094
+        ],
+        "p": 1.4685743613684452e-05,
+        "threshold": 1.5165301789505612e-05
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 33,
+        "tested": true,
+        "tau": -1.4213659929973326,
+        "se": 0.19483274729290787,
+        "ci": [
+         -1.8092426321161634,
+         -1.0334893538785017
+        ],
+        "p": 2.1402484516312976e-10,
+        "bonf_threshold_round1": 1.5151515151515153e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 35
+       }
+      }
+     }
     }
    },
    "bouts": {
@@ -17223,6 +20584,188 @@
         "bonf_threshold_round1": 1.221001221001221e-05,
         "selected": false,
         "rank_by_abs_tau_round1": 386
+       }
+      }
+     }
+    },
+    "v1f": {
+     "128": {
+      "n_units": 81,
+      "n_tested": 119,
+      "n_sig_round1": 57,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 99,
+        "tau": 9.34373983739837,
+        "se": 1.3723191242903283,
+        "ci": [
+         6.612189050260445,
+         12.075290624536297
+        ],
+        "p": 1.7334814983476519e-09,
+        "threshold": 0.0004201680672268908
+       },
+       {
+        "round": 2,
+        "neuron": 2,
+        "tau": 5.0545164450943805,
+        "se": 1.1223997545676452,
+        "ci": [
+         2.819063596850108,
+         7.289969293338653
+        ],
+        "p": 2.3771791126079987e-05,
+        "threshold": 0.0004237288135593221
+       },
+       {
+        "round": 3,
+        "neuron": 86,
+        "tau": 4.557478572560104,
+        "se": 1.1023819849683407,
+        "ci": [
+         2.3614210457714058,
+         6.753536099348802
+        ],
+        "p": 9.187699320178136e-05,
+        "threshold": 0.00042735042735042735
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 90,
+        "tested": true,
+        "tau": -5.0003658536585345,
+        "se": 0.6984371569787747,
+        "ci": [
+         -6.40198705891584,
+         -3.5987446484012287
+        ],
+        "p": 2.8014307965504287e-09,
+        "bonf_threshold_round1": 0.0004201680672268908,
+        "selected": false,
+        "rank_by_abs_tau_round1": 24
+       }
+      }
+     },
+     "256": {
+      "n_units": 81,
+      "n_tested": 226,
+      "n_sig_round1": 90,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 99,
+        "tau": 9.34373983739837,
+        "se": 1.3723191242903283,
+        "ci": [
+         6.612189050260445,
+         12.075290624536297
+        ],
+        "p": 1.7334814983476519e-09,
+        "threshold": 0.00022123893805309737
+       },
+       {
+        "round": 2,
+        "neuron": 193,
+        "tau": -11.32426949325268,
+        "se": 2.6801628423216464,
+        "ci": [
+         -16.662276415692094,
+         -5.986262570813267
+        ],
+        "p": 6.565938180012186e-05,
+        "threshold": 0.00022222222222222223
+       },
+       {
+        "round": 3,
+        "neuron": 80,
+        "tau": 5.625768220661909,
+        "se": 1.0935522019001815,
+        "ci": [
+         3.4452870602900623,
+         7.806249381033756
+        ],
+        "p": 2.2832204753768313e-06,
+        "threshold": 0.00022321428571428573
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 90,
+        "tested": true,
+        "tau": -5.0003658536585345,
+        "se": 0.6984371569787747,
+        "ci": [
+         -6.40198705891584,
+         -3.5987446484012287
+        ],
+        "p": 2.8014307965504287e-09,
+        "bonf_threshold_round1": 0.00022123893805309737,
+        "selected": false,
+        "rank_by_abs_tau_round1": 34
+       }
+      }
+     },
+     "1024": {
+      "n_units": 81,
+      "n_tested": 833,
+      "n_sig_round1": 237,
+      "stopped": "",
+      "selected": [
+       {
+        "round": 1,
+        "neuron": 703,
+        "tau": 9.48743902439024,
+        "se": 1.2840544442392996,
+        "ci": [
+         6.929224882677315,
+         12.045653166103165
+        ],
+        "p": 1.773650316697044e-10,
+        "threshold": 6.002400960384154e-05
+       },
+       {
+        "round": 2,
+        "neuron": 86,
+        "tau": 7.408558162539297,
+        "se": 1.3117289323443875,
+        "ci": [
+         4.7960235767105415,
+         10.021092748368051
+        ],
+        "p": 2.682591364059296e-07,
+        "threshold": 6.009615384615385e-05
+       },
+       {
+        "round": 3,
+        "neuron": 275,
+        "tau": 4.649891021048669,
+        "se": 1.05301782633015,
+        "ci": [
+         2.5521719410136186,
+         6.747610101083719
+        ],
+        "p": 3.329641119841722e-05,
+        "threshold": 6.0168471720818295e-05
+       }
+      ],
+      "behaviour": {
+       "grooming-to-focal": {
+        "neuron": 90,
+        "tested": true,
+        "tau": -5.0003658536585345,
+        "se": 0.6984371569787747,
+        "ci": [
+         -6.40198705891584,
+         -3.5987446484012287
+        ],
+        "p": 2.8014307965504287e-09,
+        "bonf_threshold_round1": 6.002400960384154e-05,
+        "selected": false,
+        "rank_by_abs_tau_round1": 112
        }
       }
      }
