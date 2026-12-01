@@ -1,0 +1,24 @@
+{
+ "dom": "crim",
+ "train_videos": 83,
+ "windows": 2647,
+ "M_used": 24943764,
+ "steps_per_pass": 6089,
+ "passes": 5,
+ "steps": 30448,
+ "steps_rule": "1 pass if >= 25561 steps, else the smallest whole number of passes reaching it",
+ "sample_tokens": 2001739,
+ "contact": {
+  "proxy_token_frac": 0.010885535027293768,
+  "w_raw": 22.716257457549332,
+  "w": 22.716257457549332,
+  "capped": false,
+  "proxy_weight_share": 0.19999999999999998,
+  "no_proxy_tokens": false
+ },
+ "proxy_identity": {
+  "tokens": 5538,
+  "mismatches": 0
+ },
+ "node": "zeta253"
+}

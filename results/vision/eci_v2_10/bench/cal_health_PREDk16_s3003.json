@@ -1,0 +1,9 @@
+{
+ "key": "PREDk16_s3003",
+ "tokens": 1000000,
+ "tokens_source": "/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_1/bench_cal/data/eval_x.npy (V eval role)",
+ "theta_star": 1.766358733177185,
+ "fve": 0.8320134377032931,
+ "l0": 16.057877,
+ "never_fire_frac": 0.00048828125
+}

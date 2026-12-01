@@ -1,0 +1,16 @@
+{
+ "dom": "crim",
+ "videos": 236,
+ "frames": 725094,
+ "tokens": 70121795,
+ "keys": [
+  "V_s2001",
+  "V_s2002",
+  "V_s2003",
+  "PREDk16_s3001",
+  "PREDk16_s3002",
+  "PREDk16_s3003"
+ ],
+ "path": "/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_10/crim/codes",
+ "time_s": 2084.058706521988
+}

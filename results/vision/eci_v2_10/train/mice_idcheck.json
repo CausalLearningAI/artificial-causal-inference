@@ -1,0 +1,77 @@
+{
+ "run": {
+  "node": "gpu277",
+  "steps_run": 5001,
+  "steps_schedule": 120000,
+  "tokens_used_per_sae": 20484096,
+  "passes": 0.027397137042288845,
+  "passes_planned": 1,
+  "train_time_s": 112.8828194141388,
+  "steps_per_s": 44.302578779969906,
+  "n_saes_in_job": 1,
+  "gpu_util_median": 1.0,
+  "gpu_identity": {
+   "windows": 16,
+   "tokens": 297927
+  },
+  "contact_w": 10.428616245187909,
+  "batch_weight_stats_[mean, proxy share]": [
+   [
+    1.22328519821167,
+    0.20188811421394348
+   ],
+   [
+    1.211775541305542,
+    0.1933002471923828
+   ],
+   [
+    1.225587010383606,
+    0.2035863697528839
+   ]
+  ]
+ },
+ "history": {
+  "PREDk16_s2701": [
+   {
+    "loss": 13147.3017578125,
+    "L0": 6182.064453125,
+    "L1": 6965.2373046875,
+    "aux": 0.0,
+    "n_dead": 0,
+    "fve": 0.11658018827438354,
+    "l0": 16.0,
+    "step": 0,
+    "elapsed_s": 2.9
+   },
+   {
+    "loss": 4065.628662109375,
+    "L0": 1136.89697265625,
+    "L1": 2923.833251953125,
+    "aux": 156.74708557128906,
+    "n_dead": 49,
+    "fve": 0.8484613299369812,
+    "l0": 16.0,
+    "step": 5000,
+    "elapsed_s": 112.9
+   }
+  ]
+ },
+ "identity": {
+  "reference": "results/vision/eci_v2_7/train/mice_PREDk_s2701.json",
+  "steps": [
+   0,
+   5000
+  ],
+  "fields": [
+   "loss",
+   "L0",
+   "L1",
+   "aux",
+   "n_dead",
+   "fve",
+   "l0"
+  ],
+  "mismatches": [],
+  "pass": true
+ }
+}

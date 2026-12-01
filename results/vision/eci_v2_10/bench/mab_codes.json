@@ -1,0 +1,16 @@
+{
+ "dom": "mab",
+ "videos": 1828,
+ "frames": 550228,
+ "tokens": 13942831,
+ "keys": [
+  "V_s2001",
+  "V_s2002",
+  "V_s2003",
+  "PREDk16_s3001",
+  "PREDk16_s3002",
+  "PREDk16_s3003"
+ ],
+ "path": "/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_10/mab/codes",
+ "time_s": 3078.8621439933777
+}

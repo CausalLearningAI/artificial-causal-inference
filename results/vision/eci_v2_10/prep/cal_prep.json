@@ -1,0 +1,24 @@
+{
+ "dom": "cal",
+ "train_videos": 58,
+ "windows": 748,
+ "M_used": 13019932,
+ "steps_per_pass": 3178,
+ "passes": 9,
+ "steps": 28608,
+ "steps_rule": "1 pass if >= 25561 steps, else the smallest whole number of passes reaching it",
+ "sample_tokens": 2001213,
+ "contact": {
+  "proxy_token_frac": 0.004097015160305275,
+  "w_raw": 60.77003293084523,
+  "w": 30.0,
+  "capped": true,
+  "proxy_weight_share": 0.10985786410264656,
+  "no_proxy_tokens": false
+ },
+ "proxy_identity": {
+  "tokens": 11493,
+  "mismatches": 0
+ },
+ "node": "zeta252"
+}
