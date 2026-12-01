@@ -16,7 +16,7 @@ if [ "$1" == A ]; then
   echo "setup $SU idcheck $ID"; exit 0
 fi
 ID=$2; ME_SEEDS=${ME_SEEDS:-"2901 2902 2903"}; ME_TIME=${ME_TIME:-12:00:00}
-TM1=$(sb -J v211train_mice_ISAE -t 07:00:00 --dependency=afterok:$ID $G v211_train.py train --dom mice --cfgs $(cf ISAE $SEEDS) --hist_every 2000)
+TM1=$(sb -J v211train_mice_ISAE -t 10:00:00 --dependency=afterok:$ID $G v211_train.py train --dom mice --cfgs $(cf ISAE $SEEDS) --hist_every 2000)
 TM2=$(sb -J v211train_mice_ISAEME -t $ME_TIME --dependency=afterok:$ID $G v211_train.py train --dom mice --cfgs $(cf ISAEME $ME_SEEDS) --hist_every 2000)
 TA=$(sb -J v211train_ants_ISAE -t 04:00:00 --dependency=afterok:$ID $G v211_train.py train --dom ants --cfgs $(cf ISAE $SEEDS) --hist_every 1000)
 echo "train mice ISAE $TM1 mice ISAEME $TM2 ants ISAE $TA"
