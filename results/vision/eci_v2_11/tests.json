@@ -1,0 +1,88 @@
+{
+ "fail": [
+  "T7_toy_training"
+ ],
+ "tests": {
+  "T1_abs_batch_topk": {
+   "pass": true,
+   "nnz": 192,
+   "neg_kept": 112
+  },
+  "T2_arip": {
+   "pass": true,
+   "orthonormal_estimate": -0.001092076301574707,
+   "random_estimate": 0.10903072357177734,
+   "random_exact": 0.11009227484464645,
+   "exact_after_200_steps": 0.07221236079931259
+  },
+  "T3_base_identity": {
+   "pass": true,
+   "loss": 403.4329528808594
+  },
+  "T4_split_readout": {
+   "pass": true,
+   "max_abs_split_vs_plain": 0.0,
+   "max_abs_recon": 7.62939453125e-06,
+   "neg_codes": 193403,
+   "l0_isae": 4.0,
+   "l0_isaeme": 4.0,
+   "theta_isae": 5.59461784362793,
+   "theta_isaeme": 5.934031744616732,
+   "isaeme_cal": 4.0
+  },
+  "T5_multistep_iht": {
+   "pass": true,
+   "support_recovery_by_steps": {
+    "1": 0.940500020980835,
+    "5": 0.940500020980835,
+    "50": 1.0
+   },
+   "code_rel_l2_error_by_steps": {
+    "1": 0.8456333875656128,
+    "5": 0.46279972791671753,
+    "50": 0.006317727267742157
+   }
+  },
+  "T6_native_roundtrip": {
+   "pass": true
+  },
+  "T7_toy_training": {
+   "pass": false,
+   "mean_recovery_base": 0.7764840722084045,
+   "mean_recovery_isae": 0.787702739238739,
+   "base_s1": {
+    "recovery_mean_best_abscos": 0.7703516483306885,
+    "frac_true_atoms_abscos>0.9": 0.28125,
+    "fve_last": 0.6767247915267944
+   },
+   "base_s2": {
+    "recovery_mean_best_abscos": 0.7826164960861206,
+    "frac_true_atoms_abscos>0.9": 0.2890625,
+    "fve_last": 0.676321268081665
+   },
+   "base_dcs_s1_s2": 0.6753456592559814,
+   "isae_s1": {
+    "recovery_mean_best_abscos": 0.7797921299934387,
+    "frac_true_atoms_abscos>0.9": 0.28125,
+    "fve_last": 0.7509021162986755
+   },
+   "isae_s2": {
+    "recovery_mean_best_abscos": 0.7956133484840393,
+    "frac_true_atoms_abscos>0.9": 0.328125,
+    "fve_last": 0.7724860310554504
+   },
+   "isae_dcs_s1_s2": 0.5856021046638489,
+   "isaeme_s1": {
+    "recovery_mean_best_abscos": 0.8624866008758545,
+    "frac_true_atoms_abscos>0.9": 0.515625,
+    "fve_last": 0.8700617551803589
+   },
+   "isaeme_s2": {
+    "recovery_mean_best_abscos": 0.8634845614433289,
+    "frac_true_atoms_abscos>0.9": 0.5234375,
+    "fve_last": 0.870942234992981
+   },
+   "isaeme_dcs_s1_s2": 0.751871645450592
+  }
+ }
+}

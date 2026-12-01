@@ -1,0 +1,125 @@
+{
+ "key": "PREDk_s2703",
+ "own_sgap": {
+  "nose_nose": 3593,
+  "nt": 3009
+ },
+ "refs": [
+  "PREDk16_s2901#3461|nose_nose",
+  "PREDk16_s2901#1780|nt",
+  "PREDk_s2702#4027|nose_nose",
+  "PREDk_s2702#2063|nt",
+  "PREDk_s2703#3593|nose_nose",
+  "PREDk_s2703#3009|nt"
+ ],
+ "neurons": {
+  "1290": {
+   "neuron": 1290,
+   "level": 4,
+   "fire_raw_all": 0.009731024386628123,
+   "eligible": true,
+   "why": [
+    {
+     "ref": "PREDk_s2702#2063|nt",
+     "cos": 0.6249352097511292,
+     "abs_best": 1290,
+     "abs_cos": 0.6249352097511292,
+     "second_cos": 0.5327338576316833
+    }
+   ],
+   "auc|sg|nose_nose": 0.6488589984427393,
+   "ap|sg|nose_nose": 0.04045907743513523,
+   "auc|sg|nt": 0.6903163962470508,
+   "ap|sg|nt": 0.035298097296399746,
+   "auc|sg|disc": 0.5629409924111599,
+   "auc|non|nose_nose": 0.5627630043009011,
+   "ap|non|nose_nose": 0.018519933472977996,
+   "auc|non|nt": 0.7732913036446202,
+   "ap|non|nt": 0.15512749305678256,
+   "auc|non|disc": 0.7352210257337538,
+   "top3|non|nose_nose": 0.009259259259259259,
+   "top3|non|nt": 0.1164021164021164
+  },
+  "3009": {
+   "neuron": 3009,
+   "level": 5,
+   "fire_raw_all": 0.03148858498258098,
+   "eligible": true,
+   "why": [
+    {
+     "ref": "PREDk16_s2901#1780|nt",
+     "cos": 0.9074190855026245,
+     "abs_best": 3009,
+     "abs_cos": 0.9074190855026245,
+     "second_cos": 0.30007001757621765
+    },
+    {
+     "ref": "PREDk_s2703#3009|nt",
+     "cos": 0.9999999403953552,
+     "abs_best": 3009,
+     "abs_cos": 0.9999999403953552,
+     "second_cos": 0.2907589077949524
+    },
+    {
+     "own_pick": "nt"
+    }
+   ],
+   "auc|sg|nose_nose": 0.6373886969386894,
+   "ap|sg|nose_nose": 0.03568046150339478,
+   "auc|sg|nt": 0.7761680531068026,
+   "ap|sg|nt": 0.11902271422894894,
+   "auc|sg|disc": 0.6896314897257562,
+   "auc|non|nose_nose": 0.5853477083223263,
+   "ap|non|nose_nose": 0.01828336539401815,
+   "auc|non|nt": 0.8325123405021632,
+   "ap|non|nt": 0.20619825621394394,
+   "auc|non|disc": 0.8010091758337139,
+   "top3|non|nose_nose": 0.013888888888888888,
+   "top3|non|nt": 0.3968253968253968
+  },
+  "3593": {
+   "neuron": 3593,
+   "level": 5,
+   "fire_raw_all": 0.014543260321695945,
+   "eligible": true,
+   "why": [
+    {
+     "ref": "PREDk16_s2901#3461|nose_nose",
+     "cos": 0.7018912434577942,
+     "abs_best": 3593,
+     "abs_cos": 0.7018912434577942,
+     "second_cos": 0.5279870629310608
+    },
+    {
+     "ref": "PREDk_s2702#4027|nose_nose",
+     "cos": 0.7033350467681885,
+     "abs_best": 3593,
+     "abs_cos": 0.7033350467681885,
+     "second_cos": 0.5007665753364563
+    },
+    {
+     "ref": "PREDk_s2703#3593|nose_nose",
+     "cos": 1.0,
+     "abs_best": 3593,
+     "abs_cos": 1.0,
+     "second_cos": 0.43658268451690674
+    },
+    {
+     "own_pick": "nose_nose"
+    }
+   ],
+   "auc|sg|nose_nose": 0.7434321018865298,
+   "ap|sg|nose_nose": 0.21412484035200186,
+   "auc|sg|nt": 0.6525703030482564,
+   "ap|sg|nt": 0.02383028356163615,
+   "auc|sg|disc": 0.3761281765395523,
+   "auc|non|nose_nose": 0.7899943185763253,
+   "ap|non|nose_nose": 0.23003695111092112,
+   "auc|non|nt": 0.6835261591702425,
+   "ap|non|nt": 0.01874230185969182,
+   "auc|non|disc": 0.33373040644750496,
+   "top3|non|nose_nose": 0.5277777777777778,
+   "top3|non|nt": 0.005291005291005291
+  }
+ }
+}
