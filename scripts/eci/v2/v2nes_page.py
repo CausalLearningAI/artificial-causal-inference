@@ -20,8 +20,10 @@ OUT = REPO / 'atlas/draft_v2_temporary'
 NES = REPO / 'results/vision/eci_v2_nes'
 # v28_sheets.py --name v2nes_<key> output folders (--ver 29 -> eci_v2_9/sheets, --ver 27 -> eci_v2_8/sheets), then the
 # existing behaviour-neuron sheets
-SHEETS = {'mice': [REPO / 'results/vision/eci_v2_9/sheets/mice/v2nes_PREDk16_s2901', REPO / 'results/vision/eci_v2_9/sheets/mice/PREDk16_s2901'],
-          'ants': [REPO / 'results/vision/eci_v2_8/sheets/ants/v2nes_PREDk_s2703', REPO / 'results/vision/eci_v2_8/sheets/ants/PREDk_s2703']}
+# v28_sheets.py --name v2nes_<key>_c<i> output folders (--ver 29 -> eci_v2_9/sheets, --ver 27 -> eci_v2_8/sheets), then
+# the existing behaviour-neuron sheets
+SHEETS = {'mice': sorted((REPO / 'results/vision/eci_v2_9/sheets/mice').glob('v2nes_PREDk16_s2901*')) + [REPO / 'results/vision/eci_v2_9/sheets/mice/PREDk16_s2901'],
+          'ants': sorted((REPO / 'results/vision/eci_v2_8/sheets/ants').glob('v2nes_PREDk_s2703*')) + [REPO / 'results/vision/eci_v2_8/sheets/ants/PREDk_s2703']}
 
 CSS = """
 /* v2-temporary section (draft) */
@@ -57,7 +59,7 @@ const $q = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const g = (x, d=3) => (x===null||x===undefined) ? '–' : (Math.abs(x)>=1000||(Math.abs(x)<1e-3&&x!==0) ? x.toExponential(1) : (+x).toPrecision(d));
 const pf = p => p<1e-3 ? p.toExponential(1) : p.toFixed(4);
-const st = {dom:'mice', oc:'mean', px:'full', fig:null};
+const st = {dom:'mice', oc:'mean', px:'full', flt:'', fig:null};
 const btn = $q('#v2tBtn'), box = $q('#v2tBox');
 btn.addEventListener('click', () => { box.hidden = !box.hidden; btn.setAttribute('aria-expanded', String(!box.hidden)); if(!box.hidden) draw(); });
 function seg(id, opts, cur){ return `<span class="seg" id="${id}">` + opts.map(([v,l]) => `<button type="button" data-v="${v}" aria-pressed="${v===cur}">${esc(l)}</button>`).join('') + '</span>'; }
@@ -86,14 +88,17 @@ function draw(){
   h += `<p class="warnbox one">${V.banner}</p>`;
   h += `<div class="ctl"><span class="opt">Domain ${seg('v2tDom', [['mice','mice v1'],['ants','ants (30-min layout)']], st.dom)}</span>`
      + `<span class="opt">Temporal aggregation ${seg('v2tOc', ocs.map(o => [o[0], o[1]]), st.oc)}</span>`
-     + `<span class="opt">Neurons ${seg('v2tPx', [['256','first 256'],['full','full dictionary']], st.px)}</span></div>`;
+     + `<span class="opt">Neurons ${seg('v2tPx', [['256','first 256'],['full','full dictionary']], st.px)}</span>`
+     + `<span class="opt"><span class="tip" title="POST HOC: before the search, drop neurons whose frame code is > 0 on fewer than 0.2% of all frames of the domain (label-free); Bonferroni then runs over the survivors">Eligibility filter</span> ${seg('v2tF', [['','off (v1 settings)'],['f','on (POST HOC)']], st.flt)}</span></div>`;
+  if(st.flt) h += `<p class="note">POST HOC view: eligibility filter on (${esc(V.elig[st.dom]||'')}). The v1-settings view (filter off) is the primary result.</p>`;
   h += `<p class="sub">${esc(V.dict[st.dom])}</p>`;
-  h += `<div class="tw"><table class="spec3"><thead><tr><th>Contrast</th><th>n</th><th>v1 selected (${pv1} neurons)</th><th>v2 selected (${pv2} neurons)</th><th>v2 behaviour neurons, round-1 effect</th><th>v1 behaviour neurons, round-1 effect</th></tr></thead><tbody>`;
+  h += `<div class="tw"><table class="spec3"><thead><tr><th>Contrast</th><th>n</th><th>tested / round-1 significant (v1 · v2)</th><th>v1 selected (${pv1} neurons)</th><th>v2 selected (${pv2} neurons)</th><th>v2 behaviour neurons, round-1 effect</th><th>v1 behaviour neurons, round-1 effect</th></tr></thead><tbody>`;
   for(const aid of V.order[st.dom]){
     const a = (D[aid]||{})[st.oc]; if(!a) continue;
-    const x1 = (a.v1||{})[pv1], x2 = (a.v2||{})[pv2];
+    const x1 = (a['v1'+st.flt]||{})[pv1], x2 = (a['v2'+st.flt]||{})[pv2];
+    const ts = x => x ? `${x.n_tested} / ${x.n_sig_round1}` : '–';
     const n = (x2||x1||{}).n_units ?? '';
-    h += `<tr><td class="rl">${esc(V.label[aid]||aid)}<br><span class="ef">${esc(aid)}</span></td><td>${n}</td><td>${selCell(st.dom,'v1',x1)}</td><td>${selCell(st.dom,'v2',x2)}</td><td>${behCell(st.dom,'v2',x2)}</td><td>${behCell(st.dom,'v1',x1)}</td></tr>`;
+    h += `<tr><td class="rl">${esc(V.label[aid]||aid)}<br><span class="ef">${esc(aid)}</span></td><td>${n}</td><td class="ef">${ts(x1)} · ${ts(x2)}</td><td>${selCell(st.dom,'v1',x1)}</td><td>${selCell(st.dom,'v2',x2)}</td><td>${behCell(st.dom,'v2',x2)}</td><td>${behCell(st.dom,'v1',x1)}</td></tr>`;
   }
   h += '</tbody></table></div>';
   h += `<p class="sub">${V.legend}</p>`;
@@ -105,11 +110,27 @@ function draw(){
   box.innerHTML = h;
   box.querySelectorAll('#v2tDom button').forEach(b => b.onclick = () => { st.dom = b.dataset.v; st.fig = null; draw(); });
   box.querySelectorAll('#v2tOc button').forEach(b => b.onclick = () => { st.oc = b.dataset.v; draw(); });
+  box.querySelectorAll('#v2tF button').forEach(b => b.onclick = () => { st.flt = b.dataset.v; draw(); });
   box.querySelectorAll('#v2tPx button').forEach(b => b.onclick = () => { st.px = b.dataset.v; draw(); });
   box.querySelectorAll('button.nb').forEach(b => b.onclick = () => { const k = b.dataset.dom+'|'+b.dataset.j; st.fig = st.fig===k ? null : k; draw(); });
 }
 })();
 """
+
+
+def elig_text():
+    B = Path('/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_nes')
+    out = {}
+    for dom, (k1, k2) in {'mice': ('matryoshka_btk_1024_k16_fg448al_s0', 'v2tmp_PREDk16_s2901'),
+                          'ants': ('matryoshka_btk_1024_k16_antsfg_s0', 'v2tmp_PREDk_s2703')}.items():
+        parts = []
+        for name, k in (('v1', k1), ('v2', k2)):
+            f = B / dom / 'elig_codes' / k / 'config.json'
+            if f.exists():
+                e = json.loads(f.read_text())['eligibility']
+                parts.append(f"{name}: {e['eligible']} of {e['latents']} neurons eligible")
+        out[dom] = '; '.join(parts) + ' (frame code > 0 on >= 0.2% of all frames)'
+    return out
 
 
 def webp(png, dst):
@@ -152,7 +173,7 @@ def main():
                      for k in T.OUTCOMES],
         'full': {'v1': '1024', 'v2': '4096'},
         'beh': {d: {v: {str(j): n for j, n in m.items()} for v, m in T.BEH[d].items()} for d in T.BEH},
-        'sheets': sheets, 'notes': notes,
+        'sheets': sheets, 'notes': notes, 'elig': elig_text(),
         'dict': {'mice': 'v1 = matryoshka_btk_1024_k16_fg448al_s0 (DINOv2-base 448 px, 1024 latents). v2 = PREDk16_s2901 '
                          '(ECI v2.9, PRED-contact SAE, k = 16, 4096 latents; nose-nose #3461, nose-tail #1780), frame code = max '
                          'over the frame\'s mask tokens; all 432 videos, 2,592,000 frames.',

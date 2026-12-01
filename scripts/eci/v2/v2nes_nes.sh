@@ -33,7 +33,13 @@ git archive $CODE_COMMIT src scripts/eci configs | tar -x -C $L
 for d in data dataset results; do ln -s $REPO/$d $L/$d; done
 [ "$DOM" = "ants" ] && export ANTS_ECI=eci30
 export OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 MKL_NUM_THREADS=8
-if [ "${V1CHECK:-0}" = "1" ]; then
+if [ "${ELIG:-0}" = "1" ]; then
+  # POST HOC eligibility filter (scripts/eci/v2/v2nes_elig.py): codes folder <sae> with ineligible columns zeroed,
+  # v1 settings, max pooling only; PREFIXES = the dictionary's levels (v1 128,256,1024; v2 128,...,4096)
+  OUT=$REPO/results/vision/eci_v2_nes/$DOM/nes_elig
+  CR=/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_nes/$DOM/elig_codes
+  ARGS="--domain $DOM --sae $SAE --codes-root $CR --out-root $OUT --nuisance none --select tau --prefixes ${PREFIXES:?}"
+elif [ "${V1CHECK:-0}" = "1" ]; then
   OUT=$REPO/results/vision/eci_v2_nes/v1check/$DOM
   [ "$DOM" = "mice" ] && CR=$REPO/dataset/mice/v1/eci/codes || CR=$REPO/dataset/ants/eci30/codes
   ARGS="--domain $DOM --sae $SAE --codes-root $CR --out-root $OUT --primary-pooling max --nuisance none --select tau"
@@ -49,7 +55,7 @@ echo "code $CODE_COMMIT -> $L; $RUN $DOM $SAE; $ARGS"
 cd $L
 case $RUN in
   mean)
-    if [ "${V1CHECK:-0}" = "1" ]; then python -u scripts/eci/run_nes.py $ARGS
+    if [ "${V1CHECK:-0}" = "1" ] && [ "${ELIG:-0}" != "1" ]; then python -u scripts/eci/run_nes.py $ARGS
     else python -u scripts/eci/run_nes.py $ARGS --primary-pooling max --poolings max; fi ;;
   bouts)   python -u scripts/eci/run_nes_bouts.py $ARGS --compare-pooling max --frame-pooling max ;;
   latency) python -u scripts/eci/run_nes_latency.py $ARGS --frame-pooling max ;;

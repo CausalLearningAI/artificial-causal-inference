@@ -23,6 +23,12 @@ RUNS = {
              'v2': (OUT / 'mice/nes/v2tmp_PREDk16_s2901', (128, 256, 512, 2048, 4096))},
     'ants': {'v1': (RV / 'ants/eci30/nes/matryoshka_btk_1024_k16_antsfg_s0', (128, 256, 1024)),
              'v2': (OUT / 'ants/nes/v2tmp_PREDk_s2703', (128, 256, 512, 2048, 4096))}}
+# POST HOC (user, 2026-12-01): the same searches after the label-free eligibility filter (scripts/eci/v2/v2nes_elig.py:
+# frame code > 0 on >= 0.2% of all layout frames); 'v1f' / 'v2f'
+for _d, _s in (('mice', ('matryoshka_btk_1024_k16_fg448al_s0', 'v2tmp_PREDk16_s2901')),
+               ('ants', ('matryoshka_btk_1024_k16_antsfg_s0', 'v2tmp_PREDk_s2703'))):
+    RUNS[_d]['v1f'] = (OUT / _d / 'nes_elig' / _s[0], (128, 256, 1024))
+    RUNS[_d]['v2f'] = (OUT / _d / 'nes_elig' / _s[1], (128, 256, 512, 2048, 4096))
 # behaviour neurons (user-facing names): v2 = the v2.9 / v2.7 picks; v1 = the v1 s0 neurons of the v2.9 alignment cards
 BEH = {'mice': {'v1': {611: 'nose-nose', 414: 'nose-tail'}, 'v2': {3461: 'nose-nose', 1780: 'nose-tail'}},
        'ants': {'v1': {90: 'grooming-to-focal'}, 'v2': {33: 'grooming-to-focal'}}}
@@ -67,7 +73,8 @@ def one(res, beh):
         b[name] = {'neuron': j, 'tested': True, 'tau': fr['tau'][i], 'se': fr['se'][i], 'ci': ci(fr['tau'][i], fr['se'][i], fr['df'][i]),
                    'p': fr['p'][i], 'bonf_threshold_round1': 0.05 / res['n_tested'], 'selected': j in [s['neuron'] for s in sel],
                    'rank_by_abs_tau_round1': int(1 + np.sum(np.abs(np.array(fr['tau'], float)) > abs(fr['tau'][i])))}
-    return {'n_units': res.get('n_units'), 'n_tested': res['n_tested'], 'stopped': res.get('stopped', ''), 'selected': sel, 'behaviour': b}
+    return {'n_units': res.get('n_units'), 'n_tested': res['n_tested'],
+            'n_sig_round1': int(np.sum(fr.get('significant', []))), 'stopped': res.get('stopped', ''), 'selected': sel, 'behaviour': b}
 
 
 def collect():
@@ -85,7 +92,7 @@ def collect():
                         k = pat.format(P=P)
                         if k not in R:
                             continue
-                        beh = {j: n for j, n in BEH[dom][ver].items() if j < P}
+                        beh = {j: n for j, n in BEH[dom][ver[:2]].items() if j < P}
                         out[dom].setdefault(aid, {}).setdefault(oc, {}).setdefault(ver, {})[str(P)] = one(R[k], beh)
     return out
 
@@ -123,20 +130,52 @@ def tables(C):
             rows = [(aid, C[dom][aid][oc]) for aid in ANALYSES[dom] if aid in C[dom] and oc in C[dom][aid]]
             if not rows:
                 continue
-            L += [f'### {oname}', '', '| contrast | n | v1 selected (full 1024) | v2 selected (full 4096) | v1 behaviour neurons | v2 behaviour neurons |',
-                  '|---|---|---|---|---|---|']
-            for aid, d in rows:
-                v1 = d.get('v1', {}).get('1024')
-                v2 = d.get('v2', {}).get('4096')
-                n = (v2 or v1 or {}).get('n_units', '')
-                L.append(f"| {aid} ({LABEL.get(aid, '')}) | {n} | {fmt_sel(v1) if v1 else 'n/a'} | {fmt_sel(v2) if v2 else 'pending'} | "
-                         f"{fmt_beh(v1) if v1 else 'n/a'} | {fmt_beh(v2) if v2 else 'pending'} |")
+            for a1, a2, tag in (('v1', 'v2', ''), ('v1f', 'v2f', ', POST HOC eligibility filter (code > 0 on >= 0.2% of frames)')):
+                if not any(a2 in d or a1 in d for _, d in rows) and tag:
+                    continue
+                L += [f'### {oname}{tag}', '', '| contrast | n | v1 selected (full 1024) | v2 selected (full 4096) | v1 behaviour neurons | v2 behaviour neurons |',
+                      '|---|---|---|---|---|---|']
+                for aid, d in rows:
+                    v1 = d.get(a1, {}).get('1024')
+                    v2 = d.get(a2, {}).get('4096')
+                    n = (v2 or v1 or {}).get('n_units', '')
+                    L.append(f"| {aid} ({LABEL.get(aid, '')}) | {n} | {fmt_sel(v1) if v1 else 'n/a'} | {fmt_sel(v2) if v2 else 'pending'} | "
+                             f"{fmt_beh(v1) if v1 else 'n/a'} | {fmt_beh(v2) if v2 else 'pending'} |")
+                L.append('')
             L += ['', 'Smaller prefixes (selected neurons): ', '']
             L += ['| contrast | ' + ' | '.join([f'v1 p{P}' for P in (128, 256)] + [f'v2 p{P}' for P in (128, 256, 512, 2048)]) + ' |',
                   '|---|' + '---|' * 6]
             for aid, d in rows:
                 cells = [fmt_sel(d['v1'][str(P)]) if str(P) in d.get('v1', {}) else '-' for P in (128, 256)]
                 cells += [fmt_sel(d['v2'][str(P)]) if str(P) in d.get('v2', {}) else '-' for P in (128, 256, 512, 2048)]
+                L.append(f'| {aid} | ' + ' | '.join(cells) + ' |')
+            L.append('')
+    return '\n'.join(L) + '\n'
+
+
+def parsimony(C):
+    """Per contrast and outcome: neurons tested / significant at round 1 after Bonferroni / selected, per prefix, for
+    v1 and v2, unfiltered and after the eligibility filter (POST HOC)."""
+    L = ['', '## Parsimony (POST HOC request): tested / round-1 Bonferroni-significant / selected', '',
+         'Cell = n tested / n significant at round 1 (Bonferroni over the tested neurons) / n selected by NES. "f" = after the '
+         'eligibility filter (frame code > 0 on >= 0.2% of all frames).', '']
+    cols = [('v1', P) for P in ('128', '256', '1024')] + [('v2', P) for P in ('128', '256', '512', '2048', '4096')]
+    for dom in ('mice', 'ants'):
+        for oc, (_, _, oname) in OUTCOMES.items():
+            rows = [aid for aid in ANALYSES[dom] if oc in C[dom].get(aid, {})]
+            if not rows:
+                continue
+            L += [f'### {dom}, {oname}', '', '| contrast | ' + ' | '.join(f'{v} p{P}' for v, P in cols) + ' |',
+                  '|---|' + '---|' * len(cols)]
+            for aid in rows:
+                d = C[dom][aid][oc]
+                cells = []
+                for v, P in cols:
+                    out = []
+                    for vv in (v, v + 'f'):
+                        x = d.get(vv, {}).get(P)
+                        out.append('-' if x is None else f"{x['n_tested']}/{x['n_sig_round1']}/{len(x['selected'])}")
+                    cells.append(f'{out[0]} (f {out[1]})')
                 L.append(f'| {aid} | ' + ' | '.join(cells) + ' |')
             L.append('')
     return '\n'.join(L) + '\n'
@@ -177,5 +216,5 @@ if __name__ == '__main__':
         C['_v1check'] = check_v1()
         print(json.dumps(C['_v1check'], indent=1))
     (OUT / 'compare.json').write_text(json.dumps(C, indent=1, default=float))
-    (OUT / 'tables.md').write_text(tables({k: v for k, v in C.items() if not k.startswith('_')}))
+    (OUT / 'tables.md').write_text(tables({k: v for k, v in C.items() if not k.startswith('_')}) + parsimony(C))
     print('wrote', OUT / 'compare.json', OUT / 'tables.md')

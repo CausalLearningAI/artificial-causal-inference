@@ -1,1 +1,7 @@
 mice codes 3232491 layout 3232493 mean 3232495 bouts 3232497 latency 3232498 | ants codes 3232492 layout 3232494 mean 3232496 bouts 3232499
+elig mice v2tmp_PREDk16_s2901: filter 3517131 mean 3517132 bouts 3517133 latency 3517134
+elig ants v2tmp_PREDk_s2703: filter 3517135 mean 3517136 bouts 3517137 latency -
+elig mice matryoshka_btk_1024_k16_fg448al_s0: filter 3517138 mean 3517139 bouts 3517140 latency 3517141
+elig ants matryoshka_btk_1024_k16_antsfg_s0: filter 3517142 mean 3517143 bouts 3517144 latency -
+sheets mice: 3517145 3517146 3517147 3517148 3517149 3517150 3517151 3517152
+sheets ants: 3517153 3517154 3517155

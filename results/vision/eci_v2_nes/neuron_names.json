@@ -1,0 +1,20 @@
+{
+ "_note": "By-eye names from the 12-frame top sheets (single observer, held-out annotated frames only); neurons not listed were not named. 2026-12-01.",
+ "mice": {
+  "3461": "nose-nose (behaviour neuron, v2.9 pick)", "1780": "nose-tail (behaviour neuron, v2.9 pick)",
+  "50": "mice resting in a huddle in the nesting material", "13": "resting huddle of 3-4 mice", "25": "resting huddle of all four mice",
+  "220": "mice in / under the nesting material", "73": "mid back of a lone mouse (shave-mark area)", "119": "mid back of a lone mouse (shave-mark area)",
+  "24": "backs of active, spread-out mice", "40": "rear / tail base of a mouse stretched horizontally", "67": "rear / tail base of a mouse facing up",
+  "88": "tail base of a walking mouse", "14": "extended tails", "6": "tails (tips crossing)", "15": "tails near the food grille",
+  "66": "mouse rearing at the top (odour-corner side) wall", "70": "mouse at the top-right (odour) corner wall",
+  "54": "mouse at the food grille (feeding)", "26": "mouse at the food grille (feeding)",
+  "17": "head and shoulders of a lone mouse", "255": "head and shoulders of a lone mouse", "91": "two mice lying side by side"
+ },
+ "ants": {
+  "33": "grooming-to-focal (behaviour neuron, v2.7 pick)",
+  "52": "all three ants clumped together", "55": "one ant on its own, away from the others",
+  "113": "whole-body outline of moving ants (broad halo)", "39": "head at another ant's gaster (grooming-like; 10/12 frames labelled grooming)",
+  "1085": "head at a painted gaster (grooming-like; 8/12 frames labelled grooming)", "57": "antenna / leg tip of an ant near another",
+  "99": "leg / antenna tip of an ant near another", "256": "two ants in body contact", "1779": "single ant, rear body", "3922": "ant at the arena rim"
+ }
+}

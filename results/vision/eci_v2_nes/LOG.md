@@ -47,3 +47,27 @@ the representation, and stage a "v2-temporary" atlas section (draft, not publish
 - **v1 code path, ants (job 3232489):** today's runner on the v1 codes reproduces the published v1 summary.csv: 611 of
   611 rows match on every key column (analysis, setting, round, neuron, direction, ...), max |delta tau| 1.3e-13,
   max |delta p| 5e-16. The only text difference is the reworded 'confound' label (commit a781b20).
+- **v1 code path, mice (job 3232488):** 1,143 of 1,143 published summary.csv rows reproduced, max |delta tau| 1.8e-15,
+  max |delta p| 1e-16. PASS.
+- **Full-layout v2 codes vs the stored scoring codes** (20,000 random overlapping frames each, `identity.json`):
+  - ants PREDk_s2703 vs v2.7 codes: max |diff| 0.0, 100% of rows identical. PASS.
+  - mice PREDk16_s2901 vs v2.9 codes: max |diff| 0.0156 (fp16 rounding at codes of about 8-30), 99.38% of rows
+    bit-identical. PASS (difference is fp16 summation-order noise; the codes were computed in different batches).
+- **Positive control (mice bag neuron): NOT reproducible as defined.** v1's round-1 neuron on the social habituation ->
+  odour switch is #49 (78-79% of its strongest tokens on the bag). The v2 dictionary is trained only on animal-mask tokens,
+  so the bag (an object, not an animal) has no v2 neuron by construction. What v2 selects at the habituation -> odour
+  switches instead: #50 "mice resting in a huddle in the nesting material" (down; het and wt social), #66 "mouse rearing
+  at the top (odour-corner side) wall" (up; wt fear), #70 "mouse at the top-right (odour) corner" (up, round 2, wt social),
+  #14 "extended tails" (up, het fear). The odour-wall neurons are the animal-side counterpart of the bag. Every switch
+  still yields Bonferroni-significant neurons at round 1 (hundreds; see the parsimony table), so the pipeline is not broken.
+
+## Results (unfiltered, v1 settings) - see tables.md / compare.json
+- Sheets: v28_sheets.py --ver 29 (mice, 79 neurons, jobs 3517145-3517152) / --ver 27 (ants, 30 neurons, jobs
+  3517153-3517155), output eci_v2_9/sheets/mice/v2nes_PREDk16_s2901_c*/ and eci_v2_8/sheets/ants/v2nes_PREDk_s2703_c*/.
+  By-eye names (single observer) in neuron_names.json.
+
+## POST HOC (user, 2026-12-01): eligibility filter and parsimony
+- Filter (scripts/eci/v2/v2nes_elig.py): frame code > 0 on >= 0.2% of all layout frames; ineligible columns zeroed, so
+  NES drops them before testing (Bonferroni over the survivors), ids and prefixes unchanged. Jobs: see jobs.txt.
+- Eligible neurons: ants v1 833 / 1024 (prefix 128: 119, 256: 226); ants v2 3300 / 4096 (128: 128, 256: 256, 512: 508,
+  2048: 1798); mice v1 1022 / 1024.
