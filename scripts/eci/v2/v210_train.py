@@ -35,6 +35,32 @@ KOF = T9.KOF
 log = TR.log
 
 
+class Vid0(TR.V23.Vid):
+    """V23.Vid that also accepts a window with zero stored tokens (frogs: frames with no animal); else identical."""
+
+    def window(self, i0, i1):
+        a0, a1 = max(0, i0 - 2), min(len(self.k), i1 + 2)
+        if int(self.ptr[a1]) > int(self.ptr[a0]):
+            return super().window(i0, i1)
+        return {'tok': np.empty((0, 1024), np.float16), 'fi': np.empty(0, np.int64), 'pos': np.empty(0, np.int64),
+                'flag': self.flag[:0], 'a0': a0, 'a1': a1, 'i0': i0, 'i1': i1}
+
+
+def store(dom):
+    st = T7.Store(dom)
+    if dom not in ('mice', 'ants'):  # lab sets keep the exact v2.9 reader
+        def video(ser, obs):
+            with st.lock:
+                v = st.cache.get((ser, obs))
+            if v is None:
+                v = Vid0(dom, ser, obs)
+                with st.lock:
+                    st.cache[(ser, obs)] = v
+            return v
+        st.video = video
+    return st
+
+
 def videos(dom):
     if dom in ('mice', 'ants'):
         return TR.videos(dom)
@@ -87,7 +113,7 @@ def cmd_prep(a):
     per_pass = N // TR.BS
     passes = 1 if per_pass >= ANTS_STEPS else math.ceil(ANTS_STEPS / per_pass)
     steps = (passes * N) // TR.BS
-    st = T7.Store(dom)
+    st = store(dom)
     cs, n = [], 0
     for i in np.random.default_rng(6).permutation(len(ws)):  # = the v2.7 prep sample order
         x, _, c, _, _ = st.load_xpc(ws[i])
@@ -153,7 +179,7 @@ def cmd_train(a):
     assert spec['k'] == 16
     lr, warmup = spec['lr'], 500
     nthr = int(os.environ.get('SLURM_CPUS_PER_TASK', 16))
-    st = T7.Store(dom)
+    st = store(dom)
     ex = ThreadPoolExecutor(max(4, nthr - 2))
     log(f'{dom}: steps {steps:,} (schedule {total:,}), {passes} pass(es), {len(chunks)} chunks, {len(ws)} windows/pass, SAEs {cfgs}, WC {WC:.3f}')
     fcheck = {'windows': 0, 'tokens': 0}
