@@ -323,7 +323,7 @@ def main():
            'sg_videos': int(vsg.sum()), 'ho_videos': int(vnon.sum()), 'n_eligible': int(el.sum()),
            'invalid_frames': invalid, 'prev_sg': prev_sg, 'prev_ho': prev_ho, 'n_shift': N_SHIFT, 'n_perm': N_PERM,
            'median_pos_frac_rate_matched': pos_frac, 'picks': {}}
-    prefs = [P for P in PREF if P <= W] or [W]
+    prefs = [P for P in PREF if P <= W] + ([W] if W not in PREF else [])  # any dictionary size: its full budget too
     # permutation null for va: permuted SG human summaries
     prng = np.random.default_rng(20261215)
     perm_sg = {b: {P: [] for P in prefs} for b in BEH}
