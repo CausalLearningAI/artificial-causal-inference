@@ -89,14 +89,15 @@ One line per version. Numbers are copied from the LOG / results file named in th
 - Syntax check (compile only, no execution, no `.pyc` written): 256 Python files compiled, 0 failures; `bash -n` on
   177 shell scripts, 0 failures.
 
-## Proposed removals (awaiting approval)
+## Removed files (approved by the user 2026-12-14, commit after ac8005e)
 
 Method (2026-12-14): for every tracked file of `scripts/eci/` I searched its file name in all tracked text files of
 `scripts/`, `src/`, `docs/`, `atlas/`, `configs/`, `tests/`, the LOG / pre-registration / table markdown files under
 `results/vision/eci*`, and all commit messages; for Python files I also searched the module name in all Python and
 shell code (imports). 76 of 450 files have zero hits. Most of those are Slurm wrappers or analysis scripts whose
-output a commit recorded, so they are records and stay. The files below have zero hits AND produced no recorded
-result AND are superseded or one-off helpers. Nothing below is imported by anything.
+output a commit recorded, so they are records and stay. The files below had zero hits AND produced no recorded
+result AND were superseded or one-off helpers. Nothing imported them. They were deleted on 2026-12-14 after the
+user approved; recover any of them with `git show <commit>^:<path>`.
 
 | file | what it is | evidence |
 |---|---|---|
