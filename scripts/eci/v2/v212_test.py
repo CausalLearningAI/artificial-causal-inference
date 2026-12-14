@@ -6,6 +6,10 @@ ECI v2.12 unit tests (CPU, toy sizes) -> results/vision/eci_v2_12/tests.json
   T4 InfoNCE == a per-row python loop; rows with an all-zero prefix code are not anchors; matched codes give a lower loss
   T5 readout pooling (mean / max, centred, truncated) == a naive loop, never crosses a video boundary
   T6 lag rows: centre_index rows at -2 / +2 are the same patch at frame t -/+ 2 (synthetic window)
+  T7 (Amendment 1) video-level agreement VA on synthetic videos with a known answer: a neuron equal to the labels (+ noise
+     below the rate-matched threshold) gives every Spearman = 1 and VA = 1, latency censored for an event-free video,
+     duration drops it; the inverted neuron gives a clearly negative total-time Spearman (< -0.5; not -1, since
+     rate matching makes it fire on random negative frames); < 8 held-out videos gives VA = nan
 """
 import json
 import sys
@@ -134,6 +138,35 @@ def t6():
     return ok and len(I['c']) == 4 * 20, {'centre_rows': int(len(I['c']))}
 
 
+def t7():
+    rng = np.random.default_rng(7)
+    ys, vc = [], []
+    for v in range(20):  # video v: (v % 10) bouts of length 1 + v % 10, first bout later for fewer bouts, 300 frames
+        y = np.zeros(300, bool)
+        nb = v % 10
+        for j in range(nb):
+            a0 = 200 - 15 * nb + 20 * j
+            y[a0:a0 + 1 + nb] = True
+        ys.append(y)
+        vc.append(np.full(300, v))
+    y, vc = np.concatenate(ys), np.concatenate(vc)
+    sel, held = np.flatnonzero(vc < 10), np.flatnonzero(vc >= 10)
+    c = y + 0.1 * rng.random(len(y))
+    r = B12.va_direction(c, y, vc, sel, held)
+    ok1 = all(abs(r[k] - 1) < 1e-12 for k in B12.SUMM) and abs(r['VA'] - 1) < 1e-12 and r['n_videos'] == 10 and r['n_duration'] == 9
+    inv = B12.va_direction(1.0 - y + 0.1 * rng.random(len(y)), y, vc, sel, held)
+    ok2 = inv['total_time'] < -0.5  # rate-matched anti-neuron fires on random negative frames: clearly negative, not exactly -1
+    few = B12.va_direction(c, y, vc, sel, np.flatnonzero(vc >= 15))
+    ok3 = np.isnan(few['VA']) and few['n_videos'] == 5
+    s0 = B12.video_summary(np.zeros(300, bool))
+    ok4 = s0[0] == 0 and s0[1] == 0 and s0[2] == 300 / B12.FPS and np.isnan(s0[3])
+    s1 = B12.video_summary(np.r_[np.zeros(10, bool), np.ones(5, bool), np.zeros(5, bool), np.ones(10, bool)])
+    ok5 = s1 == (0.5, 2 / (30 / B12.FPS / 60), 10 / B12.FPS, 7.5 / B12.FPS)
+    return ok1 and ok2 and ok3 and ok4 and ok5, {'perfect': {k: r[k] for k in B12.SUMM + ('VA', 'n_videos', 'n_duration')},
+                                                 'inverted_total_time': inv['total_time'], 'few_videos_VA': few['VA'],
+                                                 'checks': [bool(x) for x in (ok1, ok2, ok3, ok4, ok5)]}
+
+
 def main():
     res = {}
     a, b = pair()
@@ -144,6 +177,7 @@ def main():
     res['T4 InfoNCE'] = t4()
     res['T5 readout pooling'] = t5()
     res['T6 lag rows'] = t6()
+    res['T7 video-level agreement VA'] = t7()
     out = {k: {'pass': bool(v[0]), **v[1]} for k, v in res.items()}
     T12.OUT.mkdir(parents=True, exist_ok=True)
     (T12.OUT / 'tests.json').write_text(json.dumps(out, indent=1))

@@ -33,5 +33,26 @@
  "T6 lag rows": {
   "pass": true,
   "centre_rows": 80
+ },
+ "T7 video-level agreement VA": {
+  "pass": true,
+  "perfect": {
+   "total_time": 0.9999999999999999,
+   "events_per_min": 0.9999999999999999,
+   "latency_s": 0.9999999999999999,
+   "duration_s": 1.0,
+   "VA": 0.9999999999999999,
+   "n_videos": 10,
+   "n_duration": 9
+  },
+  "inverted_total_time": -0.754658036542014,
+  "few_videos_VA": NaN,
+  "checks": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
  }
 }

@@ -203,14 +203,118 @@ def cmd_score(a):
     (OUT / 'bench' / f'{dom}_score_{k}__{pl}.json').write_text(json.dumps(res, indent=1, default=float))
 
 
+# ---------------------------------------------------------------------------------------------- Amendment 1: 512 cap + VA
+CAP512, FPS, MIN_VID = 512, 5.0, 8
+SUMM = ('total_time', 'events_per_min', 'latency_s', 'duration_s')
+
+
+def video_summary(on):
+    """on: (n,) bool frames of one video -> (total time, events / min, latency s (censored at length), mean duration s or nan)."""
+    n = len(on)
+    d = np.diff(np.r_[0, on.astype(np.int8), 0])
+    st, en = np.flatnonzero(d == 1), np.flatnonzero(d == -1)
+    ne = len(st)
+    return (float(on.mean()), ne / (n / FPS / 60.0), (st[0] if ne else n) / FPS, float((en - st).mean() / FPS) if ne else float('nan'))
+
+
+def va_direction(c, y, vcode, sel, held):
+    """c raw (pooled) code of the picked neuron, y labels, vcode video id per row, sel / held row indices (video-level halves).
+    -> {summary: spearman or nan, 'VA': mean of defined, 'n_videos', 'n_duration', 'threshold'}"""
+    from scipy.stats import spearmanr
+    p = float(y[sel].mean())
+    th = float(np.quantile(c[sel], 1 - p)) if p > 0 else float(np.max(c[sel]))
+    on = c > th
+    vs = np.unique(vcode[held])
+    N, Hm = [], []
+    for v in vs:
+        r = held[vcode[held] == v]
+        N.append(video_summary(on[r]))
+        Hm.append(video_summary(y[r]))
+    N, Hm = np.array(N), np.array(Hm)
+    out = {'n_videos': int(len(vs)), 'threshold': th, 'p_sel': p}
+    if len(vs) < MIN_VID:
+        out.update({k: float('nan') for k in SUMM}, VA=float('nan'), n_duration=0)
+        return out
+    for j, k in enumerate(SUMM):
+        ok = np.isfinite(N[:, j]) & np.isfinite(Hm[:, j])
+        if k == 'duration_s':
+            out['n_duration'] = int(ok.sum())
+        a, b = N[ok, j], Hm[ok, j]
+        out[k] = float(spearmanr(a, b)[0]) if ok.sum() >= MIN_VID and np.ptp(a) > 0 and np.ptp(b) > 0 else float('nan')
+    v = [out[k] for k in SUMM if np.isfinite(out[k])]
+    out['VA'] = float(np.mean(v)) if v else float('nan')
+    return out
+
+
+def score_capped(X, Xraw, E, H, st, labs):
+    """BB.score_model on latents 0..CAP512-1 + VA of each direction's AP pick (raw / pooled code)."""
+    res = BB.score_model(np.ascontiguousarray(X[:, :CAP512]), np.ascontiguousarray(Xraw[:, :CAP512]), E, H, st, labs)
+    vcode = pd.factorize(E.obs.values)[0].astype(np.int64)
+    for b in labs:
+        y = E[b].values.astype(bool)
+        per = []
+        for sn, h, _, qn in res[b]['picks']:
+            per.append(va_direction(Xraw[:, qn].astype(np.float64), y, vcode, np.flatnonzero(H[sn] == h), np.flatnonzero(H[sn] == 1 - h)))
+        for k in SUMM + ('VA',):
+            vals = [q[k] for q in per if np.isfinite(q[k])]
+            res[b][k] = float(np.mean(vals)) if vals else float('nan')
+        res[b]['VA_dirs_defined'] = int(sum(np.isfinite(q['VA']) for q in per))
+        res[b]['VA_per_dir'] = per
+    return res
+
+
+def cmd_score512(a):
+    """= cmd_score restricted to latents 0..511 (HMM fitted on those only) + VA; P(on) readout. --pools: comma list; the codes
+    are read from BeeGFS ONCE per job (columns 0..511 held in RAM) and every pool is scored from memory.
+    -> OUT/bench/<D>_score512_<K>__<P>.json per pool"""
+    from multiprocessing import get_context
+    from src.eci.v2 import hmm as HM
+    import v20 as V20
+    dom, k = a.dom, a.key
+    R = pd.read_parquet(BB.BEE / dom / 'codes' / 'rows.parquet')
+    E, valid, labs, H = BB.frame_table(dom, R)
+    st_all = BB.starts_of(R.obs.values)
+    st = BB.starts_of(E.obs.values)
+    t0 = time.time()
+    raw0 = np.asarray(np.load(code_path(dom, k), mmap_mode='r')[:, :CAP512]).astype(np.float32)
+    assert len(raw0) == len(R)
+    log(f'{dom} {k}: codes 0..{CAP512 - 1} read ({time.time() - t0:.0f}s)')
+    for pl in a.pools.split(','):
+        t1 = time.time()
+        raw_all = pool(raw0, st_all, pl)
+        Xt = np.ascontiguousarray(raw_all.T)
+        V20._G.update(Xc=Xt, sc=st_all)
+        with get_context('fork').Pool(int(os.environ.get('SLURM_CPUS_PER_TASK', 8))) as pool_:
+            prm = [None] * CAP512
+            for j, p in pool_.imap_unordered(V20._fit_one, range(CAP512), chunksize=16):
+                prm[j] = p
+        pon = np.zeros_like(raw_all)
+        for j in range(CAP512):
+            pon[:, j] = HM.apply(Xt[j], st_all, prm[j])[0]
+        del Xt
+        sc = score_capped(pon[valid], raw_all[valid], E, H, st, labs)
+        del pon, raw_all
+        res = {'dom': dom, 'key': k, 'pool': pl, 'cap': CAP512, 'frames_scored': int(valid.sum()), 'videos_scored': int(E.obs.nunique()),
+               'labels': labs, 'halves': list(H), 'pon': sc}
+        (OUT / 'bench').mkdir(parents=True, exist_ok=True)
+        (OUT / 'bench' / f'{dom}_score512_{k}__{pl}.json').write_text(json.dumps(res, indent=1, default=float))
+        log(f'{dom} {k} {pl}: score512 written ({time.time() - t1:.0f}s)')
+
+
 # ---------------------------------------------------------------------------------------------- decision (v212_prereg.md, literal)
+def score512_of(dom, k, pl):
+    f = OUT / 'bench' / f'{dom}_score512_{k}__{pl}.json'
+    return json.loads(f.read_text()) if f.exists() else None
+
+
 def score_of(dom, k, pl):
     f = (BB.OUT / 'bench' / f'{dom}_score_{k}.json') if (is_base(k) and pl == 'none') else (OUT / 'bench' / f'{dom}_score_{k}__{pl}.json')
     return json.loads(f.read_text()) if f.exists() else None
 
 
-def decide(arm_scores, base_scores):
-    """arm_scores / base_scores: {dom: [3 score dicts]} -> decision dict (rule C1-C5 of the pre-registration)."""
+def decide(arm_scores, base_scores, va=False):
+    """arm_scores / base_scores: {dom: [3 score dicts]} -> decision dict (rule C1-C5 of the pre-registration; va: + C6 of
+    Amendment 1 on the 'VA' field, behaviours with undefined VA for an arm or the base left out of that mean)."""
     D = {m: [] for m, _ in PRIM}
     cells, pos, ni_fail, per_dom = 0, 0, 0, {}
     beh = {}
@@ -242,6 +346,23 @@ def decide(arm_scores, base_scores):
              all(sum(per_dom[d][m] > 0 for d in BENCH) >= 2 for m in ('AP', 'top3vid')),
          'C4 >= 24 of 38 (behaviour x {AP, precision@top3/video}) seed-mean deltas > 0': pos >= 24,
          'C5 v2.10 non-inferiority fails in <= 2 of 57 (behaviour x metric) cells': ni_fail <= 2}
+    if va:
+        dva = {}
+        for dom in BENCH:
+            A, B = arm_scores[dom], base_scores[dom]
+            d = []
+            for b in B[0]['labels']:
+                av = [s['pon'][b]['VA'] for s in A]
+                bv = [s['pon'][b]['VA'] for s in B]
+                beh[f'{dom}:{b}']['VA'] = {'arm_seeds': av, 'base_seeds': bv}
+                if np.all(np.isfinite(av)) and np.all(np.isfinite(bv)):
+                    d.append(float(np.mean(av) - np.mean(bv)))
+            dva[dom] = float(np.mean(d)) if d else float('nan')
+        Dm['VA'] = float(np.nanmean(list(dva.values())))
+        for dom in BENCH:
+            per_dom[dom]['VA'] = dva[dom]
+        c['C6 benchmark-equal mean delta VA > 0 and per-benchmark mean delta VA > 0 on >= 2 of 3 benchmarks'] = \
+            bool(Dm['VA'] > 0 and sum(dva[d] > 0 for d in BENCH) >= 2)
     return {'delta_benchmark_equal_mean': Dm, 'delta_per_benchmark': per_dom, 'positive_cells_AP_top3': f'{pos}/{cells}',
             'noninferiority_fails': f'{ni_fail}/{3 * cells // 2}', 'criteria': c, 'stronger': all(c.values()), 'behaviours': beh}
 
@@ -255,40 +376,55 @@ def identities():
             'scorer (cal PREDk16_s3001)': js(OUT / 'bench' / 'cal_score_PREDk16_s3001__none.json').get('identity_vs_v210', {}).get('mismatches') == []}
 
 
+def table(cands, load, base, va, J, L, win_key):
+    hdr = '| arm | dAUROC | dAP | dprecision@top3/video |' + (' dVA |' if va else '') + ' per benchmark dAP (cal / mab / crim) | per benchmark dtop3 |' + \
+        (' per benchmark dVA |' if va else '') + ' positive AP+top3 cells | non-inferiority fails | criteria | STRONGER |'
+    L += [hdr, '|' + '---|' * (hdr.count('|') - 1)]
+    for arm, ks, pl in cands:
+        sc = {d: [load(d, k, pl) for k in ks] for d in BENCH}
+        miss = [(d, k) for d in BENCH for k, s in zip(ks, sc[d]) if s is None]
+        if miss:
+            L.append(f'| {arm} | MISSING {miss} |')
+            J['arms'][arm] = {'missing': miss}
+            continue
+        r = decide(sc, base, va)
+        J['arms'][arm] = r
+        Dm, pdm = r['delta_benchmark_equal_mean'], r['delta_per_benchmark']
+        pb = lambda m: ' / '.join(f'{pdm[d][m]:+.4f}' for d in BENCH)  # noqa: E731
+        L.append(f'| {arm} | {Dm["AUROC"]:+.4f} | {Dm["AP"]:+.4f} | {Dm["top3vid"]:+.4f} |' + (f' {Dm["VA"]:+.4f} |' if va else '') +
+                 f' {pb("AP")} | {pb("top3vid")} |' + (f' {pb("VA")} |' if va else '') + f' {r["positive_cells_AP_top3"]} | {r["noninferiority_fails"]} | ' +
+                 ''.join('Y' if v else 'n' for v in r['criteria'].values()) + f' | {"YES" if r["stronger"] else "no"} |')
+    ok = {k: v for k, v in J['arms'].items() if v.get('stronger')}
+    best = lambda ks: max(ks, key=lambda k: ok[k]['delta_benchmark_equal_mean'][win_key]) if ks else None  # noqa: E731
+    J['winner_overall'] = best(list(ok))
+    J['winner_trained'] = best([k for k in ok if not k.startswith('R-')])
+    J['winner_readout'] = best([k for k in ok if k.startswith('R-')])
+    L += ['', f'Winner (largest benchmark-equal delta {win_key} among STRONGER arms): overall **{J["winner_overall"]}**; trained '
+              f'**{J["winner_trained"]}**; readout **{J["winner_readout"]}**. None = keep PREDk16.', '']
+
+
 def cmd_report(a):
     idc = identities()
     if not all(idc.values()):
         raise SystemExit(f'IDENTITY CHECKS NOT ALL PASSED: {idc}')
-    base = {d: [score_of(d, k, 'none') for k in keys('PREDk16')] for d in BENCH}
     cands = [(arm, keys(arm), 'none') for arm in TRAINED] + [(f'R-{p}', keys('PREDk16'), p) for p in POOLS]
-    J, L = {'rule': 'v212_prereg.md', 'arms': {}}, ['# ECI v2.12 - temporal variants vs PREDk16 (v2.10 dictionaries) on CalMS21 / MABe22 / CRIM13', '',
-            'Pre-registration: scripts/eci/v2/v212_prereg.md. delta = seed-mean(arm) - seed-mean(PREDk16), P(on) readout for AUROC / AP, '
-            'raw (pooled for R arms) code for precision@top3/video; benchmark-equal mean = mean over the 3 benchmarks of the mean over behaviours.', '',
-            '| arm | dAUROC | dAP | dprecision@top3/video | per benchmark dAP (cal / mab / crim) | per benchmark dtop3 | positive AP+top3 cells | non-inferiority fails | C1-C5 | STRONGER |',
-            '|---|---|---|---|---|---|---|---|---|---|']
-    for arm, ks, pl in cands:
-        sc = {d: [score_of(d, k, pl) for k in ks] for d in BENCH}
-        miss = [(d, k) for d in BENCH for k, s in zip(ks, sc[d]) if s is None]
-        if miss:
-            L.append(f'| {arm} | MISSING {miss} |' + ' |' * 8)
-            J['arms'][arm] = {'missing': miss}
-            continue
-        r = decide(sc, base)
-        J['arms'][arm] = r
-        Dm, pdm = r['delta_benchmark_equal_mean'], r['delta_per_benchmark']
-        L.append(f'| {arm} | {Dm["AUROC"]:+.4f} | {Dm["AP"]:+.4f} | {Dm["top3vid"]:+.4f} | ' + ' / '.join(f'{pdm[d]["AP"]:+.4f}' for d in BENCH) +
-                 ' | ' + ' / '.join(f'{pdm[d]["top3vid"]:+.4f}' for d in BENCH) + f' | {r["positive_cells_AP_top3"]} | {r["noninferiority_fails"]} | ' +
-                 ''.join('Y' if v else 'n' for v in r['criteria'].values()) + f' | {"YES" if r["stronger"] else "no"} |')
-    ok = {k: v for k, v in J['arms'].items() if v.get('stronger')}
-    tr = [k for k in ok if not k.startswith('R-')]
-    ro = [k for k in ok if k.startswith('R-')]
-    best = lambda ks: max(ks, key=lambda k: ok[k]['delta_benchmark_equal_mean']['top3vid']) if ks else None  # noqa: E731
-    J['winner_trained'], J['winner_readout'] = best(tr), best(ro)
-    J['winner_overall'] = best(tr + ro)
-    L += ['', f'Winner (largest benchmark-equal delta precision@top3/video among STRONGER arms): overall **{J["winner_overall"]}**; '
-              f'trained **{J["winner_trained"]}**; readout **{J["winner_readout"]}**. None = keep PREDk16.']
+    L = ['# ECI v2.12 - temporal variants vs PREDk16 on CalMS21 / MABe22 / CRIM13', '',
+         'Pre-registration: scripts/eci/v2/v212_prereg.md (+ Amendment 1). delta = seed-mean(arm) - seed-mean(PREDk16); P(on) readout '
+         'for AUROC / AP, raw (pooled for R arms) code for precision@top3/video and VA; benchmark-equal mean = mean over the 3 benchmarks '
+         'of the mean over behaviours. Identity checks: ' + ', '.join(f'{k} PASS' for k in idc), '',
+         '## Amended rule (Amendment 1): candidates = latents 0-511, C1-C6, winner by delta VA', '']
+    JA = {'rule': 'v212_prereg.md Amendment 1', 'arms': {}}
+    base512 = {d: [score512_of(d, k, 'none') for k in keys('PREDk16')] for d in BENCH}
+    if any(s is None for d in BENCH for s in base512[d]):
+        L.append(f'MISSING capped baseline scores: {[(d, k) for d in BENCH for k, s in zip(keys("PREDk16"), base512[d]) if s is None]}')
+    else:
+        table(cands, score512_of, base512, True, JA, L, 'VA')
+    L += ['## Original rule (superseded by Amendment 1): candidates = all 4,096 latents, C1-C5, winner by delta precision@top3/video', '']
+    JO = {'rule': 'v212_prereg.md original (superseded by Amendment 1)', 'arms': {}}
+    base = {d: [score_of(d, k, 'none') for k in keys('PREDk16')] for d in BENCH}
+    table(cands, score_of, base, False, JO, L, 'top3vid')
     (OUT / 'tables.md').write_text('\n'.join(L) + '\n')
-    (OUT / 'summary.json').write_text(json.dumps(J, indent=1, default=float))
+    (OUT / 'summary.json').write_text(json.dumps({'identities': idc, 'amended': JA, 'original_superseded': JO}, indent=1, default=float))
     print('\n'.join(L))
 
 
@@ -301,15 +437,16 @@ def cmd_lists(a):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('step', choices=('codes', 'score', 'report', 'lists'))
+    p.add_argument('step', choices=('codes', 'score', 'score512', 'report', 'lists'))
     p.add_argument('--dom', default='cal', choices=BENCH)
     p.add_argument('--arm', default='PB')
     p.add_argument('--key', default='')
     p.add_argument('--pool', default='none', choices=('none',) + POOLS)
+    p.add_argument('--pools', default='none', help='score512: comma list of pools')
     p.add_argument('--idcheck', action='store_true')
     p.add_argument('--store_root', default='', help='staged copy of eci_tokens/v2_full (codes only; default: the BeeGFS store)')
     a = p.parse_args()
-    {'codes': cmd_codes, 'score': cmd_score, 'report': cmd_report, 'lists': cmd_lists}[a.step](a)
+    {'codes': cmd_codes, 'score': cmd_score, 'report': cmd_report, 'lists': cmd_lists, 'score512': cmd_score512}[a.step](a)
 
 
 if __name__ == '__main__':
