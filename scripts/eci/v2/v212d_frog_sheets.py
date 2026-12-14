@@ -33,7 +33,7 @@ REPO = HERE.parents[2]
 sys.path.insert(0, str(REPO))
 import v28_sheets as S28  # noqa: E402  (pick_top, read_rows, level_of, NTOP / PER_VID / GAP)
 
-BEEN = Path('/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_nes')
+BEEN = Path(os.environ.get('V212D_BEEN', '/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_nes'))  # staged jobs: /localhome copy
 SAE_DIR = Path('/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_10/frogs/sae')
 OUT = REPO / 'results/vision/eci_v212d/sheets'
 SER = {'frogs': 'juv', 'tadpoles': 'tad'}

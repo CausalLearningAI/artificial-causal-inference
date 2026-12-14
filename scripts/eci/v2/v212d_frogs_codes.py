@@ -41,7 +41,11 @@ def main():
     ap.add_argument('--key', required=True)
     ap.add_argument('--src', default=str(SRC))
     ap.add_argument('--doms', default='frogs,tadpoles')
+    ap.add_argument('--out-base', default='', help='write <out-base>/<dom>/nes_codes/... instead of the BeeGFS v2_nes tree '
+                    '(staged jobs: /localhome)')
     a = ap.parse_args()
+    if a.out_base:
+        NC.BEEN = Path(a.out_base)
     src = Path(a.src)
     R = pd.read_parquet(src / 'rows.parquet')
     X = np.load(src / f'{a.key}.npy', mmap_mode='r')
