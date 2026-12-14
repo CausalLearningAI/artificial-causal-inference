@@ -52,6 +52,17 @@ def code_path(dom, k):
     return (BB.BEE if is_base(k) else BEE) / dom / 'codes' / f'{k}.npy'
 
 
+def code512_path(dom, k):
+    """latents 0-511 of the codes: the full file if it exists, else the rescue copy written by cmd_codes512."""
+    f = code_path(dom, k)
+    if f.exists():
+        return f
+    g = BEE / dom / 'codes512' / f'{k}.npy'
+    if not g.exists():
+        raise SystemExit(f'NO CODES for {dom} {k}: neither {f} nor {g}')
+    return g
+
+
 # ---------------------------------------------------------------------------------------------- codes (= v210_bench.cmd_codes, x_t only)
 def cmd_codes(a):
     import torch
@@ -134,6 +145,74 @@ def cmd_codes(a):
     (OUT / 'bench' / f'{dom}_codes_{a.arm}.json').write_text(json.dumps({'dom': dom, 'videos': len(Vs), 'frames': nrow, 'tokens': ntok,
                                                                          'keys': ks, 'time_s': time.time() - t0}, indent=1))
     log(f'codes {dom} done: {nrow:,} frames, keys {ks}')
+
+
+def cmd_codes512(a):
+    """RESCUE (BeeGFS writes too slow for the full 4,096-column codes): codes of several arms (--arm A,B,..) from a staged store,
+    written to /localhome with ONLY latents 0-511 (what score512 reads), then copied to BEE/<dom>/codes512/<key>.npy in one
+    sequential copy per file. Encoding = the cmd_codes loop unchanged (full SAE, then the first 512 columns kept). Check: the
+    rows of the first 2 scored videos must equal the first 512 columns of the original job's codes file (.npy or .npy.part)
+    bit for bit, else nothing is copied."""
+    import shutil
+    import torch
+    from src.eci.v2 import sae as SA
+    import v212_train as T12
+    T12.set_store(a.store_root)
+    dom = a.dom
+    dev = torch.device('cuda')
+    ks = [k for arm in a.arm.split(',') for k in keys(arm)]
+    saes = {k: SA.load(sae_path(dom, k), dev) for k in ks}
+    wid = {k: s[0].n_latents for k, s in saes.items()}
+    R0 = pd.read_parquet(BB.BEE / dom / 'codes' / 'rows.parquet')
+    Vs = [(dom, o, BB.T.Video(dom, dom, o)) for o in BB.roles(dom)['scored']]
+    assert [o for _, o, V_ in Vs for _ in V_.k] == R0.obs.tolist() and [int(k) for _, _, V_ in Vs for k in V_.k] == R0.k.tolist(), 'rows != v2.10 rows'
+    nrow = len(R0)
+    loc = Path(os.environ['LOCAL_DIR'])
+    mm = {k: np.lib.format.open_memmap(loc / f'{k}.npy', 'w+', np.float16, (nrow, CAP512)) for k in ks}
+    base, t0, ntok = 0, time.time(), 0
+    for vi, (s, o, V_) in enumerate(Vs):
+        n = len(V_.k)
+        for b0 in range(0, n, 600):
+            b1 = min(n, b0 + 600)
+            f = BB.x_only(V_, b0, b1, dev)
+            if f is None:
+                continue
+            x, fi = f
+            ntok += len(x)
+            fl = torch.from_numpy(fi - b0).to(dev)
+            for k, (sae, norm) in saes.items():
+                m = torch.zeros((b1 - b0, wid[k]), device=dev)
+                with torch.no_grad():
+                    for c0 in range(0, len(x), 65536):
+                        cc = sae.encode(norm(x[c0:c0 + 65536]), mode='threshold').float()
+                        m.index_reduce_(0, fl[c0:c0 + 65536], cc, 'amax', include_self=True)
+                mm[k][base + b0: base + b1] = m.half().cpu().numpy()[:, :CAP512]
+        base += n
+        if vi % 200 == 0 or vi == len(Vs) - 1:
+            log(f'codes512 {dom} {vi + 1}/{len(Vs)} videos, {base:,} frames, {ntok:,} tokens ({time.time() - t0:.0f}s)')
+    n2 = len(Vs[0][2].k) + len(Vs[1][2].k)
+    chk = {}
+    for k in ks:
+        mm[k].flush()
+        f = code_path(dom, k)
+        f = f if f.exists() else f.with_name(f.name + '.part')
+        ref = np.lib.format.open_memmap(f, 'r')[:n2, :CAP512]
+        got = mm[k][:n2]
+        chk[k] = {'reference': str(f), 'rows': n2, 'equal': bool(np.array_equal(np.asarray(ref).view(np.uint16), got.view(np.uint16))),
+                  'nonzero_rows_ref': int((np.asarray(ref) != 0).any(1).sum())}
+    (OUT / 'bench').mkdir(parents=True, exist_ok=True)
+    (OUT / 'bench' / f'{dom}_codes512_check.json').write_text(json.dumps(chk, indent=1))
+    log(f'CODES512 vs original codes (first 2 videos): {chk}')
+    if not all(c['equal'] and c['nonzero_rows_ref'] > 0 for c in chk.values()):
+        raise SystemExit('CODES512 CHECK FAILED')
+    od = BEE / dom / 'codes512'
+    od.mkdir(parents=True, exist_ok=True)
+    for k in ks:
+        del mm[k]
+        shutil.copyfile(loc / f'{k}.npy', od / f'{k}.npy.part')
+        os.replace(od / f'{k}.npy.part', od / f'{k}.npy')
+        log(f'copied {k} ({time.time() - t0:.0f}s)')
+    log(f'codes512 {dom} done: {nrow:,} frames, keys {ks}')
 
 
 # ---------------------------------------------------------------------------------------------- readout pooling
@@ -276,7 +355,9 @@ def cmd_score512(a):
     st_all = BB.starts_of(R.obs.values)
     st = BB.starts_of(E.obs.values)
     t0 = time.time()
-    raw0 = np.asarray(np.load(code_path(dom, k), mmap_mode='r')[:, :CAP512]).astype(np.float32)
+    cp = code512_path(dom, k)
+    raw0 = np.asarray(np.load(cp, mmap_mode='r')[:, :CAP512]).astype(np.float32)
+    log(f'codes from {cp}')
     assert len(raw0) == len(R)
     log(f'{dom} {k}: codes 0..{CAP512 - 1} read ({time.time() - t0:.0f}s)')
     for pl in a.pools.split(','):
@@ -429,15 +510,20 @@ def cmd_report(a):
 
 
 def cmd_lists(a):
-    """stdout: 'T <series>/<obs>' for the pool train-role videos, 'R <series>/<obs>' for every other video (staging wrapper)."""
-    tr = set(BB.roles(a.dom)['train'])
+    """stdout: 'T <series>/<obs>' for the pool train-role videos, 'R <series>/<obs>' for every other video (staging wrapper);
+    --scored: only the scored videos, all as 'T'."""
+    tr = set(BB.roles(a.dom)['scored' if a.scored else 'train'])
+    if a.scored:
+        print('\n'.join(f'T {a.dom}/{o}' for o in sorted(tr)))
+        return
     for s, o, _ in BB.manifest(a.dom):
         print('T' if o in tr else 'R', f'{s}/{o}')
 
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('step', choices=('codes', 'score', 'score512', 'report', 'lists'))
+    p.add_argument('step', choices=('codes', 'codes512', 'score', 'score512', 'report', 'lists'))
+    p.add_argument('--scored', action='store_true', help='lists: scored videos only')
     p.add_argument('--dom', default='cal', choices=BENCH)
     p.add_argument('--arm', default='PB')
     p.add_argument('--key', default='')
@@ -446,7 +532,7 @@ def main():
     p.add_argument('--idcheck', action='store_true')
     p.add_argument('--store_root', default='', help='staged copy of eci_tokens/v2_full (codes only; default: the BeeGFS store)')
     a = p.parse_args()
-    {'codes': cmd_codes, 'score': cmd_score, 'report': cmd_report, 'lists': cmd_lists, 'score512': cmd_score512}[a.step](a)
+    {'codes': cmd_codes, 'score': cmd_score, 'report': cmd_report, 'lists': cmd_lists, 'score512': cmd_score512, 'codes512': cmd_codes512}[a.step](a)
 
 
 if __name__ == '__main__':
