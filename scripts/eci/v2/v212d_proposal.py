@@ -32,7 +32,7 @@ def fmt_stat(tau, lo, hi, p, dz=None):
 
 def evidence(e, D, did, names):
     dom = e.get('dom')
-    j = int(e['neuron'])
+    j = int(e.get('neuron', -1))
     nm = names.get(dom, {}).get(str(j), '')
     if e['kind'] in ('nes', 'panel'):
         rec = next((r for r in D[dom] if r['analysis'] == e['analysis'] and r['outcome'] == e['outcome']
@@ -72,6 +72,28 @@ def evidence(e, D, did, names):
                f"#{j}{' (' + nm + ')' if nm else ''} {fmt_stat(fr['tau'][i], lo, hi, fr['p'][i], fr['tau'][i] / fr['se'][i] / np.sqrt(s['n_pools']))}; "
                f"rank {rank} by p of {s['n_tested']}; {'NES round ' + str(sel.index(j) + 1) if j in sel else 'NES: not selected'}")
         return {'text': txt, 'ok': True, 'tau': fr['tau'][i], 'p': fr['p'][i], 'selected_nes': j in sel}
+    if e['kind'] == 'did_count':
+        s = did['settings'].get(e['setting'])
+        if s is None:
+            return {'text': f"{e['setting']}: NO RESULT", 'ok': False}
+        fr = s['first_round']
+        p, t = np.array(fr['p']), np.array(fr['tau'])
+        sig = p < 0.05 / s['n_tested']
+        oc, P, when, g = e['setting'].split('|')
+        return {'text': f"fear-minus-social change at odour {when} ({'all 72' if g == 'all' else g + ' 36'} pools), {ONAME[oc]}: "
+                        f"{int(sig.sum())} of {s['n_tested']} neurons pass Bonferroni at round 1 ({int((sig & (t > 0)).sum())} larger "
+                        f"under fear, {int((sig & (t < 0)).sum())} smaller)", 'ok': True}
+    if e['kind'] == 'ants_human':
+        H = json.loads((OUT / 'ants_human_controls.json').read_text())['contrasts'].get(e['analysis'], {})
+        if 'rate_or' not in H:
+            return {'text': f"{e['analysis']}: human labels {H.get('skipped', 'missing')}", 'ok': False}
+        parts = []
+        for k, nm in (('rate_or', 'or'), ('rate_single', 'single'), ('rate_double', 'double')):
+            x = H[k]
+            parts.append(f"{nm} {x['mean_control']:.2f} -> {x['mean_treatment']:.2f} bouts/min, diff {fmt_stat(x['diff'], x['ci'][0], x['ci'][1], x['p'])}")
+        x = H['rate_or']
+        return {'text': f"HUMAN labels, {e['analysis']} (annotated videos {x['n_control']} control / {x['n_treatment']} treated), "
+                        f"grooming-to-focal: " + '; '.join(parts), 'ok': True}
     if e['kind'] == 'text':
         return {'text': e['text'], 'ok': True}
     raise ValueError(e['kind'])
@@ -113,11 +135,13 @@ def main():
         if pngs:
             L += ['**Top-frame sheets:** ' + ', '.join(f'`{p}`' for p in dict.fromkeys(pngs)), '']
         out['candidates'].append({**c, 'evidence_built': ev})
+    secs = []
     for sec in spec.get('sections', []):
         L += [f"## {sec['title']}", '']
-        for e in sec.get('evidence', []):
-            L.append(f"- {evidence(e, D, did, names)['text']}")
-        L += [*sec.get('text', []), '']
+        lines = [evidence({**e, 'dom': e.get('dom', sec.get('dom'))}, D, did, names)['text'] for e in sec.get('evidence', [])]
+        L += [f'- {x}' for x in lines] + [''] + [*sec.get('text', []), '']
+        secs.append({'title': sec['title'], 'lines': lines + sec.get('text', [])})
+    Path(a.out, 'proposal_sections.json').write_text(json.dumps(secs, indent=1))
     Path(a.out, 'proposal.md').write_text('\n'.join(L))
     Path(a.out, 'proposal.json').write_text(json.dumps(out, indent=1, default=float))
     bad = [(c['id'], x['text']) for c, ev in built for x in ev if not x['ok']]
