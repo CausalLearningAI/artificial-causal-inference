@@ -127,3 +127,28 @@ LATENCY (to the first event) and DURATION (mean event length). Selection must re
    amended one, labelled "original rule (superseded by Amendment 1)".
 Implementation: `v212_bench.py score512` (one job computes the capped scores + VA; the HMM is fitted on latents 0-511
 only), unit test T7 in `v212_test.py` (synthetic videos with a known answer).
+
+## Amendment 2, written before any v2.12 score was read (2026-12-14 ~18:20, requested by the user after an independent protocol review)
+State of knowledge: v2.12 score files exist on disk (names listed, contents NOT opened); I have still read no v2.12 score.
+1. **Rate matching, threshold 0.** Rule made explicit: threshold = max(quantile, 0) and a frame is on iff code > threshold,
+   so frames with code 0 are always off. (The Amendment 1 code already compared code > threshold with a threshold >= 0, so
+   its on-frames are identical; what it lacked is the report.) When a neuron is non-zero on fewer selection frames than the
+   human prevalence, its rate cannot be matched: the achieved selection-half on-fraction is reported next to the target per
+   neuron, and the Amendment 1 computation is kept as the column "Amendment 1 as written".
+2. **Latency.** Videos where NEITHER side has an event are dropped from the latency summary (both censored at the video
+   length would agree for free when lengths differ, e.g. CRIM13); single-side censoring at the video length is kept.
+   Duration unchanged (dropped when either side has no event); the number of videos with an event is reported per side.
+3. **Null-subtracted VA.** For each dictionary, behaviour and direction: VA_excess = VA of the AP-picked neuron minus the
+   mean held-out VA of 50 random eligible neurons from the same 512 latents (eligible = raw code > 0 on >= 0.2% of the
+   scored frames, the pick excluded, rng seeded by (212, behaviour index, direction index)), same threshold rule.
+4. **Partial agreement** (reported, not in the rule): per summary, Spearman partial correlation (ranks regressed on the
+   ranks of the per-video mean visible-animal tokens per frame, n_fg = M_t tokens of the frame, and the video length in
+   scored frames; correlation of residuals).
+5. **Rule.** C6 now requires BOTH (a) raw VA (Amendment 1 VA with fixes 1-2) and (b) VA_excess to improve: for each,
+   benchmark-equal mean delta > 0 and per-benchmark mean delta > 0 on >= 2 of 3 benchmarks. **Winner = the STRONGER arm
+   with the largest benchmark-equal delta VA_excess.** CalMS21 has ~9-10 held-out videos per direction (Spearman SE ~0.35):
+   its VA is reported as low-powered but kept in the rule as written.
+6. The superseded tables (original rule; Amendment 1 rule) remain reported.
+Implementation: `v212_bench.py` functions `va2_direction`, `va2_block`, step `va2` (recomputes VA2 from the stored picks
+and the raw codes, no HMM refit) for score512 outputs written before this amendment; later score512 jobs write it inline.
+Unit test T8 (synthetic, known answers incl. the threshold-0 case and the doubly-censored latency case).
