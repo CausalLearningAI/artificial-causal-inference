@@ -144,6 +144,20 @@ def collect(cfg, names, sheets):
                     rec['names'] = {str(j): names.get(dom, {}).get(str(j), '') for j in js}
                     rec['sheets'] = {str(j): sheets.get((dom, tag, j), '') for j in js}
                     C.setdefault(dom, []).append(rec)
+    # cross-contrast panel: every neuron selected anywhere in the domain (any method, any outcome) -> its FIRST-ROUND
+    # statistics on every target contrast and outcome of the same dictionary (consistency / odour or arm specificity)
+    for dom, recs in C.items():
+        for tag in cfg[dom]:
+            rt = [r for r in recs if r['dict'] == tag]
+            js = set(BEH[dom])
+            for r in rt:
+                js |= {s['neuron'] for s in r['nes']['selected']} | {s['neuron'] for s in r.get('nes_elig', {}).get('selected', [])}
+                js |= {s['neuron'] for s in (r.get('ness') or []) if s['status'] == 'kept'}
+            nes_root = cfg[dom][tag][0]
+            for r in rt:
+                sub, pat, _ = OUTCOMES[r['outcome']]
+                R = json.loads((nes_root / sub / r['analysis'] / 'result.json').read_text())[pat.format(P=r['prefix'])]
+                r['panel'] = first_round(R, sorted(js), dom == 'mice')
     return C
 
 
@@ -193,8 +207,13 @@ def tables(C):
                                 for s in r['nes']['selected']) or 'none'
                 nf = '; '.join(f"#{s['neuron']}" for s in r['nes_elig']['selected']) or 'none' if 'nes_elig' in r else '-'
                 ns = r.get('ness')
-                ness = '-' if ns is None else ('; '.join(f"#{s['neuron']} {s['tau']:+.3g} p={s['p']:.1e} ({s['status']})"
-                                                         for s in ns) or 'none')
+                if ns is None:
+                    ness = '-'
+                else:
+                    kept = [s for s in ns if s['status'] == 'kept']
+                    nu = len(ns) - len(kept)
+                    ness = ('; '.join(f"#{s['neuron']} {s['tau']:+.3g} p={s['p']:.1e}" for s in kept) or 'none kept') + \
+                        (f' (+{nu} undetermined)' if nu else '')
                 beh = '; '.join(f"{nm} #{b['neuron']}: {b['tau']:+.3g} [{b['ci'][0]:+.3g}, {b['ci'][1]:+.3g}] p={b['p']:.1e} "
                                 f"(rank {b['rank_abs_tau']} by |tau|, {b['rank_p']} by p)" if b.get('tested') else
                                 f'{nm}: not tested' for nm, b in r['behaviour'].items()) or '-'
