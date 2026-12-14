@@ -10,3 +10,6 @@ PREDk_s2702 5560152
 PREDk_s2703 5560153
 phase v1 5560556 phase s2901 5560557 report 5560558
 labcheck array 5568125 (keys.txt, 66 dicts) + v1_s0 done in foreground
+labcheck N0x rerun 5569002 (tasks 30-32; align prefs now include the full size)
+daycodes test 5569365 (2 videos) full 5569366 (24 tasks x 4 streams, plan eci_v212e/plan/mice_n24.json) -> /mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_12a/daycodes
+daystab check 5569393, analyse 5569394, labcheck report 5569395
