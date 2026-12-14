@@ -152,3 +152,12 @@ State of knowledge: v2.12 score files exist on disk (names listed, contents NOT 
 Implementation: `v212_bench.py` functions `va2_direction`, `va2_block`, step `va2` (recomputes VA2 from the stored picks
 and the raw codes, no HMM refit) for score512 outputs written before this amendment; later score512 jobs write it inline.
 Unit test T8 (synthetic, known answers incl. the threshold-0 case and the doubly-censored latency case).
+7. **Two neuron budgets, both pre-registered (addition, still before any score was read).** The v1-vs-v2 lab audit found
+   v2's alignment gain over v1 almost entirely beyond latent 512 (rare neurons, 1.5-5% of frames, beating a time-shift
+   null), so the 512 cap may discard real signal. Every Amendment 1/2 metric and the full rule C1-C6 (C6 with VA_excess)
+   is computed at (a) the 512 cap and (b) the full dictionary (4,096 latents; the AUROC / AP picks of the original 4,096
+   scoring, VA_excess null = 50 random eligible neurons from all 4,096). Both decisions are reported side by side, labelled.
+   **The choice of the primary budget is deferred to the user and is made BEFORE the report is read.**
+   (b) needs the full 4,096-column codes and the 4,096 HMM scores: for the baseline and readout arms and the CalMS21 trained
+   arms these exist / are produced by the original-rule score jobs; for the MABe22 / CRIM13 trained arms they need the
+   original staged jobs' codes (the rescue keeps only latents 0-511) and the currently held original-rule score jobs.
