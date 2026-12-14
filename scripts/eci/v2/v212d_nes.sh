@@ -37,7 +37,7 @@ OUT=${RES_ROOT:-$REPO/results/vision/eci_v212d/$DOM/nes}
 CR=${CODES_ROOT:-/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_nes/$DOM/nes_codes}
 NESS_OUT=${NESS_OUT:-$REPO/results/vision/eci_v212d/ness}
 L=/localhome/$USER/${SLURM_JOB_ID:-local}_v212d
-mkdir -p $L
+mkdir -p $L 2>/dev/null || { L=/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2/tmp/$(basename $L); mkdir -p $L; }  # nodes without /localhome
 trap 'rm -rf $L' EXIT
 git archive $CODE_COMMIT src scripts/eci configs | tar -x -C $L
 for d in data dataset results; do ln -s $REPO/$d $L/$d; done
