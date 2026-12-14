@@ -1,0 +1,92 @@
+# ECI v2.12 pre-registration: a stronger temporal representation than PRED-contact (PREDk16), selected on public benchmarks only
+
+Written 2026-12-14 ~13:30, BEFORE any v2.12 SAE was trained, any v2.12 code was extracted and any v2.12 score existed.
+Seen before writing: all v2.4-v2.11 results (lab and benchmark), in particular the v2.10 benchmark tables
+(`results/vision/eci_v2_10/tables.md`: PREDk16 s3001-3003 and recipe V s2001-2003 on CalMS21 / MABe22 mouse / CRIM13).
+Literature input (forwarded by the orchestrator's scout): T-SAE (Bhalla et al., ICLR 2026, arXiv 2511.05541; video version
+Dokme & Vishwanath, arXiv 2604.03919), BAMS multi-horizon prediction (Azabou et al., arXiv 2303.08811), multi-window readout
+(Chen, arXiv 2611.24792).
+
+## Question and deadline
+Is there a temporal variant of PREDk16 that aligns single neurons with behaviour BETTER on the public benchmarks?
+A winner (or "none, keep PREDk16") is chosen by the rule below by Tue 2026-12-15 ~14:00, then retrained on lab data.
+**Selection uses CalMS21, MABe22 mouse triplets and CRIM13 only.** Lab data (mice nose-nose / nose-tail, ants grooming) is one
+check afterwards and is never used to pick an arm, a window or a weight.
+
+## Fixed from v2.10 (unchanged)
+Token store v2.1_m5 (DINOv3-L/16 block 20, 5 fps, mask v5), pool train roles, steps rule (cal 28,608 / mab 26,662 /
+crim 30,448 steps), contact weights W_C (cal 30, mab 16.53, crim 22.72), init, Adam 5e-4, warm-up 500, cosine, batch 4,096,
+per-seed batch order, theta* calibration, codes = frame max over M_t tokens of the threshold-mode code of x_t (static input,
+every arm), scored frames, halves / directions, P(on) 3-state HMM, eligibility, metrics (`v210_bench.score_model`).
+Baseline = the stored v2.10 PREDk16 s3001-s3003 dictionaries and scores (not retrained).
+
+## Arms (3 seeds each: 3001, 3002, 3003; all three benchmarks)
+Trained (all = PREDk16 + one change; `v212_train.py`):
+- **PB (bidirectional PRED)**: a third decoder on the same code z_t reconstructs x_{t-2} (same patch), weight 1, Matryoshka
+  prefix sum, contact weights as the other terms. Loss = L(x_t) + L(x_{t+2}) + L(x_{t-2}). The code must carry where the
+  patch came from and where it goes (direction of motion) without seeing any neighbour frame at the input.
+- **TSr03 / TSr10 / TSr30 (T-SAE temporal contrastive on the coarse prefix, PRED kept)**: symmetric InfoNCE between the
+  codes of x_t and x_{t+2} of the same patch (positive) vs the other 4,095 tokens of the batch (negatives), cosine / tau 0.1,
+  on the first 512 latents only (Matryoshka levels 128/256/512 = 12.5% of the dictionary: the largest prefix boundary not
+  above the paper's 20%; the fine levels stay free for fast contact features). Anchors whose 512-prefix code is all zero
+  at t or t+2 are left out. Weight: our loss is a sum of squared errors over 1,024 dims and 5 levels x 2 decoders (~4,600 at
+  step 5,000 on CalMS21) while InfoNCE is ~log 4096, so the paper's lambda (0.03 / 0.1 / 0.3) cannot be copied. It is
+  translated as a label-free SHARE: during steps 400-499 the term is only measured; at step 500
+  lam_nce = share x mean(L0 + L1) / mean(InfoNCE) over those steps, fixed afterwards; share in {0.03, 0.1, 0.3}.
+  The measured lam_nce is reported per dictionary.
+
+Readout only (no retraining; the 9 existing PREDk16 benchmark dictionaries; `v212_bench.py score --pool`):
+- **R-<stat><w>**: the raw frame code is pooled over a centred window of w 5 fps frames inside each video (truncated at the
+  video ends) BEFORE the HMM and before precision@top3/video; stat in {mean, max}, w in {3, 5, 11, 21} frames
+  (0.6 / 1.0 / 2.2 / 4.2 s; 5 fps cannot do 0.25 s). 8 variants. ONE global (stat, w) is chosen by the rule below (not
+  per behaviour), so the lab check gets a single fixed window.
+
+Dropped, with reasons (before any result):
+- Horizons beyond +-2 frames (BAMS-style +4 / +8 / +16): the store keeps a patch's token only at t-2..t+2 (U_t = union of
+  M_s, |s - t| <= 2); a longer same-patch target exists only where the animal stays put, so the loss would be biased to
+  static tokens. +-1 adds little over +-2 (0.2 s at 5 fps). PB is the feasible multi-horizon arm.
+- Temporal crosscoder (window input): the v2.4/v2.5 window-input arms (+-0.4 s) failed and the scout found no concrete recipe.
+- L1 slowness (v2.6 SMOOTH): measured on mice in v2.6, level with static N0w-c; replaced by the T-SAE prefix-only version.
+- Video encoder (V-JEPA 2): needs new encoding + masks + store for 3 benchmarks AND the mice / ants lab stores (the v2_full
+  store was ~3 TB and took days); not feasible before the Wednesday deliverable. Revisit only if every arm here is flat.
+- Temporal Feature Analysis (Lubana et al.): 8-12 h of new code, no vision evidence.
+
+## Metrics (per dictionary, behaviour; = v2.10)
+AUROC (P(on), chance 0.5), AP (P(on), chance = held-out prevalence), precision@top3/video (raw code - pooled code for R
+arms - of the AP pick; chance = mean per-video prevalence). 19 behaviours: CalMS21 3, MABe22 5, CRIM13 11.
+
+## Decision rule (applied literally by `v212_bench.py report`)
+For an arm A and each behaviour b and metric m: delta = mean over A's 3 dictionaries - mean over the 3 PREDk16 dictionaries.
+Benchmark-equal mean D_m = mean over the 3 benchmarks of the mean over that benchmark's behaviours.
+A is **STRONGER** than PREDk16 iff all of:
+- C1: D_AP > 0 and D_top3 > 0.
+- C2: D_AUROC >= -0.005.
+- C3: for AP and for precision@top3/video separately, the per-benchmark mean delta is > 0 on >= 2 of the 3 benchmarks.
+- C4: >= 24 of the 38 (behaviour x {AP, precision@top3/video}) deltas are > 0 (one-sided sign test p ~ 0.07).
+- C5: the v2.10 non-inferiority test (best of A >= best of PREDk16 - the larger seed range) fails in <= 2 of the
+  57 (behaviour x metric) cells.
+**Winner** = the STRONGER arm with the largest D_top3 (the lab-facing metric); separately reported: the best trained arm and
+the best readout arm. If no arm is STRONGER: keep PREDk16 (answer "no stronger representation found").
+Combination (only if a trained arm AND a readout arm are both STRONGER and time allows): the winning readout is applied to
+the winning trained arm's codes; adopted iff that combination is STRONGER and its D_top3 exceeds the trained winner's.
+Caveats stated now: 12 candidates (4 trained + 8 readout) are screened, so the winner's gain is optimistically biased
+(winner's curse); the lab check is the confirmation. Seed noise on the benchmarks is large (v2.10 seed ranges 0.01-0.12 AP,
+0.02-0.17 precision@top3/video), which is why C3-C5 require consistency, not one big number. Anything else is POST HOC.
+
+## Checks (fail loud; nothing is reported if one fails)
+- Unit tests `v212_test.py` (T1-T6): SAE212 with every switch off == SAE27 bit for bit (3 Adam steps); the copied loss body
+  (InfoNCE measured only) == SAE27 bit for bit; PB term == an independent recomputation; InfoNCE == a per-row loop; pooling ==
+  a naive loop without crossing videos; lag rows are the same patch at t -/+ 2.
+- Training identity: `v212_train.py` with the arm PREDk16 (all switches off, CPU-side loader), CalMS21, seed 3001,
+  5,001 steps must reproduce the stored v2.10 cal_PREDk16_s3001 history at steps 0 and 5,000 exactly (loss, L0, L1, aux,
+  n_dead, fve, l0). Training jobs depend on it.
+- Codes identity: `v212_bench.py codes --idcheck` (v2.10 PREDk16_s3001 checkpoint, CalMS21, first 3 scored videos) == the
+  stored v2.10 codes bit for bit.
+- Scorer identity: `v212_bench.py score` for cal PREDk16_s3001 with pool none == the stored v2.10 score json exactly.
+  All score jobs depend on it.
+
+## Budget and paths
+gpu100 (H100), one job per (benchmark, trained arm) with its 3 seeds (12 jobs, ~1 h each) + 12 codes jobs (~0.5 h) +
+identity (~0.3 h): ~20 GPU-hours. CPU: 36 + 72 score jobs (0.2-2.5 h each). Steps/s and GPU utilisation logged.
+Big files `/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_12/`; results `results/vision/eci_v2_12/`.
+Code: `v212_train.py`, `v212_bench.py`, `v212_test.py`, wrappers `v212_gpu.sh` / `v212_cpu.sh`, chain `v212_submit.sh`.

@@ -1,0 +1,37 @@
+{
+ "T1 plain == SAE27": {
+  "pass": true
+ },
+ "T2 extras path, nce measured only == SAE27": {
+  "pass": true
+ },
+ "T3 PB loss / decoder": {
+  "pass": true,
+  "loss_pb": 1051.050537109375,
+  "loss_27_plus_ref": 1051.050537109375
+ },
+ "T4 InfoNCE": {
+  "pass": true,
+  "nce": 0.3362202048301697,
+  "ref": 0.3362202048301697,
+  "nce_random_partner": 4.124783515930176,
+  "ok_frac": 0.96875
+ },
+ "T5 readout pooling": {
+  "pass": true,
+  "pools": [
+   "mean3",
+   "mean5",
+   "mean11",
+   "mean21",
+   "max3",
+   "max5",
+   "max11",
+   "max21"
+  ]
+ },
+ "T6 lag rows": {
+  "pass": true,
+  "centre_rows": 80
+ }
+}
