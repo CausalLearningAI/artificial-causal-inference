@@ -1,11 +1,14 @@
 {
- "title": "ECI v2 discoveries proposal (DRAFT, 2026-12-14; not approved)",
+ "title": "ECI v2 discoveries proposal (DRAFT, 2026-12-14, revised after the v1-vs-v2 audit; not approved)",
  "mice_sae": "v2tmp_PREDk16_s2901",
  "preamble": [
-  "Representation (frozen for this proposal): mice = v2.9 PREDk16_s2901 (4096 latents; nose-nose #3461, nose-tail #1780); ants = v2.7 PREDk_s2703 (4096 latents; grooming-to-focal #33); frogs = v2.10 PREDk16 trained on the frogs videos (see the frogs section for the seed choice).",
+  "Representation (frozen for this proposal): mice = v2.9 PREDk16_s2901 (4096 latents; nose-nose #3461, nose-tail #1780); ants = v2.7 PREDk_s2703 (4096 latents; grooming-to-focal #33); frogs = v2.10 PREDk16_s3001 trained on the frogs videos (pre-declared primary seed; seeds s3002 / s3003 are the replication and are on hold).",
   "Search: NES with the published v1 atlas settings (per-video summary of the frame max code, t-test, Bonferroni 0.05 over all tested neurons, selection by |effect|, no covariate), full dictionary. NES-f = the same after the POST HOC eligibility filter (neuron fires on >= 0.2% of frames). NESS (= DINES, direct-effect set, alpha 0.05, delta 0, size covariate n_fg) is a secondary column.",
   "Effects: 'per-video mean activation' is in each dictionary's own code units (not comparable across dictionaries); 'bout rate' is bouts/min of the neuron crossing its 95% quantile; dz = paired standardized effect (mean within-pool change / its SD). CI = 95%. Names are by eye from 12-frame top sheets, single observer.",
-  "Mice phase transitions are within pool (36 wt pools, 36 het pools); habituation = its last 15 min, odour and post = their full 15 min. The odour order is FIXED (social first in every pool), so any fear-versus-social difference is also a first-versus-second-session difference."
+  "Mice phase transitions are within pool (36 wt pools, 36 het pools); habituation = its last 15 min, odour and post = their full 15 min. The odour order is FIXED (social first in every pool), so any fear-versus-social difference is also a first-versus-second-session difference.",
+  "Readouts (added 2026-12-14 after the v1-vs-v2 audit, results/vision/eci_v212a/labcheck/tables.md): every mice candidate and behaviour neuron is also reported as RATE-MATCHED total time (% of frames) and events/min, next to mean activation. Rate-matched = the neuron is thresholded so that its firing rate on SG's annotated pools equals the human nose-nose rate (the nose-tail rate for the nose-tail picks); events are counted with the human bout rule. Mean activation can be carried by a frequent low-level response, so it can mislead, especially for neurons that rarely fire strongly. Rate-matched readouts are mice only (no matching human rate for frogs; the ants grooming control is in its own section).",
+  "Day split (added 2026-12-14): the 24 annotated pools and the 48 other pools share no recording date. Each mice candidate is checked on both pool sets (both genotypes pooled). FLIP = opposite signs with p < 0.05 in both sets. No mice candidate below flips in any cell or readout.",
+  "Nose-nose neuron caveat: the full-budget nose-nose pick #3461 is day-sensitive. At the social onset its events/min change is +0.28 (p = 0.6) on the annotated-day pools and -1.47 (p = 2e-5) on the other-day pools, against the human +1.09. The 512-budget pick #241 is day-stable and has the human sign in all 4 nose-nose cells on both pool sets. No candidate below rests on #3461; it appears only in the mice positive-control section, next to #241."
  ],
  "candidates": [
   {
@@ -13,8 +16,8 @@
    "rank": 1,
    "dom": "mice",
    "contrast": "mice, fear-minus-social change at odour onset (within pool), both genotypes",
-   "neuron": "broad (about 500 neurons per genotype); largest: #14, #6 (tails)",
-   "title": "The fear-odour onset changes the representation far more than the social-odour onset (both genotypes); the largest changes are visible tails",
+   "neuron": "#6, #15 (tails; robust in all readouts); #14 (tails, mean activation only); activity neurons #24, #5, #3584 go the other way in events/min",
+   "title": "Fear and social odour onsets change different neurons (both genotypes, both day sets): tail neurons rise more at the fear onset; whether the fear onset is 'larger' overall depends on the readout",
    "evidence": [
     {
      "kind": "did_count",
@@ -50,32 +53,52 @@
      "neuron": 14
     },
     {
-     "kind": "panel",
-     "analysis": "A_het_1to2",
-     "outcome": "mean",
-     "neuron": 14
-    },
-    {
      "kind": "nes",
      "analysis": "A_wt_5to6",
      "outcome": "mean",
      "neuron": 14
+    },
+    {
+     "kind": "readout",
+     "neuron": 6,
+     "cell": "fear-minus-social onset"
+    },
+    {
+     "kind": "readout",
+     "neuron": 15,
+     "cell": "fear-minus-social onset"
+    },
+    {
+     "kind": "readout",
+     "neuron": 14,
+     "cell": "fear-minus-social onset"
+    },
+    {
+     "kind": "readout",
+     "neuron": 24,
+     "cell": "fear-minus-social onset"
+    },
+    {
+     "kind": "readout",
+     "neuron": 5,
+     "cell": "fear-minus-social onset"
     }
    ],
-   "interpretation": "Within the same pools, the change from habituation to odour is larger under the fear odour than under the social odour for hundreds of neurons, mostly in the direction of 'more active, more spread out' (the same direction as the generic onset response, candidate M2). The neurons with the largest absolute difference, which NES selects, are two tail neurons (#14 'tail lying on the bedding', fires on 98% of frames; #6 'tails, tips crossing'); the wt and het pools are independent and give the same result. Plain reading: the fear-odour onset produces a stronger arousal / dispersal response than the social-odour onset, with the mice spread out and tails stretched on the bedding. Because the change is broad, the tail neurons are the most visible part of a global shift, not a specific act.",
+   "interpretation": "Within the same pools, the change from habituation to odour differs between the fear and the social odour for hundreds of neurons. In MEAN ACTIVATION it is mostly larger under fear (about 500 neurons per genotype pass Bonferroni, about 80% of them larger under fear), and NES picks the tail neuron #14 ('tail lying on the bedding', fires on 98% of frames). The rate-matched readouts change this picture. #14's difference is in mean activation only: in rate-matched time and events/min it is not significant and its sign differs between the day sets, so it is a change in how much tail is visible, not in tail 'events'. Two other tail neurons, #6 ('tails, tips crossing') and #15 ('tail on the bedding near the left wall'), rise more at the fear onset with the same sign in all three readouts on both day sets (#15: significant everywhere; #6: significant everywhere on the other-day pools, on the annotated-day pools only in mean activation, p = 0.07 for time and 0.1 for events/min). The generic activity neurons go the other way in events/min: #24 ('backs of active, spread-out mice') and #5 ('stretched body of a lone walking mouse') gain more events at the SOCIAL onset. Plain reading: the two onsets produce different responses: more visible tails under fear, more bursts of locomotion under the social odour. 'The fear onset is larger' is true only in mean activation.",
    "confounds": [
     "Odour order is fixed (social first): the contrast is also session 2 minus session 1 (time of day, repeated handling, second habituation).",
     "Tail visibility scales with how spread out the mice are: after adjusting for the visible animal area (n_fg, itself changed by the odour) the fear-onset effect of #14 is no longer significant (size check of the NES runner), so this may be 'more spread out' rather than a tail-specific posture.",
+    "The direction of the fear-versus-social difference depends on the readout for the activity neurons (mean activation versus rate-matched events/min); only the tail neurons #6 and #15 agree across all readouts.",
     "NESS (with the n_fg covariate) keeps no neuron on any phase transition.",
-    "Two seeds / dictionaries not yet compared; one dictionary only."
+    "One dictionary only (PREDk16_s2901); the other v2.9 seeds have not been run through this search."
    ],
    "validation": [
     "Counterbalanced odour order (fear first in half the pools) or a sham-odour session.",
     "Per-mouse pose tracking: tail extension and body elongation (stretch-attend posture) per minute, fear vs social onset.",
     "Human scoring of stretched / risk-assessment postures on a blinded subset of onset clips."
    ],
-   "confidence": "medium that the fear onset response is larger; low on what it means (order confound, broad shift)",
-   "artefact": "none seen on the sheets (real tails on bedding); no lighting / edge pattern"
+   "confidence": "medium that the two onsets differ (tail neuron #15 holds in every readout on both day sets, #6 nearly so); low that the fear onset is 'larger' overall (depends on the readout); low on cause (fixed odour order)",
+   "artefact": "none seen on the sheets (real tails on bedding); #15 tends to fire near the left-wall grate (location component)"
   },
   {
    "id": "M2",
@@ -120,9 +143,24 @@
      "analysis": "A_wt_1to2",
      "outcome": "mean",
      "neuron": 70
+    },
+    {
+     "kind": "readout",
+     "neuron": 24,
+     "cell": "het social H->O"
+    },
+    {
+     "kind": "readout",
+     "neuron": 66,
+     "cell": "wt fear H->O"
+    },
+    {
+     "kind": "readout",
+     "neuron": 73,
+     "cell": "het social O->P"
     }
    ],
-   "interpretation": "At every odour onset the neurons of active, spread-out mice go up (e.g. #24 'backs of active, spread-out mice', #66 'mouse rearing against the top, odour-side wall', #70 'mouse at the odour corner wall') and at every odour removal they go down (#73 'mid back of a lone mouse', #24). The direction is the same for both odours and both genotypes. Plain reading: the odour presentation makes the mice more active and draws rearing to the wall where the odour is; removing it lets them settle. Rearing at the odour-side wall is the most specific piece (odour-source investigation).",
+   "interpretation": "At every odour onset the neurons of active, spread-out mice go up (e.g. #24 'backs of active, spread-out mice', #66 'mouse rearing against the top, odour-side wall', #70 'mouse at the odour corner wall') and at every odour removal they go down (#73 'mid back of a lone mouse', #24). The direction is the same for both odours and both genotypes. Plain reading: the odour presentation makes the mice more active and draws rearing to the wall where the odour is; removing it lets them settle. Rearing at the odour-side wall is the most specific piece (odour-source investigation). For the activity neurons (#24, #73, #17, #5, #255, #2150, #1537, #271, #3584, #2082) the onset rise and offset fall hold with the same sign in all three readouts (mean activation, rate-matched time, rate-matched events/min) and on both day sets. #66 (rearing at the odour-side wall) is less clean: its fear-onset rise is significant in mean activation and events/min on both day sets, but not in rate-matched time (+1.58 %, p = 0.07; +0.70 %, p = 0.4), and at the fear offset its time and events go UP while its mean activation goes down.",
    "confounds": [
     "Not separable from the disturbance of placing / removing the odour (no sham session).",
     "Within-phase decay: rates fall over each recording; habituation uses its last 15 min (settled) while odour starts fresh.",
@@ -143,7 +181,7 @@
    "dom": "mice",
    "contrast": "mice, habituation -> odour, social odour (wt and het)",
    "neuron": "#50 (resting huddle)",
-   "title": "The social-odour onset breaks up the resting huddle (survives the size adjustment in wt); the fear-versus-social difference is NOT significant",
+   "title": "The social-odour onset breaks up the resting huddle (both genotypes, both day sets). In rate-matched events/min the drop is larger at the social onset than at the fear onset; in mean activation it is not",
    "evidence": [
     {
      "kind": "nes",
@@ -167,18 +205,39 @@
      "kind": "did",
      "setting": "mean|p4096|onset|all",
      "neuron": 50
+    },
+    {
+     "kind": "readout",
+     "neuron": 50,
+     "cell": "wt social H->O"
+    },
+    {
+     "kind": "readout",
+     "neuron": 50,
+     "cell": "het social H->O"
+    },
+    {
+     "kind": "readout",
+     "neuron": 50,
+     "cell": "fear-minus-social onset"
+    },
+    {
+     "kind": "readout",
+     "neuron": 120,
+     "cell": "fear-minus-social onset"
     }
    ],
-   "interpretation": "#50 ('mice resting in a huddle in the nesting material', confirmed by eye) drops when the social odour arrives, in both genotypes, and it is the only selected phase neuron whose effect survives the visible-area adjustment (wt). At the fear onset it also drops, but not significantly, and the direct fear-minus-social test is not significant: the data do NOT show that the huddle response is social-specific.",
+   "interpretation": "#50 ('mice resting in a huddle in the nesting material', confirmed by eye) drops when the social odour arrives, in both genotypes, in all three readouts and on both day sets. It is the only selected phase neuron whose effect survives the visible-area adjustment (wt). Is the drop specific to the social odour? In mean activation the fear-minus-social test is not significant. In rate-matched events/min it is (all 72 pools +4.75 events/min, p = 2e-5: fewer huddle events lost at the fear onset). This holds on the other-day pools (p = 2e-4) and is borderline on the annotated-day pools (p = 0.05); rate-matched time shows no difference. So the answer depends on the readout. A second huddle neuron, #120 ('outer edge of a resting huddle'), points the other way: it drops more at the FEAR onset. So 'huddle breaks more for the social odour' is not settled.",
    "confounds": [
     "Session order: the social session is the first of the day; mice may huddle more during the first habituation.",
-    "Any disturbance at odour placement can wake a huddle."
+    "Any disturbance at odour placement can wake a huddle.",
+    "The two huddle neurons disagree on which onset breaks the huddle more (#50: social; #120: fear)."
    ],
    "validation": [
     "Sham session; counterbalanced order.",
     "Human or tracker scoring of huddle size per minute."
    ],
-   "confidence": "medium for 'huddle breaks at onset'; low for any odour specificity",
+   "confidence": "medium-high for 'huddle breaks at the social onset' (all readouts, both day sets); low for odour specificity (depends on the readout and on the neuron)",
    "artefact": "none (real huddles in the nest)"
   },
   {
@@ -223,7 +282,8 @@
    "interpretation": "NES selects nothing (no neuron passes Bonferroni at round 1) in v2 (ISTAnt), v3 t=2 vs 6, v4 t=2 vs 6 and v4_infested t=2 vs 6, with or without the eligibility filter. The grooming-to-focal neuron #33 does not move either. This agrees with the human annotations: annotated grooming-to-focal does not differ between arms in any of these contrasts (see the positive-control section). The v2 proof of concept therefore reproduces the null at the video level; the SAEnce paper's grooming hit used frames as units and no correction.",
    "confounds": [
     "n = 40-73 videos per contrast: effects below roughly 0.7 SD are not detectable.",
-    "Human labels cover only the first 10 min of v3 / v4 and 21 of 41 v4_infested videos."
+    "Human labels cover only the first 10 min of v3 / v4 and 21 of 41 v4_infested videos.",
+    "NESS (direct-effect set, n_fg covariate) keeps nothing on mean activation or bout rate. On latency it keeps one neuron in v4 t=2 vs 6 (#1912, -875 s) and one in v4_infested (#879, -39 s), which NES does not select. Both are unnamed (no sheet) and latency outcomes are prone to censoring ties, so they are not proposed."
    ],
    "validation": [
     "Pool v3 + v4 t=2 vs 6 in a pre-registered meta-analysis (same direction?).",
@@ -275,6 +335,50 @@
    ],
    "confidence": "not interpretable as a treatment effect",
    "artefact": "#3922 arena rim (edge / position); day confound for all"
+  },
+  {
+   "id": "F1",
+   "rank": 4,
+   "dom": "frogs",
+   "contrast": "frogs juveniles (unilateral crispants, mutant side mirrored to the frog right) FoxP1 vs WT, hour 1",
+   "neuron": "#122 (hind-limb region)",
+   "title": "FoxP1 juvenile frogs: one neuron, firing on the hind-limb region, separates every FoxP1 frog from every WT and En1 frog",
+   "evidence": [
+    {
+     "kind": "nes",
+     "analysis": "FoxP1_vs_WT",
+     "outcome": "mean",
+     "neuron": 122
+    },
+    {
+     "kind": "nes",
+     "analysis": "FoxP1_vs_WT",
+     "outcome": "bouts",
+     "neuron": 1069
+    },
+    {
+     "kind": "text",
+     "text": "Per-video mean activation of #122 (measured, frogs NES cache): all 14 FoxP1 frogs 9.97 to 16.06; all 13 WT frogs 0.22 to 2.86; the 8 En1 juveniles (also unilateral crispants, mirrored the same way) 0.34 to 2.62. Firing rate on all frames: FoxP1 100%, WT 29.5%, En1 40.4%."
+    },
+    {
+     "kind": "text",
+     "text": "Recording sessions: the 14 FoxP1 frogs come from 9 sessions on 9 dates (2022-12-30 to 2023-07-29), the 13 WT frogs from 3 sessions (2023-01-17, 2023-01-18, 2023-10-14); no session holds both groups (chi-square on session, p = 0.0046). One date (2023-01-17) has 5 WT frogs and 1 FoxP1 frog in different sessions: the FoxP1 frog is high and the 5 WT are low there too. The separation holds in every FoxP1 session."
+    }
+   ],
+   "interpretation": "#122 fires on the hind-limb region of the juvenile frog. It is high in every FoxP1 frog and low in every WT and En1 frog. This matches the main FoxP1 juvenile phenotype in the paper (Vijatovic et al., Cell Reports 2026: mutant-side hind leg held extended, with reduced range) and the earlier v2 finding (#52, 'extended, immobile mutant-side hind limb', checked side by side). A second neuron, #1069 ('hind foot / toes near the dish wall'), has fewer bouts in FoxP1 (-22 bouts/min), which fits a less mobile foot. Naming confidence for #1069 is low.",
+   "confounds": [
+    "Genotype is fully confounded with the recording session (no session holds two groups). The separation holding across 9 FoxP1 sessions and the En1 juveniles staying low argue against a single-session or mirroring artefact, but they do not remove the confound.",
+    "The SIDE has not been checked on this dictionary: the claim 'mutant-side hind limb' needs the right-versus-left share of #122's peak tokens (as scripts/eci/v2/frog_neuron_check.py did for v2 #52).",
+    "One seed (s3001); the replication seeds s3002 / s3003 are on hold (slow storage).",
+    "NESS (frogs juveniles) keeps no neuron on any outcome; n = 27 frogs."
+   ],
+   "validation": [
+    "Side check: share of #122's peak tokens on the mutant (right) side versus the WT left / right split.",
+    "Correlate #122 with the lab's per-frog knee angle and knee range (paper Fig 7F-H) within FoxP1.",
+    "Replicate on seeds s3002 / s3003 (jobs ready, on hold)."
+   ],
+   "confidence": "high that #122 separates FoxP1 from WT and En1 frogs; medium that it is the extended hind-leg phenotype (side and kinematics not yet checked on this dictionary)",
+   "artefact": "no edge / lighting pattern on the sheet (tokens on the frog's hind limb); FoxP1 dishes look brighter in some tiles, so lighting should be checked with the side test"
   }
  ],
  "sections": [
@@ -332,66 +436,138 @@
    ]
   },
   {
-   "title": "Positive control, mice: do the behaviour neurons move with phase?",
+   "title": "Positive control, mice: do the behaviour neurons move with phase as the human labels do?",
    "dom": "mice",
    "evidence": [
     {
-     "kind": "panel",
-     "analysis": "A_wt_1to2",
-     "outcome": "bouts",
-     "neuron": 3461
+     "kind": "human_mice",
+     "behaviour": "nose_nose"
     },
     {
-     "kind": "panel",
-     "analysis": "A_wt_4to5",
-     "outcome": "bouts",
-     "neuron": 3461
+     "kind": "human_mice",
+     "behaviour": "nt"
     },
     {
-     "kind": "panel",
-     "analysis": "A_wt_2to3",
-     "outcome": "bouts",
-     "neuron": 3461
+     "kind": "readout",
+     "neuron": 241,
+     "cell": "social H->O"
     },
     {
-     "kind": "panel",
-     "analysis": "A_wt_5to6",
-     "outcome": "bouts",
-     "neuron": 3461
+     "kind": "readout",
+     "neuron": 241,
+     "cell": "social O->P"
     },
     {
-     "kind": "panel",
-     "analysis": "A_wt_1to2",
-     "outcome": "bouts",
-     "neuron": 1780
+     "kind": "readout",
+     "neuron": 241,
+     "cell": "fear H->O"
     },
     {
-     "kind": "panel",
-     "analysis": "A_wt_4to5",
-     "outcome": "bouts",
-     "neuron": 1780
+     "kind": "readout",
+     "neuron": 241,
+     "cell": "fear O->P"
     },
     {
-     "kind": "panel",
-     "analysis": "A_wt_2to3",
-     "outcome": "bouts",
-     "neuron": 1780
+     "kind": "readout",
+     "neuron": 3461,
+     "cell": "social H->O"
     },
     {
-     "kind": "panel",
-     "analysis": "A_wt_5to6",
-     "outcome": "bouts",
-     "neuron": 1780
+     "kind": "readout",
+     "neuron": 3461,
+     "cell": "social O->P"
     },
     {
-     "kind": "did",
-     "setting": "bouts|p4096|onset|all",
-     "neuron": 3461
+     "kind": "readout",
+     "neuron": 3461,
+     "cell": "fear H->O"
+    },
+    {
+     "kind": "readout",
+     "neuron": 3461,
+     "cell": "fear O->P"
+    },
+    {
+     "kind": "readout",
+     "neuron": 135,
+     "cell": "social H->O"
+    },
+    {
+     "kind": "readout",
+     "neuron": 135,
+     "cell": "social O->P"
+    },
+    {
+     "kind": "readout",
+     "neuron": 135,
+     "cell": "fear H->O"
+    },
+    {
+     "kind": "readout",
+     "neuron": 135,
+     "cell": "fear O->P"
+    },
+    {
+     "kind": "readout",
+     "neuron": 1780,
+     "cell": "social H->O"
+    },
+    {
+     "kind": "readout",
+     "neuron": 1780,
+     "cell": "social O->P"
+    },
+    {
+     "kind": "readout",
+     "neuron": 1780,
+     "cell": "fear H->O"
+    },
+    {
+     "kind": "readout",
+     "neuron": 1780,
+     "cell": "fear O->P"
     }
    ],
    "text": [
-    "Human-label reference (earlier analysis, memory note project_mice_phase_ate: 24 annotated pools, bouts/min, habituation last 15 min): nose-nose fear onset +0.86 and social onset +0.98 (both significant); nose-tail fear onset +0.49 (significant) and social onset -0.07 (not significant). Offsets were measured only on the full window there (nose-nose fear -0.28, social -0.70; nose-tail fear -0.11, social +0.27).",
-    "Reading (wt shown; het in discoveries.json): both behaviour neurons rise at the fear onset, as the human labels do. At the social onset they disagree with the humans: the nose-nose neuron does not rise (it falls slightly, not Bonferroni-significant) where the human nose-nose rate rises, and the nose-tail neuron rises where the human nose-tail rate does not change; at the social offset the nose-tail neuron falls where the human rate rises. So the behaviour neurons agree with the humans on the fear onset only; part of their phase response is probably the general activity change (candidate M2), not the behaviour itself. Their effects rank > 500 by p and NES, which ranks by |effect|, never selects them."
+    "Each line above gives the within-pool change on both day sets (annotated-day / other-day pools) in mean activation, rate-matched time and rate-matched events/min. Human reference: the first two lines (events/min, same windows, 24 annotated pools).",
+    "Reading, nose-nose: the 512-budget pick #241 has the human sign in all 4 cells (onset up, offset down, both odours), on both day sets and in all three readouts. The full-budget pick #3461 agrees at the fear onset and, more weakly, at the fear offset. At the social onset it is flat on the annotated-day pools and falls on the other-day pools, while the human rate rises; at the social offset it has the wrong sign (not significant). The earlier draft's statement that 'the nose-nose neuron disagrees with the humans at the social onset' was a property of #3461, not of the representation.",
+    "Reading, nose-tail: both picks (#135 at 512, #1780 full) rise at the social onset (human: no change) and fall at the social offset (human: rises, +0.27 events/min). Both agree at the fear onset. So the nose-tail neurons follow the general activity change at the social odour, not the human nose-tail rate. This is consistent across day sets.",
+    "Consequence for the candidates: no mice candidate above rests on #3461. The behaviour neurons are not selected by NES on any transition (they rank > 500 by p), so they are controls here, not discoveries."
+   ]
+  },
+  {
+   "title": "Frogs: the other contrasts, and the dictionary choice",
+   "dom": "tadpoles",
+   "evidence": [
+    {
+     "kind": "nes",
+     "dom": "tadpoles",
+     "analysis": "En1_vs_WT",
+     "outcome": "mean",
+     "neuron": 9
+    },
+    {
+     "kind": "nes",
+     "dom": "tadpoles",
+     "analysis": "En1_vs_WT",
+     "outcome": "bouts",
+     "neuron": 950
+    },
+    {
+     "kind": "nes",
+     "dom": "tadpoles",
+     "analysis": "FoxP1_vs_WT",
+     "outcome": "mean",
+     "neuron": 27
+    }
+   ],
+   "text": [
+    "Dictionary: v2.10 PREDk16_s3001, trained on the frogs videos (juveniles and tadpoles), declared primary BEFORE any frogs NES result was seen. Health of the three seeds: FVE 0.831 / 0.831 / 0.830, L0 about 15.9, dead latents 3 / 6 / 0. s3002 / s3003 are the replication (on hold).",
+    "Juveniles, En1 vs WT: nothing passes on the full dictionary (the 128-latent prefix alone selects #93, p = 1.3e-4). NESS keeps nothing.",
+    "Tadpoles (bilateral crispants, stage 44-48), En1 vs WT: #9 ('tadpole head / body blob') is higher in every En1 session (session means 4.0 to 7.4) than in any WT session (0.4 to 1.6) or FoxP1 session (0.45 to 1.2); #950 ('tail base of a tadpole swimming with the tail extended') has more bouts. The direction is compatible with the paper's larger En1 tadpole tail range, but En1 tadpoles were all filmed later (2023-09 to 2023-12, substage 46-48) than every WT tadpole (up to 2023-07), so date and stage are confounded with genotype. Low confidence; not ranked.",
+    "Tadpoles, FoxP1 vs WT: NES selects nothing on mean activation or bout rate; NESS keeps #27 (+3.48, mean activation) and NES / NESS select #3745 on latency. The paper reports no FoxP1 tadpole phenotype, so these are most likely session effects. Not proposed.",
+    "Latency outcomes are degenerate on the frogs data (censoring ties; e.g. juvenile #449 +3,550 s, p = 6e-21) and are not interpreted.",
+    "Sheets: results/vision/eci_v212d/sheets/frogs/v212d_PREDk16_s3001_WT_vs_FoxP1/ (juveniles) and results/vision/eci_v212d/sheets/tadpoles/v212d_PREDk16_s3001_WT_vs_En1/ (tadpoles). Neurons selected only on latency (#449, #3455, #741, #3745) and the NESS-only #27 have no sheet."
    ]
   }
  ]

@@ -44,3 +44,26 @@ published. Representation: mice v2.9 PREDk16_s2901 (nose-nose #3461, nose-tail #
   #14 (tails) in both genotypes; #50 huddle is NOT different between odours (p 0.30, all pools).
 - Ants human labels: no arm difference in annotated grooming-to-focal (or) bouts/min, p 0.12-0.43; v4_infested p 0.044
   (lower in t=6, 8 vs 13 annotated videos).
+
+## 2026-12-14 evening: jobs done, frogs added, audit folded in
+
+Jobs: 5537663 ants latency NES + NESS COMPLETED (4.4 h; fallback 5554621 cancelled, not needed); 5554281 mice DiD sheets
+COMPLETED (10 sheets, staged cache 36 MB/s); 5554603 frogs s3001 (codes, NES + NESS juveniles + tadpoles, per-arm sheets)
+COMPLETED (4.9 h). 5554604 / 5554605 (frogs s3002 / s3003 replication) on HOLD (slow storage). No errors in the logs;
+NES identity checks 0 failures.
+
+- Names: 10 mice DiD neurons, 2 juvenile frog and 4 tadpole neurons named by eye (neuron_names.json).
+- Ants NESS: nothing kept on mean / bout rate in any target; latency NESS keeps #3569 (v3 2v8), #1912 (v4 2v6),
+  #879 (v4_infested 2v6), not selected by NES, unnamed; not proposed.
+- Frogs (s3001): juvenile FoxP1 #122 (hind-limb region) separates all 14 FoxP1 (9.97-16.06) from all 13 WT (0.22-2.86)
+  and 8 En1 (0.34-2.62), p 2.8e-15 -> candidate F1 (rank 4). Juvenile En1: nothing. Tadpoles En1 #9 higher in every En1
+  session but En1 filmed later / other substage (confounded). Tadpoles FoxP1: only NESS #27 / latency #3745 (paper: no
+  phenotype). Latency outcomes degenerate (censoring), not interpreted.
+- Audit (e836472) folded in: new scripts/eci/v2/v212d_readouts.py -> readouts_s2901.{json,md}: mean / rate-matched time /
+  rate-matched events/min per cell, day split (24 annotated-day vs 48 other-day pools), human reference. Identity: #50 wt
+  social onset mean -5.6748 p 2.5e-9 = NES; #14 DiD all mean +8.79 p 3.4e-16 = odour DiD. No candidate FLIPS.
+  #3461 social onset events +0.28 (p 0.6) / -1.47 (p 2e-5) vs human +1.09; #241 agrees with humans in all 4 nose-nose
+  cells on both day sets. Changes: M1 rewritten (fear 'larger' only in mean activation; #14 is mean-only; #6/#15 robust;
+  activity neurons #24/#5 gain more events at the SOCIAL onset); M3: #50 robust; DiD events/min +4.75 p 2e-5 (social
+  drop larger), mean n.s.; #120 points the other way. Mice positive-control reading rewritten around #241.
+- Pages NOT built (freeze decision pending with the user).

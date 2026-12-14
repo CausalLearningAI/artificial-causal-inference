@@ -94,6 +94,41 @@ def evidence(e, D, did, names):
         x = H['rate_or']
         return {'text': f"HUMAN labels, {e['analysis']} (annotated videos {x['n_control']} control / {x['n_treatment']} treated), "
                         f"grooming-to-focal: " + '; '.join(parts), 'ok': True}
+    if e['kind'] == 'readout':  # mice: mean / rate-matched time / rate-matched events + day split (v212d_readouts.py)
+        rp = OUT / f"readouts_{e.get('key', 's2901')}.json"
+        R = json.loads(rp.read_text()).get(str(j)) if rp.exists() else None
+        if R is None:
+            return {'text': f"#{j}: no rate-matched readouts (run v212d_readouts.py)", 'ok': False}
+        cell = e['cell']
+        thr = 'nose-tail' if R['threshold_behaviour'] == 'nt' else 'nose-nose'
+
+        def s3(v):
+            return '; '.join(f"{lab} {v[r]['mean']:+.3g} [{v[r]['lo']:+.3g}, {v[r]['hi']:+.3g}], p = {v[r]['p']:.1e}"
+                             for r, lab in (('mean', 'mean activation'), ('time', 'rate-matched total time (%)'),
+                                            ('events', 'rate-matched events/min')))
+        if cell == 'fear-minus-social onset':
+            dd, head = R['did_day'], f"fear-minus-social change at odour onset (all 72 pools)"
+            body = s3({r: dd[r]['all'] for r in ('mean', 'time', 'events')})
+        elif cell in R['day']:
+            dd, head, body = R['day'][cell], f"{cell} (both genotypes, 72 pools)", None
+        else:
+            dd, head = R['day'][cell.split(' ', 1)[1]], f"{cell} (36 pools)"
+            body = s3(R['cells'][cell])
+        day = '; '.join(f"{lab} {dd[r]['annotated_days']['mean']:+.3g} (p = {dd[r]['annotated_days']['p']:.1g}) / "
+                        f"{dd[r]['other_days']['mean']:+.3g} (p = {dd[r]['other_days']['p']:.1g})"
+                        + (' FLIP' if dd[r]['flip'] else ' (sign differs)' if dd[r]['sign_differs'] else '')
+                        for r, lab in (('mean', 'mean'), ('time', 'time'), ('events', 'events/min')))
+        txt = (f"{head}: #{j}{' (' + nm + ')' if nm else ''}" + (f" {body}" if body else '') +
+               f" [threshold rate-matched to human {thr}]. Day split, annotated-day (24) / other-day (48) pools"
+               + (' (both genotypes)' if body else '') + f": {day}")
+        flip = any(dd[r]['flip'] for r in ('mean', 'time', 'events'))
+        return {'text': txt, 'ok': True, 'flip': flip}
+    if e['kind'] == 'human_mice':  # human labels on the 24 annotated pools, same windows (v212d_readouts.py)
+        H = json.loads((OUT / f"readouts_{e.get('key', 's2901')}.json").read_text())['_human'][e['behaviour']]
+        bl = 'nose-nose' if e['behaviour'] == 'nose_nose' else 'nose-tail'
+        return {'text': f"HUMAN labels, {bl} (24 annotated pools, both genotypes), events/min: " + '; '.join(
+            f"{lab} {v['events']['mean']:+.3g} [{v['events']['lo']:+.3g}, {v['events']['hi']:+.3g}], p = {v['events']['p']:.1g}"
+            for lab, v in H.items()), 'ok': True}
     if e['kind'] == 'text':
         return {'text': e['text'], 'ok': True}
     raise ValueError(e['kind'])

@@ -1,5 +1,5 @@
 {
- "_note": "By-eye names from the 12-frame top sheets, single observer (Claude, 2026-12-14), held-out annotated frames for mice / ants (v28_sheets), all layout frames for frogs (v212d_frog_sheets). confidence = how sure the name is, not how important the neuron is.",
+ "_note": "By-eye names from the 12-frame top sheets, single observer (Claude, 2026-12-14), held-out annotated frames for mice / ants (v28_sheets), all layout frames for frogs (v212d_frog_sheets). confidence = how sure the name is, not how important the neuron is. Mice DiD neurons (#3363 ... #2082) named from v212d_PREDk16_s2901_m0 sheets; frogs / tadpoles from results/vision/eci_v212d/sheets/{frogs,tadpoles}/ (per-arm sheets, rows 1-2 control, row 3 mutant).",
  "mice": {
   "14": {
    "name": "tail lying on the bedding (any visible tail segment; fires on 98% of frames)",
@@ -24,9 +24,75 @@
   "3811": {
    "name": "two mice lying side by side in body contact (junction between the flanks)",
    "confidence": "medium"
+  },
+  "3363": {
+   "name": "head / neck of a mouse lying against another mouse (single token)",
+   "confidence": "low"
+  },
+  "3584": {
+   "name": "whole body of a lone mouse walking (often near a wall)",
+   "confidence": "medium"
+  },
+  "5": {
+   "name": "whole stretched body of a lone walking mouse",
+   "confidence": "high"
+  },
+  "15": {
+   "name": "tail of a mouse on the bedding near the left wall (wall-grate side)",
+   "confidence": "medium"
+  },
+  "120": {
+   "name": "outer edge of a resting huddle of mice",
+   "confidence": "high"
+  },
+  "32": {
+   "name": "mouse head at the grate on the left wall",
+   "confidence": "high"
+  },
+  "63": {
+   "name": "head / neck (ears) of a walking mouse",
+   "confidence": "medium"
+  },
+  "2154": {
+   "name": "top of the head of a mouse lying sideways (single token)",
+   "confidence": "low"
+  },
+  "2082": {
+   "name": "right flank / haunch of a mouse facing the top (odour-side) wall",
+   "confidence": "medium"
+  },
+  "24": {
+   "name": "backs of active, spread-out mice (fires on 97% of frames)",
+   "confidence": "medium"
   }
  },
  "ants": {},
- "frogs": {},
- "tadpoles": {}
+ "frogs": {
+  "122": {
+   "name": "hind limb region of the juvenile frog; fires on 100% of FoxP1 frames vs 30% of WT (likely the FoxP1 extended hind-leg phenotype; side not yet checked on this dictionary)",
+   "confidence": "medium"
+  },
+  "1069": {
+   "name": "hind foot / toes of a frog near the dish wall",
+   "confidence": "low"
+  }
+ },
+ "tadpoles": {
+  "9": {
+   "name": "tadpole head / body blob; fires on 85% of En1 frames vs 35% of WT",
+   "confidence": "medium"
+  },
+  "155": {
+   "name": "edge of the tadpole body",
+   "confidence": "low"
+  },
+  "950": {
+   "name": "tail base of a tadpole swimming with the tail extended",
+   "confidence": "medium"
+  },
+  "2584": {
+   "name": "water just ahead of the tadpole's head (off-body token)",
+   "confidence": "low"
+  }
+ }
 }
