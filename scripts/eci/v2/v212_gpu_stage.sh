@@ -4,7 +4,9 @@
 # 2. trains the given arms in parallel (one GPU each, 3 seeds per arm) from the local copy, while the remaining (scored)
 #    videos are copied in the background,
 # 3. extracts the codes of every arm from the local copy (one GPU each), 4. deletes the copy.
-# usage: sbatch --gres=gpu:N v212_gpu_stage.sh <dom> <arm1> ... <armN>
+# usage: sbatch --gres=gpu:N [--export=ALL,IDCHECK=1] v212_gpu_stage.sh <dom> <arm1> ... <armN>
+# IDCHECK=1 (cal only): the training identity runs on the local copy before the arms are trained and the codes identity
+# before the codes are extracted (the standalone identity jobs timed out on the slow BeeGFS); a mismatch stops the job.
 #SBATCH --partition=gpu100
 #SBATCH --cpus-per-task=64
 #SBATCH --mem=600G
@@ -39,6 +41,12 @@ echo "staged $DOM train role: $(grep -c '^T' $LOCAL_DIR/lists.txt) videos, $B by
 (awk '$1 == "R" {print $2}' $LOCAL_DIR/lists.txt | copy; echo "staged $DOM rest ($(grep -c '^R' $LOCAL_DIR/lists.txt) videos) at $(date)") &
 CP=$!
 
+if [ "${IDCHECK:-0}" = 1 ]; then
+  python -u scripts/eci/v2/v212_train.py train --dom $DOM --arm PREDk16 --seeds 3001 --max_steps 5001 --idcheck --tag idcheck \
+    --store_root $ROOT > $LOGS/v212id_${DOM}_${SLURM_JOB_ID}.out 2>&1 || { echo 'TRAINING IDENTITY FAILED'; exit 1; }
+  echo "training identity PASS at $(date)"
+fi
+
 run_all() {  # $1 = train | codes: one process per arm on its own GPU; fails if any fails
   local pids=() i=0 bad=0
   for arm in "${ARMS[@]}"; do
@@ -64,4 +72,9 @@ m = json.load(open('$ROOT/$DOM/v2.1_m5/manifest.json'))
 assert $B >= m['bytes'], ('staged copy smaller than the manifest', m['bytes'], $B)
 print('manifest bytes', m['bytes'], 'staged bytes', $B, 'copy wall s', $(date +%s) - $t0)
 PYEOF
+if [ "${IDCHECK:-0}" = 1 ]; then
+  python -u scripts/eci/v2/v212_bench.py codes --dom $DOM --idcheck --store_root $ROOT > $LOGS/v212codesid_${DOM}_${SLURM_JOB_ID}.out 2>&1 \
+    || { echo 'CODES IDENTITY FAILED'; exit 1; }
+  echo "codes identity PASS at $(date)"
+fi
 run_all codes

@@ -246,7 +246,19 @@ def decide(arm_scores, base_scores):
             'noninferiority_fails': f'{ni_fail}/{3 * cells // 2}', 'criteria': c, 'stronger': all(c.values()), 'behaviours': beh}
 
 
+def identities():
+    """the three pre-registered identity checks -> {name: pass}; the report refuses to run unless all pass."""
+    def js(f):
+        return json.loads(f.read_text()) if f.exists() else {}
+    return {'training (cal PREDk16_s3001, 5,001 steps)': js(OUT / 'train' / 'cal_idcheck.json').get('identity', {}).get('pass') is True,
+            'codes (cal PREDk16_s3001, 3 videos)': js(OUT / 'bench' / 'cal_codes_idcheck.json').get('equal') is True,
+            'scorer (cal PREDk16_s3001)': js(OUT / 'bench' / 'cal_score_PREDk16_s3001__none.json').get('identity_vs_v210', {}).get('mismatches') == []}
+
+
 def cmd_report(a):
+    idc = identities()
+    if not all(idc.values()):
+        raise SystemExit(f'IDENTITY CHECKS NOT ALL PASSED: {idc}')
     base = {d: [score_of(d, k, 'none') for k in keys('PREDk16')] for d in BENCH}
     cands = [(arm, keys(arm), 'none') for arm in TRAINED] + [(f'R-{p}', keys('PREDk16'), p) for p in POOLS]
     J, L = {'rule': 'v212_prereg.md', 'arms': {}}, ['# ECI v2.12 - temporal variants vs PREDk16 (v2.10 dictionaries) on CalMS21 / MABe22 / CRIM13', '',
