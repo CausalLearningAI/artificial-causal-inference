@@ -2,7 +2,8 @@
 
 Written 2026-12-14. This folder holds every script of the ECI v2 search, version by version. Nothing was moved or
 renamed: logs and pre-registrations quote these paths, so moving a file would break them.
-The plain-English story of the search is in `docs/eci/v2_summary.md`.
+The plain-English story of the search is in `docs/eci/v2_summary.md`. The dated decision log (what was pre-registered, what was
+post hoc, what is still open) is `docs/eci/decisions.md`.
 
 Status words used below:
 - **canonical** — needed to reproduce the current v2 pipeline, or imported by a script that is (checked with a static
