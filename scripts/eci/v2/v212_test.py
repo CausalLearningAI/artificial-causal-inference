@@ -10,12 +10,18 @@ ECI v2.12 unit tests (CPU, toy sizes) -> results/vision/eci_v2_12/tests.json
      below the rate-matched threshold) gives every Spearman = 1 and VA = 1, latency censored for an event-free video,
      duration drops it; the inverted neuron gives a clearly negative total-time Spearman (< -0.5; not -1, since
      rate matching makes it fire on random negative frames); < 8 held-out videos gives VA = nan
+  T8 (Amendment 2) threshold-0 case: a neuron non-zero on fewer selection frames than the prevalence gets threshold 0,
+     code-0 frames off, achieved rate < target reported, same on-frames as Amendment 1; doubly-censored latency: videos with
+     no event on either side are dropped (latency n = videos with an event on either side, Spearman = a direct computation
+     on those videos); VA_excess of a label-copy neuron among random sparse neurons = VA2 - null mean, null mean near 0;
+     partial Spearman removes a shared covariate (raw > 0.8, partial ~ 0) and keeps a direct relation (= 1)
 """
 import json
 import sys
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -167,6 +173,54 @@ def t7():
                                                  'checks': [bool(x) for x in (ok1, ok2, ok3, ok4, ok5)]}
 
 
+def t8():
+    from scipy.stats import spearmanr
+    rng = np.random.default_rng(8)
+    ys, vc = [], []
+    for v in range(24):  # odd videos: no human event; lengths differ (100-330 frames)
+        n = 100 + 10 * v
+        y = np.zeros(n, bool)
+        if v % 2 == 0:
+            y[n // 3: n // 3 + 3 + v // 2] = True
+        ys.append(y)
+        vc.append(np.full(n, v))
+    y, vc = np.concatenate(ys), np.concatenate(vc)
+    sel, held = np.flatnonzero(vc < 12), np.flatnonzero(vc >= 12)
+    nfg = rng.integers(50, 150, len(y)).astype(float)
+    Hd = B12.Held(y, vc, sel, held, nfg)
+    # threshold-0 case: neuron non-zero only on half of the positive frames
+    c0 = np.where(y & (rng.random(len(y)) < 0.5), 1.0, 0.0)
+    r0 = B12.va2_direction(c0, Hd)
+    a1 = B12.va_direction(c0, y, vc, sel, held)
+    ok1 = r0['threshold'] == 0 and a1['threshold'] == 0 and r0['achieved_rate'] < r0['target_rate'] and r0['achieved_rate'] == float((c0[sel] > 0).mean())
+    # doubly-censored latency: label-copy neuron; odd held videos have no event on either side -> dropped
+    c1 = y + 0.1 * rng.random(len(y))
+    r1 = B12.va2_direction(c1, Hd)
+    ev = np.array([y[g].any() for g in Hd.groups])
+    lat_h = np.array([B12.video_summary(y[g])[2] for g in Hd.groups])
+    lat_n = np.array([B12.video_summary((c1 > r1['threshold'])[g])[2] for g in Hd.groups])
+    ok2 = r1['n_latency_s'] == int(ev.sum()) == 6 and r1['n_latency_s'] < len(Hd.groups)
+    ok2 = ok2 and (np.isnan(r1['latency_s']) or abs(r1['latency_s'] - spearmanr(lat_n[ev], lat_h[ev])[0]) < 1e-12)
+    # VA_excess: column 0 = label copy, 60 random sparse columns
+    raw = np.column_stack([c1] + [(rng.random(len(y)) < 0.05) * rng.random(len(y)) for _ in range(60)])
+    E = pd.DataFrame({'obs': vc.astype(str), 'beh': y})
+    H = {'s0': (vc >= 12).astype(np.int64)}  # direction h=0: select on vc < 12 (H == 0), measure on vc >= 12
+    blk = B12.va2_block(raw, E, H, ['beh'], {'beh': [('s0', 0, 0, 0)]}, nfg, raw.shape[1])['beh']
+    d = blk['per_dir'][0]
+    ok3 = d['null_n'] > 0 and abs(d['VA2_excess'] - (d['VA2'] - d['null_VA2_mean'])) < 1e-12 and abs(d['null_VA2_mean']) < 0.3 and d['VA2'] > 0.9
+    z = rng.random(40)
+    pa = B12.partial_spearman(z + 0.01 * rng.random(40), z + 0.01 * rng.random(40), np.column_stack([z, rng.random(40)]))
+    raw_sp = spearmanr(z + 0.01 * rng.random(40), z + 0.01 * rng.random(40))[0]
+    w = rng.random(40)
+    pb_ = B12.partial_spearman(w, w, np.column_stack([z, rng.random(40)]))
+    ok4 = abs(pa) < 0.4 and raw_sp > 0.8 and abs(pb_ - 1) < 1e-9
+    return ok1 and ok2 and ok3 and ok4, {'thr0': {k: r0[k] for k in ('threshold', 'target_rate', 'achieved_rate')},
+                                         'latency_n': r1['n_latency_s'], 'held_videos': len(Hd.groups), 'latency_rho': r1['latency_s'],
+                                         'VA2': d['VA2'], 'null_mean': d['null_VA2_mean'], 'VA2_excess': d['VA2_excess'],
+                                         'partial_shared_cov': pa, 'raw_shared_cov': float(raw_sp), 'partial_direct': pb_,
+                                         'checks': [bool(x) for x in (ok1, ok2, ok3, ok4)]}
+
+
 def main():
     res = {}
     a, b = pair()
@@ -178,6 +232,7 @@ def main():
     res['T5 readout pooling'] = t5()
     res['T6 lag rows'] = t6()
     res['T7 video-level agreement VA'] = t7()
+    res['T8 Amendment 2 VA2 / VA_excess / partial'] = t8()
     out = {k: {'pass': bool(v[0]), **v[1]} for k, v in res.items()}
     T12.OUT.mkdir(parents=True, exist_ok=True)
     (T12.OUT / 'tests.json').write_text(json.dumps(out, indent=1))

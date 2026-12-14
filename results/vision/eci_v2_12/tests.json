@@ -13,8 +13,8 @@
  "T4 InfoNCE": {
   "pass": true,
   "nce": 0.33622023463249207,
-  "ref": 0.3362202048301697,
-  "nce_random_partner": 4.124783515930176,
+  "ref": 0.33622029423713684,
+  "nce_random_partner": 4.124783992767334,
   "ok_frac": 0.96875
  },
  "T5 readout pooling": {
@@ -49,6 +49,29 @@
   "few_videos_VA": NaN,
   "checks": [
    true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "T8 Amendment 2 VA2 / VA_excess / partial": {
+  "pass": true,
+  "thr0": {
+   "threshold": 0.0,
+   "target_rate": 0.017741935483870968,
+   "achieved_rate": 0.00967741935483871
+  },
+  "latency_n": 6,
+  "held_videos": 12,
+  "latency_rho": NaN,
+  "VA2": 1.0,
+  "null_mean": 0.0647448616996986,
+  "VA2_excess": 0.9352551383003014,
+  "partial_shared_cov": -0.014222448503602983,
+  "raw_shared_cov": 0.9996247654784242,
+  "partial_direct": 1.0,
+  "checks": [
    true,
    true,
    true,

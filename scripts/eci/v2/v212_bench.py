@@ -374,12 +374,163 @@ def cmd_score512(a):
             pon[:, j] = HM.apply(Xt[j], st_all, prm[j])[0]
         del Xt
         sc = score_capped(pon[valid], raw_all[valid], E, H, st, labs)
-        del pon, raw_all
+        del pon
         res = {'dom': dom, 'key': k, 'pool': pl, 'cap': CAP512, 'frames_scored': int(valid.sum()), 'videos_scored': int(E.obs.nunique()),
                'labels': labs, 'halves': list(H), 'pon': sc}
         (OUT / 'bench').mkdir(parents=True, exist_ok=True)
         (OUT / 'bench' / f'{dom}_score512_{k}__{pl}.json').write_text(json.dumps(res, indent=1, default=float))
         log(f'{dom} {k} {pl}: score512 written ({time.time() - t1:.0f}s)')
+        write_va2(dom, k, pl, CAP512, raw_all[valid], E, H, labs, {b: [tuple(x) for x in sc[b]['picks']] for b in labs}, nfg_rows(dom)[valid])
+        del raw_all
+
+
+# ---------------------------------------------------------------------------------------------- Amendment 2: VA2, VA_excess, partial
+N_NULL = 50
+
+
+def nfg_rows(dom):
+    """visible-animal tokens (M_t tokens) per codes row (rows.parquet order); cached at BEE/<dom>/nfg.npy."""
+    f = BEE / dom / 'nfg.npy'
+    if f.exists():
+        return np.load(f)
+    R = pd.read_parquet(BB.BEE / dom / 'codes' / 'rows.parquet')
+    out = []
+    for o in pd.unique(R.obs.values):
+        z = np.load(BB.T.STORE / dom / BB.T.VER / 'videos' / dom / o / 'index.npz')
+        c = np.r_[0, np.cumsum((z['flag'] & 1) > 0)]
+        out.append(np.diff(c[z['ptr']]).astype(np.int32))
+    n = np.concatenate(out)
+    assert len(n) == len(R), (len(n), len(R))
+    f.parent.mkdir(parents=True, exist_ok=True)
+    tmp = f.with_name(f'nfg.{os.getpid()}.npy')
+    np.save(tmp, n)
+    os.replace(tmp, f)
+    return n
+
+
+def _rank(x):
+    from scipy.stats import rankdata
+    return rankdata(x)
+
+
+def partial_spearman(a, b, Z):
+    """Spearman partial correlation of a, b given covariates Z (n, q): ranks regressed on ranks of Z, residual correlation."""
+    if len(a) < MIN_VID or np.ptp(a) == 0 or np.ptp(b) == 0:
+        return float('nan')
+    D = np.column_stack([np.ones(len(a))] + [_rank(z) for z in Z.T])
+    ra, rb = _rank(a), _rank(b)
+    ea = ra - D @ np.linalg.lstsq(D, ra, rcond=None)[0]
+    eb = rb - D @ np.linalg.lstsq(D, rb, rcond=None)[0]
+    if ea.std() == 0 or eb.std() == 0:
+        return float('nan')
+    return float(np.corrcoef(ea, eb)[0, 1])
+
+
+class Held:
+    """held-out videos of one direction: row groups, human summaries, covariates (computed once, reused by every neuron)."""
+
+    def __init__(self, y, vcode, sel, held, nfg):
+        self.y, self.sel = y, sel
+        vs = np.unique(vcode[held])
+        self.groups = [held[vcode[held] == v] for v in vs]
+        self.Hm = np.array([video_summary(y[r]) for r in self.groups])
+        self.Z = np.array([[nfg[r].mean(), len(r)] for r in self.groups], np.float64) if nfg is not None else None
+        self.p = float(y[sel].mean())
+
+
+def va2_direction(c, Hd):
+    """Amendment 2 VA of one neuron (raw / pooled code c over all scored rows) on one direction (Held).
+    threshold = max(selection-half (1 - p) quantile, 0), on = c > threshold (code-0 frames always off); latency drops videos with
+    no event on either side; duration drops videos with no event on one side."""
+    from scipy.stats import spearmanr
+    cs = c[Hd.sel]
+    q = float(np.quantile(cs, 1 - Hd.p)) if Hd.p > 0 else float(np.max(cs))
+    th = max(q, 0.0)
+    on = c > th
+    N = np.array([video_summary(on[r]) for r in Hd.groups])
+    ev_n, ev_h = N[:, 1] > 0, Hd.Hm[:, 1] > 0
+    out = {'threshold': th, 'target_rate': Hd.p, 'achieved_rate': float(on[Hd.sel].mean()), 'n_videos': len(Hd.groups),
+           'n_videos_event_neuron': int(ev_n.sum()), 'n_videos_event_human': int(ev_h.sum())}
+    for j, k in enumerate(SUMM):
+        ok = np.isfinite(N[:, j]) & np.isfinite(Hd.Hm[:, j])
+        if k == 'latency_s':
+            ok &= ev_n | ev_h
+        out[f'n_{k}'] = int(ok.sum())
+        a, b = N[ok, j], Hd.Hm[ok, j]
+        good = ok.sum() >= MIN_VID and np.ptp(a) > 0 and np.ptp(b) > 0
+        out[k] = float(spearmanr(a, b)[0]) if good else float('nan')
+        out[f'partial_{k}'] = partial_spearman(a, b, Hd.Z[ok]) if (good and Hd.Z is not None) else float('nan')
+    v = [out[k] for k in SUMM if np.isfinite(out[k])]
+    out['VA2'] = float(np.mean(v)) if v and len(Hd.groups) >= MIN_VID else float('nan')
+    return out
+
+
+def va2_block(raw, E, H, labs, picks, nfg, ncand):
+    """raw: (scored rows, >= ncand) raw / pooled codes; picks: {b: [(sn, h, qa, qn), ...]} (the AP pick qn is scored);
+    null = N_NULL random eligible latents among 0..ncand-1 (raw > 0 on >= AN.ELIG of the scored frames, pick excluded)."""
+    import analysis as AN
+    vcode = pd.factorize(E.obs.values)[0].astype(np.int64)
+    elig = np.flatnonzero((raw[:, :ncand] > 0).mean(0) >= AN.ELIG)
+    hd, out = {}, {}
+    for bi, b in enumerate(labs):
+        y = E[b].values.astype(bool)
+        per = []
+        for di, (sn, h, _, qn) in enumerate(picks[b]):
+            if (sn, h, b) not in hd:
+                hd[(sn, h, b)] = Held(y, vcode, np.flatnonzero(H[sn] == h), np.flatnonzero(H[sn] == 1 - h), nfg)
+            Hd = hd[(sn, h, b)]
+            r = va2_direction(raw[:, qn].astype(np.float64), Hd)
+            pool_ = elig[elig != qn]
+            nul = np.random.default_rng([212, bi, di]).choice(pool_, min(N_NULL, len(pool_)), replace=False)
+            nv = [va2_direction(raw[:, j].astype(np.float64), Hd)['VA2'] for j in nul]
+            r['null_VA2_mean'] = float(np.nanmean(nv)) if np.isfinite(nv).any() else float('nan')
+            r['null_n'] = int(np.isfinite(nv).sum())
+            r['VA2_excess'] = r['VA2'] - r['null_VA2_mean']
+            r['pick'] = int(qn)
+            per.append(r)
+        agg = {}
+        for k in per[0] if per else []:
+            if k == 'pick':
+                continue
+            vals = [q[k] for q in per if np.isfinite(q[k])]
+            agg[k] = float(np.mean(vals)) if vals else float('nan')
+        agg['dirs_defined_VA2'] = int(sum(np.isfinite(q['VA2']) for q in per))
+        agg['per_dir'] = per
+        out[b] = agg
+    return out
+
+
+def cmd_va2(a):
+    """VA2 / VA2_excess / partial for budget 512 (picks of score512) or 4096 (picks of the original 4,096 score), from the raw
+    codes (pooled per --pools); no HMM refit. -> OUT/bench/<D>_va2_<budget>_<K>__<P>.json"""
+    dom, k, bud = a.dom, a.key, int(a.budget)
+    R = pd.read_parquet(BB.BEE / dom / 'codes' / 'rows.parquet')
+    E, valid, labs, H = BB.frame_table(dom, R)
+    st_all = BB.starts_of(R.obs.values)
+    nfg = nfg_rows(dom)[valid]
+    t0 = time.time()
+    if bud == CAP512:
+        raw0 = np.asarray(np.load(code512_path(dom, k), mmap_mode='r')[:, :CAP512]).astype(np.float32)
+    else:
+        f = code_path(dom, k)
+        if not f.exists():
+            raise SystemExit(f'budget 4096 needs the full codes {f}')
+        raw0 = np.load(f).astype(np.float32)
+    log(f'{dom} {k}: codes read ({time.time() - t0:.0f}s), shape {raw0.shape}')
+    for pl in a.pools.split(','):
+        sc = score512_of(dom, k, pl) if bud == CAP512 else score_of(dom, k, pl)
+        if sc is None:
+            raise SystemExit(f'no {"score512" if bud == CAP512 else "score"} json for {dom} {k} {pl}')
+        picks = {b: [tuple(x) for x in sc['pon'][b]['picks']] for b in labs}
+        write_va2(dom, k, pl, bud, pool(raw0, st_all, pl)[valid], E, H, labs, picks, nfg)
+
+
+def write_va2(dom, k, pl, bud, raw, E, H, labs, picks, nfg):
+    t1 = time.time()
+    res = {'dom': dom, 'key': k, 'pool': pl, 'budget': bud, 'n_null': N_NULL, 'beh': va2_block(raw, E, H, labs, picks, nfg, bud)}
+    (OUT / 'bench').mkdir(parents=True, exist_ok=True)
+    (OUT / 'bench' / f'{dom}_va2_{bud}_{k}__{pl}.json').write_text(json.dumps(res, indent=1, default=float))
+    log(f'{dom} {k} {pl}: va2 budget {bud} written ({time.time() - t1:.0f}s)')
 
 
 # ---------------------------------------------------------------------------------------------- decision (v212_prereg.md, literal)
@@ -393,9 +544,10 @@ def score_of(dom, k, pl):
     return json.loads(f.read_text()) if f.exists() else None
 
 
-def decide(arm_scores, base_scores, va=False):
-    """arm_scores / base_scores: {dom: [3 score dicts]} -> decision dict (rule C1-C5 of the pre-registration; va: + C6 of
-    Amendment 1 on the 'VA' field, behaviours with undefined VA for an arm or the base left out of that mean)."""
+def decide(arm_scores, base_scores, va=()):
+    """arm_scores / base_scores: {dom: [3 score dicts]} -> decision dict (rule C1-C5 of the pre-registration; va: the video-level
+    fields of C6 - ('VA',) = Amendment 1, ('VA2', 'VA2_excess') = Amendment 2, every field must pass; behaviours with an
+    undefined value for an arm or the base are left out of that field's mean)."""
     D = {m: [] for m, _ in PRIM}
     cells, pos, ni_fail, per_dom = 0, 0, 0, {}
     beh = {}
@@ -427,23 +579,25 @@ def decide(arm_scores, base_scores, va=False):
              all(sum(per_dom[d][m] > 0 for d in BENCH) >= 2 for m in ('AP', 'top3vid')),
          'C4 >= 24 of 38 (behaviour x {AP, precision@top3/video}) seed-mean deltas > 0': pos >= 24,
          'C5 v2.10 non-inferiority fails in <= 2 of 57 (behaviour x metric) cells': ni_fail <= 2}
-    if va:
+    c6 = []
+    for f in va:
         dva = {}
         for dom in BENCH:
             A, B = arm_scores[dom], base_scores[dom]
             d = []
             for b in B[0]['labels']:
-                av = [s['pon'][b]['VA'] for s in A]
-                bv = [s['pon'][b]['VA'] for s in B]
-                beh[f'{dom}:{b}']['VA'] = {'arm_seeds': av, 'base_seeds': bv}
+                av = [s['pon'][b][f] for s in A]
+                bv = [s['pon'][b][f] for s in B]
+                beh[f'{dom}:{b}'][f] = {'arm_seeds': av, 'base_seeds': bv}
                 if np.all(np.isfinite(av)) and np.all(np.isfinite(bv)):
                     d.append(float(np.mean(av) - np.mean(bv)))
             dva[dom] = float(np.mean(d)) if d else float('nan')
-        Dm['VA'] = float(np.nanmean(list(dva.values())))
+        Dm[f] = float(np.nanmean(list(dva.values())))
         for dom in BENCH:
-            per_dom[dom]['VA'] = dva[dom]
-        c['C6 benchmark-equal mean delta VA > 0 and per-benchmark mean delta VA > 0 on >= 2 of 3 benchmarks'] = \
-            bool(Dm['VA'] > 0 and sum(dva[d] > 0 for d in BENCH) >= 2)
+            per_dom[dom][f] = dva[dom]
+        c6.append(bool(Dm[f] > 0 and sum(dva[d] > 0 for d in BENCH) >= 2))
+    if va:
+        c[f'C6 for each of {", ".join(va)}: benchmark-equal mean delta > 0 and per-benchmark mean delta > 0 on >= 2 of 3 benchmarks'] = all(c6)
     return {'delta_benchmark_equal_mean': Dm, 'delta_per_benchmark': per_dom, 'positive_cells_AP_top3': f'{pos}/{cells}',
             'noninferiority_fails': f'{ni_fail}/{3 * cells // 2}', 'criteria': c, 'stronger': all(c.values()), 'behaviours': beh}
 
@@ -458,8 +612,8 @@ def identities():
 
 
 def table(cands, load, base, va, J, L, win_key):
-    hdr = '| arm | dAUROC | dAP | dprecision@top3/video |' + (' dVA |' if va else '') + ' per benchmark dAP (cal / mab / crim) | per benchmark dtop3 |' + \
-        (' per benchmark dVA |' if va else '') + ' positive AP+top3 cells | non-inferiority fails | criteria | STRONGER |'
+    hdr = ('| arm | dAUROC | dAP | dprecision@top3/video |' + ''.join(f' d{f} |' for f in va) + ' per benchmark dAP (cal / mab / crim) |'
+           ' per benchmark dtop3 |' + ''.join(f' per benchmark d{f} |' for f in va) + ' positive AP+top3 cells | non-inferiority fails | criteria | STRONGER |')
     L += [hdr, '|' + '---|' * (hdr.count('|') - 1)]
     for arm, ks, pl in cands:
         sc = {d: [load(d, k, pl) for k in ks] for d in BENCH}
@@ -472,8 +626,8 @@ def table(cands, load, base, va, J, L, win_key):
         J['arms'][arm] = r
         Dm, pdm = r['delta_benchmark_equal_mean'], r['delta_per_benchmark']
         pb = lambda m: ' / '.join(f'{pdm[d][m]:+.4f}' for d in BENCH)  # noqa: E731
-        L.append(f'| {arm} | {Dm["AUROC"]:+.4f} | {Dm["AP"]:+.4f} | {Dm["top3vid"]:+.4f} |' + (f' {Dm["VA"]:+.4f} |' if va else '') +
-                 f' {pb("AP")} | {pb("top3vid")} |' + (f' {pb("VA")} |' if va else '') + f' {r["positive_cells_AP_top3"]} | {r["noninferiority_fails"]} | ' +
+        L.append(f'| {arm} | {Dm["AUROC"]:+.4f} | {Dm["AP"]:+.4f} | {Dm["top3vid"]:+.4f} |' + ''.join(f' {Dm[f]:+.4f} |' for f in va) +
+                 f' {pb("AP")} | {pb("top3vid")} |' + ''.join(f' {pb(f)} |' for f in va) + f' {r["positive_cells_AP_top3"]} | {r["noninferiority_fails"]} | ' +
                  ''.join('Y' if v else 'n' for v in r['criteria'].values()) + f' | {"YES" if r["stronger"] else "no"} |')
     ok = {k: v for k, v in J['arms'].items() if v.get('stronger')}
     best = lambda ks: max(ks, key=lambda k: ok[k]['delta_benchmark_equal_mean'][win_key]) if ks else None  # noqa: E731
@@ -484,28 +638,52 @@ def table(cands, load, base, va, J, L, win_key):
               f'**{J["winner_trained"]}**; readout **{J["winner_readout"]}**. None = keep PREDk16.', '']
 
 
+def with_va2(load, bud):
+    """score loader + the Amendment 2 fields of the matching va2 file (None if either is missing)."""
+    def f(dom, k, pl):
+        s = load(dom, k, pl)
+        g = OUT / 'bench' / f'{dom}_va2_{bud}_{k}__{pl}.json'
+        if s is None or not g.exists():
+            return None
+        v = json.loads(g.read_text())['beh']
+        for b in s['labels']:
+            s['pon'][b].update({x: v[b][x] for x in ('VA2', 'VA2_excess')})
+        return s
+    return f
+
+
 def cmd_report(a):
     idc = identities()
     if not all(idc.values()):
         raise SystemExit(f'IDENTITY CHECKS NOT ALL PASSED: {idc}')
     cands = [(arm, keys(arm), 'none') for arm in TRAINED] + [(f'R-{p}', keys('PREDk16'), p) for p in POOLS]
+    prim = a.primary or 'NOT YET CHOSEN by the user'
     L = ['# ECI v2.12 - temporal variants vs PREDk16 on CalMS21 / MABe22 / CRIM13', '',
-         'Pre-registration: scripts/eci/v2/v212_prereg.md (+ Amendment 1). delta = seed-mean(arm) - seed-mean(PREDk16); P(on) readout '
-         'for AUROC / AP, raw (pooled for R arms) code for precision@top3/video and VA; benchmark-equal mean = mean over the 3 benchmarks '
-         'of the mean over behaviours. Identity checks: ' + ', '.join(f'{k} PASS' for k in idc), '',
-         '## Amended rule (Amendment 1): candidates = latents 0-511, C1-C6, winner by delta VA', '']
-    JA = {'rule': 'v212_prereg.md Amendment 1', 'arms': {}}
-    base512 = {d: [score512_of(d, k, 'none') for k in keys('PREDk16')] for d in BENCH}
-    if any(s is None for d in BENCH for s in base512[d]):
-        L.append(f'MISSING capped baseline scores: {[(d, k) for d in BENCH for k, s in zip(keys("PREDk16"), base512[d]) if s is None]}')
-    else:
-        table(cands, score512_of, base512, True, JA, L, 'VA')
-    L += ['## Original rule (superseded by Amendment 1): candidates = all 4,096 latents, C1-C5, winner by delta precision@top3/video', '']
-    JO = {'rule': 'v212_prereg.md original (superseded by Amendment 1)', 'arms': {}}
-    base = {d: [score_of(d, k, 'none') for k in keys('PREDk16')] for d in BENCH}
-    table(cands, score_of, base, False, JO, L, 'top3vid')
+         'Pre-registration: scripts/eci/v2/v212_prereg.md (+ Amendments 1, 2). delta = seed-mean(arm) - seed-mean(PREDk16); P(on) readout '
+         'for AUROC / AP, raw (pooled for R arms) code for precision@top3/video and the video-level agreement; benchmark-equal mean = mean '
+         'over the 3 benchmarks of the mean over behaviours. CalMS21 VA is low-powered (~9-10 held-out videos per direction). '
+         'Identity checks: ' + ', '.join(f'{k} PASS' for k in idc), '', f'**Primary neuron budget: {prim}.**', '']
+    out = {'identities': idc, 'primary_budget': prim}
+    secs = [('amendment2_budget512', '## Amendment 2, budget (a) latents 0-511: C1-C6 (VA2 and VA2_excess), winner by delta VA2_excess',
+             with_va2(score512_of, CAP512), ('VA2', 'VA2_excess'), 'VA2_excess'),
+            ('amendment2_budget4096', '## Amendment 2, budget (b) all 4,096 latents: C1-C6 (VA2 and VA2_excess), winner by delta VA2_excess',
+             with_va2(score_of, 4096), ('VA2', 'VA2_excess'), 'VA2_excess'),
+            ('amendment1_as_written', '## Amendment 1 as written (superseded by Amendment 2): latents 0-511, C1-C6 on VA, winner by delta VA',
+             score512_of, ('VA',), 'VA'),
+            ('original', '## Original rule (superseded by Amendment 1): all 4,096 latents, C1-C5, winner by delta precision@top3/video',
+             score_of, (), 'top3vid')]
+    for name, title, load, va, win in secs:
+        L += [title, '']
+        J = {'arms': {}}
+        base = {d: [load(d, k, 'none') for k in keys('PREDk16')] for d in BENCH}
+        miss = [(d, k) for d in BENCH for k, s in zip(keys('PREDk16'), base[d]) if s is None]
+        if miss:
+            L += [f'MISSING baseline: {miss}', '']
+        else:
+            table(cands, load, base, va, J, L, win)
+        out[name] = J
     (OUT / 'tables.md').write_text('\n'.join(L) + '\n')
-    (OUT / 'summary.json').write_text(json.dumps({'identities': idc, 'amended': JA, 'original_superseded': JO}, indent=1, default=float))
+    (OUT / 'summary.json').write_text(json.dumps(out, indent=1, default=float))
     print('\n'.join(L))
 
 
@@ -522,7 +700,9 @@ def cmd_lists(a):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('step', choices=('codes', 'codes512', 'score', 'score512', 'report', 'lists'))
+    p.add_argument('step', choices=('codes', 'codes512', 'score', 'score512', 'va2', 'nfg', 'report', 'lists'))
+    p.add_argument('--primary', default='', help='report: primary neuron budget as chosen by the user')
+    p.add_argument('--budget', default='512', choices=('512', '4096'), help='va2: neuron budget')
     p.add_argument('--scored', action='store_true', help='lists: scored videos only')
     p.add_argument('--dom', default='cal', choices=BENCH)
     p.add_argument('--arm', default='PB')
@@ -532,7 +712,8 @@ def main():
     p.add_argument('--idcheck', action='store_true')
     p.add_argument('--store_root', default='', help='staged copy of eci_tokens/v2_full (codes only; default: the BeeGFS store)')
     a = p.parse_args()
-    {'codes': cmd_codes, 'score': cmd_score, 'report': cmd_report, 'lists': cmd_lists, 'score512': cmd_score512, 'codes512': cmd_codes512}[a.step](a)
+    {'codes': cmd_codes, 'score': cmd_score, 'report': cmd_report, 'lists': cmd_lists, 'score512': cmd_score512, 'codes512': cmd_codes512,
+     'va2': cmd_va2, 'nfg': lambda a: log(f'nfg {a.dom}: {len(nfg_rows(a.dom)):,} rows')}[a.step](a)
 
 
 if __name__ == '__main__':
