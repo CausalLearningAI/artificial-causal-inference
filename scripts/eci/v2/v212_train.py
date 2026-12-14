@@ -41,6 +41,15 @@ NCE_M, TAU, CAL0, CAL1 = 512, 0.1, 400, 500
 log = TR.log
 
 
+def set_store(root):
+    """point every module that reads the token store (v21_train, v23_train, v25_train) at a staged copy; '' = unchanged."""
+    if root:
+        for m in ('v21_train', 'v23_train', 'v25_train'):  # modules imported later copy v21_train.STORE at import
+            if m in sys.modules:
+                sys.modules[m].STORE = Path(root)
+        log(f'token store -> {root}')
+
+
 def make_sae_class():
     import torch
     import torch.nn as nn
@@ -169,6 +178,7 @@ def cmd_train(a):
     from src.eci.sae import TokenNorm, geometric_median, save_checkpoint, MatryoshkaBatchTopKSAE
     from src.eci.sae_calibrate import calibrate_threshold, set_threshold, sparsity_stats
     import v20 as V
+    set_store(a.store_root)
     SAE212 = make_sae_class()
     dom, arm = a.dom, a.arm
     opt_arm = ARMS[arm]
@@ -338,5 +348,6 @@ if __name__ == '__main__':
     p.add_argument('--hist_every', type=int, default=5000)
     p.add_argument('--tag', default='')
     p.add_argument('--idcheck', action='store_true')
+    p.add_argument('--store_root', default='', help='staged copy of eci_tokens/v2_full (default: the BeeGFS store)')
     a = p.parse_args()
     cmd_train(a)

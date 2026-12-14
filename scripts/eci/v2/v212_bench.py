@@ -57,6 +57,8 @@ def cmd_codes(a):
     import torch
     from src.eci.v2 import sae as SA
     from src.eci.sae_calibrate import sparsity_stats
+    import v212_train as T12
+    T12.set_store(a.store_root)
     dom = a.dom
     dev = torch.device('cuda')
     ks = ['PREDk16_s3001'] if a.idcheck else keys(a.arm)
@@ -278,16 +280,24 @@ def cmd_report(a):
     print('\n'.join(L))
 
 
+def cmd_lists(a):
+    """stdout: 'T <series>/<obs>' for the pool train-role videos, 'R <series>/<obs>' for every other video (staging wrapper)."""
+    tr = set(BB.roles(a.dom)['train'])
+    for s, o, _ in BB.manifest(a.dom):
+        print('T' if o in tr else 'R', f'{s}/{o}')
+
+
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('step', choices=('codes', 'score', 'report'))
+    p.add_argument('step', choices=('codes', 'score', 'report', 'lists'))
     p.add_argument('--dom', default='cal', choices=BENCH)
     p.add_argument('--arm', default='PB')
     p.add_argument('--key', default='')
     p.add_argument('--pool', default='none', choices=('none',) + POOLS)
     p.add_argument('--idcheck', action='store_true')
+    p.add_argument('--store_root', default='', help='staged copy of eci_tokens/v2_full (codes only; default: the BeeGFS store)')
     a = p.parse_args()
-    {'codes': cmd_codes, 'score': cmd_score, 'report': cmd_report}[a.step](a)
+    {'codes': cmd_codes, 'score': cmd_score, 'report': cmd_report, 'lists': cmd_lists}[a.step](a)
 
 
 if __name__ == '__main__':
