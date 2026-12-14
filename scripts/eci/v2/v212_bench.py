@@ -215,6 +215,32 @@ def cmd_codes512(a):
     log(f'codes512 {dom} done: {nrow:,} frames, keys {ks}')
 
 
+def read_codes(path, ncols=None, streams=16):
+    """codes file -> float32 array (columns 0..ncols-1). The file is first copied to $LOCAL_DIR with `streams` parallel
+    sequential dd byte ranges (BeeGFS serves small random reads at ~2-3 MB/s, so it is never memory-mapped there), then
+    loaded locally and deleted. Values are identical to np.load(path)[:, :ncols]."""
+    import subprocess
+    loc = Path(os.environ.get('LOCAL_DIR', '/tmp'))
+    loc.mkdir(parents=True, exist_ok=True)
+    dst = loc / f'{os.getpid()}_{path.name}'
+    n = path.stat().st_size
+    with open(dst, 'wb') as fh:
+        fh.truncate(n)
+    step = -(-n // streams)
+    t0 = time.time()
+    ps = [subprocess.Popen(['dd', f'if={path}', f'of={dst}', 'bs=16M', 'iflag=skip_bytes,count_bytes', 'oflag=seek_bytes', 'conv=notrunc',
+                            f'skip={o}', f'seek={o}', f'count={min(step, n - o)}', 'status=none']) for o in range(0, n, step)]
+    if any(p.wait() for p in ps):
+        raise SystemExit(f'dd copy of {path} failed')
+    assert dst.stat().st_size == n
+    log(f'copied {path} ({n / 1e9:.2f} GB) to local disk in {time.time() - t0:.0f}s ({n / 1e6 / max(1e-9, time.time() - t0):.0f} MB/s, {len(ps)} streams)')
+    m = np.load(dst, mmap_mode='r')
+    out = np.asarray(m if ncols is None else m[:, :ncols]).astype(np.float32)
+    del m
+    dst.unlink()
+    return out
+
+
 # ---------------------------------------------------------------------------------------------- readout pooling
 def pool(X, starts, tag):
     """centred window of w rows inside each video [starts[i], starts[i+1]), truncated at the video ends; mean or max."""
@@ -246,7 +272,7 @@ def cmd_score(a):
     R = pd.read_parquet(BB.BEE / dom / 'codes' / 'rows.parquet')
     E, valid, labs, H = BB.frame_table(dom, R)
     st_all = BB.starts_of(R.obs.values)
-    raw_all = pool(np.load(code_path(dom, k)).astype(np.float32), st_all, pl)
+    raw_all = pool(read_codes(code_path(dom, k)), st_all, pl)
     assert len(raw_all) == len(R)
     W = raw_all.shape[1]
     Xt = np.ascontiguousarray(raw_all.T)
@@ -356,7 +382,7 @@ def cmd_score512(a):
     st = BB.starts_of(E.obs.values)
     t0 = time.time()
     cp = code512_path(dom, k)
-    raw0 = np.asarray(np.load(cp, mmap_mode='r')[:, :CAP512]).astype(np.float32)
+    raw0 = read_codes(cp, CAP512)
     log(f'codes from {cp}')
     assert len(raw0) == len(R)
     log(f'{dom} {k}: codes 0..{CAP512 - 1} read ({time.time() - t0:.0f}s)')
@@ -378,7 +404,16 @@ def cmd_score512(a):
         res = {'dom': dom, 'key': k, 'pool': pl, 'cap': CAP512, 'frames_scored': int(valid.sum()), 'videos_scored': int(E.obs.nunique()),
                'labels': labs, 'halves': list(H), 'pon': sc}
         (OUT / 'bench').mkdir(parents=True, exist_ok=True)
-        (OUT / 'bench' / f'{dom}_score512_{k}__{pl}.json').write_text(json.dumps(res, indent=1, default=float))
+        txt = json.dumps(res, indent=1, default=float)
+        if a.verify:  # loader check: must equal the existing output byte for byte
+            ref = (OUT / 'bench' / f'{dom}_score512_{k}__{pl}.json').read_text()
+            ok = ref == txt
+            (OUT / 'bench' / f'{dom}_score512_{k}__{pl}.loadercheck.json').write_text(json.dumps({'equal': ok, 'bytes': len(txt)}))
+            log(f'LOADER CHECK {dom} {k} {pl}: {"PASS" if ok else "FAIL"}')
+            if not ok:
+                raise SystemExit('LOADER CHECK FAILED')
+            continue
+        (OUT / 'bench' / f'{dom}_score512_{k}__{pl}.json').write_text(txt)
         log(f'{dom} {k} {pl}: score512 written ({time.time() - t1:.0f}s)')
         write_va2(dom, k, pl, CAP512, raw_all[valid], E, H, labs, {b: [tuple(x) for x in sc[b]['picks']] for b in labs}, nfg_rows(dom)[valid])
         del raw_all
@@ -510,12 +545,12 @@ def cmd_va2(a):
     nfg = nfg_rows(dom)[valid]
     t0 = time.time()
     if bud == CAP512:
-        raw0 = np.asarray(np.load(code512_path(dom, k), mmap_mode='r')[:, :CAP512]).astype(np.float32)
+        raw0 = read_codes(code512_path(dom, k), CAP512)
     else:
         f = code_path(dom, k)
         if not f.exists():
             raise SystemExit(f'budget 4096 needs the full codes {f}')
-        raw0 = np.load(f).astype(np.float32)
+        raw0 = read_codes(f)
     log(f'{dom} {k}: codes read ({time.time() - t0:.0f}s), shape {raw0.shape}')
     for pl in a.pools.split(','):
         sc = score512_of(dom, k, pl) if bud == CAP512 else score_of(dom, k, pl)
@@ -701,6 +736,7 @@ def cmd_lists(a):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('step', choices=('codes', 'codes512', 'score', 'score512', 'va2', 'nfg', 'report', 'lists'))
+    p.add_argument('--verify', action='store_true', help='score512: recompute and compare with the existing output, write nothing else')
     p.add_argument('--primary', default='', help='report: primary neuron budget as chosen by the user')
     p.add_argument('--budget', default='512', choices=('512', '4096'), help='va2: neuron budget')
     p.add_argument('--scored', action='store_true', help='lists: scored videos only')
