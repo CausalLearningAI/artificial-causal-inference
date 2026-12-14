@@ -25,6 +25,6 @@ fi
 trap 'rm -rf $LOCAL_DIR; [ -n "$SMI" ] && kill $SMI 2>/dev/null || true' EXIT
 df -h $BASE | tail -1
 echo "host $(hostname) job ${SLURM_JOB_ID:-} task ${SLURM_ARRAY_TASK_ID:-} extra ${EXTRA:-} git $(git rev-parse --short HEAD 2>/dev/null || echo na)"
-EXTRA=${EXTRA:-}; EXTRA=${EXTRA//:/,}
+EXTRA=${EXTRA:-}; EXTRA=${EXTRA//:/,}; EXTRA=${EXTRA//@TASK@/${SLURM_ARRAY_TASK_ID:-0}}
 python -u scripts/eci/v2/v20_bench_store.py ${EXTRA:-}
 echo "done"

@@ -45,3 +45,4 @@ slurm-*.out
 *.swp
 .vscode/
 .idea/
+atlas/draft_*/v2t/

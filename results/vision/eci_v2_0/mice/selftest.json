@@ -10,6 +10,22 @@
   "tok_code_exact_frac": 0.9999999875823656,
   "frame_code_maxabs": 0.0,
   "tok_maxabs": 0.0,
+  "app_eq": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "app_px": [
+   3601,
+   4884,
+   3481,
+   2378,
+   6183,
+   3261
+  ],
   "stored_in_keep_frac": 1.0,
   "note": "full1 keep p = 0.2 for mice (stored = a seeded subset of the N2 set: expect stored_in_keep_frac 1, keep_tokens ~5x stored); p = 1 for ants (expect keep == stored)"
  }
