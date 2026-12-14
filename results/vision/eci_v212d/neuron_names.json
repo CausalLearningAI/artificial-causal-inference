@@ -1,0 +1,32 @@
+{
+ "_note": "By-eye names from the 12-frame top sheets, single observer (Claude, 2026-12-14), held-out annotated frames for mice / ants (v28_sheets), all layout frames for frogs (v212d_frog_sheets). confidence = how sure the name is, not how important the neuron is.",
+ "mice": {
+  "14": {
+   "name": "tail lying on the bedding (any visible tail segment; fires on 98% of frames)",
+   "confidence": "high"
+  },
+  "66": {
+   "name": "mouse rearing against the top (odour-side) wall",
+   "confidence": "high"
+  },
+  "2150": {
+   "name": "neck / upper back of a lone mouse walking",
+   "confidence": "medium"
+  },
+  "1537": {
+   "name": "head / snout of a lone mouse walking (side view of the head)",
+   "confidence": "medium"
+  },
+  "271": {
+   "name": "mouse back, broad (fires on 68% of frames; low specificity)",
+   "confidence": "low"
+  },
+  "3811": {
+   "name": "two mice lying side by side in body contact (junction between the flanks)",
+   "confidence": "medium"
+  }
+ },
+ "ants": {},
+ "frogs": {},
+ "tadpoles": {}
+}

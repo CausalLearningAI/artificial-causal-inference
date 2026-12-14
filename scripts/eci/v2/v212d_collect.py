@@ -246,7 +246,7 @@ def main():
         if f.exists():
             for dom, d in json.loads(f.read_text()).items():
                 if not dom.startswith('_'):
-                    names.setdefault(dom, {}).update(d)
+                    names.setdefault(dom, {}).update({k: (v['name'] if isinstance(v, dict) else v) for k, v in d.items()})
     C = collect(cfg, names, find_sheets(cfg))
     od = Path(a.out)
     od.mkdir(parents=True, exist_ok=True)
