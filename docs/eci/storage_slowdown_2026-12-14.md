@@ -42,7 +42,13 @@ So one stream is now ~3 MB/s against 69-113 MB/s then: **23-38x slower per proce
 - This looks like a **per-request latency limit on the server side** (each 16 MiB request takes ~5-8 s), not a per-client-node
   bandwidth cap: the client nodes, the network (RDMA to beeoss1-3 and scistore22) and the file layout are the same as two weeks
   ago. We cannot see the server side (no `beegfs-ctl` on the clients).
-- We did not find the ceiling: 24 streams were still below it. Phase C is an upper-load test with caveats: from 18:53 another
+- A larger, unplanned data point: from 18:57 an array of our own jobs (v212a_lab, job 5568125) ran ~20 tasks on 13 nodes
+  (delta204-205, eta379-402, zeta250-258), each copying one 7.07 GB file with 16 `dd` streams (~300 streams in total).
+  19 tasks finished staging by 19:24: 134.4 GB between 18:57:14 and 19:23:43 = **84.6 MB/s in total** (a lower bound on
+  the peak: the span uses job start times), 5.8-21.7 MB/s per task, i.e. ~0.4-1.4 MB/s per stream.
+  So 24 streams -> 33.6 MB/s and ~300 streams -> ~85 MB/s: total throughput still grows with streams, but far less than in
+  proportion. **The whole file system now gives our group roughly what ONE process got two weeks ago (69-113 MB/s).**
+- We did not find a hard ceiling. Phase C is an upper-load test with caveats: from 18:53 another
   30 of our CPU jobs started reading BeeGFS, and from 18:57 an array of 20 of our jobs each started 16 `dd` streams (see 2).
   So phase C (and the write test D) ran next to heavy load from our own group.
 - Our side also contains one bad access pattern: 5 jobs (v212s512_*, since 17:26) read columns 0-511 of row-major
@@ -77,13 +83,14 @@ slowdown was already measured at 13:15 and at 18:46-18:53). The slowdown itself 
 > - 1 stream, zeta247, 18:46: 3.0 MB/s
 > - 6 streams on 6 nodes (zeta247/248/253/254/256/257), 18:49: 12.1 MB/s total, 2.0-2.8 MB/s per stream
 > - 24 streams on the same 6 nodes, 18:53: 33.6 MB/s total, median 2.4 MB/s per stream
+> - ~300 streams from ~20 jobs on 13 nodes, 18:57-19:24: ~85 MB/s total
 > - 1 GiB direct write, zeta247, 19:00: 4.0 MB/s; reading it back: 4.4 MB/s
 > The same from the login node gpu136 and from GPU nodes (gpu267, gpu273, gpu276, gpu277): ~2-4 MB/s per stream,
 > 19-26 MB/s with 16 streams on one node. NFS (scistore19) is fast from the same node (1 GiB direct write at 1.35 GB/s).
 > For comparison, on 2026-11-26 (gpu277) and 2026-12-01 (gpu266) one process read the same directory tree at 113 and 69 MB/s.
 > Throughput grows with the number of streams but each stream stays at ~2-3 MB/s, so it looks like high per-request latency
 > on the storage side rather than a client or network limit. The volume is 89% full (142 TB free of 1.3 PB).
-> Our group's jobs have been reading BeeGFS in parallel this afternoon (up to a few hundred streams since ~19:00); we are reducing
+> Our group's jobs have been reading BeeGFS in parallel this afternoon (up to ~300 streams between 18:57 and 19:25); we are reducing
 > that now and are happy to throttle further if that helps. Could you check the storage targets / servers (beeoss1-3, scistore22)?
 > Thanks!
 

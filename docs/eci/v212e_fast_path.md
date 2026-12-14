@@ -47,14 +47,16 @@ Reading is the only real cost. Encoding is cheap (2 x 1,024 x 4,096 FLOP per tok
   full-store schedule read and checks the history against an existing run (test: ants PREDk16 seed 2901 vs v2.9).
 
 ## Estimated wall time under today's storage (reading is the bound)
-Planning rate: 34 MB/s total (measured with 24 streams). Unknown above that: more streams may give more, or may not.
-| what | bytes | at 34 MB/s | at 20 MB/s |
+Measured totals: 24 streams on 6 nodes 33.6 MB/s; ~300 streams on 13 nodes ~85 MB/s (lower bound, our v2.12a array).
+| what | bytes | at 85 MB/s (~300 streams) | at 34 MB/s (24 streams) |
 |---|---|---|---|
-| mice codes, all seeds / arms in one read | 1.451 TB | 11.9 h | 20.2 h |
-| ants codes | 0.319 TB | 2.6 h | 4.4 h |
-| frogs codes (only for a new recipe: PREDk16 frogs codes exist for s3001-3003) | 0.173 TB | 1.4 h | 2.4 h |
-| all three | 1.943 TB | 15.9 h | 27.0 h |
+| mice codes, all seeds / arms in one read | 1.451 TB | 4.7 h | 11.9 h |
+| ants codes | 0.319 TB | 1.0 h | 2.6 h |
+| frogs codes (only for a new recipe: PREDk16 frogs codes exist for s3001-3003) | 0.173 TB | 0.6 h | 1.4 h |
+| all three | 1.943 TB | 6.3 h | 15.9 h |
 | training staging per domain (16M tokens + index), one node | ~46-50 GB | ~25-40 min at 20-30 MB/s on one node | |
+~85 MB/s needs ~300 streams (e.g. 48 tasks x 6 streams) and takes most of what BeeGFS currently gives; agree on that
+with the group / IT first. 48 streams (24 tasks x 2) probably land between the two columns.
 These three domains share one storage, so running them at the same time does not make the sum shorter unless total
 throughput keeps growing with streams. Writes (latents 0-511, 3 dictionaries): mice 8 GB, ants 5.6 GB, frogs 8.5 GB of
 layout files at ~4 MB/s per write stream (1 GiB direct-write test) = ~10 min per 2.65 GB file, one job per file in parallel.
@@ -66,3 +68,18 @@ layout files at ~4 MB/s per write stream (1 GiB direct-write test) = ~10 min per
 3. After the decision: if a temporal arm wins, `v212e_train.py stage --mode subsample` + `train` per domain (3 seeds, one GPU job
    each); the codes tasks pick the new dictionaries up when their `train.json` appears.
 4. NES / NESS on the 512-column layouts (`v212d_nes.sh` with `CODES_ROOT`, `PREFIXES=128,256,512`).
+
+## Tests (2026-12-14 evening; logs in `results/vision/eci_v212e/logs/`, check JSONs in `results/vision/eci_v212e/check/`)
+- Layout, synthetic shards (job 5568346): mice 432 videos / 2,592,000 rows, ants 232 / 1,824,000, frogs 35 / 630,154,
+  tadpoles 118 / 2,125,860: every row holds its own video and frame, 0 mismatching videos. PASS.
+- Training staging, ants identity mode, 1 step (job 5568098): 256 windows, 1,472,902 M_t tokens, 142 videos, 4.6 GB in
+  447 s (10.4 MB/s, 16 threads); 4/4 sampled staged windows byte-identical to BeeGFS. The training step itself did not run:
+  `CUDA unknown error` on gpu242 (node problem); resubmitted as job 5568568 (excluding gpu242).
+- Codes, mice PREDk16_s2901, 2 videos (9,000 frames), CPU 8 threads on gpu242 (Intel, AVX-512) vs the v2nes reference
+  (computed on zeta248, AMD EPYC): NOT bit-identical: 296 and 281 of 2,304,000 values differ per video, max |diff| 0.015625
+  (one float16 step), the set of active latents identical in every frame. The same size of difference as the reference's own
+  check against the v2.9 scoring codes (`identity.json`: max |diff| 0.015625, 99.38% rows identical), i.e. CPU float kernels.
+  Re-run on an AMD EPYC node (job 5568928, same CPU type as the reference) and on GPU (job 5568929) pending.
+- Encode speed, CPU: 1,265,453 tokens x 3 dictionaries in 81 s on 8 threads = 3.0 GB of store in 81 s (37 MB/s per task):
+  far above what one task can read (2 streams ~ 2-6 MB/s), so CPU nodes are enough and GPUs are not needed for codes.
+- Staging 4 videos with 4 streams on gpu242 at 19:17-19:33 (during our ~300-stream v2.12a array): 4.2 GB in 966 s = 4 MB/s.
