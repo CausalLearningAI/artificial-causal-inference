@@ -9,3 +9,4 @@ PREDk_s2701 5560151
 PREDk_s2702 5560152
 PREDk_s2703 5560153
 phase v1 5560556 phase s2901 5560557 report 5560558
+labcheck array 5568125 (keys.txt, 66 dicts) + v1_s0 done in foreground
