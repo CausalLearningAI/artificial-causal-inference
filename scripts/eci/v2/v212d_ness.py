@@ -68,6 +68,7 @@ def main():
         assert str(Dm.TadpolesDomain.eci_dir).endswith('eci_tadpole_r4'), Dm.TadpolesDomain.eci_dir
     spec = importlib.util.spec_from_file_location('atlas_v37_methods', ROOT / 'scripts/eci/atlas_v37_methods.py')
     M = importlib.util.module_from_spec(spec)
+    sys.modules['atlas_v37_methods'] = M  # the process pool pickles M.task by module name
     spec.loader.exec_module(M)
     M.parse_res = lambda r: (dom, ants_eci, dkey)
     print(f'[v212d_ness] code root {ROOT}; dom {dom} key {dkey}; codes_root {cr}; res {res}', flush=True)
