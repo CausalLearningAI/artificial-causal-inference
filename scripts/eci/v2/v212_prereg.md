@@ -90,3 +90,40 @@ gpu100 (H100), one job per (benchmark, trained arm) with its 3 seeds (12 jobs, ~
 identity (~0.3 h): ~20 GPU-hours. CPU: 36 + 72 score jobs (0.2-2.5 h each). Steps/s and GPU utilisation logged.
 Big files `/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_12/`; results `results/vision/eci_v2_12/`.
 Code: `v212_train.py`, `v212_bench.py`, `v212_test.py`, wrappers `v212_gpu.sh` / `v212_cpu.sh`, chain `v212_submit.sh`.
+
+## Amendment 1, written before any v2.12 score was read (2026-12-14 ~14:10, approved by the user)
+State of knowledge when written: v2.12 score files exist on disk for some CalMS21 / readout jobs; NONE of their contents has
+been opened or summarised. The only v2.12 score output seen is the scorer identity log line (CalMS21 PREDk16_s3001, pool
+none), which equals the already-known v2.10 baseline numbers.
+
+**Why.** Discovery compares per-video summaries of a neuron between conditions. On lab mice, the v2 neurons selected from
+4,096 by AP / precision had ~5x v1's held-out AP but disagreed in sign with the human phase effects on the social odour,
+while v1's neuron agreed 4/4. Rare precise detectors picked from a large pool do not track how much behaviour a video
+contains. The behaviours are temporally local events that discovery aggregates per video as TOTAL TIME, NUMBER OF EVENTS,
+LATENCY (to the first event) and DURATION (mean event length). Selection must reward that.
+
+1. **Neuron budget.** For every arm, the PREDk16 baseline and the readout-only arms R, candidate neurons are restricted to
+   the first 512 latents (Matryoshka levels 128/256/512). Selection is otherwise unchanged (same halves / directions, same
+   picks: AUROC pick for AUROC, AP pick for AP and precision@top3/video, eligibility as before). The P(on) HMM is fitted per
+   latent independently, so fitting only latents 0-511 gives the same P(on) for them as the full fit.
+2. **Video-level agreement VA** (per behaviour, per direction, then mean over directions), for the AP-picked neuron:
+   - Neuron events: the neuron's per-frame raw code (pooled code for R arms) is thresholded at the (1 - p) quantile of its
+     values on the SELECTION-half frames, p = human prevalence on the selection-half frames (rate matching; no held-out label
+     used); frames with code > threshold are on (ties at the threshold count as off). Events = maximal runs of consecutive
+     on-frames inside a video (consecutive scored rows). Human bouts = maximal runs of positive labelled frames. The
+     benchmarks define no minimum gap / minimum length in our pipeline, so gap 0 / length 1 for both sides.
+   - Per held-out video (ALL held-out videos, including those without human events), for neuron and humans: total time =
+     fraction of frames on; events per minute = number of events / (frames / 5 / 60); latency = frame of the first event / 5
+     (seconds), censored at the video length (frames / 5) when that side has no event; duration = mean event length in
+     seconds, the video dropped for this summary when either side has no event (count reported).
+   - Per summary: Spearman correlation across held-out videos (neuron vs humans); undefined (constant side or < 8 videos)
+     -> left out. VA = mean of the defined summaries. A behaviour / direction with < 8 held-out videos gets no VA (reported).
+     Each summary is also reported separately.
+3. **Decision rule.** An arm is STRONGER iff (a) C1-C5, recomputed under the 512 cap, all hold, AND (b) C6: the
+   benchmark-equal mean delta of VA > 0 and the per-benchmark mean delta of VA > 0 on >= 2 of 3 benchmarks (delta = seed-mean
+   arm - seed-mean PREDk16, both capped). **Winner = the STRONGER arm with the largest benchmark-equal delta VA** (replaces
+   "largest D_top3"). None STRONGER: keep PREDk16.
+4. **Transparency.** The original rule (4,096 candidates, winner by D_top3) is still computed and reported next to the
+   amended one, labelled "original rule (superseded by Amendment 1)".
+Implementation: `v212_bench.py score512` (one job computes the capped scores + VA; the HMM is fitted on latents 0-511
+only), unit test T7 in `v212_test.py` (synthetic videos with a known answer).
