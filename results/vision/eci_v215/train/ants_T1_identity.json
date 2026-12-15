@@ -1,0 +1,18 @@
+{
+ "steps": [
+  0,
+  50,
+  100
+ ],
+ "fields": [
+  "loss",
+  "L0",
+  "L1",
+  "aux",
+  "n_dead",
+  "fve",
+  "l0"
+ ],
+ "mismatches": [],
+ "pass": true
+}

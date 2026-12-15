@@ -75,7 +75,8 @@ def w_ap(s, y, W):
     y, W = y[o], W[:, o]
     tp = np.cumsum(W * y, 1)
     al = np.cumsum(W, 1)
-    return (W * y * (tp / al)).sum(1) / (W * y).sum(1)
+    prec = np.divide(tp, al, out=np.zeros_like(tp), where=al > 0)
+    return (W * y * prec).sum(1) / (W * y).sum(1)
 
 
 def runs(b):
