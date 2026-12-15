@@ -1,5 +1,5 @@
 {
- "_note": "By-eye names from the 12-frame top sheets, single observer (Claude, 2026-12-14), held-out annotated frames for mice / ants (v28_sheets), all layout frames for frogs (v212d_frog_sheets). confidence = how sure the name is, not how important the neuron is. Mice DiD neurons (#3363 ... #2082) named from v212d_PREDk16_s2901_m0 sheets; frogs / tadpoles from results/vision/eci_v212d/sheets/{frogs,tadpoles}/ (per-arm sheets, rows 1-2 control, row 3 mutant).",
+ "_note": "By-eye names from the 12-frame top sheets, single observer (Claude, 2026-12-14), held-out annotated frames for mice / ants (v28_sheets), all layout frames for frogs (v212d_frog_sheets). confidence = how sure the name is, not how important the neuron is. Mice DiD neurons (#3363 ... #2082) named from v212d_PREDk16_s2901_m0 sheets; frogs / tadpoles from results/vision/eci_v212d/sheets/{frogs,tadpoles}/ (per-arm sheets, rows 1-2 control, row 3 mutant). Ants colony / meta hits (#77, #1583, #2239 from eci_v2_8/sheets/ants/v212d_ants_audit; #59, #3260, #1399, #199 from the v2nes_PREDk_s2703_c* sheets) named 2026-12-15, one observer; held-out frames are v3 / v4 half B (no v4_infested frames).",
  "mice": {
   "14": {
    "name": "tail lying on the bedding (any visible tail segment; fires on 98% of frames)",
@@ -66,7 +66,36 @@
    "confidence": "medium"
   }
  },
- "ants": {},
+ "ants": {
+  "77": {
+   "name": "head / thorax of an ant near others (broad; fires on 95% of held-out frames)",
+   "confidence": "low"
+  },
+  "1583": {
+   "name": "thorax of the unpainted focal ant walking on its own",
+   "confidence": "medium"
+  },
+  "2239": {
+   "name": "head of the unpainted focal ant (rare: 0.27% of frames; single token)",
+   "confidence": "low"
+  },
+  "59": {
+   "name": "painted body of an ant pressed against another ant",
+   "confidence": "low"
+  },
+  "3260": {
+   "name": "antenna tip just ahead of a walking ant (off-body token)",
+   "confidence": "medium"
+  },
+  "1399": {
+   "name": "dark debris / stain on the arena floor, not an ant (ARTEFACT)",
+   "confidence": "high"
+  },
+  "199": {
+   "name": "mid-body (waist) of a single ant",
+   "confidence": "low"
+  }
+ },
  "frogs": {
   "122": {
    "name": "hind limb region of the juvenile frog; fires on 100% of FoxP1 frames vs 30% of WT (likely the FoxP1 extended hind-leg phenotype; side not yet checked on this dictionary)",

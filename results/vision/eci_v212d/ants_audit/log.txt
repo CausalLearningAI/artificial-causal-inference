@@ -1,0 +1,46 @@
+cache loaded: 232 videos x 4096 neurons (1s)
+identity checks passed (v4_2_vs_6 #33 x 3 outcomes; runner NES of infested_vs_healthy_t2 / _t6)
+design: {"days": {"D": {"v4 / 2": 12, "v4 / 6": 14, "v4_infested / 2": 0, "v4_infested / 6": 0}, "E": {"v4 / 2": 0, "v4 / 6": 0, "v4_infested / 2": 12, "v4_infested / 6": 14}, "F": {"v4 / 2": 8, "v4 / 6": 6, "v4_infested / 2": 6, "v4_infested / 6": 9}}, "nestbox": {"C": {"v4": 40, "v4_infested": 0}, "INFESTED": {"v4": 0, "v4_infested": 41}}, "batches_v4": ["1", "21", "22", "23", "24", "25", "3", "5", "7", "9"], "batches_v4_infested": ["12", "14", "16", "18", "20", "26", "27", "28", "29", "30"], "shared_batches": []}
+C1_colony_t2 NES mean: n_tested 4094, round-1 Bonferroni 99, selected [113], #33 tau -1.4242991590711807
+C1_colony_t2 NES bouts: n_tested 4094, round-1 Bonferroni 111, selected [3260], #33 tau -4.650925925925925
+C1_colony_t2 NES latency: n_tested 4094, round-1 Bonferroni 0, selected [], #33 tau 63.72666666666666
+C1_colony_t2 NES-f mean: n_tested 3299, round-1 Bonferroni 104, selected [113], #33 tau -1.4242991590711807
+C1_colony_t2 NES-f bouts: n_tested 3299, round-1 Bonferroni 120, selected [3260], #33 tau -4.650925925925925
+C2_colony_t6 NES mean: n_tested 4095, round-1 Bonferroni 286, selected [52], #33 tau -1.3908589162043323
+C2_colony_t6 NES bouts: n_tested 4095, round-1 Bonferroni 408, selected [1779], #33 tau -3.7536956521739144
+C2_colony_t6 NES latency: n_tested 4095, round-1 Bonferroni 6, selected [3516, 3282], #33 tau 116.46695652173914
+C2_colony_t6 NES-f mean: n_tested 3300, round-1 Bonferroni 294, selected [52], #33 tau -1.3908589162043323
+C2_colony_t6 NES-f bouts: n_tested 3300, round-1 Bonferroni 420, selected [1779], #33 tau -3.7536956521739144
+C3_colony_pooled_armcov NES mean: n_tested 4095, round-1 Bonferroni 509, selected [52, 59, 1399], #33 tau -1.4065644671624271
+C3_colony_pooled_armcov NES bouts: n_tested 4095, round-1 Bonferroni 750, selected [1085, 55], #33 tau -4.175088996763753
+C3_colony_pooled_armcov NES latency: n_tested 4095, round-1 Bonferroni 39, selected [2327, 786], #33 tau 91.69694174757282
+C3_colony_pooled_armcov NES-f mean: n_tested 3300, round-1 Bonferroni 517, selected [52, 59, 1399], #33 tau -1.4065644671624271
+C3_colony_pooled_armcov NES-f bouts: n_tested 3300, round-1 Bonferroni 758, selected [1085, 55], #33 tau -4.175088996763753
+C4_colony_did NES mean: n_tested 4095, round-1 Bonferroni 0, selected [], #33 tau 0.033440242866846215
+C4_colony_did NES bouts: n_tested 4095, round-1 Bonferroni 0, selected [], #33 tau 0.8972302737520104
+C4_colony_did NES latency: n_tested 4095, round-1 Bonferroni 0, selected [], #33 tau 52.74028985507232
+C4_colony_did NES-f mean: n_tested 3300, round-1 Bonferroni 0, selected [], #33 tau 0.033440242866846215
+C4_colony_did NES-f bouts: n_tested 3300, round-1 Bonferroni 0, selected [], #33 tau 0.8972302737520104
+C5_colony_dayF_armcov NES mean: n_tested 4094, round-1 Bonferroni 59, selected [77], #33 tau -1.4342802134499213
+C5_colony_dayF_armcov NES bouts: n_tested 4094, round-1 Bonferroni 56, selected [1583], #33 tau -3.9235772357723566
+C5_colony_dayF_armcov NES latency: n_tested 4094, round-1 Bonferroni 1, selected [2592], #33 tau 120.57642276422759
+C5_colony_dayF_armcov NES-f mean: n_tested 3299, round-1 Bonferroni 64, selected [77], #33 tau -1.4342802134499213
+C5_colony_dayF_armcov NES-f bouts: n_tested 3299, round-1 Bonferroni 63, selected [199], #33 tau -3.9235772357723566
+annotated window per experiment: {"v2": {"videos_annotated": 44, "frames_min": 3000, "frames_max": 3000, "minutes_max": 10.0}, "v3": {"videos_annotated": 107, "frames_min": 3000, "frames_max": 3000, "minutes_max": 10.0}, "v4": {"videos_annotated": 40, "frames_min": 3000, "frames_max": 3000, "minutes_max": 10.0}, "v4_infested": {"videos_annotated": 21, "frames_min": 3000, "frames_max": 3000, "minutes_max": 10.0}}
+staged 696000 rows x 4096 (5.70 GB) to /mnt/beegfs/locatgrp/shared/rcadei/tmp/5601208_antsaudit in 2515s
+#33 rate-matched threshold 3.535: human or-fraction 0.3388, #33 achieved 0.3388 on 636000 annotated frames
+v2_1_vs_2: annotated [24, 20], p<0.1: 4, Holm<0.05: 0
+v3_2_vs_6: annotated [38, 34], p<0.1: 8, Holm<0.05: 0
+v3_2_vs_8: annotated [38, 35], p<0.1: 4, Holm<0.05: 0
+v4_2_vs_6: annotated [20, 20], p<0.1: 11, Holm<0.05: 0
+v4_infested_2_vs_6: annotated [8, 13], p<0.1: 3, Holm<0.05: 0
+C1_colony_t2: annotated [20, 8], p<0.1: 1, Holm<0.05: 0
+C2_colony_t6: annotated [20, 13], p<0.1: 17, Holm<0.05: 7
+C3_colony_pooled_armcov: annotated [40, 21], p<0.1: 15, Holm<0.05: 2
+C4_colony_did: annotated [40, 21], p<0.1: 9, Holm<0.05: 0
+C5_colony_dayF_armcov: annotated [14, 7], p<0.1: 3, Holm<0.05: 0
+Spearman #33 vs human (or), all annotated videos: {"bouts_per_min": {"rho": 0.29624186042101674, "p": 1.1507589871110543e-05, "n": 212}, "time_pct": {"rho": 0.8714482974419674, "p": 6.780631496638796e-67, "n": 212}, "bout_dur_s": {"rho": 0.5414475739177071, "p": 3.0129428208991123e-16, "n": 195}, "latency_s": {"rho": 0.32169243247875395, "p": 1.7184262780171524e-06, "n": 212}, "mean_activation_vs_or_bouts": {"rho": 0.5832448193936729, "p": 1.024775675573132e-20}}
+meta main full_window_mean: tested 4077, Bonferroni pass 1 [2239]; #33 FE +0.162 p 0.28
+meta main human_window_mean: tested 4071, Bonferroni pass 0 []; #33 FE +0.315 p 0.055
+meta with_v4_infested full_window_mean: tested 4077, Bonferroni pass 0 []; #33 FE +0.0668 p 0.61
+meta with_v4_infested human_window_mean: tested 4068, Bonferroni pass 0 []; #33 FE +0.178 p 0.22
