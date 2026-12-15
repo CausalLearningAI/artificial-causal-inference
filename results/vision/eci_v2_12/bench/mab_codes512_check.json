@@ -1,0 +1,74 @@
+{
+ "PB_s3001": {
+  "reference": "/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_12/mab/codes/PB_s3001.npy.part",
+  "rows": 602,
+  "equal": true,
+  "nonzero_rows_ref": 602
+ },
+ "PB_s3002": {
+  "reference": "/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_12/mab/codes/PB_s3002.npy.part",
+  "rows": 602,
+  "equal": true,
+  "nonzero_rows_ref": 602
+ },
+ "PB_s3003": {
+  "reference": "/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_12/mab/codes/PB_s3003.npy.part",
+  "rows": 602,
+  "equal": true,
+  "nonzero_rows_ref": 602
+ },
+ "TSr03_s3001": {
+  "reference": "/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_12/mab/codes/TSr03_s3001.npy.part",
+  "rows": 602,
+  "equal": true,
+  "nonzero_rows_ref": 602
+ },
+ "TSr03_s3002": {
+  "reference": "/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_12/mab/codes/TSr03_s3002.npy.part",
+  "rows": 602,
+  "equal": true,
+  "nonzero_rows_ref": 602
+ },
+ "TSr03_s3003": {
+  "reference": "/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_12/mab/codes/TSr03_s3003.npy.part",
+  "rows": 602,
+  "equal": true,
+  "nonzero_rows_ref": 602
+ },
+ "TSr10_s3001": {
+  "reference": "/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_12/mab/codes/TSr10_s3001.npy.part",
+  "rows": 602,
+  "equal": true,
+  "nonzero_rows_ref": 602
+ },
+ "TSr10_s3002": {
+  "reference": "/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_12/mab/codes/TSr10_s3002.npy.part",
+  "rows": 602,
+  "equal": true,
+  "nonzero_rows_ref": 602
+ },
+ "TSr10_s3003": {
+  "reference": "/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_12/mab/codes/TSr10_s3003.npy.part",
+  "rows": 602,
+  "equal": true,
+  "nonzero_rows_ref": 602
+ },
+ "TSr30_s3001": {
+  "reference": "/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_12/mab/codes/TSr30_s3001.npy.part",
+  "rows": 602,
+  "equal": true,
+  "nonzero_rows_ref": 602
+ },
+ "TSr30_s3002": {
+  "reference": "/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_12/mab/codes/TSr30_s3002.npy.part",
+  "rows": 602,
+  "equal": true,
+  "nonzero_rows_ref": 602
+ },
+ "TSr30_s3003": {
+  "reference": "/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_12/mab/codes/TSr30_s3003.npy.part",
+  "rows": 602,
+  "equal": true,
+  "nonzero_rows_ref": 602
+ }
+}

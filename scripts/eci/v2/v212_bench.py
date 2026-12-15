@@ -654,7 +654,7 @@ def table(cands, load, base, va, J, L, win_key):
         sc = {d: [load(d, k, pl) for k in ks] for d in BENCH}
         miss = [(d, k) for d in BENCH for k, s in zip(ks, sc[d]) if s is None]
         if miss:
-            L.append(f'| {arm} | MISSING {miss} |')
+            L.append(f'| {arm} | INCOMPLETE - missing {miss} |')
             J['arms'][arm] = {'missing': miss}
             continue
         r = decide(sc, base, va)
@@ -713,7 +713,7 @@ def cmd_report(a):
         base = {d: [load(d, k, 'none') for k in keys('PREDk16')] for d in BENCH}
         miss = [(d, k) for d in BENCH for k, s in zip(keys('PREDk16'), base[d]) if s is None]
         if miss:
-            L += [f'MISSING baseline: {miss}', '']
+            L += [f'INCOMPLETE - missing baseline inputs: {miss}', '']
         else:
             table(cands, load, base, va, J, L, win)
         out[name] = J

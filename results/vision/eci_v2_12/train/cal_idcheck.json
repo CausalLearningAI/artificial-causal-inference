@@ -1,0 +1,61 @@
+{
+ "run": {
+  "node": "gpu270",
+  "arm": "PREDk16",
+  "arm_opts": {},
+  "steps_run": 5001,
+  "steps_schedule": 28608,
+  "tokens_used_per_sae": 20484096,
+  "passes": 1.5732874795352234,
+  "passes_planned": 9,
+  "train_time_s": 112.68341588973999,
+  "steps_per_s": 44.38097621120615,
+  "n_saes_in_job": 1,
+  "gpu_util_median": 89.5,
+  "contact_w": 30.0
+ },
+ "history": {
+  "PREDk16_s3001": [
+   {
+    "loss": 11025.29296875,
+    "L0": 5284.54638671875,
+    "L1": 5740.74658203125,
+    "aux": 0.0,
+    "n_dead": 0,
+    "fve": 0.11726707220077515,
+    "l0": 16.0,
+    "step": 0,
+    "elapsed_s": 2.1
+   },
+   {
+    "loss": 4635.73046875,
+    "L0": 1291.81005859375,
+    "L1": 3338.05615234375,
+    "aux": 187.66094970703125,
+    "n_dead": 39,
+    "fve": 0.8189167976379395,
+    "l0": 16.0,
+    "step": 5000,
+    "elapsed_s": 112.7
+   }
+  ]
+ },
+ "identity": {
+  "reference": "results/vision/eci_v2_10/train/cal_PREDk16_s3001.json",
+  "steps": [
+   0,
+   5000
+  ],
+  "fields": [
+   "loss",
+   "L0",
+   "L1",
+   "aux",
+   "n_dead",
+   "fve",
+   "l0"
+  ],
+  "mismatches": [],
+  "pass": true
+ }
+}
