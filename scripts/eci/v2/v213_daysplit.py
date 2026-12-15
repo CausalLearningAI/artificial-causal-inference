@@ -96,14 +96,23 @@ def main():
     # human labels at the same samples (annotated videos)
     H = read_truth().sort_values(['observation_id', 'frame_idx'])
     hum = {}
+    hum_cov = {}
     for o, g in H.groupby('observation_id', sort=False):
-        y = {'nose_nose': (g.Y_nn.values > 0.5) | (g.Y_np.values > 0.5), 'nt': g.Y_nt.values > 0.5}
-        assert len(g) == des.set_index('observation_id').n_frames[o]
-        hum[o] = {b: y[b][samp[o]] for b in y}
+        # read_truth: Y_nn is already the nose-nose union (mutual nn | passive np); unlabelled rows are dropped,
+        # so place labels by frame_idx (unlabelled sampled frames count as negative; coverage reported)
+        fi = g.frame_idx.values.astype(int)
+        hum[o] = {}
+        for b, col in (('nose_nose', 'Y_nn'), ('nt', 'Y_nt')):
+            full = np.zeros(int(des.set_index('observation_id').n_frames[o]), bool)
+            full[fi] = g[col].values > 0.5
+            hum[o][b] = full[samp[o]]
+        hum_cov[o] = float(np.isin(samp[o], fi).mean())
     assert len(hum) == 144
+    cov = np.array(list(hum_cov.values()))
+    print(f'human label coverage of the 1 fps samples: min {cov.min():.4f}, mean {cov.mean():.4f}', flush=True)
     # thresholds: SG eval-table frames at 1 fps inside the decided window
     F, _ = A.C.mice_table()
-    res = {'identity_V': idn, 'neurons': {}}
+    res = {'identity_V': idn, 'neurons': {}, 'human_coverage_min': float(cov.min()), 'human_coverage_mean': float(cov.mean())}
     L = ['# v2.13 day split (1 fps): annotated-day pools (24) vs other-day pools (48)\n',
          'Readout: rate-matched events/min at 1 fps (threshold fitted on SG eval frames at 1 fps, decided window). Within-pool '
          'change per cell, mean [95% CI] p. Human sign = 1 fps human effect on the 24 annotated pools (5 fps lab-check value in '

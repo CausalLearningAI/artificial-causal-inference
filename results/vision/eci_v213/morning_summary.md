@@ -15,7 +15,7 @@
   - nose-nose #222: 4/8 (chance 0.4/8); it fires where the heads meet;
   - nose-tail #453: 0/8 (chance 0.2/8); it looks like a tail detector, not a nose-tail detector;
   - v1 #164: 2/8; v1 #414: 1/8.
-- **Day split (1 fps; annotated-day vs other-day pools):** DAYSPLIT_PLACEHOLDER
+- **Day split (1 fps; annotated-day vs other-day pools):** sign agreement with the human phase effects (of 4 cells: social/fear x H->O/O->P, rate-matched events/min), annotated-day / other-day pools: nose-nose #222 4/4 / 4/4 vs v1 #164 3/4 / 3/4; nose-tail #453 3/4 / 3/4 vs v1 #414 2/4 / 2/4; no significant sign flips between day sets. #222 overshoots the human magnitudes (e.g. social H->O +1.00 vs human +0.17 events/min at 1 fps). Recompute identity: 1 of 259,008 values differs (max 0.002). Details: daysplit.md.
 - Review page updated: results/vision/eci_review.html now shows the V_s1001 picks next to v1 under the same rule.
 
 **Caveats (honest):**
