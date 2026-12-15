@@ -16,6 +16,22 @@ SECTIONS = [("ants", "grooming-to-focal", "ants grooming-to-focal"),
             ("mice", "nose-nose", "mice nose-nose"),
             ("mice", "nose-tail", "mice nose-tail")]
 N_SHOW = 4
+BEHKEY = {"nose-nose": "nose_nose", "nose-tail": "nt"}
+
+
+def pinned(dom, beh):
+    """mice: the v2.13 PRIMARY pick and v1's pick under the same rule (results/vision/eci_v213/report.json)."""
+    rp = VIS / "eci_v213" / "report.json"
+    if dom != "mice" or not rp.exists():
+        return []
+    r = json.load(open(rp))
+    k0, b = r["primary"], BEHKEY[beh]
+    ev = r["eval"]
+    out = []
+    for lab, k in ((f"v2.13 pick ({k0})", k0), ("v1, same rule", "v1_s0")):
+        if ev.get(k):
+            out.append((lab, k, ev[k][b]["neuron"], ev[k][b]["ho_evf1"]))
+    return out
 
 
 def verdict(hits, chance):
@@ -53,24 +69,34 @@ def main():
         if not cands:
             body.append(f"<h2>{html.escape(title)}</h2><p>no galleries found</p>")
             continue
-        b = cands[0]
-        K = b["K"]
-        chance = b["base"] * K
-        v = verdict(b["hits"], chance)
+        pins = pinned(dom, beh)
         body.append(f"<h2>{html.escape(title)}</h2>")
-        body.append(f"<p class=h><b>{html.escape(beh)}</b>, neuron #{b['neuron']} ({html.escape(b['key'])}): "
-                    f"{b['hits']} of {K} top clips show the behaviour (chance &asymp; {chance:.1f} of {K}) {v}</p>")
-        body.append("<div class=row>")
-        for c in b["clips"][:N_SHOW]:
-            rel = os.path.relpath(b["dir"] / c["gif"], VIS)
-            lab = "yes" if c["overlap"] else "no"
-            cls = "fig lab" if c["overlap"] else "fig"
-            body.append(f"<div class='{cls}'><img src='{html.escape(rel)}' loading=lazy>"
-                        f"<small>{html.escape(str(c['obs']))}, {c['time_s']:.0f} s, labelled: {lab}</small></div>")
-        body.append("</div>")
-        if len(cands) > 1:
-            oth = ", ".join(f"#{o['neuron']} {o['hits']}/{o['K']}" for o in cands[1:])
-            body.append(f"<p class=o>other candidates: {oth}</p>")
+        show = []
+        for lab, k, j, f1 in pins:
+            c = next((c for c in cands if c["key"] == k and c["neuron"] == j), None)
+            if c is not None:
+                show.append((f"{lab}: held-out event F1 {f1:.3f}; ", c))
+        if not show:
+            show = [("", cands[0])]
+        for pre, b in show:
+            K = b["K"]
+            chance = b["base"] * K
+            v = verdict(b["hits"], chance)
+            body.append(f"<p class=h>{html.escape(pre)}<b>{html.escape(beh)}</b>, neuron #{b['neuron']} ({html.escape(b['key'])}): "
+                        f"{b['hits']} of {K} top clips show the behaviour (chance &asymp; {chance:.1f} of {K}) {v}</p>")
+            body.append("<div class=row>")
+            for c in b["clips"][:N_SHOW]:
+                rel = os.path.relpath(b["dir"] / c["gif"], VIS)
+                lab = "yes" if c["overlap"] else "no"
+                cls = "fig lab" if c["overlap"] else "fig"
+                body.append(f"<div class='{cls}'><img src='{html.escape(rel)}' loading=lazy>"
+                            f"<small>{html.escape(str(c['obs']))}, {c['time_s']:.0f} s, labelled: {lab}</small></div>")
+            body.append("</div>")
+        shown = {(b["key"], b["neuron"]) for _, b in show}
+        rest = [o for o in cands if (o["key"], o["neuron"]) not in shown]
+        if rest:
+            oth = ", ".join(f"{o['key']} #{o['neuron']} {o['hits']}/{o['K']}" for o in rest)
+            body.append(f"<p class=o>other galleries: {oth}</p>")
     page = f"""<!DOCTYPE html>
 <html><head><meta charset=utf-8><title>ECI v2 review</title>
 <style>
