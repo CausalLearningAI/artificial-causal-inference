@@ -1,0 +1,7 @@
+v1_s0 /mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_5/mice/cache/v1_s0_raw.npy
+PREDk16_s2901 /mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_9/mice/cache/PREDk16_s2901_raw.npy
+PREDk16_s2902 /mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_9/mice/cache/PREDk16_s2902_raw.npy
+PREDk16_s2903 /mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_9/mice/cache/PREDk16_s2903_raw.npy
+PREDk16_s2904 /mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_9/mice/cache/PREDk16_s2904_raw.npy
+PREDk16_s2905 /mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_9/mice/cache/PREDk16_s2905_raw.npy
+PREDk16_s2906 /mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_9/mice/cache/PREDk16_s2906_raw.npy
