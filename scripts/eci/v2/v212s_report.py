@@ -164,8 +164,8 @@ def main():
         comb = float(np.nanmean([rcols(M[k]['D'][c][M[k]['pnon']][:, [pk[BEH[0] if c < 4 else BEH[1]]]],
                                        M[k]['H'][c][M[k]['pnon']])[0] for c in SIG['nose_nose'] + SIG['nt']]))
         bc = (boot_pc(M[k], pk['nose_nose'], 'nose_nose', bidx) * 4 + boot_pc(M[k], pk['nt'], 'nt', bidx) * 2) / 6
-        ok = (pk == lc['picks'] and all(abs(pc[b] - e['PC_non_beh'][b]) < 1e-9 for b in BEH)
-              and abs(comb - e['PC_non']) < 1e-9 and np.allclose(ci(bc), e['PC_non_ci'], atol=1e-9))
+        ok = (pk == lc['picks'] and all(abs(pc[b] - e['PC_non_beh'][b]) < 1e-6 for b in BEH)
+              and abs(comb - e['PC_non']) < 1e-6 and np.allclose(ci(bc), e['PC_non_ci'], atol=1e-6))
         repro_ok &= ok
         rep['repro'][k] = {'picks': pk, 'labcheck_picks': lc['picks'], 'pc': pc, 'labcheck_pc': e['PC_non_beh'],
                            'pc6': comb, 'labcheck_pc6': e['PC_non'], 'ci6': ci(bc), 'labcheck_ci6': e['PC_non_ci'], 'ok': bool(ok)}
@@ -296,7 +296,7 @@ def main():
              'signs = of the 4 cells (social / fear x H->O / O->P), the neuron\'s mean held-out phase change has the human '
              'sign (24 pools). disc = held-out nose-nose vs nose-tail AUROC in the pick\'s own direction. event F1 = bout '
              'F1 at +-1 s tolerance, rate-matched threshold, held-out.\n')
-    L.append(f'## Reproduction of the v2.12a lab check (current rule = max SG AP): {"PASS" if repro_ok else "FAIL"}\n')
+    L.append(f'## Reproduction of the v2.12a lab check (current rule = max SG AP): {"PASS" if repro_ok else "FAIL"} (tolerance 1e-6: phase differences are stored as float32 here, float64 in the lab check; observed max abs difference ~1e-8)\n')
     L.append('| key | picks (here) | picks (lab check) | PC nose-nose here / lab | PC nose-tail here / lab | 6-cell PC here / lab | CI here / lab | ok |')
     L.append('|---|---|---|---|---|---|---|---|')
     for k in KEYS:

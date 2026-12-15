@@ -91,4 +91,8 @@ Only measured numbers; every number reported with its metric; nothing re-tuned a
 Any change to this file after the scoring jobs start is logged below with a reason.
 
 ## Change log
-(none)
+- 2026-12-15 12:25, after scoring: the reproduction check's tolerance in v212s_report.py was raised from 1e-9 to 1e-6
+  because the phase differences are stored as float32 here (float64 in the lab check); observed max abs difference ~1e-8,
+  picks identical. No metric, rule or outcome changed.
+- Sheets: rendered for the new `spec` picks and for the new picks of the exploratory rules `evf1` and `spec_pc`
+  (the report highlights `evf1` as the only metric passing the C-input criterion).
