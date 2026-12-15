@@ -385,6 +385,90 @@ def ci(x):
     return [float(np.percentile(x, 2.5)), float(np.percentile(x, 97.5))] if len(x) else [float('nan')] * 2
 
 
+# ---------------------------------------------------------------------------------------------- SECONDARY robustness (added after the
+# CalMS21 bootstrap CIs came out off-centre; requested by the coordinator 2026-12-15, before the MABe22 / CRIM13 results; not
+# part of the pre-registered verdict)
+N_PERM, PERM_SEED = 10000, 2121
+
+
+def per_video_f1_delta(dirs, rd='Rstar'):
+    """event F1 per held-out video (TP / FP / FN of that video) -> {video: mean over (seed, behaviour, direction) of
+    F1(rd) - F1(R0)}, over the directions where both are defined for that video."""
+    acc = {}
+    for dl in dirs.values():
+        for d in dl:
+            a, b = np.array(d['rd'][rd]['C'], float), np.array(d['rd']['R0']['C'], float)
+            with np.errstate(invalid='ignore', divide='ignore'):
+                fa = 2 * a[:, 0] / (2 * a[:, 0] + a[:, 1] + a[:, 2])
+                fb = 2 * b[:, 0] / (2 * b[:, 0] + b[:, 1] + b[:, 2])
+            for v, x in zip(d['vids'], fa - fb):
+                if np.isfinite(x):
+                    acc.setdefault(v, []).append(x)
+    return {v: float(np.mean(x)) for v, x in acc.items()}
+
+
+def sign_flip(deltas):
+    """deltas: list over benchmarks of per-video arrays. Statistic = benchmark-equal mean of the per-video mean; each video's
+    sign flipped independently -> (statistic, two-sided p)."""
+    rng = np.random.default_rng(PERM_SEED)
+    t = float(np.mean([x.mean() for x in deltas]))
+    perm = np.mean([(rng.choice((-1.0, 1.0), size=(N_PERM, len(x))) * x).mean(1) for x in deltas], axis=0)
+    return t, float((1 + np.sum(np.abs(perm) >= abs(t))) / (1 + N_PERM))
+
+
+def jackknife_va2x(dirs, rd='Rstar'):
+    """leave-one-video-out jackknife of the benchmark mean delta VA2_excess (rd - R0; null means held fixed, fast Spearman)
+    -> (full-sample value, jackknife SE, number of videos)."""
+    full, loo = {}, {}
+    for k, dl in dirs.items():
+        for i, d in enumerate(dl):
+            Hm, nv = np.array(d['Hm'], float), len(d['vids'])
+            r, r0 = d['rd'][rd], d['rd']['R0']
+            N, N0 = np.array(r['N'], float), np.array(r0['N'], float)
+            val = lambda w: (va2_from(N, Hm, w, True) - r['null_VA2_mean']) - (va2_from(N0, Hm, w, True) - r0['null_VA2_mean'])  # noqa: E731
+            full[(k, i)] = val(np.ones(nv, np.int64))
+            for j, v in enumerate(d['vids']):
+                w = np.ones(nv, np.int64)
+                w[j] = 0
+                loo.setdefault(v, {})[(k, i)] = val(w)
+    keys = {k: len(dl) for k, dl in dirs.items()}
+    theta = lambda rep: float(agg({k: [rep.get((k, i), full[(k, i)]) for i in range(n)] for k, n in keys.items()}))  # noqa: E731
+    th = np.array([theta(rep) for rep in loo.values()])
+    n = len(th)
+    return theta({}), float(np.sqrt((n - 1) / n * np.sum((th - th.mean()) ** 2))), n
+
+
+def secondary(J):
+    """-> markdown lines + dict: sign-flip permutation test and fraction of videos R* > R0 for per-video event F1;
+    leave-one-video-out jackknife 95% CI for VA2_excess (not defined per video)."""
+    L = ['', '## SECONDARY robustness check (added after the CalMS21 bootstrap CIs came out off-centre; NOT the pre-registered verdict)', '',
+         '- Event F1, per video: F1 of each held-out video from its own TP / FP / FN, delta R* - R0 averaged over seeds, behaviours and '
+         f'directions per video; paired sign-flip permutation test over videos ({N_PERM} flips, benchmark-equal mean of video means).',
+         '- VA2_excess is a Spearman correlation across videos, so it has no per-video value: leave-one-video-out jackknife, 95% CI = '
+         'value +- 1.96 SE (benchmark-equal SE = sqrt(sum of SE^2) / number of benchmarks).', '',
+         '| benchmark | videos (F1) | mean per-video d event F1 | fraction of videos R* > R0 (ties) | sign-flip p | d VA2_excess (jackknife) [95% CI] |',
+         '|---|---|---|---|---|---|']
+    S, dl_all, jk = {}, [], []
+    for d in J:
+        pv = per_video_f1_delta(J[d]['dirs'])
+        x = np.array(list(pv.values()))
+        t, p = sign_flip([x])
+        v, se, n = jackknife_va2x(J[d]['dirs'])
+        S[d] = {'n_videos_f1': len(x), 'mean_dF1': t, 'frac_better': float((x > 0).mean()), 'frac_tie': float((x == 0).mean()), 'p_signflip': p,
+                'dVA2x_jk': v, 'dVA2x_se': se, 'n_videos_jk': n}
+        dl_all.append(x)
+        jk.append((v, se))
+        L.append(f'| {BB.NAME[d]} | {len(x)} | {t:+.3f} | {S[d]["frac_better"]:.3f} ({S[d]["frac_tie"]:.3f}) | {p:.4f} | {v:+.3f} [{v - 1.96 * se:+.3f}, {v + 1.96 * se:+.3f}] |')
+    if len(J) > 1:
+        t, p = sign_flip(dl_all)
+        v = float(np.mean([a for a, _ in jk]))
+        se = float(np.sqrt(np.sum([b ** 2 for _, b in jk])) / len(jk))
+        fb = float(np.mean([(x > 0).mean() for x in dl_all]))
+        S['benchmark_equal'] = {'mean_dF1': t, 'p_signflip': p, 'frac_better': fb, 'dVA2x_jk': v, 'dVA2x_se': se}
+        L.append(f'| benchmark-equal | - | {t:+.3f} | {fb:.3f} | {p:.4f} | {v:+.3f} [{v - 1.96 * se:+.3f}, {v + 1.96 * se:+.3f}] |')
+    return L, S
+
+
 def cmd_report(a):
     J = {d: json.loads((OUT / f'{d}.json').read_text()) for d in BB.BENCH if (OUT / f'{d}.json').exists()}
     miss = [d for d in BB.BENCH if d not in J]
@@ -443,6 +527,8 @@ def cmd_report(a):
                 kk = '|'.join(map(str, x['specs']['Rstar']))
                 cnt[kk] = cnt.get(kk, 0) + 1
         L.append(f'- {BB.NAME[d]}: ' + ', '.join(f'{k} {v}' for k, v in sorted(cnt.items(), key=lambda t: -t[1])))
+    L2, S['secondary'] = secondary(J)
+    L += L2
     (OUT / 'tables.md').write_text('\n'.join(L) + '\n')
     (OUT / 'summary.json').write_text(json.dumps(S, indent=1, default=float))
     print('\n'.join(L[:16]))
