@@ -136,3 +136,16 @@ All readouts start from the same per-frame max code c of the neuron. They are co
 
 Code: `scripts/eci/v2/v212t.py` (imports v210_bench and v212_bench, and modifies neither); tests in
 `scripts/eci/v2/v212t_test.py`.
+
+## Amendment 1 (2026-12-15 ~14:20, after the MABe22 / CRIM13 jobs ended, before any MABe22 / CRIM13 delta was read): tolerance for H only
+- What happened: the exact reproduction check failed on 5 of 150 MABe22 directions and 1 of 66 CRIM13 directions. Every failure
+  is on H (the HMM P(on) readout): H_AUROC in 5 cases, H_AP in 1 case. The largest absolute difference is 3.9e-9 (MABe22
+  s3002 approaches direction 6: 0.7930681426 vs 0.7930681387). There are no failures on R0 (precision@top3/video, VA2, null
+  VA2 mean, threshold, pick): R0 reproduces exactly in all 90 + 150 + 66 directions.
+- Reason: the HMM is refitted in a multiprocessing pool, and its float results are not bit-for-bit deterministic run to run.
+  Differences at the 1e-9 level change the rank order of a few near-tied P(on) frames.
+- Rule: H matches when |difference| <= 1e-6. R0 must stay exact. Any R0 difference, or any H difference above 1e-6, still
+  fails the run.
+- H is a reported-only readout. It is neither R0 nor R*, so this tolerance cannot change the pre-registered verdict.
+- Salvage: the per-direction results had already been saved in `<dom>.FAILED.json`. The new `finish` step re-checks the stored
+  mismatches against this rule and then runs the unchanged bootstrap, which writes `<dom>.json`. No scoring is rerun.
