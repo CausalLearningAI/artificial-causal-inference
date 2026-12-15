@@ -1,0 +1,19 @@
+[
+ {
+  "behaviour": "groom_any",
+  "behaviour_name": "grooming-to-focal",
+  "key": "PREDk_s2703",
+  "neuron": 33,
+  "K": 8,
+  "n_overlap": 8,
+  "precision": 1.0,
+  "base_rate": 0.3953673391005359,
+  "peak_labelled": 8,
+  "prevalence": 0.3852625418366041,
+  "n_candidate_frames": 218708,
+  "n_videos": 73,
+  "readout": "R1 = centred mean of the stored frame code over 5 frames per contiguous run (v212_bench.pool mean5)",
+  "identity_max_abs_diff": 0.0,
+  "created": "2026-12-15 15:26"
+ }
+]
