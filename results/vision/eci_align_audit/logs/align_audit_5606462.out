@@ -1,0 +1,61 @@
+2026-12-15T17:14:26+01:00 on delta209
+17:14:51 863,424 rows, 431,712 held-out candidate rows, 72 videos
+17:14:51 label checks {'nose_nose == nn|np (all rows)': True, 'nt == Y_nt (all rows)': True, 'label valid on all held-out rows': True, 'nn & np overlap frames (held-out)': 3, 'nose-nose & nose-tail overlap frames (held-out)': 40}
+             pool annot  frames  nose_nose     nn     np  nose_tail
+0   het_ash1l_f_1    MB   17988     0.0178 0.0044 0.0134     0.0180
+1   het_ash1l_f_1    MR   17988     0.0195 0.0045 0.0151     0.0092
+2   het_ash1l_f_2    MF   35976     0.0079 0.0056 0.0023     0.0042
+3   het_kdm6b_f_2    MF   35976     0.0244 0.0138 0.0105     0.0006
+4   het_kdm6b_f_3    MF   35976     0.0166 0.0029 0.0138     0.0039
+5   het_kdm6b_m_1    MB   35976     0.0122 0.0034 0.0087     0.0320
+6   het_kmt5b_f_3    SD   35976     0.0143 0.0032 0.0111     0.0014
+7   het_kmt5b_m_1    SD   35976     0.0159 0.0044 0.0115     0.0070
+8   het_kmt5b_m_2    SD   35976     0.0102 0.0042 0.0060     0.0036
+9    wt_ash1l_m_1    SD   35976     0.0169 0.0044 0.0125     0.0047
+10   wt_kdm6b_f_1    SD   35976     0.0188 0.0077 0.0111     0.0097
+11   wt_kdm6b_m_1    MB   35976     0.0155 0.0031 0.0124     0.0082
+12   wt_kmt5b_m_1    CP   17988     0.0186 0.0092 0.0095     0.0095
+13   wt_kmt5b_m_1    MB   17988     0.0161 0.0057 0.0105     0.0160
+  annot  pools  frames  nose_nose  nose_tail
+0    CP      1   17988   0.018624   0.009451
+1    MB      4  107928   0.014871   0.019050
+2    MF      3  107928   0.016289   0.002909
+3    MR      1   17988   0.019457   0.009173
+4    SD      5  179880   0.015205   0.005265
+17:14:51 videos with 0 nose-nose frames: []
+17:14:51 videos with 0 nose-tail frames: ['het_kdm6b_f_2_F_H', 'het_kdm6b_f_2_F_O', 'het_kdm6b_f_2_S_O', 'het_kdm6b_f_2_S_P', 'het_kdm6b_f_3_F_P', 'het_kmt5b_f_3_F_H', 'het_kmt5b_f_3_F_P', 'het_kmt5b_m_2_F_H', 'het_kmt5b_m_2_F_P']
+                 obs  boris_media_s  boris_fps  source_probe_s  source_frames_30fps  store_n_5fps  same_file  rows_k_min  rows_k_max  n_rows  last_label_stop_s  max_abs(image_index - start_s*fps)  dur_diff_s
+0  het_ash1l_f_1_F_H       1800.800       30.0     1800.800000                54024          9000       True           2        8997    8996           1775.300                                1.00    0.000000
+1  het_ash1l_f_1_F_O        900.833       30.0      900.833333                27025          4500       True           2        4497    4496            845.733                                1.01   -0.000333
+2  het_ash1l_f_1_F_P        900.800       30.0      900.800000                27024          4500       True           2        4497    4496            173.800                                0.01    0.000000
+3  het_ash1l_f_1_S_H       1800.833       30.0     1800.833333                54025          9000       True           2        8997    8996           1777.433                                0.01   -0.000333
+17:14:56 timing: same file 70/72, |BORIS media - source duration| max 0.025 s, BORIS fps [30.0], max |image index - start*fps| 24.01 frames, store frames == source frames/6: 1593 max diff, k_max/5 <= duration: True
+17:14:57 bouts nose_nose: n 1864, median 0.4 s, IQR 0.2-0.8 s, p90 1.6 s, single-frame 37%
+17:14:57 bouts nt: n 510, median 0.8 s, IQR 0.4-1.6 s, p90 3.4 s, single-frame 21%
+17:15:20 nose-nose PREDk16_s2903 #471: peaks reproduced True; xcorr R1 peak lag +0.0 s (r 0.212 vs r at 0 0.212); raw peak lag +0.0 s; per-video median peak lag +0.0 s over 72 videos, 96% within 1 s; frame AUROC 0.839, AP 0.173 (prevalence 0.0157)
+17:15:20     +-0 s: hits 4/8, base rate 0.0157, binomial P(>=hits) 4.1e-06
+17:15:20     +-1 s: hits 4/8, base rate 0.0548, binomial P(>=hits) 0.00053
+17:15:20     +-2 s: hits 5/8, base rate 0.0890, binomial P(>=hits) 0.00025
+17:15:20     top-72 one-per-video precision (+-1 s) 0.597; top8/16/24/48 0.50/0.56/0.62/0.67; other behaviour hits 0/8 (base 0.019); pools {'wt_kmt5b_m_1': 2, 'wt_kdm6b_m_1': 2, 'het_kdm6b_f_3': 1, 'wt_ash1l_m_1': 1, 'het_ash1l_f_1': 1, 'het_kdm6b_m_1': 1}
+17:15:31 nose-nose PREDk16_s2901 #241: peaks reproduced True; xcorr R1 peak lag -0.2 s (r 0.060 vs r at 0 0.060); raw peak lag -0.2 s; per-video median peak lag -0.2 s over 72 videos, 51% within 1 s; frame AUROC 0.638, AP 0.029 (prevalence 0.0157)
+17:15:31     +-0 s: hits 1/8, base rate 0.0157, binomial P(>=hits) 0.12
+17:15:31     +-1 s: hits 3/8, base rate 0.0548, binomial P(>=hits) 0.0075
+17:15:31     +-2 s: hits 3/8, base rate 0.0890, binomial P(>=hits) 0.028
+17:15:31     top-72 one-per-video precision (+-1 s) 0.167; top8/16/24/48 0.38/0.19/0.17/0.15; other behaviour hits 0/8 (base 0.019); pools {'het_ash1l_f_1': 3, 'het_kdm6b_f_3': 2, 'het_kdm6b_m_1': 2, 'het_ash1l_f_2': 1}
+17:15:41 nose-tail PREDk16_s2901 #135: peaks reproduced True; xcorr R1 peak lag -0.2 s (r 0.122 vs r at 0 0.120); raw peak lag -0.2 s; per-video median peak lag -0.2 s over 49 videos, 78% within 1 s; frame AUROC 0.819, AP 0.040 (prevalence 0.0085)
+17:15:41     +-0 s: hits 0/8, base rate 0.0085, binomial P(>=hits) 1
+17:15:41     +-1 s: hits 0/8, base rate 0.0190, binomial P(>=hits) 1
+17:15:41     +-2 s: hits 0/8, base rate 0.0282, binomial P(>=hits) 1
+17:15:41     top-72 one-per-video precision (+-1 s) 0.153; top8/16/24/48 0.00/0.12/0.17/0.17; other behaviour hits 0/8 (base 0.055); pools {'het_kdm6b_f_2': 4, 'wt_kdm6b_m_1': 1, 'het_ash1l_f_2': 1, 'het_kmt5b_m_2': 1, 'het_kdm6b_f_3': 1}
+17:15:52 nose-tail PREDk16_s2903 #463: peaks reproduced True; xcorr R1 peak lag +2.8 s (r 0.061 vs r at 0 0.054); raw peak lag +2.8 s; per-video median peak lag +0.8 s over 49 videos, 16% within 1 s; frame AUROC 0.665, AP 0.015 (prevalence 0.0085)
+17:15:52     +-0 s: hits 0/8, base rate 0.0085, binomial P(>=hits) 1
+17:15:52     +-1 s: hits 0/8, base rate 0.0190, binomial P(>=hits) 1
+17:15:52     +-2 s: hits 0/8, base rate 0.0282, binomial P(>=hits) 1
+17:15:52     top-72 one-per-video precision (+-1 s) 0.056; top8/16/24/48 0.00/0.00/0.04/0.04; other behaviour hits 0/8 (base 0.055); pools {'wt_ash1l_m_1': 4, 'wt_kmt5b_m_1': 2, 'het_kmt5b_m_1': 2}
+17:16:02 nose-tail v1_s0 #414: peaks reproduced True; xcorr R1 peak lag +0.2 s (r 0.136 vs r at 0 0.135); raw peak lag +0.0 s; per-video median peak lag +0.2 s over 49 videos, 67% within 1 s; frame AUROC 0.819, AP 0.065 (prevalence 0.0085)
+17:16:02     +-0 s: hits 1/8, base rate 0.0085, binomial P(>=hits) 0.066
+17:16:02     +-1 s: hits 1/8, base rate 0.0190, binomial P(>=hits) 0.14
+17:16:02     +-2 s: hits 1/8, base rate 0.0282, binomial P(>=hits) 0.2
+17:16:02     top-72 one-per-video precision (+-1 s) 0.111; top8/16/24/48 0.12/0.25/0.17/0.17; other behaviour hits 0/8 (base 0.055); pools {'wt_ash1l_m_1': 2, 'het_kmt5b_m_2': 2, 'het_kdm6b_m_1': 2, 'wt_kmt5b_m_1': 1, 'wt_kdm6b_f_1': 1}
+17:16:02 -> /nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_align_audit/mice/audit.json
+done 2026-12-15T17:16:05+01:00
