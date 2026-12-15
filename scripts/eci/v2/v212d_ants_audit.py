@@ -114,6 +114,21 @@ def perm_within(y, X, j, col, arm, n=20000, seed=0):
     return float((1 + cnt) / (1 + n))
 
 
+def sk(o):
+    """Recursively make every dict key a str (pandas crosstab / describe dicts have tuple keys) and numpy scalars plain."""
+    if isinstance(o, dict):
+        return {(' / '.join(map(str, k)) if isinstance(k, tuple) else str(k)): sk(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [sk(v) for v in o]
+    if hasattr(o, 'item') and getattr(o, 'ndim', 0) == 0:
+        return o.item()
+    return o
+
+
+def jdump(o, **kw):
+    return json.dumps(sk(o), default=str, **kw)
+
+
 def holm(p):
     p = np.asarray(p, float)
     o = np.argsort(p)
@@ -233,6 +248,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--local-dir', default=os.environ.get('LOCAL_DIR', ''))
     ap.add_argument('--n-perm', type=int, default=20000)
+    ap.add_argument('--dry', action='store_true', help='identity + design + serialisation only (login-node check)')
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
@@ -270,7 +286,7 @@ def main():
     design['shared_batches'] = sorted(set(design['batches_v4']) & set(design['batches_v4_infested']))
     if 'recording_hour' in E.columns:
         design['recording_hour'] = sv.groupby(['experiment', 'T']).recording_hour.describe().to_dict()
-    log('design:', json.dumps({k: v for k, v in design.items() if k != 'recording_hour'}, default=str))
+    log('design:', jdump({k: v for k, v in design.items() if k != 'recording_hour'}))
 
     # ---- colony analyses
     def colony_rows(ts, day=None):
@@ -282,7 +298,16 @@ def main():
     AN = {'C1_colony_t2': (colony_rows((2,)), None), 'C2_colony_t6': (colony_rows((6,)), None),
           'C3_colony_pooled_armcov': (colony_rows((2, 6)), 'arm'), 'C4_colony_did': (colony_rows((2, 6)), 'did'),
           'C5_colony_dayF_armcov': (colony_rows((2, 6), 'F'), 'arm')}
+    design = sk(design)
     part1 = {'design': design, 'analyses': {}}
+    if a.dry:
+        probe = {'design': design, ('a', 1): np.float32(1.5), 'n': np.int64(3), 'nan': np.nan, 'none': None,
+                 'list': [np.bool_(True), (np.int64(1), 2.0)], 'frame_dict': pd.crosstab(sv.experiment, sv['T']).to_dict()}
+        txt = jdump(probe, indent=1)
+        json.loads(txt)
+        (OUT / 'dry_check.json').write_text(txt)
+        log(f'dry check passed: {len(txt)} chars serialised and re-parsed -> {OUT}/dry_check.json')
+        return
     for aid, (s, kind) in AN.items():
         col = (ex[s] == 'v4_infested').astype(int)
         arm = (T[s] == 6).astype(float)
@@ -351,7 +376,7 @@ def main():
     wexp = pd.DataFrame([{'experiment': E.set_index('observation_id').experiment[o], 'frames': n} for o, n in win.items()])
     window = {e: {'videos_annotated': int(len(g)), 'frames_min': int(g.frames.min()), 'frames_max': int(g.frames.max()),
                   'minutes_max': float(g.frames.max() / FPS / 60)} for e, g in wexp.groupby('experiment')}
-    log('annotated window per experiment:', json.dumps(window))
+    log('annotated window per experiment:', jdump(window))
     hw = int(max(win.values()))  # human window length in frames for unannotated videos (= first 10 min)
 
     # ---- stage the human-window rows of codes_max to local disk, then compute #33 and first-window neuron means
@@ -482,7 +507,7 @@ def main():
     yh = np.array([H[o]['or']['bouts_per_min'] for o in ids if o in H])
     part2['spearman_all']['mean_activation_vs_or_bouts'] = dict(zip(('rho', 'p'), map(float, stats.spearmanr(
         [N33v[o]['mean'] for o in ids if o in H], yh))))
-    log('Spearman #33 vs human (or), all annotated videos:', json.dumps(part2['spearman_all']))
+    log('Spearman #33 vs human (or), all annotated videos:', jdump(part2['spearman_all']))
 
     # #33 in all readouts for the colony analyses: human-window rate-matched readouts (all videos of the arms)
     for aid, (s, kind) in AN.items():
@@ -556,7 +581,7 @@ def main():
     hits = list(dict.fromkeys(int(j) for j in hits))
     (OUT / 'hits.txt').write_text(','.join(map(str, hits)) + '\n')
     for nm, obj in (('part1', part1), ('part2', part2), ('meta', M)):
-        (OUT / f'{nm}.json').write_text(json.dumps(obj, indent=1, default=lambda x: x.item() if hasattr(x, 'item') else str(x)))
+        (OUT / f'{nm}.json').write_text(jdump(obj, indent=1))
     (OUT / 'log.txt').write_text('\n'.join(LOG) + '\n')
     if not a.local_dir:
         (OUT / 'codes_window.npy').unlink()
