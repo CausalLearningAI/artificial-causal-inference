@@ -26,9 +26,28 @@ log = VC.log
 P = VC.P
 
 
+def feats_fast(tok, fi, pos, sel_c):
+    """= v21_freeze.feats_np (same float32 arithmetic and edge rule), neighbour lookup by searchsorted on the sorted
+    (frame, position) keys instead of a pandas reindex (17 s -> < 1 s per 100 frames). Identity-checked against the stored
+    V codes."""
+    key = fi.astype(np.int64) * 65536 + pos
+    assert (np.diff(key) > 0).all(), 'store rows not sorted by (frame, position)'
+    c = np.flatnonzero(sel_c)
+    nb = {}
+    for d in (-1, 1):
+        q = key[c] + d * 65536
+        j = np.minimum(np.searchsorted(key, q), len(key) - 1)
+        nb[d] = np.where(key[j] == q, j, -1).astype(np.int64)
+    x = tok[c].astype(np.float32)
+    xp, xm = tok[np.maximum(nb[1], 0)].astype(np.float32), tok[np.maximum(nb[-1], 0)].astype(np.float32)
+    mp, mm = (nb[1] >= 0)[:, None], (nb[-1] >= 0)[:, None]
+    cd = np.where(mp & mm, (xp - xm) / 2, np.where(mp, xp - x, np.where(mm, x - xm, 0.0)))
+    return x, cd
+
+
 def window_inputs(IDX, files, w, o, f0, f1):
     """V input (x + centred difference, float32) of the M_t tokens of frames f0..f1-1, from the staged window rows."""
-    from v21_freeze import feats_np
+    feats_np = feats_fast
     dst, r0, r1 = files[w]
     tok = np.fromfile(dst, np.float16).reshape(-1, 1024)
     I = IDX[o]
