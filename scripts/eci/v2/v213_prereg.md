@@ -105,3 +105,22 @@ after the array starts is logged below with a reason.
      exists; decided on SG only). The 0.60 SG scores are reported alongside.
   Everything else (selectors, PRIMARY = robust arm median, win test, bootstraps) is unchanged. The unamended outcome is
   kept and reported: no valid comparison (v1 invalid), picks degenerate.
+- Amendment 2 (2026-12-15 ~17:30), SECONDARY analyses, written BEFORE they were computed. Context: a label audit (user /
+  coordinator) found nose-tail labelling strongly annotator-dependent in the non-SG pools (prevalence MB 0.019, MF 0.0029,
+  SD 0.0053; 9 of 72 held-out videos have no nose-tail frame); nose-nose is stable. The user decided SG (the most reliable
+  annotator) should judge. Already seen: the Amendment-1 held-out result (V_s1001 #222 / #453 vs v1 #164 / #414). The
+  pre-registered held-out result stays the PRIMARY result as written. Script: scripts/eci/v2/v213_secondary.py.
+  S1 SG-only 2-fold cross-fit: SG's 11 pools sorted by pool id, alternating into fold A (positions 0, 2, 4, ...) and fold
+     B (1, 3, ...). Direction A->B: the whole Amendment-1 pipeline (per-dictionary joint pick, gate = highest of
+     0.60 / 0.55 / 0.50 where v1 is valid, PRIMARY robust arm-median selector, same for v1) using event F1 computed on
+     fold-A videos only; tested on fold-B videos; and B->A. Declared leak: the disc gate, the rate validity and the R0-R2
+     rate-matched thresholds use full-SG statistics (they were computed per frame set sg / held-out, not per fold; the
+     thresholds use only SG prevalence; disc uses SG labels of both folds). Event F1 (the selection objective and the
+     outcome) is fold-clean. Outcome per behaviour: cross-fit event F1 = F1 of the summed counts of both test folds (each
+     SG pool tested once, by the pick made without it), selected vs v1; paired bootstrap over the 11 SG pools (2,000,
+     rng 2014, counts resampled by pool within each test fold). Also per-direction values.
+  S2 non-SG per annotator: the Amendment-1 picks (V_s1001 #222 / #453, v1 #164 / #414) scored on the held-out videos of
+     each non-SG annotator separately (event F1 per behaviour; pool bootstrap within annotator, 2,000, rng 2015; human
+     prevalence per annotator).
+  S3 SG per-pool nose-tail (and nose-nose) prevalence (frame fraction, eval frames).
+  These do not change the pre-declared verdict; they are reported as SECONDARY.
