@@ -91,4 +91,17 @@ Only measured numbers; every number reported with its metric; nothing re-tuned a
 after the array starts is logged below with a reason.
 
 ## Change log
-(none)
+- Amendment 1 (2026-12-15 ~16:45), AFTER the pre-declared report ran (results/vision/eci_v213/tables_unamended.md). What
+  was seen: SG scores of all dictionaries; the held-out metrics of the two degenerate picks (RW_s2601 #66 / #47 and
+  PREDd_s2702 #7 / #54); v1 had no valid pair, so the win test could not run. Diagnosis: every valid pair used R3 with
+  r = 0.25, m = 1, whose readout is ON on 90-97% of frames; the overlap event F1 of v2.12s is then ~1 (one long event hits
+  every bout and contains a labelled frame). The rule as written rewards an always-on readout; it violates the
+  rate-matching principle every other readout obeys. Changes (SG-only information used: an SG-only diagnostic of validity
+  under rate bounds and gates, scripts/eci/v2/v213_sgdiag.py, rate bounds [0.5, 2] then fixed tighter below):
+  A1 rate validity: a readout setting is admissible for a neuron and behaviour only if its achieved SG positive rate is
+     within [0.5, 1.25] x the human SG prevalence (R0-R2 are ~1.0 by construction; binds R3, so R3 cannot buy recall
+     with extra on-time). The n_fg baseline's best SG F1 is taken over admissible settings only.
+  A2 disc gate: the highest of {0.60, 0.55, 0.50} at which v1 has a valid pair under A1 (so the same-rule comparison
+     exists; decided on SG only). The 0.60 SG scores are reported alongside.
+  Everything else (selectors, PRIMARY = robust arm median, win test, bootstraps) is unchanged. The unamended outcome is
+  kept and reported: no valid comparison (v1 invalid), picks degenerate.
