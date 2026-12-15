@@ -161,3 +161,9 @@ Unit test T8 (synthetic, known answers incl. the threshold-0 case and the doubly
    (b) needs the full 4,096-column codes and the 4,096 HMM scores: for the baseline and readout arms and the CalMS21 trained
    arms these exist / are produced by the original-rule score jobs; for the MABe22 / CRIM13 trained arms they need the
    original staged jobs' codes (the rescue keeps only latents 0-511) and the currently held original-rule score jobs.
+
+## Primary budget decision (2026-12-15 09:06, user, made BEFORE the v2.12 report was read)
+**Primary = budget (a), latents 0-511.** Reason (lab evidence only, no v2.12 score): the lab audit (results/vision/eci_v212a)
+found v2's full-budget nose-nose pick #3461 day-sensitive, while the 512 pick #241 is day-stable and matches all human signs;
+the lab check found no v2 dictionary different from v1 beyond seed noise at either budget. Budget (b) is reported as
+INCOMPLETE where inputs are missing (the CRIM13 staged job timed out at 05:36 before writing full 4,096-column codes).
