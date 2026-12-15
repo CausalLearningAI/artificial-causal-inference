@@ -185,3 +185,45 @@ Per-video Spearman #33 (rate-matched) vs human grooming-to-focal (or), all 212 a
 
 Named NES hits pooled over the treatment contrasts: #52 main full: FE +0.429 p 0.21 I2 0%; #59 main full: FE -0.11 p 0.35 I2 23%; #77 main full: FE -0.106 p 0.46 I2 15%; #113 main full: FE +0.00733 p 0.97 I2 27%; #256 main full: FE +0.107 p 0.022 I2 60%; #1399 main full: FE -0.00029 p 0.98 I2 54%; #3922 main full: FE -0.0274 p 0.5 I2 0%; #52 main human: FE +0.27 p 0.43 I2 0%; #59 main human: FE -0.248 p 0.045 I2 0%; #77 main human: FE -0.304 p 0.042 I2 59%; #113 main human: FE -0.181 p 0.34 I2 16%; #256 main human: FE +0.043 p 0.26 I2 0%; #1399 main human: FE +0.00914 p 0.51 I2 15%; #3922 main human: FE -0.0359 p 0.42 I2 0%; #52 with_v4_infested full: FE +0.169 p 0.52 I2 0%; #59 with_v4_infested full: FE +0.0247 p 0.81 I2 62%; #77 with_v4_infested full: FE -0.0573 p 0.66 I2 0%; #113 with_v4_infested full: FE -0.0121 p 0.94 I2 0%; #256 with_v4_infested full: FE +0.0963 p 0.03 I2 46%; #1399 with_v4_infested full: FE +0.00134 p 0.9 I2 32%; #3922 with_v4_infested full: FE -0.00308 p 0.94 I2 50%; #52 with_v4_infested human: FE +0.228 p 0.43 I2 0%; #59 with_v4_infested human: FE -0.0949 p 0.39 I2 61%; #77 with_v4_infested human: FE -0.201 p 0.14 I2 63%; #113 with_v4_infested human: FE -0.0793 p 0.63 I2 16%; #256 with_v4_infested human: FE +0.0485 p 0.17 I2 0%; #1399 with_v4_infested human: FE +0.00455 p 0.71 I2 0%; #3922 with_v4_infested human: FE -0.0107 p 0.8 I2 38%
 
+## POST HOC / EXPLORATORY (not pre-declared; suggested by the clip gallery after the plan): #33 and DOUBLE grooming
+
+- Frame AUROC of #33 raw code (annotated frames, n = 636000): any grooming 0.869; double 0.906; single 0.792; double vs single among grooming frames 0.772.
+- Double-matched threshold 7.359 (human double fraction 0.0649, #33 achieved 0.0648).
+- Spearman #33 (double-matched) vs human double, all annotated videos: bouts/min +0.66 (p 1.2e-27); total time (%) +0.70 (p 2.9e-32); mean bout duration (s) +0.23 (p 0.018); latency (s) +0.40 (p 1.3e-09)
+
+| contrast | summary | human double diff [95% CI], p | #33 double-matched diff [95% CI], p | rho (p, n) |
+|---|---|---|---|---|
+| v2 (ISTAnt) 1 vs 2 | bouts/min | +0.0442 [-0.0443, +0.133], p = 0.32 | +0.456 [-1.35, +2.26], p = 0.61 | +0.55 (0.00012, 44) |
+| v2 (ISTAnt) 1 vs 2 | total time (%) | +1.05 [-1.56, +3.67], p = 0.42 | +0.612 [-1.8, +3.03], p = 0.61 | +0.61 (9.9e-06, 44) |
+| v3 t=2 vs 6 | bouts/min | +0.0421 [-0.0907, +0.175], p = 0.53 | +1.46 [-0.656, +3.57], p = 0.17 | +0.72 (9.7e-13, 72) |
+| v3 t=2 vs 6 | total time (%) | +2 [-2.92, +6.93], p = 0.42 | +1.78 [-1.02, +4.57], p = 0.21 | +0.70 (7.2e-12, 72) |
+| v3 t=2 vs 8 (day-confounded) | bouts/min | -0.0265 [-0.142, +0.0887], p = 0.65 | -0.393 [-2.42, +1.63], p = 0.7 | +0.69 (1.2e-11, 73) |
+| v3 t=2 vs 8 (day-confounded) | total time (%) | -0.862 [-5.18, +3.46], p = 0.69 | +0.761 [-2.18, +3.7], p = 0.61 | +0.69 (2.1e-11, 73) |
+| v4 t=2 vs 6 | bouts/min | +0.275 [-0.0331, +0.583], p = 0.078 | -0.75 [-3.9, +2.4], p = 0.63 | +0.47 (0.0021, 40) |
+| v4 t=2 vs 6 | total time (%) | +7.27 [-1.73, +16.3], p = 0.11 | -0.427 [-5.62, +4.77], p = 0.87 | +0.63 (1.3e-05, 40) |
+| v4_infested t=2 vs 6 | bouts/min | -0.00865 [-0.205, +0.188], p = 0.93 | -1.16 [-3.63, +1.3], p = 0.34 | +0.55 (0.0094, 21) |
+| v4_infested t=2 vs 6 | total time (%) | -4.08 [-13.9, +5.69], p = 0.38 | -2.23 [-6.7, +2.24], p = 0.3 | +0.57 (0.0067, 21) |
+| C1 infested vs normal colony, t=2 | bouts/min | -0.137 [-0.346, +0.0712], p = 0.19 | -4.67 [-7.88, -1.46], p = 0.006 | +0.39 (0.038, 28) |
+| C1 infested vs normal colony, t=2 | total time (%) | -0.168 [-10.1, +9.8], p = 0.97 | -6.16 [-11.9, -0.388], p = 0.037 | +0.55 (0.0024, 28) |
+| C2 infested vs normal colony, t=6 | bouts/min | -0.421 [-0.721, -0.122], p = 0.0074 | -5.08 [-7.43, -2.72], p = 0.00014 | +0.73 (1.3e-06, 33) |
+| C2 infested vs normal colony, t=6 | total time (%) | -11.5 [-20.3, -2.78], p = 0.011 | -7.96 [-11.4, -4.47], p = 5.8e-05 | +0.72 (1.9e-06, 33) |
+| C3 infested vs normal, t=2+6 pooled, arm covariate | bouts/min | -0.302 [-0.528, -0.0761], p = 0.0097 | -4.91 [-7.22, -2.59], p = 8.1e-05 | +0.57 (1.9e-06, 61) |
+| C3 infested vs normal, t=2+6 pooled, arm covariate | total time (%) | -6.75 [-13.8, +0.257], p = 0.059 | -7.2 [-11, -3.4], p = 0.00035 | +0.63 (3.9e-08, 61) |
+| C4 DiD: (infested t6-t2) - (normal t6-t2) | bouts/min | -0.284 [-0.739, +0.172], p = 0.22 | -0.411 [-5.14, +4.32], p = 0.86 | +0.57 (1.9e-06, 61) |
+| C4 DiD: (infested t6-t2) - (normal t6-t2) | total time (%) | -11.4 [-25.4, +2.65], p = 0.11 | -1.8 [-9.55, +5.95], p = 0.64 | +0.63 (3.9e-08, 61) |
+| C5 infested vs normal, day F only, arm covariate | bouts/min | -0.439 [-0.948, +0.0713], p = 0.088 | -4.15 [-9.42, +1.11], p = 0.11 | +0.62 (0.0027, 21) |
+| C5 infested vs normal, day F only, arm covariate | total time (%) | -10 [-24.2, +4.14], p = 0.15 | -5.83 [-13.9, +2.22], p = 0.15 | +0.70 (0.00042, 21) |
+
+Post hoc meta (same pools):
+
+- main, human double bouts/min: FE +0.0561 [-0.013, +0.125] p = 0.11; DL +0.0585 [-0.0179, +0.135] p = 0.13; Q = 2.21 (p = 0.33), I2 = 9%; per study +0.0442, +0.0421, +0.275
+- main, human double time %: FE +1.63 [-0.532, +3.78] p = 0.14; DL +1.63 [-0.532, +3.78] p = 0.14; Q = 1.84 (p = 0.4), I2 = 0%; per study +1.05, +2, +7.27
+- main, #33 double-matched events/min: FE +0.606 [-0.617, +1.83] p = 0.33; DL +0.606 [-0.617, +1.83] p = 0.33; Q = 1.45 (p = 0.49), I2 = 0%; per study +0.456, +1.46, -0.75
+- main, #33 double-matched time %: FE +0.931 [-0.748, +2.61] p = 0.28; DL +0.931 [-0.748, +2.61] p = 0.28; Q = 0.72 (p = 0.7), I2 = 0%; per study +0.612, +1.78, -0.427
+- main, #33 or-matched time %: FE +5.53 [+0.305, +10.7] p = 0.038; DL +5.53 [+0.305, +10.7] p = 0.038; Q = 1.06 (p = 0.59), I2 = 0%; per study +4.81, +8.6, +1.53
+- with_v4_infested, human double bouts/min: FE +0.0481 [-0.0166, +0.113] p = 0.15; DL +0.0481 [-0.0166, +0.113] p = 0.15; Q = 2.63 (p = 0.45), I2 = 0%; per study +0.0442, +0.0421, +0.275, -0.00865
+- with_v4_infested, human double time %: FE +1.31 [-0.79, +3.4] p = 0.22; DL +1.36 [-1.08, +3.81] p = 0.27; Q = 3.35 (p = 0.34), I2 = 10%; per study +1.05, +2, +7.27, -4.08
+- with_v4_infested, #33 double-matched events/min: FE +0.0481 [-0.964, +1.06] p = 0.93; DL +0.0507 [-1.14, +1.24] p = 0.93; Q = 3.98 (p = 0.26), I2 = 25%; per study +0.456, +1.46, -0.75, -1.16
+- with_v4_infested, #33 double-matched time %: FE +0.25 [-1.21, +1.71] p = 0.74; DL +0.227 [-1.34, +1.8] p = 0.78; Q = 3.36 (p = 0.34), I2 = 11%; per study +0.612, +1.78, -0.427, -1.91
+- with_v4_infested, #33 or-matched time %: FE +3.31 [-1.26, +7.88] p = 0.16; DL +3.16 [-2.17, +8.49] p = 0.25; Q = 4.03 (p = 0.26), I2 = 26%; per study +4.81, +8.6, +1.53, -3.98
+
