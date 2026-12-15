@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html><head><meta charset=utf-8><title>ECI v2 review</title>
+<style>
+body{background:#fff;color:#222;font-family:sans-serif;max-width:1300px;margin:20px auto;padding:0 12px}
+.row{display:flex;gap:8px} .fig{flex:1;border:4px solid #ccc;min-width:0} .fig.lab{border-color:#2a9d3f}
+.fig img{width:100%;display:block} small{display:block;padding:2px 4px;font-size:11px}
+.o{color:#666;font-size:13px} h2{margin-bottom:4px} .h{margin:4px 0 8px}
+</style></head><body>
+<h1>ECI v2: do the behaviour neurons show the behaviour?</h1>
+<p>Top held-out moments of each neuron (3 s clips, heat = where the neuron fires; green border = human labelled the behaviour)</p>
+<h2>ants grooming-to-focal</h2>
+<p class=h><b>grooming-to-focal</b>, neuron #33 (PREDk_s2703): 8 of 8 top clips show the behaviour (chance &asymp; 3.2 of 8) ✅</p>
+<div class=row>
+<div class='fig lab'><img src='eci_v213_clips/ants/grooming-to-focal/PREDk_s2703_n33/clip01.gif' loading=lazy><small>3_11_9, 235 s, labelled: yes</small></div>
+<div class='fig lab'><img src='eci_v213_clips/ants/grooming-to-focal/PREDk_s2703_n33/clip02.gif' loading=lazy><small>3_29_8, 528 s, labelled: yes</small></div>
+<div class='fig lab'><img src='eci_v213_clips/ants/grooming-to-focal/PREDk_s2703_n33/clip03.gif' loading=lazy><small>4_22_7, 49 s, labelled: yes</small></div>
+<div class='fig lab'><img src='eci_v213_clips/ants/grooming-to-focal/PREDk_s2703_n33/clip04.gif' loading=lazy><small>4_7_5, 291 s, labelled: yes</small></div>
+</div>
+<h2>mice nose-nose</h2>
+<p class=h><b>nose-nose</b>, neuron #471 (PREDk16_s2903): 4 of 8 top clips show the behaviour (chance &asymp; 0.4 of 8) 🟡</p>
+<div class=row>
+<div class='fig lab'><img src='eci_v213_clips/mice/nose-nose/PREDk16_s2903_n471/clip01.gif' loading=lazy><small>wt_kmt5b_m_1_F_O, 381 s, labelled: yes</small></div>
+<div class='fig'><img src='eci_v213_clips/mice/nose-nose/PREDk16_s2903_n471/clip02.gif' loading=lazy><small>wt_kdm6b_m_1_F_P, 618 s, labelled: no</small></div>
+<div class='fig'><img src='eci_v213_clips/mice/nose-nose/PREDk16_s2903_n471/clip03.gif' loading=lazy><small>het_kdm6b_f_3_S_H, 1252 s, labelled: no</small></div>
+<div class='fig lab'><img src='eci_v213_clips/mice/nose-nose/PREDk16_s2903_n471/clip04.gif' loading=lazy><small>wt_ash1l_m_1_S_P, 94 s, labelled: yes</small></div>
+</div>
+<p class=o>other candidates: #241 3/8</p>
+<h2>mice nose-tail</h2>
+<p class=h><b>nose-tail</b>, neuron #414 (v1_s0): 1 of 8 top clips show the behaviour (chance &asymp; 0.2 of 8) ❌</p>
+<div class=row>
+<div class='fig'><img src='eci_v213_clips/mice/nose-tail/v1_s0_n414/clip01.gif' loading=lazy><small>wt_ash1l_m_1_S_P, 559 s, labelled: no</small></div>
+<div class='fig'><img src='eci_v213_clips/mice/nose-tail/v1_s0_n414/clip02.gif' loading=lazy><small>het_kmt5b_m_2_F_O, 572 s, labelled: no</small></div>
+<div class='fig lab'><img src='eci_v213_clips/mice/nose-tail/v1_s0_n414/clip03.gif' loading=lazy><small>wt_kmt5b_m_1_S_O, 883 s, labelled: yes</small></div>
+<div class='fig'><img src='eci_v213_clips/mice/nose-tail/v1_s0_n414/clip04.gif' loading=lazy><small>het_kmt5b_m_2_S_H, 509 s, labelled: no</small></div>
+</div>
+<p class=o>other candidates: #135 0/8, #463 0/8</p>
+</body></html>
