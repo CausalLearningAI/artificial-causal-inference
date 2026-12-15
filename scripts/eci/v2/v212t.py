@@ -365,17 +365,46 @@ def cmd_run(a):
                                                for rd in RDS) + f' ({time.time() - t0:.0f}s)')
         del ctx['raw0'], ctx['pon0']
     (OUT / f'{dom}_handcheck.json').write_text(json.dumps(hc, default=float))
-    log(f'R0 / H REPRODUCTION {dom}: {"PASS" if not bad else "FAIL"} ({len(bad)} bad directions) {list(bad.items())[:5]}')
     res = {'dom': dom, 'labels': labs, 'n_videos': ctx['nvid'], 'repro_bad': bad, 'dirs': {f'{s}|{b}': v for (s, b), v in D.items()}}
+    finalize(dom, res, D)
+
+
+H_TOL = 1e-6  # Amendment 1 of v212t_prereg.md: H (HMM) reproduction tolerance; R0 stays exact
+
+
+def real_bad(bad):
+    """mismatches that still fail under Amendment 1: any non-H entry, or an H entry with |difference| > H_TOL."""
+    out = {}
+    for k, v in bad.items():
+        f = {m: ab for m, ab in v.items() if not (m.startswith('H_') and abs(ab[0] - ab[1]) <= H_TOL)}
+        if f:
+            out[k] = f
+    return out
+
+
+def finalize(dom, res, D):
+    """reproduction verdict (Amendment 1 tolerance for H) -> bootstrap + point aggregates -> OUT/<dom>.json; fails loudly."""
+    bad = real_bad(res['repro_bad'])
+    hd = [abs(a - b) for v in res['repro_bad'].values() for m, (a, b) in v.items() if m.startswith('H_')]
+    res['repro_h_within_tol'] = {'n_entries': len(hd), 'max_abs_diff': max(hd, default=0.0), 'tol': H_TOL}
+    log(f'R0 / H REPRODUCTION {dom}: {"PASS" if not bad else "FAIL"} ({len(bad)} failing directions; {len(hd)} H entries within tolerance '
+        f'{H_TOL}, max diff {max(hd, default=0.0):.2e}) {list(bad.items())[:5]}')
     if bad:
         (OUT / f'{dom}.FAILED.json').write_text(json.dumps(res, default=float))
         raise SystemExit('R0 / H REPRODUCTION FAILED')
     t0 = time.time()
-    res['boot'] = boot(D, ctx['nvid'])
+    res['boot'] = boot(D, res['n_videos'])
     res['point'] = {rd: {m: float(agg({kk: [d['rd'][rd][m] for d in v] for kk, v in D.items()})) for m in ('AUROC', 'AP', 'top3vid', 'F1', 'VA2', 'VA2_excess', 'achieved_rate', 'target_rate')
                          + tuple(f'{x}_{q}' for x in ('bias', 'mae') for q in VB.SUMM)} for rd in RDS}
     log(f'{dom}: bootstrap ({time.time() - t0:.0f}s)')
     (OUT / f'{dom}.json').write_text(json.dumps(res, default=float))
+
+
+def cmd_finish(a):
+    """salvage: per-direction results saved in OUT/<dom>.FAILED.json by `run` -> finalize (no rescoring)."""
+    res = json.loads((OUT / f'{a.dom}.FAILED.json').read_text())
+    D = {(int(k.split('|')[0]), k.split('|', 1)[1]): v for k, v in res['dirs'].items()}
+    finalize(a.dom, res, D)
 
 
 # ---------------------------------------------------------------------------------------------- report
@@ -536,10 +565,10 @@ def cmd_report(a):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('step', choices=('run', 'report'))
+    p.add_argument('step', choices=('run', 'finish', 'report'))
     p.add_argument('--dom', default='cal', choices=BB.BENCH)
     a = p.parse_args()
-    {'run': cmd_run, 'report': cmd_report}[a.step](a)
+    {'run': cmd_run, 'finish': cmd_finish, 'report': cmd_report}[a.step](a)
 
 
 if __name__ == '__main__':
