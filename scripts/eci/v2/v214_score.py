@@ -355,7 +355,10 @@ def score(T, R, keys, out=None):
                     r_[b] = {'neuron': j, 'test_f1': float(VC.f1_of(rc.sum(0))[0]), 'test_disc': disc}
                 per[k][f'{f}|{family}'] = r_
     fixed = {}
-    for (m, j, b) in (('PREDk16_s2903', 471, 'nose_nose'), ('PREDk16_s2901', 135, 'nt'), ('PREDk16_s2903', 463, 'nt')):
+    for (m, j, b) in (('PREDk16_s2903', 471, 'nose_nose'), ('PREDk16_s2901', 135, 'nt'), ('PREDk16_s2903', 463, 'nt'),
+                      ('V_s1001', 222, 'nose_nose'), ('V_s1001', 453, 'nt')):
+        if m not in R:
+            continue
         fixed[f'{m}#{j}|{b}'] = {}
         for s in VC.SNAMES:
             for tp in TEMP:

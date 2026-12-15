@@ -121,3 +121,17 @@ a disagreement is stated in the verdict.
 Only measured numbers; nothing re-tuned after held-out statistics are seen; any change is logged below with a reason.
 
 ## Change log
+- Amendment 1 (2026-12-15 ~18:00, coordinator request; written BEFORE any V statistic of these readouts and before any
+  result of the main v2.14 job 5607533 was seen): AMENDMENT V. Same readouts (WC, TOP3, C01-C13, SOC x raw / R1), same
+  activity baselines, same SG 2-fold cross-fit (halves A / B above), LOPO and SG -> non-SG secondary, same pick rule,
+  selector (arm median over seeds, then best seed; here one arm, V) and win rule, for the v2.1 arm V dictionaries
+  V_s1001-V_s1006 (input x_t + (x_{t+1} - x_{t-1}) / 2 at the same grid position, v21_freeze.feats_np; first 512 latents;
+  SAE eci_codes/v2_1/mice/sae). Comparators: the same V dictionary under the WC family, and v1_s0.
+  Frames: the pilot windows with the FIRST and LAST frame of every window dropped (their motion difference would be
+  one-sided inside a window) = 298 frames per window; v1 and the activity baselines are scored on the same frames.
+  Identity FIRST (job stops if it fails): V whole-cage readout recomputed from per-patch codes == the stored V first-512
+  frame codes on the interior frames of the SG windows (all 512 latents; same tolerance as above).
+  Main question (stated before scoring): does the contact / SOC readout give V a nose-tail neuron (gallery hits, test event
+  F1 vs v1) while keeping nose-nose? Reported as AMENDMENT V, separate from the main v2.14 result (which stays decided by
+  the 12 v2.9 dictionaries). Context seen: v2.13 secondary picked V_s1001 (whole-cage nose-nose #222, held-out event F1
+  0.305 vs v1 0.136; nose-tail #453 described as a tail detector). Script: scripts/eci/v2/v214_vamend.py.

@@ -46,6 +46,11 @@ sys.path.insert(0, str(REPO))
 
 STORE = Path('/mnt/beegfs/locatgrp/shared/rcadei/eci_tokens/v2_full/mice/v2.1_m5/videos')
 SAE29 = Path('/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_9/mice/sae')
+SAE21 = Path('/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_1/mice/sae')  # V_s10xx (v2.1 arm V: x + (x_{t+1} - x_{t-1}) / 2)
+
+
+def sae_dir(k):
+    return (SAE21 if k.startswith('V_') else SAE29) / k
 FIRST512 = Path('/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_12s/first512')
 BEE14 = Path('/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_14')
 AL = REPO / 'results/vision/eci_v212a/align'
@@ -227,7 +232,7 @@ def load_saes(keys):
     from src.eci.v2 import sae as SA
     out = {}
     for k in keys:
-        sae, norm = SA.load(SAE29 / k / 'sae_theta.pt', torch.device('cpu'))
+        sae, norm = SA.load(sae_dir(k) / 'sae_theta.pt', torch.device('cpu'))
         out[k] = (sae, norm, sae.W_enc[:, :P].detach().clone(), sae.b_enc[:P].detach().clone(), sae.b_dec.detach().clone(),
                   float(sae.threshold))
     return out
@@ -239,6 +244,31 @@ def codes_first512(S, x):
     with torch.no_grad():
         pre = torch.relu((norm(x) - bd) @ We + be)
         return pre * (pre > th)
+
+
+def frame_token_codes(S, key, o, fi):
+    """one store frame -> (token codes (n, P) numpy, mask positions, G, S side). V keys: input x + centred difference
+    (v21_freeze.feats_np, neighbours at fi +- 1 from the store); other keys: the token."""
+    import torch
+    z = np.load(STORE / 'v1' / o / 'index.npz')
+    ptr, idx, fl = z['ptr'], z['idx'].astype(np.int64), z['flag']
+    G, Ss = int(z['G']), int(z['S'])
+    tokm = np.memmap(STORE / 'v1' / o / 'tok.f16', np.float16, 'r', shape=(int(ptr[-1]), 1024))
+    if key.startswith('V_'):
+        from v21_freeze import feats_np
+        a0, a1 = max(0, fi - 1), min(len(ptr) - 1, fi + 2)
+        r0, r1 = int(ptr[a0]), int(ptr[a1])
+        tok = np.asarray(tokm[r0:r1])
+        fiw = np.repeat(np.arange(a0, a1), np.diff(ptr[a0:a1 + 1]))
+        posw = idx[r0:r1]
+        sel = ((fl[r0:r1] & 1) > 0) & (fiw == fi)
+        x, cd = feats_np(tok, fiw, posw, sel)
+        inp, pos = (x + cd).astype(np.float32), posw[sel]
+    else:
+        r0, r1 = int(ptr[fi]), int(ptr[fi + 1])
+        m = (fl[r0:r1] & 1) > 0
+        inp, pos = np.asarray(tokm[r0:r1])[m].astype(np.float32), idx[r0:r1][m]
+    return codes_first512(S, torch.from_numpy(inp)).numpy(), pos, G, Ss
 
 
 def frame_readouts(c, fl, nfr, cmask):
@@ -570,7 +600,9 @@ def cmd_gallery(a):
         s, tp = setting.split('/')
         X = np.load(src / f'{key}_{s}.npy', mmap_mode='r')[:, j].astype(np.float32)
         sc = r1(X[:, None], Sc_st)[:, 0] if tp == 'R1' else X
-        cand = (T.set.values == 2)
+        import v214_score as VS
+        cand = {'ho': T.set.values == 2, 'A': np.isin(T.pool.values, VS.SG_A), 'B': np.isin(T.pool.values, VS.SG_B),
+                'sg': T.set.values == 1}[a.cand]
         pk = {o: np.sort(g.values) for o, g in T.k[T[f'y_{b}'].values].groupby(T.obs[T[f'y_{b}'].values])}
         D = pd.DataFrame({'obs': T.obs.values, 'k': T.k.values})
         crow = np.flatnonzero(cand)
@@ -578,7 +610,7 @@ def cmd_gallery(a):
         peaks = V13.pick_peaks(sc, cand, D, a.k, gap)
         ovp = V13.overlap(D, np.array(peaks, np.int64), pk)
         Ssae = load_saes([key])[key]
-        od = OUT / 'gallery' / NAME[b] / f'{key}_n{j}_{s}_{tp}'
+        od = OUT / 'gallery' / NAME[b] / f'{key}_n{j}_{s}_{tp}_{a.cand}'
         od.mkdir(parents=True, exist_ok=True)
         nc = 4
         nr = (len(peaks) + nc - 1) // nc
@@ -589,13 +621,8 @@ def cmd_gallery(a):
         for i, r in enumerate(peaks):
             o, fi = T.obs.values[r], int(T.fi.values[r])
             z = np.load(STORE / 'v1' / o / 'index.npz')
-            ptr, idx, fl = z['ptr'], z['idx'], z['flag']
-            G, S = int(z['G']), int(z['S'])
-            r0, r1_ = int(ptr[fi]), int(ptr[fi + 1])
-            tok = np.asarray(np.memmap(STORE / 'v1' / o / 'tok.f16', np.float16, 'r', shape=(int(ptr[-1]), 1024))[r0:r1_])
-            m = (fl[r0:r1_] & 1) > 0
-            pos = idx[r0:r1_][m].astype(np.int64)
-            c = codes_first512(Ssae, torch.from_numpy(tok[m]).float())[:, j].numpy()
+            cc, pos, G, S = frame_token_codes(Ssae, key, o, fi)
+            c = cc[:, j]
             cs, labs = contact_sets(pos, G)
             img = V13.decode_clip('mice', 'v1', o, [int(z['k'][fi])], S, plans, {o: int(ROT[oc[o]])})[0]
             mp = np.zeros(G * G, np.float32)
@@ -629,21 +656,21 @@ def cmd_gallery(a):
             clips.append({'rank': i + 1, 'obs': o, 'fi': fi, 'k': int(T.k.values[r]), 'score': float(sc[r]), 'overlap': bool(ovp[i]),
                           'other_at_peak': bool(T[f'y_{oth}'].values[r])})
         prec = float(ovp.mean()) if len(peaks) else float('nan')
-        fig.suptitle(f'{NAME[b]} | {key} #{j} | readout {s}/{tp} | top-{len(peaks)} held-out pilot-window peaks, 1 per video | '
+        fig.suptitle(f'{NAME[b]} | {key} #{j} | readout {s}/{tp} | top-{len(peaks)} peaks in pilot windows of test set {a.cand}, 1 per video | '
                      f'gallery precision {int(ovp.sum())}/{len(peaks)} = {prec:.2f} vs base rate {base:.2f}\n'
                      'green = a human bout within +-1 s; heat = per-patch code; cyan = contact patches of the readout',
                      fontsize=8, x=0.01, ha='left')
         fig.tight_layout(rect=(0, 0, 1, 0.95))
         fig.savefig(od / 'contact_sheet.png', dpi=80)
         plt.close(fig)
-        res = {'behaviour': b, 'key': key, 'neuron': j, 'readout': setting, 'K': len(peaks), 'n_overlap': int(ovp.sum()),
+        res = {'behaviour': b, 'key': key, 'neuron': j, 'readout': setting, 'candidates': a.cand, 'K': len(peaks), 'n_overlap': int(ovp.sum()),
                'precision': prec, 'base_rate': base, 'n_candidate_frames': int(len(crow)), 'clips': clips}
         (od / 'gallery.json').write_text(json.dumps(res, indent=1))
         res_all.append({k: v for k, v in res.items() if k != 'clips'})
         log(f'gallery {NAME[b]} {key} #{j} {setting}: {int(ovp.sum())}/{len(peaks)} = {prec:.2f} vs base rate {base:.3f} -> {od}')
     p = OUT / 'gallery' / 'precision.json'
     old = json.loads(p.read_text()) if p.exists() else []
-    keyf = lambda d: (d['behaviour'], d['key'], d['neuron'], d['readout'])  # noqa: E731
+    keyf = lambda d: (d['behaviour'], d['key'], d['neuron'], d['readout'], d.get('candidates'))  # noqa: E731
     new = {keyf(d): d for d in old}
     new.update({keyf(d): d for d in res_all})
     p.write_text(json.dumps(list(new.values()), indent=1))
@@ -658,6 +685,7 @@ def main():
     ap.add_argument('--src', default='')
     ap.add_argument('--neurons', default='')
     ap.add_argument('--k', type=int, default=8)
+    ap.add_argument('--cand', default='ho', choices=('ho', 'A', 'B', 'sg'), help='gallery candidate frames (test set)')
     a = ap.parse_args()
     {'viz': cmd_viz, 'run': cmd_run, 'score': cmd_score, 'gallery': cmd_gallery}[a.step](a)
 

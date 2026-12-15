@@ -22,6 +22,8 @@ echo "$(date -Is) on $(hostname): $*"; df -h /localhome | tail -1
 if [ "${1:-}" = test ]; then
   python -u scripts/eci/v2/v214_contact.py viz --n 8
   python -u scripts/eci/v2/v214_contact.py run --test --keys PREDk16_s2903,PREDk16_s2901
+elif [ "${1:-}" = vamend ]; then
+  shift; python -u scripts/eci/v2/v214_vamend.py "$@"
 else
   python -u scripts/eci/v2/v214_contact.py "$@"
 fi
