@@ -34,3 +34,45 @@ dictionary's A -> B neuron and for V_s1001's A -> B neuron; precision of 8 held-
 Benchmarks: the V vs PREDk16 comparison on CalMS21 / MABe22 / CRIM13 already exists (v2.10, results/vision/eci_v2_10/tables.md,
 AUROC / AP / precision@top3/video, all latents) and is cited as is. Event F1 / VA2 under the v2.12 Amendment 2 rule for V is
 computed only if time remains (it would be labelled as added after the fact).
+
+## P2. New training: VPk16 = PREDk16 + the V motion input (appended 2026-12-15 ~18:05, before any VPk16 score)
+
+Why (measured weaknesses): V wins mice nose-nose (v2.13) but on ants its precision@top3/video is below PREDk_s2703 in every
+seed (v2.9 section 5: V 0.700-0.812 vs PREDk_s2703 0.836 / 0.848) and only 2 / 6 V seeds meet the ants criteria; PRED (the
+x_{t+2} decoder) is the one v2 change that helped nose-tail precision@top3/video (v2.6, +0.277 vs static). VPk16 tests
+whether the motion INPUT of V and the PRED-contact LOSS combine.
+
+Arm VPk16 (scripts/eci/v2/v215_train.py): PREDk16 exactly (Matryoshka BatchTopK 4,096 latents, k 16, prefixes
+128/256/512/2048/4096, decoder 1 predicts x_{t+2}, contact-proxy token weights W_C of the domain, lr / warm-up / batch 4,096 of
+v2.12) with ONE change: encoder input and decoder-0 target = x_t + c_t, c_t = (x_{t+1} - x_{t-1}) / 2 (the v2.1 V input; fp16
+as the v2.1 V training arrays). Data: a 16M-token uniform window subsample of the domain's store (v212e_train stage,
+subsample mode; the v2.1 V SAEs were trained on up to 16M tokens), 30,000 steps (= the v2.1 V step count). Seeds 1501, 1502,
+1503, mice and ants (one GPU job per domain, 3 seeds in lockstep). Frogs / benchmarks: not trained tonight (time).
+Code identity tests (must pass before any VPk16 score is trusted): (T1) with V215_PLAIN=1 the VPk16 path reproduces the
+PREDk16 training history bit for bit (ants, 101 steps); (T2) the v2.15 encoder reproduces the stored V_s1001 codes (mice:
+eci_codes/v2_12s/first512/V_s1001.npy on the task rows; ants: the v2.3 cache), tolerance = what earlier CPU / GPU re-encodes
+showed (max |diff| of one fp16 step on a small fraction of values, identical active sets on >= 99% of rows); a larger
+difference is reported and investigated before scoring.
+
+Scoring = existing code, imported unchanged (outputs under eci_codes/v2_15 and results/vision/eci_v215):
+- mice: v213_score.py on latents 0-511 of the scored frames; v213_report.Dict.joint (Amendment-1 rule, gate = the v2.13
+  gate 0.55) and Dict.evaluate (held-out = the 12 non-SG pools; pool bootstrap = the v2.13 bidx draws).
+- ants: v215_ants.py (P1 code), VPk16 caches built by v215_codes.py build.
+
+Decisions (applied literally):
+- D1 mice deploy pick: the v2.13 PRIMARY selector (arm median of SG score, then best seed) over the 66 v2.13 v2
+  dictionaries + the 3 VPk16. If it picks a VPk16 dictionary, that dictionary REPLACES V_s1001 only if its held-out
+  nose-nose event F1 minus V_s1001's has a pool-bootstrap 95% CI lower bound > -0.03; otherwise V_s1001 stays.
+- D2 ants: the VPk16 ants dictionary = the same seed as the D1-picked VPk16 dictionary if it meets the v2.9 ants criteria,
+  else the VPk16 seed with the best selection-half (A) AUROC of its A -> B pick. It "recovers PREDk's ants alignment" iff vs
+  PREDk_s2703 (mean of the two directions, 95% CI lower bounds): AUROC any > -0.02 AND precision@top3/video > -0.05 AND event
+  F1 > -0.03 (the P1 margins). If it recovers AND (if P1 failed) it is the only recipe that passes on ants, it replaces
+  PREDk_s2703 as the ants candidate only if its point estimates are also >= PREDk_s2703 on AUROC any and
+  precision@top3/video; otherwise PREDk_s2703 stays.
+- D3 single recipe: VPk16 is the single recipe iff (mice) its best-SG seed is non-inferior to V_s1001 on held-out event F1
+  for BOTH behaviours (pool CI lower bound of the difference > -0.03) AND (ants) D2 "recovers". Else V is the single recipe
+  iff P1 says "V is acceptable for ants". Else: no single recipe (mice V_s1001, ants PREDk_s2703), stated with the numbers.
+- Frogs (no behaviour labels): the domain's dictionary of the D3 recipe if it exists (PREDk16 frogs s3001-3003 exist; V and
+  VPk16 frogs do not and would have to be trained, not scored).
+Reported regardless: held-out metrics of all 3 VPk16 seeds per domain, training health (eval FVE, L0, dead latents), the
+median ||c_t|| / ||x_t||.
