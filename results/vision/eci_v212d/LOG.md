@@ -67,3 +67,20 @@ NES identity checks 0 failures.
   activity neurons #24/#5 gain more events at the SOCIAL onset); M3: #50 robust; DiD events/min +4.75 p 2e-5 (social
   drop larger), mean n.s.; #120 points the other way. Mice positive-control reading rewritten around #241.
 - Pages NOT built (freeze decision pending with the user).
+
+## 2026-12-17: ants rows on the FROZEN ants dictionary PREDk16_s2903
+
+Jobs: rows 5744736, codes 5744737 (58 tasks), layout 5744738, NES mean / bouts / latency 5744739-41, NESS 5744742 (all
+COMPLETED; NESS identity checks 81 settings, 0 failed); sheets 5751686 (v28_sheets --ver 29 via v212d_sheets_staged.sh,
+results/vision/eci_v2_9/sheets/ants/v212d_PREDk16_s2903/, 15 neurons incl. grooming #49); day-F colony check
+(v212d_ants_dayF.py, srun 5751749; identity: all-day mean differences reproduce the runner's round-1 tau).
+Code: v212d_collect.py now takes the ants targets infested_vs_healthy_t2 / _t6 / _t2_6, the per-dictionary grooming pick
+(ANTS_BEH) and per-dictionary names (section "ants:PREDk16_s2903" of neuron_names.json replaces the generic ants names);
+v212d_proposal.py adds evidence kind ants_dayF and the same per-dictionary names.
+- A1: nothing selected by NES (mean, bouts, latency; every budget) or NESS in v2 1v2, v3 2v6, v4 2v6, v4_infested 2v6.
+  #49 largest move v3 2v6 mean +0.535 p 0.038 (rank 125). Same conclusion as PREDk_s2703.
+- A2 (v3 2v8, day-confounded): #75 mean +1.74 p 4.9e-6 (also NESS), #778 bouts +9.88 p 2.9e-6, #2532 bouts -2.51; floor
+  patches next to ants -> lighting / floor class.
+- A3 (NEW, infested vs healthy colony): #84 three-ant cluster -4.03 (t6, p 1.1e-9) / -2.91 (t2, p 2.1e-5); #13 lone ant
+  +2.57 (t2, p 1.2e-6); #244 bouts +10.4 / +12.1 bouts/min; #49 grooming -1.79 / -2.02. Day F only (15 / 14 videos):
+  #84 -2.98 p 5.9e-4, #244 +9.4 bouts/min p 8.0e-8. One colony per arm.

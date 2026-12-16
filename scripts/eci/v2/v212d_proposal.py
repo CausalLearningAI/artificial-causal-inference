@@ -129,6 +129,17 @@ def evidence(e, D, did, names):
         return {'text': f"HUMAN labels, {bl} (24 annotated pools, both genotypes), events/min: " + '; '.join(
             f"{lab} {v['events']['mean']:+.3g} [{v['events']['lo']:+.3g}, {v['events']['hi']:+.3g}], p = {v['events']['p']:.1g}"
             for lab, v in H.items()), 'ok': True}
+    if e['kind'] == 'ants_dayF':  # day-matched colony check (scripts/eci/v2/v212d_ants_dayF.py)
+        R = json.loads((OUT / f"ants_dayF_{e['key']}.json").read_text())['rows']
+        r = next((x for x in R if (x['analysis'], x['outcome'], x['neuron']) == (e['analysis'], e['outcome'], e['neuron'])), None)
+        if r is None:
+            return {'text': f"day-F check {e['analysis']} / {e['outcome']} #{e['neuron']}: NO RESULT", 'ok': False}
+        f, al = r['day_F'], r['all']
+        nm = names.get('ants', {}).get(str(e['neuron']), '')
+        return {'text': f"infested minus healthy colony, t=2 and t=6 videos, {ONAME[e['outcome']]}: #{e['neuron']}"
+                        f"{f' ({nm})' if nm else ''} day F only ({f['n_infested']} infested / {f['n_healthy']} healthy videos) "
+                        f"{f['diff']:+.3g}, Welch p = {f['p']:.1e}; all days ({al['n_infested']} / {al['n_healthy']}) {al['diff']:+.3g}, "
+                        f"p = {al['p']:.1e}", 'ok': True}
     if e['kind'] == 'text':
         return {'text': e['text'], 'ok': True}
     raise ValueError(e['kind'])
@@ -149,6 +160,10 @@ def main():
             for dom, d in json.loads(f.read_text()).items():
                 if not dom.startswith('_'):
                     names.setdefault(dom, {}).update({k: (v['name'] if isinstance(v, dict) else v) for k, v in d.items()})
+    for dom, runs in json.loads((OUT / 'discoveries.json').read_text())['config'].items():  # names are per dictionary
+        for tag in runs:
+            if f"{dom}:{tag.replace('v2tmp_', '')}" in names:
+                names[dom] = names[f"{dom}:{tag.replace('v2tmp_', '')}"]
     L = [f"# {spec['title']}", '', *spec.get('preamble', []), '']
     out = {'title': spec['title'], 'candidates': []}
     L += ['## Ranked candidates', '', '| rank | id | contrast | neuron | headline effect | confidence |', '|---|---|---|---|---|---|']

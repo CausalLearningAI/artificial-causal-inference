@@ -1,6 +1,6 @@
-# ECI v2 discoveries proposal (frozen v2 = git tag eci-v2.0, 2026-12-16; ants rows still on the pre-freeze dictionary)
+# ECI v2 discoveries proposal (frozen v2 = git tag eci-v2.0; all rows on the frozen dictionaries, ants updated 2026-12-17)
 
-Representation per row (v2 frozen 2026-12-16, docs/eci/decisions.md D11): M1-M3 = frozen mice dictionary PREDk16_s2901 (4096 latents); F1 = frozen frogs dictionary PREDk16_s3001 (trained on the frogs videos, pre-declared primary seed; seeds s3002 / s3003 are the replication and are on hold); A1, A2 and the ants positive control = PREDk_s2703 (PRE-FREEZE ants dictionary, grooming-to-focal #33). The frozen ants dictionary is PREDk16_s2903 (grooming-to-focal #49); its NES rerun with the same scripts and settings was submitted 2026-12-16 (Slurm 5744736-5744742) and could not finish before this page; the ants rows will be replaced when it does. Behaviour neurons: the frozen mice picks are nose-nose #127 and nose-tail #287 (v2.18, results/vision/eci_v218/tables.md). The mice positive-control section below still uses the earlier picks on the SAME dictionary (v2.9 full-budget nose-nose #3461 / nose-tail #1780, 512-budget #241 / #135); it has not been rerun for #127 / #287.
+Representation per row (v2 frozen 2026-12-16, docs/eci/decisions.md D11): M1-M3 = frozen mice dictionary PREDk16_s2901 (4096 latents); F1 = frozen frogs dictionary PREDk16_s3001 (trained on the frogs videos, pre-declared primary seed; seeds s3002 / s3003 are the replication and are on hold); A1-A3 and the ants positive control = frozen ants dictionary PREDk16_s2903 (grooming-to-focal #49), NES / NESS rerun with the same scripts and settings (Slurm 5744736-5744742, 2026-12-17); ants names by eye from new held-out sheets (results/vision/eci_v2_9/sheets/ants/v212d_PREDk16_s2903/). Behaviour neurons: the frozen mice picks are nose-nose #127 and nose-tail #287 (v2.18, results/vision/eci_v218/tables.md). The mice positive-control section below still uses the earlier picks on the SAME dictionary (v2.9 full-budget nose-nose #3461 / nose-tail #1780, 512-budget #241 / #135); it has not been rerun for #127 / #287.
 Search: NES with the published v1 atlas settings (per-video summary of the frame max code, t-test, Bonferroni 0.05 over all tested neurons, selection by |effect|, no covariate), full dictionary. NES-f = the same after the POST HOC eligibility filter (neuron fires on >= 0.2% of frames). NESS (= DINES, direct-effect set, alpha 0.05, delta 0, size covariate n_fg) is a secondary column.
 Effects: 'per-video mean activation' is in each dictionary's own code units (not comparable across dictionaries); 'bout rate' is bouts/min of the neuron crossing its 95% quantile; dz = paired standardized effect (mean within-pool change / its SD). CI = 95%. Names are by eye from 12-frame top sheets, single observer.
 Mice phase transitions are within pool (36 wt pools, 36 het pools); habituation = its last 15 min, odour and post = their full 15 min. The odour order is FIXED (social first in every pool), so any fear-versus-social difference is also a first-versus-second-session difference.
@@ -16,8 +16,9 @@ Nose-nose neuron caveat: the full-budget nose-nose pick #3461 is day-sensitive. 
 | 2 | M2 | mice, habituation -> odour and odour -> post, both odours, both genotypes [representation: frozen PREDk16_s2901] | #66, #24, #73 and others | 66 (mouse rearing against the top (odour-side) wall) +11.9 [+9.08, +14.8], p = 4.8e-10, dz = +1.42; round-1 rank 756 by p of 4093 (Bonferroni passed); NES round | high that activity changes with phase; low that it is odour-specific |
 | 3 | M3 | mice, habituation -> odour, social odour (wt and het) [representation: frozen PREDk16_s2901] | #50 (resting huddle) | 50 (mice resting in a huddle in the nesting material) -5.67 [-7.13, -4.22], p = 2.5e-09, dz = -1.32; round-1 rank 431 by p of 4093 (Bonferroni passed); NES roun | medium-high for 'huddle breaks at the social onset' (all readouts, both day sets); low for odour specificity (depends on the readout and on the neuron) |
 | 4 | F1 | frogs juveniles (unilateral crispants, mutant side mirrored to the frog right) FoxP1 vs WT, hour 1 [representation: frozen PREDk16_s3001 (frogs)] | #122 (hind-limb region) | 122 (hind limb region of the juvenile frog; fires on 100% of FoxP1 frames vs 30% of WT (likely the FoxP1 extended hind-leg phenotype; side not yet checked on th | high that #122 separates FoxP1 from WT and En1 frogs; medium that it is the extended hind-leg phenotype (side and kinematics not yet checked on this dictionary) |
-| 5 | A1 | ants treatment: v2 1 vs 2; v3 t=2 vs 6; v4 t=2 vs 6; v4_infested t=2 vs 6 [representation: PREDk_s2703 (pre-freeze dictionary)] | none | 33 (grooming-to-focal (behaviour neuron, v2.7 pick)) +0.283 [-0.235, +0.801], p = 2.8e-01; round-1 rank 1319 by p of 4082 (Bonferroni NOT passed); NES: not sele | high that there is no large video-level effect |
-| 6 | A2 | ants v3 t=2 vs t=8 (FULLY confounded with recording day) [representation: PREDk_s2703 (pre-freeze dictionary)] | #256, #3922, #3652, #99 | 256 (two ants in body contact) +0.358 [+0.227, +0.489], p = 1.4e-06; round-1 rank 2 by p of 4096 (Bonferroni passed); NES round 1; NES-f: selected; NESS: not re | not interpretable as a treatment effect |
+| 5 | A1 | ants treatment: v2 1 vs 2; v3 t=2 vs 6; v4 t=2 vs 6; v4_infested t=2 vs 6 [representation: frozen PREDk16_s2903] | none | 49 (two ants in body contact, one grooming the other (grooming-to-focal pick; 12 of 12 top held-out frames labelled)) +0.16 [-0.421, +0.741], p = 5.8e-01; round | high that there is no large video-level effect |
+| 6 | A2 | ants v3 t=2 vs t=8 (FULLY confounded with recording day) [representation: frozen PREDk16_s2903] | #75, #778, #2532 | 75 (empty floor just ahead of a walking ant's antenna tips (antenna sweep area; fires on 92% of frames)) +1.74 [+1.04, +2.44], p = 4.9e-06; round-1 rank 4 by p  | not interpretable as a treatment effect |
+| 7 | A3 | ants infested vs healthy colony, t=2 and t=6 videos separately (one colony per arm; colony and recording day confounded except day F) [representation: frozen PREDk16_s2903] | #84, #13, #244, #5; grooming #49 | 84 (tight cluster of all three ants in contact (fires on 93% of frames)) -4.03 [-5.05, -3.02], p = 1.1e-09; round-1 rank 50 by p of 4094 (Bonferroni passed); NE | high that the infested-colony videos differ (day-matched check holds); low on cause (one colony per arm) |
 
 ## 1. M1: Fear and social odour onsets change different neurons (both genotypes, both day sets): tail neurons rise more at the fear onset; whether the fear onset is 'larger' overall depends on the readout
 
@@ -158,23 +159,22 @@ Nose-nose neuron caveat: the full-budget nose-nose pick #3461 is day-sensitive. 
 
 ## 5. A1: No neuron changes with treatment in any unconfounded ants contrast (null result, consistent with the human labels)
 
-**Contrast:** ants treatment: v2 1 vs 2; v3 t=2 vs 6; v4 t=2 vs 6; v4_infested t=2 vs 6 [representation: PREDk_s2703 (pre-freeze dictionary)]
+**Contrast:** ants treatment: v2 1 vs 2; v3 t=2 vs 6; v4 t=2 vs 6; v4_infested t=2 vs 6 [representation: frozen PREDk16_s2903]
 
 **Measured effects:**
 
-- ants v2 (ISTAnt) treatment 1 vs 2 (proof of concept) (n = 44), per-video mean activation (code units): #33 (grooming-to-focal (behaviour neuron, v2.7 pick)) +0.283 [-0.235, +0.801], p = 2.8e-01; round-1 rank 1319 by p of 4082 (Bonferroni NOT passed); NES: not selected; NES-f: not selected; NESS: not reported
-- ants v3 t=2 vs t=6 (n = 72), per-video mean activation (code units): #33 (grooming-to-focal (behaviour neuron, v2.7 pick)) +0.343 [-0.13, +0.816], p = 1.5e-01; round-1 rank 655 by p of 4096 (Bonferroni NOT passed); NES: not selected; NES-f: not selected; NESS: not reported
-- ants v4 t=2 vs t=6 (n = 40), per-video mean activation (code units): #33 (grooming-to-focal (behaviour neuron, v2.7 pick)) -0.26 [-0.846, +0.327], p = 3.8e-01; round-1 rank 1712 by p of 4091 (Bonferroni NOT passed); NES: not selected; NES-f: not selected; NESS: not reported
-- ants v4_infested t=2 vs t=6 (n = 41), per-video mean activation (code units): #33 (grooming-to-focal (behaviour neuron, v2.7 pick)) -0.226 [-0.755, +0.303], p = 3.9e-01; round-1 rank 1525 by p of 4095 (Bonferroni NOT passed); NES: not selected; NES-f: not selected; NESS: not reported
-- ants v3 t=2 vs t=6 (n = 72), bout rate (bouts/min): #33 (grooming-to-focal (behaviour neuron, v2.7 pick)) +1.02 [-0.53, +2.58], p = 1.9e-01; round-1 rank 983 by p of 4096 (Bonferroni NOT passed); NES: not selected; NES-f: not selected; NESS: not reported
+- ants v2 (ISTAnt) treatment 1 vs 2 (proof of concept) (n = 44), per-video mean activation (code units): #49 (two ants in body contact, one grooming the other (grooming-to-focal pick; 12 of 12 top held-out frames labelled)) +0.16 [-0.421, +0.741], p = 5.8e-01; round-1 rank 2595 by p of 4086 (Bonferroni NOT passed); NES: not selected; NESS: not reported
+- ants v3 t=2 vs t=6 (n = 72), per-video mean activation (code units): #49 (two ants in body contact, one grooming the other (grooming-to-focal pick; 12 of 12 top held-out frames labelled)) +0.535 [+0.0297, +1.04], p = 3.8e-02; round-1 rank 125 by p of 4095 (Bonferroni NOT passed); NES: not selected; NESS: not reported
+- ants v4 t=2 vs t=6 (n = 40), per-video mean activation (code units): #49 (two ants in body contact, one grooming the other (grooming-to-focal pick; 12 of 12 top held-out frames labelled)) -0.0783 [-0.75, +0.593], p = 8.1e-01; round-1 rank 3469 by p of 4095 (Bonferroni NOT passed); NES: not selected; NESS: not reported
+- ants v4_infested t=2 vs t=6 (n = 41), per-video mean activation (code units): #49 (two ants in body contact, one grooming the other (grooming-to-focal pick; 12 of 12 top held-out frames labelled)) -0.311 [-0.967, +0.346], p = 3.4e-01; round-1 rank 1269 by p of 4094 (Bonferroni NOT passed); NES: not selected; NESS: not reported
+- ants v3 t=2 vs t=6 (n = 72), bout rate (bouts/min): #49 (two ants in body contact, one grooming the other (grooming-to-focal pick; 12 of 12 top held-out frames labelled)) +1.47 [-0.198, +3.14], p = 8.3e-02; round-1 rank 375 by p of 4095 (Bonferroni NOT passed); NES: not selected; NESS: not reported
 
-**Interpretation:** NES selects nothing (no neuron passes Bonferroni at round 1) in v2 (ISTAnt), v3 t=2 vs 6, v4 t=2 vs 6 and v4_infested t=2 vs 6, with or without the eligibility filter. The grooming-to-focal neuron #33 does not move either. This agrees with the human annotations: annotated grooming-to-focal does not differ between arms in any of these contrasts (see the positive-control section). The v2 proof of concept therefore reproduces the null at the video level; the SAEnce paper's grooming hit used frames as units and no correction.
+**Interpretation:** On the frozen ants dictionary, NES selects nothing (no neuron passes Bonferroni at round 1) in v2 (ISTAnt), v3 t=2 vs 6, v4 t=2 vs 6 and v4_infested t=2 vs 6, on mean activation, bout rate and latency, at every neuron budget (128 to 4096). NESS keeps nothing in these four contrasts either. The grooming-to-focal neuron #49 does not move beyond chance level (largest: v3 t=2 vs 6 mean activation +0.535, uncorrected p = 0.038, rank 125 of 4095). This agrees with the human annotations: annotated grooming-to-focal does not differ between arms in these contrasts (see the positive-control section). Same conclusion as on the pre-freeze dictionary PREDk_s2703.
 
 **Confounds and caveats:**
 
 - n = 40-73 videos per contrast: effects below roughly 0.7 SD are not detectable.
 - Human labels cover only the first 10 min of v3 / v4 and 21 of 41 v4_infested videos.
-- NESS (direct-effect set, n_fg covariate) keeps nothing on mean activation or bout rate. On latency it keeps one neuron in v4 t=2 vs 6 (#1912, -875 s) and one in v4_infested (#879, -39 s), which NES does not select. Both are unnamed (no sheet) and latency outcomes are prone to censoring ties, so they are not proposed.
 
 **What would confirm it:**
 
@@ -183,47 +183,82 @@ Nose-nose neuron caveat: the full-budget nose-nose pick #3461 is day-sensitive. 
 
 **Confidence:** high that there is no large video-level effect; artefact check: not applicable
 
-**Top-frame sheets:** `results/vision/eci_v2_8/sheets/ants/PREDk_s2703/n33.png`
+**Top-frame sheets:** `results/vision/eci_v2_9/sheets/ants/v212d_PREDk16_s2903/n49.png`
 
 ## 6. A2: v3 t=2 vs t=8: neurons are found, but they cannot be attributed to treatment (t=8 was filmed only on day C)
 
-**Contrast:** ants v3 t=2 vs t=8 (FULLY confounded with recording day) [representation: PREDk_s2703 (pre-freeze dictionary)]
+**Contrast:** ants v3 t=2 vs t=8 (FULLY confounded with recording day) [representation: frozen PREDk16_s2903]
 
 **Measured effects:**
 
-- ants v3 t=2 vs t=8 (FULLY confounded with recording day) (n = 73), per-video mean activation (code units): #256 (two ants in body contact) +0.358 [+0.227, +0.489], p = 1.4e-06; round-1 rank 2 by p of 4096 (Bonferroni passed); NES round 1; NES-f: selected; NESS: not reported
-- ants v3 t=2 vs t=8 (FULLY confounded with recording day) (n = 73), per-video mean activation (code units): #3922 (ant at the arena rim) +0.182 [+0.0635, +0.301], p = 3.3e-03; round-1 rank 122 by p of 4096 (Bonferroni NOT passed); NES round 2; NES-f: selected; NESS: not reported
-- ants v3 t=2 vs t=8 (FULLY confounded with recording day) (n = 73), bout rate (bouts/min): #3652 +8.56 [+5.9, +11.2], p = 3.4e-08; round-1 rank 1 by p of 4096 (Bonferroni passed); NES round 1; NES-f: selected; NESS: not reported
-- ants v3 t=2 vs t=8 (FULLY confounded with recording day) (n = 73), bout rate (bouts/min): #99 (leg / antenna tip of an ant near another) -3.68 [-6.1, -1.26], p = 3.4e-03; round-1 rank 215 by p of 4096 (Bonferroni NOT passed); NES round 2; NES-f: selected; NESS: not reported
+- ants v3 t=2 vs t=8 (FULLY confounded with recording day) (n = 73), per-video mean activation (code units): #75 (empty floor just ahead of a walking ant's antenna tips (antenna sweep area; fires on 92% of frames)) +1.74 [+1.04, +2.44], p = 4.9e-06; round-1 rank 4 by p of 4095 (Bonferroni passed); NES round 1; NESS: not reported
+- ants v3 t=2 vs t=8 (FULLY confounded with recording day) (n = 73), bout rate (bouts/min): #778 (floor at the antenna tip of an ant, often near another ant) +9.88 [+6.12, +13.6], p = 2.9e-06; round-1 rank 11 by p of 4095 (Bonferroni passed); NES round 1; NESS: not reported
+- ants v3 t=2 vs t=8 (FULLY confounded with recording day) (n = 73), bout rate (bouts/min): #2532 (base of a painted gaster (the colour-marked nestmate's rear), often with another ant's head near it) -2.51 [-3.53, -1.49], p = 5.7e-06; round-1 rank 16 by p of 4095 (Bonferroni passed); NES round 2; NESS: not reported
 
-**Interpretation:** #256 'two ants in body contact' and #3922 'ant at the arena rim' are higher in t=8, but t=2 was filmed on days A/B and t=8 only on day C, so every difference here is also a day difference (lighting, colony batch, arena placement). The arena-rim neuron is a typical setup / position signal.
+**Interpretation:** Higher in t=8: #75 ('empty floor just ahead of a walking ant's antenna tips'; also kept by NESS at 128 / 256 neurons) and the bout rate of #778 ('floor at the antenna tip of an ant'). Lower in t=8: the bout rate of #2532 ('base of a painted gaster'). The round-2 neuron #415 ('floor at the antenna / leg tips around ants') is selected only after conditioning on #75 (its unconditional difference is -0.114, p = 0.18) and is not shown. Two of the three fire on floor patches next to the ants, which is where a brighter arena or a different floor shows. t=2 was filmed on days A / B and t=8 only on day C (brighter arena), so every difference is also a day difference.
 
 **Confounds and caveats:**
 
 - Treatment and recording day are identical partitions: no covariate can separate them.
-- #3922 is an edge / position neuron (artefact class).
+- #75 and #778 respond to floor patches near the ants (lighting / floor texture class).
 
 **What would confirm it:**
 
 - A new t=8 recording on the same days as t=2 controls.
 
-**Confidence:** not interpretable as a treatment effect; artefact check: #3922 arena rim (edge / position); day confound for all
+**Confidence:** not interpretable as a treatment effect; artefact check: floor-patch neurons (#75, #778); day confound for all
 
-**Top-frame sheets:** `results/vision/eci_v2_8/sheets/ants/v2nes_PREDk_s2703_c1/n256.png`, `results/vision/eci_v2_8/sheets/ants/v2nes_PREDk_s2703_c2/n3922.png`, `results/vision/eci_v2_8/sheets/ants/v2nes_PREDk_s2703_c2/n3652.png`, `results/vision/eci_v2_8/sheets/ants/v2nes_PREDk_s2703_c1/n99.png`
+**Top-frame sheets:** `results/vision/eci_v2_9/sheets/ants/v212d_PREDk16_s2903/n75.png`, `results/vision/eci_v2_9/sheets/ants/v212d_PREDk16_s2903/n778.png`, `results/vision/eci_v2_9/sheets/ants/v212d_PREDk16_s2903/n2532.png`
 
-## Positive control, ants: grooming-to-focal (#33) versus the human labels
+## 7. A3: The infested colony is more spread out: fewer three-ant clusters, more lone walking, lower grooming-neuron activity (holds on the shared recording day)
+
+**Contrast:** ants infested vs healthy colony, t=2 and t=6 videos separately (one colony per arm; colony and recording day confounded except day F) [representation: frozen PREDk16_s2903]
+
+**Measured effects:**
+
+- ants infested vs healthy colony, t=6 videos (colony and recording day confounded) (n = 43), per-video mean activation (code units): #84 (tight cluster of all three ants in contact (fires on 93% of frames)) -4.03 [-5.05, -3.02], p = 1.1e-09; round-1 rank 50 by p of 4094 (Bonferroni passed); NES round 1; NESS: not reported
+- ants infested vs healthy colony, t=2 videos (colony and recording day confounded) (n = 38), per-video mean activation (code units): #84 (tight cluster of all three ants in contact (fires on 93% of frames)) -2.91 [-4.11, -1.71], p = 2.1e-05; round-1 rank 122 by p of 4095 (Bonferroni NOT passed); NES: not selected; NESS: not reported
+- ants infested vs healthy colony, t=2 videos (colony and recording day confounded) (n = 38), per-video mean activation (code units): #13 (lone ant in stride, legs spread (walking alone)) +2.57 [+1.71, +3.43], p = 1.2e-06; round-1 rank 40 by p of 4095 (Bonferroni passed); NES round 1; NESS: not reported
+- ants infested vs healthy colony, t=2 videos (colony and recording day confounded) (n = 38), bout rate (bouts/min): #244 (rear end (gaster tip) of a single walking ant) +10.4 [+7.44, +13.3], p = 5.0e-08; round-1 rank 10 by p of 4095 (Bonferroni passed); NES round 1; NESS: not reported
+- ants infested vs healthy colony, t=6 videos (colony and recording day confounded) (n = 43), bout rate (bouts/min): #244 (rear end (gaster tip) of a single walking ant) +12.1 [+9.46, +14.7], p = 1.2e-11; round-1 rank 7 by p of 4094 (Bonferroni passed); NES: not selected; NESS: not reported
+- ants infested vs healthy colony, t=2 videos (colony and recording day confounded) (n = 38), per-video mean activation (code units): #49 (two ants in body contact, one grooming the other (grooming-to-focal pick; 12 of 12 top held-out frames labelled)) -1.79 [-2.44, -1.14], p = 2.5e-06; round-1 rank 54 by p of 4095 (Bonferroni passed); NES: not selected; NESS: not reported
+- ants infested vs healthy colony, t=6 videos (colony and recording day confounded) (n = 43), per-video mean activation (code units): #49 (two ants in body contact, one grooming the other (grooming-to-focal pick; 12 of 12 top held-out frames labelled)) -2.02 [-2.7, -1.34], p = 4.4e-07; round-1 rank 179 by p of 4094 (Bonferroni passed); NES: not selected; NESS: not reported
+- infested minus healthy colony, t=2 and t=6 videos, per-video mean activation (code units): #84 (tight cluster of all three ants in contact (fires on 93% of frames)) day F only (15 infested / 14 healthy videos) -2.98, Welch p = 5.9e-04; all days (41 / 40) -3.49, p = 1.8e-13
+- infested minus healthy colony, t=2 and t=6 videos, per-video mean activation (code units): #13 (lone ant in stride, legs spread (walking alone)) day F only (15 infested / 14 healthy videos) +2.32, Welch p = 1.1e-04; all days (41 / 40) +2.97, p = 2.0e-15
+- infested minus healthy colony, t=2 and t=6 videos, bout rate (bouts/min): #244 (rear end (gaster tip) of a single walking ant) day F only (15 infested / 14 healthy videos) +9.4, Welch p = 8.0e-08; all days (41 / 40) +11.3, p = 8.9e-19
+- infested minus healthy colony, t=2 and t=6 videos, per-video mean activation (code units): #5 (body (thorax) of a lone ant) day F only (15 infested / 14 healthy videos) +1.06, Welch p = 2.2e-06; all days (41 / 40) +1.41, p = 1.2e-16
+
+**Interpretation:** In the infested colony #84 ('tight cluster of all three ants') is lower at both treatment values, while #13 ('lone ant in stride'), #5 ('body of a lone ant') and the bout rate of #244 ('rear end of a single walking ant') are higher. The grooming-to-focal neuron #49 is lower too (not selected; it moves with the cluster neuron). Plain reading: the ants of the infested colony spend less time together and more time walking alone. The direction and size hold on recording day F, the only day both colonies were filmed (15 infested / 14 healthy videos). NESS (size covariate) keeps #5 at t=6 and none of the others, consistent with a change in how spread out the ants are.
+
+**Confounds and caveats:**
+
+- One colony per arm: infestation, colony identity (genetics, size, age, nest box) and batch are inseparable (n = 1 colony per arm).
+- Outside day F, colony and recording day are the same partition; the day-F check reduces but does not remove this (14-15 videos per arm).
+- #84 and the lone-ant neurons are not size-adjusted significant (size-adj N in the NES runner), so this is the same 'spread-out' signal, not separate behaviours.
+- Not a treatment effect: within the infested colony t=2 vs 6 shows nothing (A1).
+
+**What would confirm it:**
+
+- A second infested and a second healthy colony, filmed on the same days.
+- Tracking: nearest-neighbour distance and time in three-ant contact per video.
+
+**Confidence:** high that the infested-colony videos differ (day-matched check holds); low on cause (one colony per arm); artefact check: none seen on the sheets (real ants; #84 cluster, #13 / #5 lone ants, #244 gaster tip)
+
+**Top-frame sheets:** `results/vision/eci_v2_9/sheets/ants/v212d_PREDk16_s2903/n84.png`, `results/vision/eci_v2_9/sheets/ants/v212d_PREDk16_s2903/n13.png`, `results/vision/eci_v2_9/sheets/ants/v212d_PREDk16_s2903/n244.png`, `results/vision/eci_v2_9/sheets/ants/v212d_PREDk16_s2903/n49.png`
+
+## Positive control, ants: grooming-to-focal (#49, frozen PREDk16_s2903) versus the human labels
 
 - HUMAN labels, v2_1_vs_2 (annotated videos 24 control / 20 treated), grooming-to-focal: or 0.38 -> 0.55 bouts/min, diff +0.18 [-0.0499, +0.41], p = 1.2e-01; single 0.44 -> 0.67 bouts/min, diff +0.228 [-0.0589, +0.516], p = 1.2e-01; double 0.07 -> 0.12 bouts/min, diff +0.0442 [-0.0443, +0.133], p = 3.2e-01
 - HUMAN labels, v3_2_vs_6 (annotated videos 38 control / 34 treated), grooming-to-focal: or 0.49 -> 0.63 bouts/min, diff +0.143 [-0.0552, +0.341], p = 1.5e-01; single 0.64 -> 0.82 bouts/min, diff +0.181 [-0.088, +0.45], p = 1.8e-01; double 0.16 -> 0.20 bouts/min, diff +0.0421 [-0.0907, +0.175], p = 5.3e-01
 - HUMAN labels, v3_2_vs_8 (annotated videos 38 control / 35 treated), grooming-to-focal: or 0.49 -> 0.57 bouts/min, diff +0.0848 [-0.127, +0.296], p = 4.3e-01; single 0.64 -> 0.70 bouts/min, diff +0.0577 [-0.211, +0.326], p = 6.7e-01; double 0.16 -> 0.13 bouts/min, diff -0.0265 [-0.142, +0.0887], p = 6.5e-01
 - HUMAN labels, v4_2_vs_6 (annotated videos 20 control / 20 treated), grooming-to-focal: or 0.67 -> 0.87 bouts/min, diff +0.2 [-0.0688, +0.469], p = 1.4e-01; single 0.96 -> 1.42 bouts/min, diff +0.46 [+0.0484, +0.872], p = 2.9e-02; double 0.30 -> 0.57 bouts/min, diff +0.275 [-0.0331, +0.583], p = 7.8e-02
 - HUMAN labels, v4_infested_2_vs_6 (annotated videos 8 control / 13 treated), grooming-to-focal: or 0.60 -> 0.32 bouts/min, diff -0.277 [-0.545, -0.00917], p = 4.4e-02; single 0.75 -> 0.47 bouts/min, diff -0.281 [-0.654, +0.0926], p = 1.3e-01; double 0.16 -> 0.15 bouts/min, diff -0.00865 [-0.205, +0.188], p = 9.3e-01
-- ants v2 (ISTAnt) treatment 1 vs 2 (proof of concept) (n = 44), bout rate (bouts/min): #33 (grooming-to-focal (behaviour neuron, v2.7 pick)) +0.442 [-1.4, +2.29], p = 6.3e-01; round-1 rank 2798 by p of 4082 (Bonferroni NOT passed); NES: not selected; NES-f: not selected; NESS: not reported
-- ants v3 t=2 vs t=6 (n = 72), bout rate (bouts/min): #33 (grooming-to-focal (behaviour neuron, v2.7 pick)) +1.02 [-0.53, +2.58], p = 1.9e-01; round-1 rank 983 by p of 4096 (Bonferroni NOT passed); NES: not selected; NES-f: not selected; NESS: not reported
-- ants v4 t=2 vs t=6 (n = 40), bout rate (bouts/min): #33 (grooming-to-focal (behaviour neuron, v2.7 pick)) -1.4 [-3.83, +1.04], p = 2.5e-01; round-1 rank 1033 by p of 4091 (Bonferroni NOT passed); NES: not selected; NES-f: not selected; NESS: not reported
-- ants v4_infested t=2 vs t=6 (n = 41), bout rate (bouts/min): #33 (grooming-to-focal (behaviour neuron, v2.7 pick)) -0.499 [-1.82, +0.818], p = 4.5e-01; round-1 rank 1583 by p of 4095 (Bonferroni NOT passed); NES: not selected; NES-f: not selected; NESS: not reported
+- ants v2 (ISTAnt) treatment 1 vs 2 (proof of concept) (n = 44), bout rate (bouts/min): #49 (two ants in body contact, one grooming the other (grooming-to-focal pick; 12 of 12 top held-out frames labelled)) -0.107 [-1.97, +1.75], p = 9.1e-01; round-1 rank 3789 by p of 4086 (Bonferroni NOT passed); NES: not selected; NESS: not reported
+- ants v3 t=2 vs t=6 (n = 72), bout rate (bouts/min): #49 (two ants in body contact, one grooming the other (grooming-to-focal pick; 12 of 12 top held-out frames labelled)) +1.47 [-0.198, +3.14], p = 8.3e-02; round-1 rank 375 by p of 4095 (Bonferroni NOT passed); NES: not selected; NESS: not reported
+- ants v4 t=2 vs t=6 (n = 40), bout rate (bouts/min): #49 (two ants in body contact, one grooming the other (grooming-to-focal pick; 12 of 12 top held-out frames labelled)) -0.54 [-3.22, +2.14], p = 6.9e-01; round-1 rank 2951 by p of 4095 (Bonferroni NOT passed); NES: not selected; NESS: not reported
+- ants v4_infested t=2 vs t=6 (n = 41), bout rate (bouts/min): #49 (two ants in body contact, one grooming the other (grooming-to-focal pick; 12 of 12 top held-out frames labelled)) -0.0209 [-1.73, +1.69], p = 9.8e-01; round-1 rank 4016 by p of 4094 (Bonferroni NOT passed); NES: not selected; NESS: not reported
 
-Reading: the human labels show no Bonferroni-level treatment effect on grooming-to-focal (the only uncorrected p < 0.05 is v4_infested, lower in t=6, 8 vs 13 annotated videos), so #33 not moving is the expected outcome, not a failure of the neuron. It also means the ants data cannot test whether the representation would detect a real grooming change.
+Reading: the human labels show no Bonferroni-level treatment effect on grooming-to-focal (the only uncorrected p < 0.05 is v4_infested, lower in t=6, 8 vs 13 annotated videos), so #49 not moving is the expected outcome, not a failure of the neuron. It also means the ants data cannot test whether the representation would detect a real grooming change.
 
 ## Positive control, mice: do the behaviour neurons move with phase as the human labels do?
 

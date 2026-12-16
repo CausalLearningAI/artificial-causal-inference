@@ -1,0 +1,270 @@
+{
+ "key": "PREDk16_s2903",
+ "note": "Welch t-test, infested - healthy; day F = the only day both colonies were filmed",
+ "rows": [
+  {
+   "analysis": "infested_vs_healthy_t2",
+   "outcome": "mean",
+   "neuron": 84,
+   "all": {
+    "diff": -2.909330772569443,
+    "p": 2.1106893316203742e-05,
+    "n_infested": 18,
+    "n_healthy": 20
+   },
+   "day_F": {
+    "diff": -2.84076343677662,
+    "p": 0.024731121999306358,
+    "n_infested": 6,
+    "n_healthy": 8
+   },
+   "runner_round1_tau": -2.9093307725694455
+  },
+  {
+   "analysis": "infested_vs_healthy_t2",
+   "outcome": "mean",
+   "neuron": 13,
+   "all": {
+    "diff": 2.5708256438078707,
+    "p": 1.1949222246655641e-06,
+    "n_infested": 18,
+    "n_healthy": 20
+   },
+   "day_F": {
+    "diff": 2.364982055664063,
+    "p": 0.0077365205947688195,
+    "n_infested": 6,
+    "n_healthy": 8
+   },
+   "runner_round1_tau": 2.570825643807869
+  },
+  {
+   "analysis": "infested_vs_healthy_t2",
+   "outcome": "mean",
+   "neuron": 5,
+   "all": {
+    "diff": 1.1248602918836805,
+    "p": 3.567488663831156e-06,
+    "n_infested": 18,
+    "n_healthy": 20
+   },
+   "day_F": {
+    "diff": 0.9301405843098958,
+    "p": 0.007162487047234062,
+    "n_infested": 6,
+    "n_healthy": 8
+   },
+   "runner_round1_tau": 1.12486029188368
+  },
+  {
+   "analysis": "infested_vs_healthy_t2",
+   "outcome": "bouts",
+   "neuron": 244,
+   "all": {
+    "diff": 10.364629629629633,
+    "p": 5.0219704773183944e-08,
+    "n_infested": 18,
+    "n_healthy": 20
+   },
+   "day_F": {
+    "diff": 10.369444444444447,
+    "p": 3.314987051728328e-05,
+    "n_infested": 6,
+    "n_healthy": 8
+   }
+  },
+  {
+   "analysis": "infested_vs_healthy_t2",
+   "outcome": "bouts",
+   "neuron": 5,
+   "all": {
+    "diff": 6.813333333333334,
+    "p": 4.121978223215195e-05,
+    "n_infested": 18,
+    "n_healthy": 20
+   },
+   "day_F": {
+    "diff": 4.509722222222221,
+    "p": 0.07065238499328835,
+    "n_infested": 6,
+    "n_healthy": 8
+   }
+  },
+  {
+   "analysis": "infested_vs_healthy_t6",
+   "outcome": "mean",
+   "neuron": 84,
+   "all": {
+    "diff": -4.030626532306765,
+    "p": 1.0508403031233597e-09,
+    "n_infested": 23,
+    "n_healthy": 20
+   },
+   "day_F": {
+    "diff": -3.189853750723379,
+    "p": 0.021685054443113028,
+    "n_infested": 9,
+    "n_healthy": 6
+   },
+   "runner_round1_tau": -4.030626532306761
+  },
+  {
+   "analysis": "infested_vs_healthy_t6",
+   "outcome": "mean",
+   "neuron": 13,
+   "all": {
+    "diff": 3.3364343483450316,
+    "p": 2.3989216061034575e-10,
+    "n_infested": 23,
+    "n_healthy": 20
+   },
+   "day_F": {
+    "diff": 2.283377875434028,
+    "p": 0.009561686135666318,
+    "n_infested": 9,
+    "n_healthy": 6
+   },
+   "runner_round1_tau": 3.3364343483450325
+  },
+  {
+   "analysis": "infested_vs_healthy_t6",
+   "outcome": "mean",
+   "neuron": 5,
+   "all": {
+    "diff": 1.657187674318765,
+    "p": 2.2318767011116867e-11,
+    "n_infested": 23,
+    "n_healthy": 20
+   },
+   "day_F": {
+    "diff": 1.1875540183738427,
+    "p": 4.650578040827217e-05,
+    "n_infested": 9,
+    "n_healthy": 6
+   },
+   "runner_round1_tau": 1.6571876743187652
+  },
+  {
+   "analysis": "infested_vs_healthy_t6",
+   "outcome": "bouts",
+   "neuron": 244,
+   "all": {
+    "diff": 12.078985507246378,
+    "p": 1.2221595294327426e-11,
+    "n_infested": 23,
+    "n_healthy": 20
+   },
+   "day_F": {
+    "diff": 8.037037037037038,
+    "p": 0.001336250897859645,
+    "n_infested": 9,
+    "n_healthy": 6
+   }
+  },
+  {
+   "analysis": "infested_vs_healthy_t6",
+   "outcome": "bouts",
+   "neuron": 5,
+   "all": {
+    "diff": 10.038043478260871,
+    "p": 4.843700279184572e-12,
+    "n_infested": 23,
+    "n_healthy": 20
+   },
+   "day_F": {
+    "diff": 6.957407407407407,
+    "p": 5.277126390287525e-06,
+    "n_infested": 9,
+    "n_healthy": 6
+   }
+  },
+  {
+   "analysis": "infested_vs_healthy_t2_6",
+   "outcome": "mean",
+   "neuron": 84,
+   "all": {
+    "diff": -3.48953202079628,
+    "p": 1.7717005804158738e-13,
+    "n_infested": 41,
+    "n_healthy": 40
+   },
+   "day_F": {
+    "diff": -2.983445933056383,
+    "p": 0.0005925851182769841,
+    "n_infested": 15,
+    "n_healthy": 14
+   },
+   "runner_round1_tau": -3.48953202079628
+  },
+  {
+   "analysis": "infested_vs_healthy_t2_6",
+   "outcome": "mean",
+   "neuron": 13,
+   "all": {
+    "diff": 2.966296891474531,
+    "p": 2.0306647851920116e-15,
+    "n_infested": 41,
+    "n_healthy": 40
+   },
+   "day_F": {
+    "diff": 2.3186486638144848,
+    "p": 0.00010706402222477037,
+    "n_infested": 15,
+    "n_healthy": 14
+   },
+   "runner_round1_tau": 2.966296891474532
+  },
+  {
+   "analysis": "infested_vs_healthy_t2_6",
+   "outcome": "mean",
+   "neuron": 5,
+   "all": {
+    "diff": 1.4063199288882544,
+    "p": 1.243762609376119e-16,
+    "n_infested": 41,
+    "n_healthy": 40
+   },
+   "day_F": {
+    "diff": 1.058967171999008,
+    "p": 2.2305921578582846e-06,
+    "n_infested": 15,
+    "n_healthy": 14
+   },
+   "runner_round1_tau": 1.406319928888255
+  },
+  {
+   "analysis": "infested_vs_healthy_t2_6",
+   "outcome": "bouts",
+   "neuron": 244,
+   "all": {
+    "diff": 11.314247967479673,
+    "p": 8.921955994767784e-19,
+    "n_infested": 41,
+    "n_healthy": 40
+   },
+   "day_F": {
+    "diff": 9.396190476190474,
+    "p": 8.027317933520394e-08,
+    "n_infested": 15,
+    "n_healthy": 14
+   }
+  },
+  {
+   "analysis": "infested_vs_healthy_t2_6",
+   "outcome": "bouts",
+   "neuron": 5,
+   "all": {
+    "diff": 8.54538617886179,
+    "p": 4.229903847958462e-15,
+    "n_infested": 41,
+    "n_healthy": 40
+   },
+   "day_F": {
+    "diff": 5.8,
+    "p": 1.0429763964998187e-05,
+    "n_infested": 15,
+    "n_healthy": 14
+   }
+  }
+ ]
+}

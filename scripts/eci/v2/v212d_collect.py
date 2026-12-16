@@ -33,7 +33,8 @@ RV = REPO / 'results/vision'
 OUT = RV / 'eci_v212d'
 TARGETS = {
     'mice': [f'A_{g}_{t}' for g in ('wt', 'het') for t in ('1to2', '2to3', '4to5', '5to6')],
-    'ants': ['v2_1_vs_2', 'v3_2_vs_6', 'v3_2_vs_8', 'v4_2_vs_6', 'v4_infested_2_vs_6'],
+    'ants': ['v2_1_vs_2', 'v3_2_vs_6', 'v3_2_vs_8', 'v4_2_vs_6', 'v4_infested_2_vs_6',
+             'infested_vs_healthy_t2', 'infested_vs_healthy_t6', 'infested_vs_healthy_t2_6'],
     'frogs': ['FoxP1_vs_WT', 'En1_vs_WT'],
     'tadpoles': ['FoxP1_vs_WT', 'En1_vs_WT']}
 LABEL = {'A_wt_1to2': 'mice wt, social odour: habituation -> odour', 'A_wt_2to3': 'mice wt, social odour: odour -> post',
@@ -42,12 +43,16 @@ LABEL = {'A_wt_1to2': 'mice wt, social odour: habituation -> odour', 'A_wt_2to3'
          'A_het_4to5': 'mice het, fear odour: habituation -> odour', 'A_het_5to6': 'mice het, fear odour: odour -> post',
          'v2_1_vs_2': 'ants v2 (ISTAnt) treatment 1 vs 2 (proof of concept)', 'v3_2_vs_6': 'ants v3 t=2 vs t=6',
          'v3_2_vs_8': 'ants v3 t=2 vs t=8 (FULLY confounded with recording day)', 'v4_2_vs_6': 'ants v4 t=2 vs t=6',
-         'v4_infested_2_vs_6': 'ants v4_infested t=2 vs t=6'}
+         'v4_infested_2_vs_6': 'ants v4_infested t=2 vs t=6',
+         'infested_vs_healthy_t2': 'ants infested vs healthy colony, t=2 videos (colony and recording day confounded)',
+         'infested_vs_healthy_t6': 'ants infested vs healthy colony, t=6 videos (colony and recording day confounded)',
+         'infested_vs_healthy_t2_6': 'ants infested vs healthy colony, t=2 and t=6 videos (colony and recording day confounded)'}
 OUTCOMES = {'mean': ('.', 'p{P}_max_mean_t_bonferroni_full', 'per-video mean activation (code units)'),
             'bouts': ('maxpool_bouts', 'p{P}_bout_rate_q0.95_g0_t_bonferroni_full', 'bout rate (bouts/min)'),
             'latency': ('maxpool_latency', 'p{P}_latency_q0.95_t_bonferroni_common', 'latency to first bout (s)')}
 NESS_SUB = {'mean': '', 'bouts': 'maxpool_bouts', 'latency': 'maxpool_latency'}
 BEH = {'mice': {3461: 'nose-nose', 1780: 'nose-tail'}, 'ants': {33: 'grooming-to-focal'}, 'frogs': {}, 'tadpoles': {}}
+ANTS_BEH = {'PREDk_s2703': 33, 'PREDk16_s2903': 49}  # grooming-to-focal pick of each ants dictionary (v2.7 / v2.9 rule)
 DKEY = {'mice': 'mice', 'ants': 'ants_eci30', 'frogs': 'frogs', 'tadpoles': 'frogs_tadpole'}
 
 
@@ -165,7 +170,7 @@ def find_sheets(cfg):
     """(dom, dict tag, neuron) -> sheet png (v2nes / v212d sheet folders)."""
     out = {}
     pats = {'mice': [RV / 'eci_v2_9/sheets/mice', RV / 'eci_v212d/sheets/mice'],
-            'ants': [RV / 'eci_v2_8/sheets/ants', RV / 'eci_v212d/sheets/ants'],
+            'ants': [RV / 'eci_v2_8/sheets/ants', RV / 'eci_v2_9/sheets/ants', RV / 'eci_v212d/sheets/ants'],
             'frogs': [RV / 'eci_v212d/sheets/frogs'], 'tadpoles': [RV / 'eci_v212d/sheets/tadpoles']}
     for dom, runs in cfg.items():
         for tag in runs:
@@ -247,6 +252,11 @@ def main():
             for dom, d in json.loads(f.read_text()).items():
                 if not dom.startswith('_'):
                     names.setdefault(dom, {}).update({k: (v['name'] if isinstance(v, dict) else v) for k, v in d.items()})
+    for dom, key in (('mice', a.mice_key), ('ants', a.ants_key)):  # names are per dictionary: never reuse another's
+        if f'{dom}:{key}' in names:
+            names[dom] = names[f'{dom}:{key}']
+    if a.ants_key in ANTS_BEH:
+        BEH['ants'] = {ANTS_BEH[a.ants_key]: 'grooming-to-focal'}
     C = collect(cfg, names, find_sheets(cfg))
     od = Path(a.out)
     od.mkdir(parents=True, exist_ok=True)

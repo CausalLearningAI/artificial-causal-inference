@@ -1,8 +1,8 @@
 {
- "title": "ECI v2 discoveries proposal (frozen v2 = git tag eci-v2.0, 2026-12-16; ants rows still on the pre-freeze dictionary)",
+ "title": "ECI v2 discoveries proposal (frozen v2 = git tag eci-v2.0; all rows on the frozen dictionaries, ants updated 2026-12-17)",
  "mice_sae": "v2tmp_PREDk16_s2901",
  "preamble": [
-  "Representation per row (v2 frozen 2026-12-16, docs/eci/decisions.md D11): M1-M3 = frozen mice dictionary PREDk16_s2901 (4096 latents); F1 = frozen frogs dictionary PREDk16_s3001 (trained on the frogs videos, pre-declared primary seed; seeds s3002 / s3003 are the replication and are on hold); A1, A2 and the ants positive control = PREDk_s2703 (PRE-FREEZE ants dictionary, grooming-to-focal #33). The frozen ants dictionary is PREDk16_s2903 (grooming-to-focal #49); its NES rerun with the same scripts and settings was submitted 2026-12-16 (Slurm 5744736-5744742) and could not finish before this page; the ants rows will be replaced when it does. Behaviour neurons: the frozen mice picks are nose-nose #127 and nose-tail #287 (v2.18, results/vision/eci_v218/tables.md). The mice positive-control section below still uses the earlier picks on the SAME dictionary (v2.9 full-budget nose-nose #3461 / nose-tail #1780, 512-budget #241 / #135); it has not been rerun for #127 / #287.",
+  "Representation per row (v2 frozen 2026-12-16, docs/eci/decisions.md D11): M1-M3 = frozen mice dictionary PREDk16_s2901 (4096 latents); F1 = frozen frogs dictionary PREDk16_s3001 (trained on the frogs videos, pre-declared primary seed; seeds s3002 / s3003 are the replication and are on hold); A1-A3 and the ants positive control = frozen ants dictionary PREDk16_s2903 (grooming-to-focal #49), NES / NESS rerun with the same scripts and settings (Slurm 5744736-5744742, 2026-12-17); ants names by eye from new held-out sheets (results/vision/eci_v2_9/sheets/ants/v212d_PREDk16_s2903/). Behaviour neurons: the frozen mice picks are nose-nose #127 and nose-tail #287 (v2.18, results/vision/eci_v218/tables.md). The mice positive-control section below still uses the earlier picks on the SAME dictionary (v2.9 full-budget nose-nose #3461 / nose-tail #1780, 512-budget #241 / #135); it has not been rerun for #127 / #287.",
   "Search: NES with the published v1 atlas settings (per-video summary of the frame max code, t-test, Bonferroni 0.05 over all tested neurons, selection by |effect|, no covariate), full dictionary. NES-f = the same after the POST HOC eligibility filter (neuron fires on >= 0.2% of frames). NESS (= DINES, direct-effect set, alpha 0.05, delta 0, size covariate n_fg) is a secondary column.",
   "Effects: 'per-video mean activation' is in each dictionary's own code units (not comparable across dictionaries); 'bout rate' is bouts/min of the neuron crossing its 95% quantile; dz = paired standardized effect (mean within-pool change / its SD). CI = 95%. Names are by eye from 12-frame top sheets, single observer.",
   "Mice phase transitions are within pool (36 wt pools, 36 het pools); habituation = its last 15 min, odour and post = their full 15 min. The odour order is FIXED (social first in every pool), so any fear-versus-social difference is also a first-versus-second-session difference.",
@@ -244,7 +244,7 @@
    "id": "A1",
    "rank": 5,
    "dom": "ants",
-   "contrast": "ants treatment: v2 1 vs 2; v3 t=2 vs 6; v4 t=2 vs 6; v4_infested t=2 vs 6 [representation: PREDk_s2703 (pre-freeze dictionary)]",
+   "contrast": "ants treatment: v2 1 vs 2; v3 t=2 vs 6; v4 t=2 vs 6; v4_infested t=2 vs 6 [representation: frozen PREDk16_s2903]",
    "neuron": "none",
    "title": "No neuron changes with treatment in any unconfounded ants contrast (null result, consistent with the human labels)",
    "evidence": [
@@ -252,38 +252,37 @@
      "kind": "nes",
      "analysis": "v2_1_vs_2",
      "outcome": "mean",
-     "neuron": 33
+     "neuron": 49
     },
     {
      "kind": "nes",
      "analysis": "v3_2_vs_6",
      "outcome": "mean",
-     "neuron": 33
+     "neuron": 49
     },
     {
      "kind": "nes",
      "analysis": "v4_2_vs_6",
      "outcome": "mean",
-     "neuron": 33
+     "neuron": 49
     },
     {
      "kind": "nes",
      "analysis": "v4_infested_2_vs_6",
      "outcome": "mean",
-     "neuron": 33
+     "neuron": 49
     },
     {
      "kind": "nes",
      "analysis": "v3_2_vs_6",
      "outcome": "bouts",
-     "neuron": 33
+     "neuron": 49
     }
    ],
-   "interpretation": "NES selects nothing (no neuron passes Bonferroni at round 1) in v2 (ISTAnt), v3 t=2 vs 6, v4 t=2 vs 6 and v4_infested t=2 vs 6, with or without the eligibility filter. The grooming-to-focal neuron #33 does not move either. This agrees with the human annotations: annotated grooming-to-focal does not differ between arms in any of these contrasts (see the positive-control section). The v2 proof of concept therefore reproduces the null at the video level; the SAEnce paper's grooming hit used frames as units and no correction.",
+   "interpretation": "On the frozen ants dictionary, NES selects nothing (no neuron passes Bonferroni at round 1) in v2 (ISTAnt), v3 t=2 vs 6, v4 t=2 vs 6 and v4_infested t=2 vs 6, on mean activation, bout rate and latency, at every neuron budget (128 to 4096). NESS keeps nothing in these four contrasts either. The grooming-to-focal neuron #49 does not move beyond chance level (largest: v3 t=2 vs 6 mean activation +0.535, uncorrected p = 0.038, rank 125 of 4095). This agrees with the human annotations: annotated grooming-to-focal does not differ between arms in these contrasts (see the positive-control section). Same conclusion as on the pre-freeze dictionary PREDk_s2703.",
    "confounds": [
     "n = 40-73 videos per contrast: effects below roughly 0.7 SD are not detectable.",
-    "Human labels cover only the first 10 min of v3 / v4 and 21 of 41 v4_infested videos.",
-    "NESS (direct-effect set, n_fg covariate) keeps nothing on mean activation or bout rate. On latency it keeps one neuron in v4 t=2 vs 6 (#1912, -875 s) and one in v4_infested (#879, -39 s), which NES does not select. Both are unnamed (no sheet) and latency outcomes are prone to censoring ties, so they are not proposed."
+    "Human labels cover only the first 10 min of v3 / v4 and 21 of 41 v4_infested videos."
    ],
    "validation": [
     "Pool v3 + v4 t=2 vs 6 in a pre-registered meta-analysis (same direction?).",
@@ -296,45 +295,39 @@
    "id": "A2",
    "rank": 6,
    "dom": "ants",
-   "contrast": "ants v3 t=2 vs t=8 (FULLY confounded with recording day) [representation: PREDk_s2703 (pre-freeze dictionary)]",
-   "neuron": "#256, #3922, #3652, #99",
+   "contrast": "ants v3 t=2 vs t=8 (FULLY confounded with recording day) [representation: frozen PREDk16_s2903]",
+   "neuron": "#75, #778, #2532",
    "title": "v3 t=2 vs t=8: neurons are found, but they cannot be attributed to treatment (t=8 was filmed only on day C)",
    "evidence": [
     {
      "kind": "nes",
      "analysis": "v3_2_vs_8",
      "outcome": "mean",
-     "neuron": 256
-    },
-    {
-     "kind": "nes",
-     "analysis": "v3_2_vs_8",
-     "outcome": "mean",
-     "neuron": 3922
+     "neuron": 75
     },
     {
      "kind": "nes",
      "analysis": "v3_2_vs_8",
      "outcome": "bouts",
-     "neuron": 3652
+     "neuron": 778
     },
     {
      "kind": "nes",
      "analysis": "v3_2_vs_8",
      "outcome": "bouts",
-     "neuron": 99
+     "neuron": 2532
     }
    ],
-   "interpretation": "#256 'two ants in body contact' and #3922 'ant at the arena rim' are higher in t=8, but t=2 was filmed on days A/B and t=8 only on day C, so every difference here is also a day difference (lighting, colony batch, arena placement). The arena-rim neuron is a typical setup / position signal.",
+   "interpretation": "Higher in t=8: #75 ('empty floor just ahead of a walking ant's antenna tips'; also kept by NESS at 128 / 256 neurons) and the bout rate of #778 ('floor at the antenna tip of an ant'). Lower in t=8: the bout rate of #2532 ('base of a painted gaster'). The round-2 neuron #415 ('floor at the antenna / leg tips around ants') is selected only after conditioning on #75 (its unconditional difference is -0.114, p = 0.18) and is not shown. Two of the three fire on floor patches next to the ants, which is where a brighter arena or a different floor shows. t=2 was filmed on days A / B and t=8 only on day C (brighter arena), so every difference is also a day difference.",
    "confounds": [
     "Treatment and recording day are identical partitions: no covariate can separate them.",
-    "#3922 is an edge / position neuron (artefact class)."
+    "#75 and #778 respond to floor patches near the ants (lighting / floor texture class)."
    ],
    "validation": [
     "A new t=8 recording on the same days as t=2 controls."
    ],
    "confidence": "not interpretable as a treatment effect",
-   "artefact": "#3922 arena rim (edge / position); day confound for all"
+   "artefact": "floor-patch neurons (#75, #778); day confound for all"
   },
   {
    "id": "F1",
@@ -379,11 +372,104 @@
    ],
    "confidence": "high that #122 separates FoxP1 from WT and En1 frogs; medium that it is the extended hind-leg phenotype (side and kinematics not yet checked on this dictionary)",
    "artefact": "no edge / lighting pattern on the sheet (tokens on the frog's hind limb); FoxP1 dishes look brighter in some tiles, so lighting should be checked with the side test"
+  },
+  {
+   "id": "A3",
+   "rank": 7,
+   "dom": "ants",
+   "contrast": "ants infested vs healthy colony, t=2 and t=6 videos separately (one colony per arm; colony and recording day confounded except day F) [representation: frozen PREDk16_s2903]",
+   "neuron": "#84, #13, #244, #5; grooming #49",
+   "title": "The infested colony is more spread out: fewer three-ant clusters, more lone walking, lower grooming-neuron activity (holds on the shared recording day)",
+   "evidence": [
+    {
+     "kind": "nes",
+     "analysis": "infested_vs_healthy_t6",
+     "outcome": "mean",
+     "neuron": 84
+    },
+    {
+     "kind": "nes",
+     "analysis": "infested_vs_healthy_t2",
+     "outcome": "mean",
+     "neuron": 84
+    },
+    {
+     "kind": "nes",
+     "analysis": "infested_vs_healthy_t2",
+     "outcome": "mean",
+     "neuron": 13
+    },
+    {
+     "kind": "nes",
+     "analysis": "infested_vs_healthy_t2",
+     "outcome": "bouts",
+     "neuron": 244
+    },
+    {
+     "kind": "nes",
+     "analysis": "infested_vs_healthy_t6",
+     "outcome": "bouts",
+     "neuron": 244
+    },
+    {
+     "kind": "nes",
+     "analysis": "infested_vs_healthy_t2",
+     "outcome": "mean",
+     "neuron": 49
+    },
+    {
+     "kind": "nes",
+     "analysis": "infested_vs_healthy_t6",
+     "outcome": "mean",
+     "neuron": 49
+    },
+    {
+     "kind": "ants_dayF",
+     "key": "PREDk16_s2903",
+     "analysis": "infested_vs_healthy_t2_6",
+     "outcome": "mean",
+     "neuron": 84
+    },
+    {
+     "kind": "ants_dayF",
+     "key": "PREDk16_s2903",
+     "analysis": "infested_vs_healthy_t2_6",
+     "outcome": "mean",
+     "neuron": 13
+    },
+    {
+     "kind": "ants_dayF",
+     "key": "PREDk16_s2903",
+     "analysis": "infested_vs_healthy_t2_6",
+     "outcome": "bouts",
+     "neuron": 244
+    },
+    {
+     "kind": "ants_dayF",
+     "key": "PREDk16_s2903",
+     "analysis": "infested_vs_healthy_t2_6",
+     "outcome": "mean",
+     "neuron": 5
+    }
+   ],
+   "interpretation": "In the infested colony #84 ('tight cluster of all three ants') is lower at both treatment values, while #13 ('lone ant in stride'), #5 ('body of a lone ant') and the bout rate of #244 ('rear end of a single walking ant') are higher. The grooming-to-focal neuron #49 is lower too (not selected; it moves with the cluster neuron). Plain reading: the ants of the infested colony spend less time together and more time walking alone. The direction and size hold on recording day F, the only day both colonies were filmed (15 infested / 14 healthy videos). NESS (size covariate) keeps #5 at t=6 and none of the others, consistent with a change in how spread out the ants are.",
+   "confounds": [
+    "One colony per arm: infestation, colony identity (genetics, size, age, nest box) and batch are inseparable (n = 1 colony per arm).",
+    "Outside day F, colony and recording day are the same partition; the day-F check reduces but does not remove this (14-15 videos per arm).",
+    "#84 and the lone-ant neurons are not size-adjusted significant (size-adj N in the NES runner), so this is the same 'spread-out' signal, not separate behaviours.",
+    "Not a treatment effect: within the infested colony t=2 vs 6 shows nothing (A1)."
+   ],
+   "validation": [
+    "A second infested and a second healthy colony, filmed on the same days.",
+    "Tracking: nearest-neighbour distance and time in three-ant contact per video."
+   ],
+   "confidence": "high that the infested-colony videos differ (day-matched check holds); low on cause (one colony per arm)",
+   "artefact": "none seen on the sheets (real ants; #84 cluster, #13 / #5 lone ants, #244 gaster tip)"
   }
  ],
  "sections": [
   {
-   "title": "Positive control, ants: grooming-to-focal (#33) versus the human labels",
+   "title": "Positive control, ants: grooming-to-focal (#49, frozen PREDk16_s2903) versus the human labels",
    "dom": "ants",
    "evidence": [
     {
@@ -410,29 +496,29 @@
      "kind": "nes",
      "analysis": "v2_1_vs_2",
      "outcome": "bouts",
-     "neuron": 33
+     "neuron": 49
     },
     {
      "kind": "nes",
      "analysis": "v3_2_vs_6",
      "outcome": "bouts",
-     "neuron": 33
+     "neuron": 49
     },
     {
      "kind": "nes",
      "analysis": "v4_2_vs_6",
      "outcome": "bouts",
-     "neuron": 33
+     "neuron": 49
     },
     {
      "kind": "nes",
      "analysis": "v4_infested_2_vs_6",
      "outcome": "bouts",
-     "neuron": 33
+     "neuron": 49
     }
    ],
    "text": [
-    "Reading: the human labels show no Bonferroni-level treatment effect on grooming-to-focal (the only uncorrected p < 0.05 is v4_infested, lower in t=6, 8 vs 13 annotated videos), so #33 not moving is the expected outcome, not a failure of the neuron. It also means the ants data cannot test whether the representation would detect a real grooming change."
+    "Reading: the human labels show no Bonferroni-level treatment effect on grooming-to-focal (the only uncorrected p < 0.05 is v4_infested, lower in t=6, 8 vs 13 annotated videos), so #49 not moving is the expected outcome, not a failure of the neuron. It also means the ants data cannot test whether the representation would detect a real grooming change."
    ]
   },
   {

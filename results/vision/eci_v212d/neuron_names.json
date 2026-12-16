@@ -1,5 +1,5 @@
 {
- "_note": "By-eye names from the 12-frame top sheets, single observer (Claude, 2026-12-14), held-out annotated frames for mice / ants (v28_sheets), all layout frames for frogs (v212d_frog_sheets). confidence = how sure the name is, not how important the neuron is. Mice DiD neurons (#3363 ... #2082) named from v212d_PREDk16_s2901_m0 sheets; frogs / tadpoles from results/vision/eci_v212d/sheets/{frogs,tadpoles}/ (per-arm sheets, rows 1-2 control, row 3 mutant). Ants colony / meta hits (#77, #1583, #2239 from eci_v2_8/sheets/ants/v212d_ants_audit; #59, #3260, #1399, #199 from the v2nes_PREDk_s2703_c* sheets) named 2026-12-15, one observer; held-out frames are v3 / v4 half B (no v4_infested frames).",
+ "_note": "By-eye names from the 12-frame top sheets, single observer (Claude, 2026-12-14), held-out annotated frames for mice / ants (v28_sheets), all layout frames for frogs (v212d_frog_sheets). confidence = how sure the name is, not how important the neuron is. Mice DiD neurons (#3363 ... #2082) named from v212d_PREDk16_s2901_m0 sheets; frogs / tadpoles from results/vision/eci_v212d/sheets/{frogs,tadpoles}/ (per-arm sheets, rows 1-2 control, row 3 mutant). Ants colony / meta hits (#77, #1583, #2239 from eci_v2_8/sheets/ants/v212d_ants_audit; #59, #3260, #1399, #199 from the v2nes_PREDk_s2703_c* sheets) named 2026-12-15, one observer; held-out frames are v3 / v4 half B (no v4_infested frames). Section \"ants:PREDk16_s2903\" = names for the frozen ants dictionary (by eye, one observer, 12-frame held-out sheets results/vision/eci_v2_9/sheets/ants/v212d_PREDk16_s2903/, 2026-12-17); collect uses it INSTEAD of the generic ants names.",
  "mice": {
   "14": {
    "name": "tail lying on the bedding (any visible tail segment; fires on 98% of frames)",
@@ -123,5 +123,16 @@
    "name": "water just ahead of the tadpole's head (off-body token)",
    "confidence": "low"
   }
+ },
+ "ants:PREDk16_s2903": {
+  "49": "two ants in body contact, one grooming the other (grooming-to-focal pick; 12 of 12 top held-out frames labelled)",
+  "75": "empty floor just ahead of a walking ant's antenna tips (antenna sweep area; fires on 92% of frames)",
+  "778": "floor at the antenna tip of an ant, often near another ant",
+  "2532": "base of a painted gaster (the colour-marked nestmate's rear), often with another ant's head near it",
+  "415": "floor at the antenna / leg tips around ants (low naming confidence)",
+  "84": "tight cluster of all three ants in contact (fires on 93% of frames)",
+  "13": "lone ant in stride, legs spread (walking alone)",
+  "5": "body (thorax) of a lone ant",
+  "244": "rear end (gaster tip) of a single walking ant"
  }
 }

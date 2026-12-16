@@ -1,6 +1,7 @@
 """
 ECI v2 freeze (2026-12-16, git tag eci-v2.0): stage the do-pilot atlas page with the FROZEN v2 section (NOT published here).
-Base page = the published snapshot atlas/index.html (v1 content unchanged). Changes:
+Base page = the published snapshot atlas/index.html (v1 content unchanged). If the base already holds the frozen-v2 box
+(published version 65 onwards), only its script (data + renderer) is replaced. Otherwise:
   1. The old 'new' model of the interactive explorer (the v2.0 dictionaries of 2026-10-20) is relabelled
      'v2.0 (superseded)' everywhere it is named (model menu, Details table, tooltips); its data are untouched.
   2. A button 'v2 (frozen)' next to 'Alignment' opens a box with: the frozen recipe and which data decided each choice,
@@ -76,7 +77,7 @@ function draw(){
   h += R.neurons.map(r => `<tr><td>${esc(r.beh)}</td><td class="n">${esc(r.v2)}</td><td class="n">${esc(r.v1)}</td><td>${esc(r.metric)}</td><td class="n">${esc(r.v2val)}</td><td class="n">${esc(r.v1val)}</td><td class="n">${esc(r.diff)}</td><td>${esc(r.caveat)}</td></tr>`).join('');
   h += '</tbody></table>';
   h += (R.notes||[]).map(t => `<p class="meta">${esc(t)}</p>`).join('');
-  h += '<details><summary>Top held-out events of the mice neurons (contact sheets)</summary>' + sheets(R.images) + '</details>';
+  h += '<details><summary>Top held-out events of the behaviour neurons (sheets)</summary>' + sheets(R.images) + '</details>';
   const D = P.disc;
   h += `<h3>Discoveries on the frozen v2 <span class="tag">RANKED</span></h3>`;
   h += D.preamble.map(t => `<p class="meta">${esc(t)}</p>`).join('');
@@ -147,7 +148,8 @@ def representation(add_image):
     assert '9.97 to 16.06' in frog_range and '0.22 to 2.86' in frog_range, 'frogs range changed in proposal.json'
     images = []
     for png, label in (('eci_v217_failures/v218_PREDk16_s2901_nose_nose_sheet.png', 'nose-nose #127: top held-out events'),
-                       ('eci_v217_failures/v218_PREDk16_s2901_nt_sheet.png', 'nose-tail #287: top held-out events')):
+                       ('eci_v217_failures/v218_PREDk16_s2901_nt_sheet.png', 'nose-tail #287: top held-out events'),
+                       ('eci_v2_9/sheets/ants/v212d_PREDk16_s2903/n49.png', 'ants grooming-to-focal #49: 12 strongest held-out frames')):
         images.append({'src': add_image(RV / png), 'label': label})
     return {
         'date': '2026-12-16', 'tag': 'git tag eci-v2.0',
@@ -185,7 +187,7 @@ def discoveries(add_image):
         cands.append({'rank': c['rank'], 'title': c['title'], 'contrast': c['contrast'], 'confidence': c['confidence'],
                       'artefact': c.get('artefact', ''), 'interpretation': c['interpretation'], 'confounds': c['confounds'],
                       'validation': c['validation'], 'evidence': [e['text'] for e in c['evidence_built']],
-                      'pre_freeze': c['id'].startswith('A'),
+                      'pre_freeze': 'pre-freeze' in c['contrast'],
                       'images': [{'src': add_image(REPO / x['src']), 'label': x['label']} for x in imgs]})
     pre = [P['title']] if 'title' in P else []
     spec = json.loads((PROP.parent / 'proposal_spec.json').read_text())
@@ -210,6 +212,12 @@ def main():
 
     data = {'rep': representation(add_image), 'disc': discoveries(add_image)}
     html = BASE.read_text()
+    payload = '\n<script>\nwindow.V2F = ' + json.dumps(data, separators=(',', ':')) + ';\n' + JS + '</script>\n'
+    if 'id="v2fBtn"' in html:  # base already published with the frozen-v2 box: replace only its script (data + renderer)
+        i = html.rfind('\n<script>\nwindow.V2F = ')
+        assert i > 0 and html.count('window.V2F = ') == 1, 'published page: V2F script not found once'
+        html = html[:i].rstrip() + payload
+        return write(html, files)
     for old, new, n in RELABEL:
         k = html.count(old)
         assert k >= 1 and (n is None or k == n), f'base page changed: {old!r} found {k}x'
@@ -220,7 +228,11 @@ def main():
     html = html[:i] + BTN + html[i:]
     html = html.replace('id="alBox" hidden></div>', 'id="alBox" hidden></div>\n    ' + BOX, 1)
     html = html.replace('</style>', CSS + '</style>', 1)
-    html = html.rstrip() + '\n<script>\nwindow.V2F = ' + json.dumps(data, separators=(',', ':')) + ';\n' + JS + '</script>\n'
+    html = html.rstrip() + payload
+    write(html, files)
+
+
+def write(html, files):
     (OUT / 'index.html').write_text(html)
     head = subprocess.run(['git', '-C', str(REPO), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
     man = {'status': 'DRAFT, not published', 'base_page': 'atlas/index.html (published snapshot)',
