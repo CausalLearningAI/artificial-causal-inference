@@ -1,6 +1,6 @@
 {
  "artifact": "https://claude.ai/artifact/JfJnP4CqjYWoprEq9dM8Qa",
- "artifact_version": "1797460622-e3fe",
+ "artifact_version": "1797464897-2123",
  "build_command": "ARGS=\"--steps assemble [--asset-map <map.json>]\" sbatch scripts/eci/build_atlas_v37.sh",
  "build_dir": "results/vision/eci_atlas_v37/site",
  "models": [
@@ -560,5 +560,5 @@
   "v2v4ps_frame_cfc845dbf8.webm": 235541
  },
  "asset_store_urls_referenced": 20,
- "published": "2026-12-16 v65: v2 frozen (PREDk16) box; old v2 relabelled v2.0 (superseded); build scripts/eci/v2/v2freeze_page.py; new files v2f/*.webp (15)"
+ "published": "2026-12-17 v66: frozen-v2 ants rows on PREDk16_s2903 (A1 none, A2 day-confounded, A3 infested colony spread, holds on day F); 7 new ants sheets, 5 pre-freeze ants sheets removed"
 }
