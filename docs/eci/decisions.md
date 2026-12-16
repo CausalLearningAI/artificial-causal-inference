@@ -149,3 +149,32 @@ Written 2026-12-14 from the primary files; every claim cites a file or commit. P
   starts. A faithful probe-only check (including the dropped background) needs a new DINOv3 encode of the benchmarks
   (store projections for the probe-only arm B: MABe22 0.095, CalMS21 0.076, CRIM13 0.252 TB,
   `mask_approval_v3/README.md`).
+
+## D11. v2 FROZEN = PREDk16 for every domain (2026-12-16) — approved by the user; git tag `eci-v2.0`
+
+- **Recipe (one for all domains):** frozen DINOv3 patch tokens -> animal mask v5 -> Matryoshka BatchTopK SAE, 4,096
+  latents, k 16, with a second decoder that predicts the tokens at t+2 (0.4 s ahead), contact-weighted loss ("PREDk16").
+- **What decided each design choice (public benchmarks CalMS21 / MABe22 / CRIM13 only, D8):**
+  - v2.10: PREDk16 at least as good as recipe V on CalMS21 3/3, CRIM13 11/11, MABe22 4/5 behaviours (D7).
+  - v2.12: no temporal training arm or pooled readout was STRONGER than PREDk16 (budget 512; winner "None = keep
+    PREDk16") [`results/vision/eci_v2_12/tables.md`].
+  - v2.12t: a temporal READOUT beats frame-independent codes: R1 (centred 5-frame mean) benchmark-equal d event F1
+    +0.121 [+0.102, +0.127], R* +0.144 [+0.122, +0.154], verdict WIN [`results/vision/eci_v2_12t/tables.md`].
+  - v2.16: adding a motion input (VPk16) is WORSE / NOT SHOWN NON-INFERIOR: benchmark-equal R1 d event F1 -0.007
+    [-0.012, +0.000], d VA2_excess -0.027 [-0.047, -0.003] [`results/vision/eci_v216/tables.md`]. Motion input also lost
+    on the lab data (mice `results/vision/eci_v215/mice.md`, ants `results/vision/eci_v215/ants_vpk16.md`).
+- **Lab annotation data decided only the seed and the neuron** (selection on the SG / selection half; measured on held-out).
+- **Mice:** PREDk16_s2901; nose-nose #127 (contact readout C12, raw code), nose-tail #287 (contact readout C13, R1 5-frame
+  mean). v2.18 (pre-declared `scripts/eci/v2/v218_prereg.md`), held-out event F1 (431,712 frames, 72 non-SG videos):
+  nose-nose 0.287 vs v1 0.136 (+0.151 [+0.119, +0.185]); nose-tail 0.235 vs v1 0.180 (+0.055 [+0.013, +0.096]); verdict
+  STRONG WIN under the declared rule [`results/vision/eci_v218/tables.md`].
+  Caveats: SG 2-fold cross-fit nose-tail -0.022 [-0.045, +0.001] vs v1; nose-nose precision at the top-50 held-out events
+  0.24 (base rate 0.055) vs 0.44 for V_s1001 #222; PREDk16_s2901 had been seen doing well on held-out (v2.17) before
+  v2.18 was declared. Failure taxonomy of the top-50 events: `results/vision/eci_v217_failures/taxonomy.md`.
+- **Ants:** PREDk16_s2903 #49 (grooming-to-focal, v2.9 pick rule) [`results/vision/eci_v218/ants_predk16.md`]: on par
+  with v1 #90 (held-out AUROC any +0.005 [-0.006, +0.017], precision@top3/video +0.019 [-0.029, +0.069], event F1 -0.032
+  [-0.053, -0.011]).
+- **Frogs:** PREDk16_s3001 (trained on the frogs videos, primary seed declared before any NES result); juvenile FoxP1
+  neuron #122 separates all 14 FoxP1 from all 13 WT frogs [`results/vision/eci_v212d/proposal.md`, F1].
+- **Discoveries:** `results/vision/eci_v212d/proposal.md` runs on the frozen mice and frogs dictionaries; its ants rows
+  were computed on the pre-freeze ants dictionary PREDk_s2703 (rerun on PREDk16_s2903 submitted 2026-12-16).
