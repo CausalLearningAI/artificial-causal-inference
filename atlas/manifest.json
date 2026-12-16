@@ -1,6 +1,6 @@
 {
  "artifact": "https://claude.ai/artifact/JfJnP4CqjYWoprEq9dM8Qa",
- "artifact_version": "build only: the published version id is set in atlas/manifest.json after publishing",
+ "artifact_version": "1797460622-e3fe",
  "build_command": "ARGS=\"--steps assemble [--asset-map <map.json>]\" sbatch scripts/eci/build_atlas_v37.sh",
  "build_dir": "results/vision/eci_atlas_v37/site",
  "models": [
@@ -559,5 +559,6 @@
   "v2v4ps_frame_9cc9ad74aa.webm": 1387513,
   "v2v4ps_frame_cfc845dbf8.webm": 235541
  },
- "asset_store_urls_referenced": 20
+ "asset_store_urls_referenced": 20,
+ "published": "2026-12-16 v65: v2 frozen (PREDk16) box; old v2 relabelled v2.0 (superseded); build scripts/eci/v2/v2freeze_page.py; new files v2f/*.webp (15)"
 }
