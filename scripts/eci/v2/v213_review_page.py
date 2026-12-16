@@ -62,8 +62,89 @@ def load(dom, beh):
     return cands
 
 
+V217 = VIS / "eci_v217" / "report.json"
+FAIL = VIS / "eci_v217_failures"
+NICE = {"nose_nose": "nose-nose", "nt": "nose-tail"}
+
+
+def v217_block():
+    """mice, ALL held-out frames (v2.17): precision at the top-K events per neuron + the 50-event contact sheets."""
+    if not V217.exists():
+        return []
+    r = json.load(open(V217))
+    fr = r["frames"]
+    out = ["<h2>mice: alignment on ALL held-out frames (v2.17)</h2>",
+           f"<p class=h>{fr['held_out_frames']:,} frames of {fr['held_out_videos']} non-SG videos (every annotated frame). "
+           "An event = a local maximum of the neuron (no two events of one video within 2 s); precision@K = share of the "
+           "top-K events with the behaviour labelled within &plusmn;1 s (95% CI: pool bootstrap).</p>",
+           "<table><tr><th>neuron</th><th>behaviour</th><th>base rate</th><th>P@24</th><th>P@50</th><th>P@100</th>"
+           "<th>P@200</th><th>top-50: nose-nose / nose-tail / other contact / no contact</th></tr>"]
+    for nm, t in r["task1"].items():
+        K = t["K"]
+        c = K["50"]
+        cell = lambda k: f"{K[k]['precision']:.2f} [{K[k]['ci'][0]:.2f}, {K[k]['ci'][1]:.2f}]"  # noqa: E731
+        out.append(f"<tr><td>{html.escape(nm + (' ' + t['readout'] if 'readout' in t else ''))}</td><td>{NICE[t['behaviour']]}</td>"
+                   f"<td>{t['base_rate']:.3f}</td><td>{K['24']['precision']:.2f}</td><td>{cell('50')}</td><td>{cell('100')}</td>"
+                   f"<td>{cell('200')}</td><td>{c['share_nose_nose']:.2f} / {c['share_nt_only']:.2f} / "
+                   f"{c['share_other_contact']:.2f} / {c['share_no_contact']:.2f}</td></tr>")
+    out.append("</table>")
+    for p in sorted(q for q in FAIL.glob("*_sheet.png") if not q.name.startswith("v218_")):
+        rel = os.path.relpath(p, VIS)
+        out.append(f"<p class=h>{html.escape(p.stem.replace('_sheet', ''))}: top-50 held-out events "
+                   "(green = labelled within &plusmn;1 s, orange = within &plusmn;3 s, red = not labelled)</p>"
+                   f"<img src='{html.escape(rel)}' style='width:100%' loading=lazy>")
+    out.append("<p class=o>The clip galleries below are illustrations only (top 8); the numbers above are the alignment.</p>")
+    return out
+
+
+V218 = VIS / "eci_v218" / "report.json"
+
+
+def v218_block():
+    """mice single recipe PREDk16 (v2.18): picks vs v1 and V_s1001 on ALL held-out frames (event F1 + top-K precision)."""
+    if not V218.exists():
+        return []
+    r = json.load(open(V218))
+    p = r["primary"]
+    out = [f"<h2>mice: single recipe PREDk16 (v2.18), pick {html.escape(p['key'])} &mdash; verdict: {html.escape(p['verdict'])}</h2>",
+           "<p class=h>Seed and readouts chosen on annotator SG only; tested on every frame of the 72 non-SG videos. "
+           "Event F1 at &plusmn;1 s; P@K = share of the top-K events labelled within &plusmn;1 s; 95% CI: pool bootstrap.</p>",
+           "<table><tr><th>behaviour</th><th>readout</th><th>held-out event F1</th><th>vs v1</th><th>vs V_s1001</th>"
+           "<th>P@50 / P@200 (PREDk16)</th><th>P@50 / P@200 (v1)</th><th>P@50 / P@200 (V_s1001)</th></tr>"]
+    tk = r["topk"]
+    pk = lambda nm: f"{tk[nm]['K']['50']['precision']:.2f} / {tk[nm]['K']['200']['precision']:.2f}"  # noqa: E731
+    for b, row in p["behaviours"].items():
+        out.append(f"<tr><td>{NICE[b]}</td><td>{html.escape(row['setting'])} #{row['neuron']}</td>"
+                   f"<td>{row['f1']:.3f} [{row['ci'][0]:.3f}, {row['ci'][1]:.3f}]</td>"
+                   f"<td>{row['vs_v1']['diff']:+.3f} [{row['vs_v1']['ci'][0]:+.3f}, {row['vs_v1']['ci'][1]:+.3f}] (v1 {row['vs_v1']['other_f1']:.3f})</td>"
+                   f"<td>{row['vs_V_s1001']['diff']:+.3f} [{row['vs_V_s1001']['ci'][0]:+.3f}, {row['vs_V_s1001']['ci'][1]:+.3f}] "
+                   f"(V {row['vs_V_s1001']['other_f1']:.3f})</td><td>{pk(p['key'] + '|' + b)}</td><td>{pk('v1|' + b)}</td>"
+                   f"<td>{pk('V_s1001|' + b)}</td></tr>")
+    out.append("</table>")
+    cf = r["crossfit"]
+    out.append("<p class=h>Honesty check, SG 2-fold cross-fit (seed + readouts picked on one SG half), event F1 vs v1: "
+               + "; ".join(f"{NICE[b]} {cf[b]['diff']:+.3f} [{cf[b]['ci'][0]:+.3f}, {cf[b]['ci'][1]:+.3f}]" for b in ("nose_nose", "nt"))
+               + " (nose-tail is not above v1 there).</p>")
+    for p_ in sorted(FAIL.glob("v218_*_sheet.png")):
+        out.append(f"<p class=h>{html.escape(p_.stem)}: top-50 held-out events (green = labelled within &plusmn;1 s, orange = "
+                   f"&plusmn;3 s, red = not labelled)</p><img src='{html.escape(os.path.relpath(p_, VIS))}' style='width:100%' loading=lazy>")
+    aj = VIS / "eci_v218" / "ants_predk16.json"
+    if aj.exists():
+        a = json.load(open(aj))["diff"]
+        f = lambda c, m: "{:+.3f} [{:+.3f}, {:+.3f}]".format(*a[c][m]["both"])  # noqa: E731
+        out.append("<p class=h>ants, same recipe (PREDk16_s2903 #49, v2.9 rule): vs v1 #90 AUROC any "
+                   f"{f('PREDk16_s2903 - v1_s0', 'auc_groom_any')}, precision@top3/video {f('PREDk16_s2903 - v1_s0', 'top3')}, "
+                   f"event F1 {f('PREDk16_s2903 - v1_s0', 'f1')}; vs PREDk_s2703 #33 AUROC any "
+                   f"{f('PREDk16_s2903 - PREDk_s2703', 'auc_groom_any')}, precision@top3/video "
+                   f"{f('PREDk16_s2903 - PREDk_s2703', 'top3')}. Frogs: PREDk16_s3001 #122.</p>")
+    tx = FAIL / "taxonomy.md"
+    if tx.exists():
+        out.append(f"<p class=o>Failure taxonomy of the top-50 events: {html.escape(os.path.relpath(tx, VIS))}</p>")
+    return out
+
+
 def main():
-    body = []
+    body = v218_block() + v217_block()
     for dom, beh, title in SECTIONS:
         cands = load(dom, beh)
         if not cands:
@@ -103,7 +184,7 @@ def main():
 body{{background:#fff;color:#222;font-family:sans-serif;max-width:1300px;margin:20px auto;padding:0 12px}}
 .row{{display:flex;gap:8px}} .fig{{flex:1;border:4px solid #ccc;min-width:0}} .fig.lab{{border-color:#2a9d3f}}
 .fig img{{width:100%;display:block}} small{{display:block;padding:2px 4px;font-size:11px}}
-.o{{color:#666;font-size:13px}} h2{{margin-bottom:4px}} .h{{margin:4px 0 8px}}
+.o{{color:#666;font-size:13px}} table{{border-collapse:collapse;font-size:13px}} td,th{{border:1px solid #ccc;padding:2px 6px}} h2{{margin-bottom:4px}} .h{{margin:4px 0 8px}}
 </style></head><body>
 <h1>ECI v2: do the behaviour neurons show the behaviour?</h1>
 <p>Top held-out moments of each neuron (3 s clips, heat = where the neuron fires; green border = human labelled the behaviour)</p>

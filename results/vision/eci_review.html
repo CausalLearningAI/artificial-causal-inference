@@ -4,10 +4,43 @@
 body{background:#fff;color:#222;font-family:sans-serif;max-width:1300px;margin:20px auto;padding:0 12px}
 .row{display:flex;gap:8px} .fig{flex:1;border:4px solid #ccc;min-width:0} .fig.lab{border-color:#2a9d3f}
 .fig img{width:100%;display:block} small{display:block;padding:2px 4px;font-size:11px}
-.o{color:#666;font-size:13px} h2{margin-bottom:4px} .h{margin:4px 0 8px}
+.o{color:#666;font-size:13px} table{border-collapse:collapse;font-size:13px} td,th{border:1px solid #ccc;padding:2px 6px} h2{margin-bottom:4px} .h{margin:4px 0 8px}
 </style></head><body>
 <h1>ECI v2: do the behaviour neurons show the behaviour?</h1>
 <p>Top held-out moments of each neuron (3 s clips, heat = where the neuron fires; green border = human labelled the behaviour)</p>
+<h2>mice: single recipe PREDk16 (v2.18), pick PREDk16_s2901 &mdash; verdict: STRONG WIN</h2>
+<p class=h>Seed and readouts chosen on annotator SG only; tested on every frame of the 72 non-SG videos. Event F1 at &plusmn;1 s; P@K = share of the top-K events labelled within &plusmn;1 s; 95% CI: pool bootstrap.</p>
+<table><tr><th>behaviour</th><th>readout</th><th>held-out event F1</th><th>vs v1</th><th>vs V_s1001</th><th>P@50 / P@200 (PREDk16)</th><th>P@50 / P@200 (v1)</th><th>P@50 / P@200 (V_s1001)</th></tr>
+<tr><td>nose-nose</td><td>C12/raw #127</td><td>0.287 [0.262, 0.316]</td><td>+0.151 [+0.119, +0.185] (v1 0.136)</td><td>-0.018 [-0.040, +0.004] (V 0.305)</td><td>0.24 / 0.21</td><td>0.08 / 0.10</td><td>0.44 / 0.44</td></tr>
+<tr><td>nose-tail</td><td>C13/R1 #287</td><td>0.235 [0.139, 0.324]</td><td>+0.055 [+0.013, +0.096] (v1 0.180)</td><td>+0.089 [+0.042, +0.122] (V 0.146)</td><td>0.22 / 0.26</td><td>0.26 / 0.17</td><td>0.06 / 0.11</td></tr>
+</table>
+<p class=h>Honesty check, SG 2-fold cross-fit (seed + readouts picked on one SG half), event F1 vs v1: nose-nose +0.182 [+0.164, +0.204]; nose-tail -0.022 [-0.045, +0.001] (nose-tail is not above v1 there).</p>
+<p class=h>v218_PREDk16_s2901_nose_nose_sheet: top-50 held-out events (green = labelled within &plusmn;1 s, orange = &plusmn;3 s, red = not labelled)</p><img src='eci_v217_failures/v218_PREDk16_s2901_nose_nose_sheet.png' style='width:100%' loading=lazy>
+<p class=h>v218_PREDk16_s2901_nt_sheet: top-50 held-out events (green = labelled within &plusmn;1 s, orange = &plusmn;3 s, red = not labelled)</p><img src='eci_v217_failures/v218_PREDk16_s2901_nt_sheet.png' style='width:100%' loading=lazy>
+<p class=h>ants, same recipe (PREDk16_s2903 #49, v2.9 rule): vs v1 #90 AUROC any +0.005 [-0.006, +0.017], precision@top3/video +0.019 [-0.029, +0.069], event F1 -0.032 [-0.053, -0.011]; vs PREDk_s2703 #33 AUROC any +0.010 [-0.000, +0.021], precision@top3/video -0.019 [-0.061, +0.022]. Frogs: PREDk16_s3001 #122.</p>
+<p class=o>Failure taxonomy of the top-50 events: eci_v217_failures/taxonomy.md</p>
+<h2>mice: alignment on ALL held-out frames (v2.17)</h2>
+<p class=h>431,712 frames of 72 non-SG videos (every annotated frame). An event = a local maximum of the neuron (no two events of one video within 2 s); precision@K = share of the top-K events with the behaviour labelled within &plusmn;1 s (95% CI: pool bootstrap).</p>
+<table><tr><th>neuron</th><th>behaviour</th><th>base rate</th><th>P@24</th><th>P@50</th><th>P@100</th><th>P@200</th><th>top-50: nose-nose / nose-tail / other contact / no contact</th></tr>
+<tr><td>V_s1001|nn222</td><td>nose-nose</td><td>0.055</td><td>0.42</td><td>0.44 [0.34, 0.56]</td><td>0.42 [0.32, 0.54]</td><td>0.44 [0.38, 0.50]</td><td>0.44 / 0.02 / 0.20 / 0.34</td></tr>
+<tr><td>V_s1001|nt453</td><td>nose-tail</td><td>0.019</td><td>0.08</td><td>0.06 [0.00, 0.15]</td><td>0.10 [0.03, 0.20]</td><td>0.11 [0.03, 0.21]</td><td>0.02 / 0.06 / 0.32 / 0.60</td></tr>
+<tr><td>v1_s0|nn164</td><td>nose-nose</td><td>0.055</td><td>0.04</td><td>0.08 [0.02, 0.15]</td><td>0.14 [0.05, 0.27]</td><td>0.10 [0.04, 0.19]</td><td>0.08 / 0.02 / 0.22 / 0.68</td></tr>
+<tr><td>v1_s0|nt414</td><td>nose-tail</td><td>0.019</td><td>0.29</td><td>0.26 [0.07, 0.43]</td><td>0.21 [0.06, 0.37]</td><td>0.17 [0.08, 0.28]</td><td>0.08 / 0.26 / 0.24 / 0.42</td></tr>
+<tr><td>PREDk32_s2903|nn387</td><td>nose-nose</td><td>0.055</td><td>0.29</td><td>0.26 [0.15, 0.38]</td><td>0.33 [0.22, 0.45]</td><td>0.36 [0.31, 0.44]</td><td>0.26 / 0.02 / 0.48 / 0.24</td></tr>
+<tr><td>PREDk32_s2903|nt405</td><td>nose-tail</td><td>0.019</td><td>0.25</td><td>0.28 [0.12, 0.57]</td><td>0.27 [0.16, 0.43]</td><td>0.21 [0.12, 0.33]</td><td>0.08 / 0.24 / 0.62 / 0.06</td></tr>
+<tr><td>V_s1001|nt WC/raw #453</td><td>nose-tail</td><td>0.019</td><td>0.08</td><td>0.06 [0.00, 0.15]</td><td>0.10 [0.03, 0.20]</td><td>0.11 [0.03, 0.21]</td><td>0.02 / 0.06 / 0.32 / 0.60</td></tr>
+<tr><td>VPk16_s1501|nt C12/R1 #103</td><td>nose-tail</td><td>0.019</td><td>0.58</td><td>0.38 [0.18, 0.55]</td><td>0.33 [0.14, 0.48]</td><td>0.26 [0.12, 0.38]</td><td>0.08 / 0.34 / 0.48 / 0.10</td></tr>
+<tr><td>VPk16_s1502|nt WC/raw #459</td><td>nose-tail</td><td>0.019</td><td>0.62</td><td>0.52 [0.30, 0.69]</td><td>0.37 [0.16, 0.55]</td><td>0.30 [0.15, 0.46]</td><td>0.08 / 0.48 / 0.06 / 0.38</td></tr>
+<tr><td>VPk16_s1503|nt WC/R1 #235</td><td>nose-tail</td><td>0.019</td><td>0.08</td><td>0.10 [0.04, 0.18]</td><td>0.08 [0.04, 0.12]</td><td>0.10 [0.05, 0.16]</td><td>0.02 / 0.10 / 0.30 / 0.58</td></tr>
+<tr><td>PREDk16_s2901|nt C13/R1 #287</td><td>nose-tail</td><td>0.019</td><td>0.12</td><td>0.22 [0.12, 0.36]</td><td>0.25 [0.14, 0.42]</td><td>0.26 [0.14, 0.38]</td><td>0.04 / 0.22 / 0.72 / 0.02</td></tr>
+<tr><td>PREDk16_s2903|nt C12/R1 #145</td><td>nose-tail</td><td>0.019</td><td>0.29</td><td>0.22 [0.08, 0.42]</td><td>0.17 [0.07, 0.30]</td><td>0.19 [0.07, 0.33]</td><td>0.04 / 0.20 / 0.70 / 0.06</td></tr>
+<tr><td>PREDk32_s2903|nt WC/raw #405</td><td>nose-tail</td><td>0.019</td><td>0.33</td><td>0.32 [0.07, 0.58]</td><td>0.28 [0.07, 0.52]</td><td>0.23 [0.07, 0.45]</td><td>0.08 / 0.24 / 0.24 / 0.44</td></tr>
+</table>
+<p class=h>PREDk16_s2901_nt: top-50 held-out events (green = labelled within &plusmn;1 s, orange = within &plusmn;3 s, red = not labelled)</p><img src='eci_v217_failures/PREDk16_s2901_nt_sheet.png' style='width:100%' loading=lazy>
+<p class=h>V_s1001_nn222: top-50 held-out events (green = labelled within &plusmn;1 s, orange = within &plusmn;3 s, red = not labelled)</p><img src='eci_v217_failures/V_s1001_nn222_sheet.png' style='width:100%' loading=lazy>
+<p class=h>V_s1001_x_CJ_453_222__raw: top-50 held-out events (green = labelled within &plusmn;1 s, orange = within &plusmn;3 s, red = not labelled)</p><img src='eci_v217_failures/V_s1001_x_CJ_453_222__raw_sheet.png' style='width:100%' loading=lazy>
+<p class=h>V_s1001_x__453_C12_raw: top-50 held-out events (green = labelled within &plusmn;1 s, orange = within &plusmn;3 s, red = not labelled)</p><img src='eci_v217_failures/V_s1001_x__453_C12_raw_sheet.png' style='width:100%' loading=lazy>
+<p class=o>The clip galleries below are illustrations only (top 8); the numbers above are the alignment.</p>
 <h2>ants grooming-to-focal</h2>
 <p class=h><b>grooming-to-focal</b>, neuron #33 (PREDk_s2703): 8 of 8 top clips show the behaviour (chance &asymp; 3.2 of 8) ✅</p>
 <div class=row>
