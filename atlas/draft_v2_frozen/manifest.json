@@ -1,0 +1,36 @@
+{
+ "status": "DRAFT, not published",
+ "base_page": "atlas/index.html (published snapshot)",
+ "base_sha256": "2189c4722629a1ef3f3a0bbcc684ee2215978d8cbe3ee166f2ac27e94f0e5c78",
+ "artifact": "https://claude.ai/artifact/JfJnP4CqjYWoprEq9dM8Qa",
+ "build_command": "python scripts/eci/v2/v2freeze_page.py",
+ "inputs": [
+  "results/vision/eci_v218/report.json",
+  "results/vision/eci_v218/ants_predk16.json",
+  "results/vision/eci_v212d/proposal.json",
+  "results/vision/eci_v212d/proposal_sections.json",
+  "results/vision/eci_v212d/proposal_spec.json"
+ ],
+ "code_commit_at_build": "4242ec12f4265db79663b7bad8d476c7c54f52f6",
+ "files": {
+  "index.html": 840440,
+  "v2f/eci_v212d_sheets_frogs_v212d_PREDk16_s3001_WT_vs_FoxP1_n1069.webp": 44220,
+  "v2f/eci_v212d_sheets_frogs_v212d_PREDk16_s3001_WT_vs_FoxP1_n122.webp": 44144,
+  "v2f/eci_v217_failures_v218_PREDk16_s2901_nose_nose_sheet.webp": 60824,
+  "v2f/eci_v217_failures_v218_PREDk16_s2901_nt_sheet.webp": 60210,
+  "v2f/eci_v2_8_sheets_ants_PREDk_s2703_n33.webp": 57956,
+  "v2f/eci_v2_8_sheets_ants_v2nes_PREDk_s2703_c1_n256.webp": 51648,
+  "v2f/eci_v2_8_sheets_ants_v2nes_PREDk_s2703_c1_n99.webp": 54934,
+  "v2f/eci_v2_8_sheets_ants_v2nes_PREDk_s2703_c2_n3652.webp": 51868,
+  "v2f/eci_v2_8_sheets_ants_v2nes_PREDk_s2703_c2_n3922.webp": 50520,
+  "v2f/eci_v2_9_sheets_mice_v212d_PREDk16_s2901_m0_n24.webp": 116484,
+  "v2f/eci_v2_9_sheets_mice_v2nes_PREDk16_s2901_c0_n14.webp": 124992,
+  "v2f/eci_v2_9_sheets_mice_v2nes_PREDk16_s2901_c1_n50.webp": 97252,
+  "v2f/eci_v2_9_sheets_mice_v2nes_PREDk16_s2901_c1_n66.webp": 108690,
+  "v2f/eci_v2_9_sheets_mice_v2nes_PREDk16_s2901_c1_n70.webp": 89866,
+  "v2f/eci_v2_9_sheets_mice_v2nes_PREDk16_s2901_c1_n73.webp": 116122
+ },
+ "asset_map": "unchanged: the explorer clip packs are the published ones (atlas/asset_map.json); the new files are served as artifact files at the relative paths above (v2f/*.webp)",
+ "publish_plan": "publish index.html + v2f/*.webp to the atlas artifact (patch mode, keep existing files); then copy index.html into atlas/ and update atlas/manifest.json",
+ "time": "2026-12-16T23:30:26"
+}

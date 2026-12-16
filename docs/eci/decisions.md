@@ -178,3 +178,8 @@ Written 2026-12-14 from the primary files; every claim cites a file or commit. P
   neuron #122 separates all 14 FoxP1 from all 13 WT frogs [`results/vision/eci_v212d/proposal.md`, F1].
 - **Discoveries:** `results/vision/eci_v212d/proposal.md` runs on the frozen mice and frogs dictionaries; its ants rows
   were computed on the pre-freeze ants dictionary PREDk_s2703 (rerun on PREDk16_s2903 submitted 2026-12-16).
+- **Open items closed by the freeze:** D5 (k 16 instead of the pre-registered k 8) is accepted as a POST HOC choice: k was
+  never compared on the public benchmarks, so the "public data choose the recipe" story does not cover k (nor the encoder,
+  an October design choice, nor mask v5, D1). D6 is superseded: ants use PREDk16_s2903, not PREDk_s2703.
+- **Pages (2026-12-16, drafts for publishing):** atlas `atlas/draft_v2_frozen/` (`scripts/eci/v2/v2freeze_page.py`),
+  representation page `atlas/repr_page_draft/index.html` (`scripts/eci/v2/v2freeze_repr_page.py`).

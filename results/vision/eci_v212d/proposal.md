@@ -1,6 +1,6 @@
-# ECI v2 discoveries proposal (DRAFT, 2026-12-14, revised after the v1-vs-v2 audit; not approved)
+# ECI v2 discoveries proposal (frozen v2 = git tag eci-v2.0, 2026-12-16; ants rows still on the pre-freeze dictionary)
 
-Representation (frozen for this proposal): mice = v2.9 PREDk16_s2901 (4096 latents; nose-nose #3461, nose-tail #1780); ants = v2.7 PREDk_s2703 (4096 latents; grooming-to-focal #33); frogs = v2.10 PREDk16_s3001 trained on the frogs videos (pre-declared primary seed; seeds s3002 / s3003 are the replication and are on hold).
+Representation per row (v2 frozen 2026-12-16, docs/eci/decisions.md D11): M1-M3 = frozen mice dictionary PREDk16_s2901 (4096 latents); F1 = frozen frogs dictionary PREDk16_s3001 (trained on the frogs videos, pre-declared primary seed; seeds s3002 / s3003 are the replication and are on hold); A1, A2 and the ants positive control = PREDk_s2703 (PRE-FREEZE ants dictionary, grooming-to-focal #33). The frozen ants dictionary is PREDk16_s2903 (grooming-to-focal #49); its NES rerun with the same scripts and settings was submitted 2026-12-16 (Slurm 5744736-5744742) and could not finish before this page; the ants rows will be replaced when it does. Behaviour neurons: the frozen mice picks are nose-nose #127 and nose-tail #287 (v2.18, results/vision/eci_v218/tables.md). The mice positive-control section below still uses the earlier picks on the SAME dictionary (v2.9 full-budget nose-nose #3461 / nose-tail #1780, 512-budget #241 / #135); it has not been rerun for #127 / #287.
 Search: NES with the published v1 atlas settings (per-video summary of the frame max code, t-test, Bonferroni 0.05 over all tested neurons, selection by |effect|, no covariate), full dictionary. NES-f = the same after the POST HOC eligibility filter (neuron fires on >= 0.2% of frames). NESS (= DINES, direct-effect set, alpha 0.05, delta 0, size covariate n_fg) is a secondary column.
 Effects: 'per-video mean activation' is in each dictionary's own code units (not comparable across dictionaries); 'bout rate' is bouts/min of the neuron crossing its 95% quantile; dz = paired standardized effect (mean within-pool change / its SD). CI = 95%. Names are by eye from 12-frame top sheets, single observer.
 Mice phase transitions are within pool (36 wt pools, 36 het pools); habituation = its last 15 min, odour and post = their full 15 min. The odour order is FIXED (social first in every pool), so any fear-versus-social difference is also a first-versus-second-session difference.
@@ -12,16 +12,16 @@ Nose-nose neuron caveat: the full-budget nose-nose pick #3461 is day-sensitive. 
 
 | rank | id | contrast | neuron | headline effect | confidence |
 |---|---|---|---|---|---|
-| 1 | M1 | mice, fear-minus-social change at odour onset (within pool), both genotypes | #6, #15 (tails; robust in all readouts); #14 (tails, mean activation only); activity neurons #24, #5, #3584 go the other way in events/min | fear-minus-social change at odour onset (wt 36 pools), per-video mean activation (code units): 521 of 4095 neurons pass Bonferroni at round 1 (410 larger under  | medium that the two onsets differ (tail neuron #15 holds in every readout on both day sets, #6 nearly so); low that the fear onset is 'larger' overall (depends on the readout); low on cause (fixed odour order) |
-| 2 | M2 | mice, habituation -> odour and odour -> post, both odours, both genotypes | #66, #24, #73 and others | 66 (mouse rearing against the top (odour-side) wall) +11.9 [+9.08, +14.8], p = 4.8e-10, dz = +1.42; round-1 rank 756 by p of 4093 (Bonferroni passed); NES round | high that activity changes with phase; low that it is odour-specific |
-| 3 | M3 | mice, habituation -> odour, social odour (wt and het) | #50 (resting huddle) | 50 (mice resting in a huddle in the nesting material) -5.67 [-7.13, -4.22], p = 2.5e-09, dz = -1.32; round-1 rank 431 by p of 4093 (Bonferroni passed); NES roun | medium-high for 'huddle breaks at the social onset' (all readouts, both day sets); low for odour specificity (depends on the readout and on the neuron) |
-| 4 | F1 | frogs juveniles (unilateral crispants, mutant side mirrored to the frog right) FoxP1 vs WT, hour 1 | #122 (hind-limb region) | 122 (hind limb region of the juvenile frog; fires on 100% of FoxP1 frames vs 30% of WT (likely the FoxP1 extended hind-leg phenotype; side not yet checked on th | high that #122 separates FoxP1 from WT and En1 frogs; medium that it is the extended hind-leg phenotype (side and kinematics not yet checked on this dictionary) |
-| 5 | A1 | ants treatment: v2 1 vs 2; v3 t=2 vs 6; v4 t=2 vs 6; v4_infested t=2 vs 6 | none | 33 (grooming-to-focal (behaviour neuron, v2.7 pick)) +0.283 [-0.235, +0.801], p = 2.8e-01; round-1 rank 1319 by p of 4082 (Bonferroni NOT passed); NES: not sele | high that there is no large video-level effect |
-| 6 | A2 | ants v3 t=2 vs t=8 (FULLY confounded with recording day) | #256, #3922, #3652, #99 | 256 (two ants in body contact) +0.358 [+0.227, +0.489], p = 1.4e-06; round-1 rank 2 by p of 4096 (Bonferroni passed); NES round 1; NES-f: selected; NESS: not re | not interpretable as a treatment effect |
+| 1 | M1 | mice, fear-minus-social change at odour onset (within pool), both genotypes [representation: frozen PREDk16_s2901] | #6, #15 (tails; robust in all readouts); #14 (tails, mean activation only); activity neurons #24, #5, #3584 go the other way in events/min | fear-minus-social change at odour onset (wt 36 pools), per-video mean activation (code units): 521 of 4095 neurons pass Bonferroni at round 1 (410 larger under  | medium that the two onsets differ (tail neuron #15 holds in every readout on both day sets, #6 nearly so); low that the fear onset is 'larger' overall (depends on the readout); low on cause (fixed odour order) |
+| 2 | M2 | mice, habituation -> odour and odour -> post, both odours, both genotypes [representation: frozen PREDk16_s2901] | #66, #24, #73 and others | 66 (mouse rearing against the top (odour-side) wall) +11.9 [+9.08, +14.8], p = 4.8e-10, dz = +1.42; round-1 rank 756 by p of 4093 (Bonferroni passed); NES round | high that activity changes with phase; low that it is odour-specific |
+| 3 | M3 | mice, habituation -> odour, social odour (wt and het) [representation: frozen PREDk16_s2901] | #50 (resting huddle) | 50 (mice resting in a huddle in the nesting material) -5.67 [-7.13, -4.22], p = 2.5e-09, dz = -1.32; round-1 rank 431 by p of 4093 (Bonferroni passed); NES roun | medium-high for 'huddle breaks at the social onset' (all readouts, both day sets); low for odour specificity (depends on the readout and on the neuron) |
+| 4 | F1 | frogs juveniles (unilateral crispants, mutant side mirrored to the frog right) FoxP1 vs WT, hour 1 [representation: frozen PREDk16_s3001 (frogs)] | #122 (hind-limb region) | 122 (hind limb region of the juvenile frog; fires on 100% of FoxP1 frames vs 30% of WT (likely the FoxP1 extended hind-leg phenotype; side not yet checked on th | high that #122 separates FoxP1 from WT and En1 frogs; medium that it is the extended hind-leg phenotype (side and kinematics not yet checked on this dictionary) |
+| 5 | A1 | ants treatment: v2 1 vs 2; v3 t=2 vs 6; v4 t=2 vs 6; v4_infested t=2 vs 6 [representation: PREDk_s2703 (pre-freeze dictionary)] | none | 33 (grooming-to-focal (behaviour neuron, v2.7 pick)) +0.283 [-0.235, +0.801], p = 2.8e-01; round-1 rank 1319 by p of 4082 (Bonferroni NOT passed); NES: not sele | high that there is no large video-level effect |
+| 6 | A2 | ants v3 t=2 vs t=8 (FULLY confounded with recording day) [representation: PREDk_s2703 (pre-freeze dictionary)] | #256, #3922, #3652, #99 | 256 (two ants in body contact) +0.358 [+0.227, +0.489], p = 1.4e-06; round-1 rank 2 by p of 4096 (Bonferroni passed); NES round 1; NES-f: selected; NESS: not re | not interpretable as a treatment effect |
 
 ## 1. M1: Fear and social odour onsets change different neurons (both genotypes, both day sets): tail neurons rise more at the fear onset; whether the fear onset is 'larger' overall depends on the readout
 
-**Contrast:** mice, fear-minus-social change at odour onset (within pool), both genotypes
+**Contrast:** mice, fear-minus-social change at odour onset (within pool), both genotypes [representation: frozen PREDk16_s2901]
 
 **Measured effects:**
 
@@ -61,7 +61,7 @@ Nose-nose neuron caveat: the full-budget nose-nose pick #3461 is day-sensitive. 
 
 ## 2. M2: Odour exposure raises activity and rearing at the odour-side wall; removal reverses it (both odours, both genotypes)
 
-**Contrast:** mice, habituation -> odour and odour -> post, both odours, both genotypes
+**Contrast:** mice, habituation -> odour and odour -> post, both odours, both genotypes [representation: frozen PREDk16_s2901]
 
 **Measured effects:**
 
@@ -96,7 +96,7 @@ Nose-nose neuron caveat: the full-budget nose-nose pick #3461 is day-sensitive. 
 
 ## 3. M3: The social-odour onset breaks up the resting huddle (both genotypes, both day sets). In rate-matched events/min the drop is larger at the social onset than at the fear onset; in mean activation it is not
 
-**Contrast:** mice, habituation -> odour, social odour (wt and het)
+**Contrast:** mice, habituation -> odour, social odour (wt and het) [representation: frozen PREDk16_s2901]
 
 **Measured effects:**
 
@@ -128,7 +128,7 @@ Nose-nose neuron caveat: the full-budget nose-nose pick #3461 is day-sensitive. 
 
 ## 4. F1: FoxP1 juvenile frogs: one neuron, firing on the hind-limb region, separates every FoxP1 frog from every WT and En1 frog
 
-**Contrast:** frogs juveniles (unilateral crispants, mutant side mirrored to the frog right) FoxP1 vs WT, hour 1
+**Contrast:** frogs juveniles (unilateral crispants, mutant side mirrored to the frog right) FoxP1 vs WT, hour 1 [representation: frozen PREDk16_s3001 (frogs)]
 
 **Measured effects:**
 
@@ -158,7 +158,7 @@ Nose-nose neuron caveat: the full-budget nose-nose pick #3461 is day-sensitive. 
 
 ## 5. A1: No neuron changes with treatment in any unconfounded ants contrast (null result, consistent with the human labels)
 
-**Contrast:** ants treatment: v2 1 vs 2; v3 t=2 vs 6; v4 t=2 vs 6; v4_infested t=2 vs 6
+**Contrast:** ants treatment: v2 1 vs 2; v3 t=2 vs 6; v4 t=2 vs 6; v4_infested t=2 vs 6 [representation: PREDk_s2703 (pre-freeze dictionary)]
 
 **Measured effects:**
 
@@ -187,7 +187,7 @@ Nose-nose neuron caveat: the full-budget nose-nose pick #3461 is day-sensitive. 
 
 ## 6. A2: v3 t=2 vs t=8: neurons are found, but they cannot be attributed to treatment (t=8 was filmed only on day C)
 
-**Contrast:** ants v3 t=2 vs t=8 (FULLY confounded with recording day)
+**Contrast:** ants v3 t=2 vs t=8 (FULLY confounded with recording day) [representation: PREDk_s2703 (pre-freeze dictionary)]
 
 **Measured effects:**
 

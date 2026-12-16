@@ -1,0 +1,670 @@
+{
+ "title": "ECI v2 discoveries proposal (frozen v2 = git tag eci-v2.0, 2026-12-16; ants rows still on the pre-freeze dictionary)",
+ "candidates": [
+  {
+   "id": "M1",
+   "rank": 1,
+   "dom": "mice",
+   "contrast": "mice, fear-minus-social change at odour onset (within pool), both genotypes [representation: frozen PREDk16_s2901]",
+   "neuron": "#6, #15 (tails; robust in all readouts); #14 (tails, mean activation only); activity neurons #24, #5, #3584 go the other way in events/min",
+   "title": "Fear and social odour onsets change different neurons (both genotypes, both day sets): tail neurons rise more at the fear onset; whether the fear onset is 'larger' overall depends on the readout",
+   "evidence": [
+    {
+     "kind": "did_count",
+     "setting": "mean|p4096|onset|wt"
+    },
+    {
+     "kind": "did_count",
+     "setting": "mean|p4096|onset|het"
+    },
+    {
+     "kind": "did_count",
+     "setting": "bouts|p4096|onset|all"
+    },
+    {
+     "kind": "did",
+     "setting": "mean|p4096|onset|wt",
+     "neuron": 14
+    },
+    {
+     "kind": "did",
+     "setting": "mean|p4096|onset|het",
+     "neuron": 14
+    },
+    {
+     "kind": "did",
+     "setting": "mean|p4096|onset|all",
+     "neuron": 6
+    },
+    {
+     "kind": "nes",
+     "analysis": "A_het_4to5",
+     "outcome": "mean",
+     "neuron": 14
+    },
+    {
+     "kind": "nes",
+     "analysis": "A_wt_5to6",
+     "outcome": "mean",
+     "neuron": 14
+    },
+    {
+     "kind": "readout",
+     "neuron": 6,
+     "cell": "fear-minus-social onset"
+    },
+    {
+     "kind": "readout",
+     "neuron": 15,
+     "cell": "fear-minus-social onset"
+    },
+    {
+     "kind": "readout",
+     "neuron": 14,
+     "cell": "fear-minus-social onset"
+    },
+    {
+     "kind": "readout",
+     "neuron": 24,
+     "cell": "fear-minus-social onset"
+    },
+    {
+     "kind": "readout",
+     "neuron": 5,
+     "cell": "fear-minus-social onset"
+    }
+   ],
+   "interpretation": "Within the same pools, the change from habituation to odour differs between the fear and the social odour for hundreds of neurons. In MEAN ACTIVATION it is mostly larger under fear (about 500 neurons per genotype pass Bonferroni, about 80% of them larger under fear), and NES picks the tail neuron #14 ('tail lying on the bedding', fires on 98% of frames). The rate-matched readouts change this picture. #14's difference is in mean activation only: in rate-matched time and events/min it is not significant and its sign differs between the day sets, so it is a change in how much tail is visible, not in tail 'events'. Two other tail neurons, #6 ('tails, tips crossing') and #15 ('tail on the bedding near the left wall'), rise more at the fear onset with the same sign in all three readouts on both day sets (#15: significant everywhere; #6: significant everywhere on the other-day pools, on the annotated-day pools only in mean activation, p = 0.07 for time and 0.1 for events/min). The generic activity neurons go the other way in events/min: #24 ('backs of active, spread-out mice') and #5 ('stretched body of a lone walking mouse') gain more events at the SOCIAL onset. Plain reading: the two onsets produce different responses: more visible tails under fear, more bursts of locomotion under the social odour. 'The fear onset is larger' is true only in mean activation.",
+   "confounds": [
+    "Odour order is fixed (social first): the contrast is also session 2 minus session 1 (time of day, repeated handling, second habituation).",
+    "Tail visibility scales with how spread out the mice are: after adjusting for the visible animal area (n_fg, itself changed by the odour) the fear-onset effect of #14 is no longer significant (size check of the NES runner), so this may be 'more spread out' rather than a tail-specific posture.",
+    "The direction of the fear-versus-social difference depends on the readout for the activity neurons (mean activation versus rate-matched events/min); only the tail neurons #6 and #15 agree across all readouts.",
+    "NESS (with the n_fg covariate) keeps no neuron on any phase transition.",
+    "One dictionary only (PREDk16_s2901); the other v2.9 seeds have not been run through this search."
+   ],
+   "validation": [
+    "Counterbalanced odour order (fear first in half the pools) or a sham-odour session.",
+    "Per-mouse pose tracking: tail extension and body elongation (stretch-attend posture) per minute, fear vs social onset.",
+    "Human scoring of stretched / risk-assessment postures on a blinded subset of onset clips."
+   ],
+   "confidence": "medium that the two onsets differ (tail neuron #15 holds in every readout on both day sets, #6 nearly so); low that the fear onset is 'larger' overall (depends on the readout); low on cause (fixed odour order)",
+   "artefact": "none seen on the sheets (real tails on bedding); #15 tends to fire near the left-wall grate (location component)",
+   "evidence_built": [
+    {
+     "text": "fear-minus-social change at odour onset (wt 36 pools), per-video mean activation (code units): 521 of 4095 neurons pass Bonferroni at round 1 (410 larger under fear, 111 smaller)",
+     "ok": true
+    },
+    {
+     "text": "fear-minus-social change at odour onset (het 36 pools), per-video mean activation (code units): 490 of 4095 neurons pass Bonferroni at round 1 (392 larger under fear, 98 smaller)",
+     "ok": true
+    },
+    {
+     "text": "fear-minus-social change at odour onset (all 72 pools), bout rate (bouts/min): 1356 of 4095 neurons pass Bonferroni at round 1 (1125 larger under fear, 231 smaller)",
+     "ok": true
+    },
+    {
+     "text": "fear-minus-social change at odour onset (wt 36 pools), per-video mean activation (code units): #14 (tail lying on the bedding (any visible tail segment; fires on 98% of frames)) +9.45 [+6.87, +12], p = 1.0e-08, dz = +1.24; rank 120 by p of 4095; NES round 1",
+     "ok": true,
+     "tau": 9.452334159191743,
+     "p": 1.0339021265256021e-08,
+     "selected_nes": true
+    },
+    {
+     "text": "fear-minus-social change at odour onset (het 36 pools), per-video mean activation (code units): #14 (tail lying on the bedding (any visible tail segment; fires on 98% of frames)) +8.13 [+5.93, +10.3], p = 8.8e-09, dz = +1.25; rank 90 by p of 4095; NES round 1",
+     "ok": true,
+     "tau": 8.131575659481095,
+     "p": 8.810338221768316e-09,
+     "selected_nes": true
+    },
+    {
+     "text": "fear-minus-social change at odour onset (all 72 pools), per-video mean activation (code units): #6 (tails (tips crossing)) +5.8 [+4.82, +6.78], p = 2.6e-18, dz = +1.39; rank 30 by p of 4095; NES: not selected",
+     "ok": true,
+     "tau": 5.799592062114197,
+     "p": 2.55832477702049e-18,
+     "selected_nes": false
+    },
+    {
+     "text": "mice het, fear odour: habituation -> odour (n = 36), per-video mean activation (code units): #14 (tail lying on the bedding (any visible tail segment; fires on 98% of frames)) +9.13 [+7.04, +11.2], p = 1.7e-10, dz = +1.48; round-1 rank 536 by p of 4092 (Bonferroni passed); NES round 1; NES-f: selected; NESS: not reported",
+     "ok": true,
+     "tau": 9.127006793740353,
+     "p": 1.656888640796391e-10,
+     "selected_nes": true,
+     "png": "results/vision/eci_v2_9/sheets/mice/v2nes_PREDk16_s2901_c0/n14.png"
+    },
+    {
+     "text": "mice wt, fear odour: odour -> post (n = 36), per-video mean activation (code units): #14 (tail lying on the bedding (any visible tail segment; fires on 98% of frames)) -3.98 [-5.21, -2.74], p = 1.5e-07, dz = -1.09; round-1 rank 326 by p of 4093 (Bonferroni passed); NES round 1; NES-f: selected; NESS: not reported",
+     "ok": true,
+     "tau": -3.975178988233024,
+     "p": 1.453066194663784e-07,
+     "selected_nes": true,
+     "png": "results/vision/eci_v2_9/sheets/mice/v2nes_PREDk16_s2901_c0/n14.png"
+    },
+    {
+     "text": "fear-minus-social change at odour onset (all 72 pools): #6 (tails (tips crossing)) mean activation +5.8 [+4.82, +6.78], p = 2.6e-18; rate-matched total time (%) +3.12 [+1.85, +4.39], p = 5.8e-06; rate-matched events/min +2.31 [+1.43, +3.2], p = 1.8e-06 [threshold rate-matched to human nose-nose]. Day split, annotated-day (24) / other-day (48) pools (both genotypes): mean +4.03 (p = 0.0005) / +6.68 (p = 3e-17); time +2.99 (p = 0.07) / +3.18 (p = 3e-07); events/min +1.86 (p = 0.1) / +2.54 (p = 6e-09)",
+     "ok": true,
+     "flip": false
+    },
+    {
+     "text": "fear-minus-social change at odour onset (all 72 pools): #15 (tail of a mouse on the bedding near the left wall (wall-grate side)) mean activation +6.49 [+5.55, +7.42], p = 8.5e-22; rate-matched total time (%) +3.16 [+2.23, +4.1], p = 3.8e-09; rate-matched events/min +3.34 [+2.58, +4.1], p = 6.2e-13 [threshold rate-matched to human nose-nose]. Day split, annotated-day (24) / other-day (48) pools (both genotypes): mean +4.9 (p = 2e-05) / +7.28 (p = 9e-19); time +4.23 (p = 0.0004) / +2.63 (p = 2e-06); events/min +3.97 (p = 2e-05) / +3.03 (p = 7e-09)",
+     "ok": true,
+     "flip": false
+    },
+    {
+     "text": "fear-minus-social change at odour onset (all 72 pools): #14 (tail lying on the bedding (any visible tail segment; fires on 98% of frames)) mean activation +8.79 [+7.13, +10.5], p = 3.4e-16; rate-matched total time (%) +0.182 [-0.381, +0.744], p = 5.2e-01; rate-matched events/min -0.0574 [-1.16, +1.04], p = 9.2e-01 [threshold rate-matched to human nose-nose]. Day split, annotated-day (24) / other-day (48) pools (both genotypes): mean +5.38 (p = 0.002) / +10.5 (p = 2e-15); time -0.698 (p = 0.1) / +0.622 (p = 0.07) (sign differs); events/min -1.81 (p = 0.08) / +0.819 (p = 0.2) (sign differs)",
+     "ok": true,
+     "flip": false
+    },
+    {
+     "text": "fear-minus-social change at odour onset (all 72 pools): #24 (backs of active, spread-out mice (fires on 97% of frames)) mean activation +2.71 [+2.17, +3.24], p = 1.9e-15; rate-matched total time (%) -4.05 [-4.68, -3.41], p = 4.4e-20; rate-matched events/min -8.73 [-10.2, -7.32], p = 3.0e-19 [threshold rate-matched to human nose-nose]. Day split, annotated-day (24) / other-day (48) pools (both genotypes): mean +1.41 (p = 0.01) / +3.36 (p = 9e-17); time -4.49 (p = 6e-08) / -3.82 (p = 2e-13); events/min -9.79 (p = 2e-07) / -8.21 (p = 5e-13)",
+     "ok": true,
+     "flip": false
+    },
+    {
+     "text": "fear-minus-social change at odour onset (all 72 pools): #5 (whole stretched body of a lone walking mouse) mean activation -0.401 [-0.704, -0.0986], p = 1.0e-02; rate-matched total time (%) -4.45 [-5.22, -3.68], p = 6.8e-18; rate-matched events/min -7.49 [-8.89, -6.09], p = 2.2e-16 [threshold rate-matched to human nose-nose]. Day split, annotated-day (24) / other-day (48) pools (both genotypes): mean -0.919 (p = 0.01) / -0.142 (p = 0.3); time -5.08 (p = 4e-08) / -4.14 (p = 4e-11); events/min -9.24 (p = 4e-08) / -6.62 (p = 8e-10)",
+     "ok": true,
+     "flip": false
+    }
+   ]
+  },
+  {
+   "id": "M2",
+   "rank": 2,
+   "dom": "mice",
+   "contrast": "mice, habituation -> odour and odour -> post, both odours, both genotypes [representation: frozen PREDk16_s2901]",
+   "neuron": "#66, #24, #73 and others",
+   "title": "Odour exposure raises activity and rearing at the odour-side wall; removal reverses it (both odours, both genotypes)",
+   "evidence": [
+    {
+     "kind": "nes",
+     "analysis": "A_wt_4to5",
+     "outcome": "mean",
+     "neuron": 66
+    },
+    {
+     "kind": "panel",
+     "analysis": "A_het_1to2",
+     "outcome": "mean",
+     "neuron": 66
+    },
+    {
+     "kind": "nes",
+     "analysis": "A_het_1to2",
+     "outcome": "bouts",
+     "neuron": 24
+    },
+    {
+     "kind": "nes",
+     "analysis": "A_het_2to3",
+     "outcome": "bouts",
+     "neuron": 24
+    },
+    {
+     "kind": "nes",
+     "analysis": "A_het_2to3",
+     "outcome": "mean",
+     "neuron": 73
+    },
+    {
+     "kind": "nes",
+     "analysis": "A_wt_1to2",
+     "outcome": "mean",
+     "neuron": 70
+    },
+    {
+     "kind": "readout",
+     "neuron": 24,
+     "cell": "het social H->O"
+    },
+    {
+     "kind": "readout",
+     "neuron": 66,
+     "cell": "wt fear H->O"
+    },
+    {
+     "kind": "readout",
+     "neuron": 73,
+     "cell": "het social O->P"
+    }
+   ],
+   "interpretation": "At every odour onset the neurons of active, spread-out mice go up (e.g. #24 'backs of active, spread-out mice', #66 'mouse rearing against the top, odour-side wall', #70 'mouse at the odour corner wall') and at every odour removal they go down (#73 'mid back of a lone mouse', #24). The direction is the same for both odours and both genotypes. Plain reading: the odour presentation makes the mice more active and draws rearing to the wall where the odour is; removing it lets them settle. Rearing at the odour-side wall is the most specific piece (odour-source investigation). For the activity neurons (#24, #73, #17, #5, #255, #2150, #1537, #271, #3584, #2082) the onset rise and offset fall hold with the same sign in all three readouts (mean activation, rate-matched time, rate-matched events/min) and on both day sets. #66 (rearing at the odour-side wall) is less clean: its fear-onset rise is significant in mean activation and events/min on both day sets, but not in rate-matched time (+1.58 %, p = 0.07; +0.70 %, p = 0.4), and at the fear offset its time and events go UP while its mean activation goes down.",
+   "confounds": [
+    "Not separable from the disturbance of placing / removing the odour (no sham session).",
+    "Within-phase decay: rates fall over each recording; habituation uses its last 15 min (settled) while odour starts fresh.",
+    "The visible animal area (n_fg) changes with phase; most of these neurons lose significance after adjusting for it (the size-adjusted check keeps only #50 among the selected phase neurons).",
+    "#66 / #70 depend on the odour corner being at the top right after rotation; location, not only behaviour."
+   ],
+   "validation": [
+    "Sham-odour presentation (same handling, no odour).",
+    "Tracking: distance to the odour corner and rearing counts per mouse.",
+    "Compare rearing at the odour wall with rearing at the opposite wall."
+   ],
+   "confidence": "high that activity changes with phase; low that it is odour-specific",
+   "artefact": "#66 / #70 are location-bound (odour-side wall); otherwise real mouse body parts",
+   "evidence_built": [
+    {
+     "text": "mice wt, fear odour: habituation -> odour (n = 36), per-video mean activation (code units): #66 (mouse rearing against the top (odour-side) wall) +11.9 [+9.08, +14.8], p = 4.8e-10, dz = +1.42; round-1 rank 756 by p of 4093 (Bonferroni passed); NES round 1; NES-f: selected; NESS: not reported",
+     "ok": true,
+     "tau": 11.929218104986496,
+     "p": 4.828700037838568e-10,
+     "selected_nes": true,
+     "png": "results/vision/eci_v2_9/sheets/mice/v2nes_PREDk16_s2901_c1/n66.png"
+    },
+    {
+     "text": "mice het, social odour: habituation -> odour (n = 36), per-video mean activation (code units): #66 (mouse rearing against the top (odour-side) wall) +3.42 [+2.57, +4.28], p = 1.4e-09, dz = +1.35; round-1 rank 450 by p of 4090 (Bonferroni passed); NES: not selected; NES-f: not selected; NESS: not reported",
+     "ok": true,
+     "tau": 3.4210415822723768,
+     "p": 1.4249321911521065e-09,
+     "selected_nes": false,
+     "png": ""
+    },
+    {
+     "text": "mice het, social odour: habituation -> odour (n = 36), bout rate (bouts/min): #24 (backs of active, spread-out mice (fires on 97% of frames)) +20.9 [+18.1, +23.8], p = 1.1e-16, dz = +2.48; round-1 rank 43 by p of 4090 (Bonferroni passed); NES round 1; NES-f: selected; NESS: not reported",
+     "ok": true,
+     "tau": 20.940740740740736,
+     "p": 1.0864696648117738e-16,
+     "selected_nes": true,
+     "png": "results/vision/eci_v2_9/sheets/mice/v212d_PREDk16_s2901_m0/n24.png"
+    },
+    {
+     "text": "mice het, social odour: odour -> post (n = 36), bout rate (bouts/min): #24 (backs of active, spread-out mice (fires on 97% of frames)) -22.2 [-25.7, -18.7], p = 7.3e-15, dz = -2.15; round-1 rank 135 by p of 4091 (Bonferroni passed); NES round 1; NES-f: selected; NESS: not reported",
+     "ok": true,
+     "tau": -22.175925925925924,
+     "p": 7.289532122190669e-15,
+     "selected_nes": true,
+     "png": "results/vision/eci_v2_9/sheets/mice/v212d_PREDk16_s2901_m0/n24.png"
+    },
+    {
+     "text": "mice het, social odour: odour -> post (n = 36), per-video mean activation (code units): #73 (mid back of a lone mouse (shave-mark area)) -4.21 [-4.88, -3.53], p = 1.1e-14, dz = -2.12; round-1 rank 82 by p of 4092 (Bonferroni passed); NES round 1; NES-f: selected; NESS: not reported",
+     "ok": true,
+     "tau": -4.205266963252315,
+     "p": 1.1044670117419696e-14,
+     "selected_nes": true,
+     "png": "results/vision/eci_v2_9/sheets/mice/v2nes_PREDk16_s2901_c1/n73.png"
+    },
+    {
+     "text": "mice wt, social odour: habituation -> odour (n = 36), per-video mean activation (code units): #70 (mouse at the top-right (odour) corner wall) +3.08 [+2.69, +3.48], p = 1.5e-17, dz = +2.64; round-1 rank 17 by p of 4093 (Bonferroni passed); NES round 2; NES-f: selected; NESS: undetermined",
+     "ok": true,
+     "tau": 3.0849229299286263,
+     "p": 1.473912528061216e-17,
+     "selected_nes": true,
+     "png": "results/vision/eci_v2_9/sheets/mice/v2nes_PREDk16_s2901_c1/n70.png"
+    },
+    {
+     "text": "het social H->O (36 pools): #24 (backs of active, spread-out mice (fires on 97% of frames)) mean activation +1.42 [+1.15, +1.7], p = 2.5e-12; rate-matched total time (%) +6.29 [+5.23, +7.35], p = 5.7e-14; rate-matched events/min +14.3 [+12, +16.5], p = 8.0e-15 [threshold rate-matched to human nose-nose]. Day split, annotated-day (24) / other-day (48) pools (both genotypes): mean +1.94 (p = 4e-06) / +1.4 (p = 1e-13); time +6.55 (p = 3e-10) / +5.98 (p = 6e-17); events/min +15.1 (p = 1e-10) / +13.7 (p = 5e-18)",
+     "ok": true,
+     "flip": false
+    },
+    {
+     "text": "wt fear H->O (36 pools): #66 (mouse rearing against the top (odour-side) wall) mean activation +11.9 [+9.08, +14.8], p = 4.8e-10; rate-matched total time (%) +0.514 [-1.74, +2.77], p = 6.5e-01; rate-matched events/min +2.01 [+0.802, +3.21], p = 1.8e-03 [threshold rate-matched to human nose-nose]. Day split, annotated-day (24) / other-day (48) pools (both genotypes): mean +6.02 (p = 0.002) / +12.1 (p = 2e-12); time +1.58 (p = 0.07) / +0.698 (p = 0.4); events/min +1.78 (p = 0.001) / +2.25 (p = 1e-05)",
+     "ok": true,
+     "flip": false
+    },
+    {
+     "text": "het social O->P (36 pools): #73 (mid back of a lone mouse (shave-mark area)) mean activation -4.21 [-4.88, -3.53], p = 1.1e-14; rate-matched total time (%) -6.3 [-7.45, -5.15], p = 4.8e-13; rate-matched events/min -12.7 [-14.8, -10.5], p = 4.4e-14 [threshold rate-matched to human nose-nose]. Day split, annotated-day (24) / other-day (48) pools (both genotypes): mean -4.09 (p = 3e-10) / -4.48 (p = 1e-21); time -6.1 (p = 1e-09) / -6.75 (p = 2e-17); events/min -12.6 (p = 2e-10) / -13 (p = 2e-19)",
+     "ok": true,
+     "flip": false
+    }
+   ]
+  },
+  {
+   "id": "M3",
+   "rank": 3,
+   "dom": "mice",
+   "contrast": "mice, habituation -> odour, social odour (wt and het) [representation: frozen PREDk16_s2901]",
+   "neuron": "#50 (resting huddle)",
+   "title": "The social-odour onset breaks up the resting huddle (both genotypes, both day sets). In rate-matched events/min the drop is larger at the social onset than at the fear onset; in mean activation it is not",
+   "evidence": [
+    {
+     "kind": "nes",
+     "analysis": "A_wt_1to2",
+     "outcome": "mean",
+     "neuron": 50
+    },
+    {
+     "kind": "nes",
+     "analysis": "A_het_1to2",
+     "outcome": "mean",
+     "neuron": 50
+    },
+    {
+     "kind": "panel",
+     "analysis": "A_wt_4to5",
+     "outcome": "mean",
+     "neuron": 50
+    },
+    {
+     "kind": "did",
+     "setting": "mean|p4096|onset|all",
+     "neuron": 50
+    },
+    {
+     "kind": "readout",
+     "neuron": 50,
+     "cell": "wt social H->O"
+    },
+    {
+     "kind": "readout",
+     "neuron": 50,
+     "cell": "het social H->O"
+    },
+    {
+     "kind": "readout",
+     "neuron": 50,
+     "cell": "fear-minus-social onset"
+    },
+    {
+     "kind": "readout",
+     "neuron": 120,
+     "cell": "fear-minus-social onset"
+    }
+   ],
+   "interpretation": "#50 ('mice resting in a huddle in the nesting material', confirmed by eye) drops when the social odour arrives, in both genotypes, in all three readouts and on both day sets. It is the only selected phase neuron whose effect survives the visible-area adjustment (wt). Is the drop specific to the social odour? In mean activation the fear-minus-social test is not significant. In rate-matched events/min it is (all 72 pools +4.75 events/min, p = 2e-5: fewer huddle events lost at the fear onset). This holds on the other-day pools (p = 2e-4) and is borderline on the annotated-day pools (p = 0.05); rate-matched time shows no difference. So the answer depends on the readout. A second huddle neuron, #120 ('outer edge of a resting huddle'), points the other way: it drops more at the FEAR onset. So 'huddle breaks more for the social odour' is not settled.",
+   "confounds": [
+    "Session order: the social session is the first of the day; mice may huddle more during the first habituation.",
+    "Any disturbance at odour placement can wake a huddle.",
+    "The two huddle neurons disagree on which onset breaks the huddle more (#50: social; #120: fear)."
+   ],
+   "validation": [
+    "Sham session; counterbalanced order.",
+    "Human or tracker scoring of huddle size per minute."
+   ],
+   "confidence": "medium-high for 'huddle breaks at the social onset' (all readouts, both day sets); low for odour specificity (depends on the readout and on the neuron)",
+   "artefact": "none (real huddles in the nest)",
+   "evidence_built": [
+    {
+     "text": "mice wt, social odour: habituation -> odour (n = 36), per-video mean activation (code units): #50 (mice resting in a huddle in the nesting material) -5.67 [-7.13, -4.22], p = 2.5e-09, dz = -1.32; round-1 rank 431 by p of 4093 (Bonferroni passed); NES round 1; NES-f: selected; NESS: not reported",
+     "ok": true,
+     "tau": -5.674801661361881,
+     "p": 2.507329059100042e-09,
+     "selected_nes": true,
+     "png": "results/vision/eci_v2_9/sheets/mice/v2nes_PREDk16_s2901_c1/n50.png"
+    },
+    {
+     "text": "mice het, social odour: habituation -> odour (n = 36), per-video mean activation (code units): #50 (mice resting in a huddle in the nesting material) -3.81 [-4.94, -2.68], p = 6.4e-08, dz = -1.14; round-1 rank 595 by p of 4090 (Bonferroni passed); NES round 1; NES-f: selected; NESS: not reported",
+     "ok": true,
+     "tau": -3.8091568588445215,
+     "p": 6.386660596126545e-08,
+     "selected_nes": true,
+     "png": "results/vision/eci_v2_9/sheets/mice/v2nes_PREDk16_s2901_c1/n50.png"
+    },
+    {
+     "text": "mice wt, fear odour: habituation -> odour (n = 36), per-video mean activation (code units): #50 (mice resting in a huddle in the nesting material) -5.1 [-7.53, -2.66], p = 1.5e-04, dz = -0.71; round-1 rank 1398 by p of 4093 (Bonferroni NOT passed); NES: not selected; NES-f: not selected; NESS: not reported",
+     "ok": true,
+     "tau": -5.096663568190587,
+     "p": 0.0001514345450056231,
+     "selected_nes": false,
+     "png": ""
+    },
+    {
+     "text": "fear-minus-social change at odour onset (all 72 pools), per-video mean activation (code units): #50 (mice resting in a huddle in the nesting material) +0.848 [-0.776, +2.47], p = 3.0e-01, dz = +0.12; rank 3328 by p of 4095; NES: not selected",
+     "ok": true,
+     "tau": 0.8484146562741121,
+     "p": 0.30119826801658683,
+     "selected_nes": false
+    },
+    {
+     "text": "wt social H->O (36 pools): #50 (mice resting in a huddle in the nesting material) mean activation -5.67 [-7.13, -4.22], p = 2.5e-09; rate-matched total time (%) -9.67 [-13.6, -5.74], p = 1.6e-05; rate-matched events/min -8.04 [-10.9, -5.15], p = 2.2e-06 [threshold rate-matched to human nose-nose]. Day split, annotated-day (24) / other-day (48) pools (both genotypes): mean -4.19 (p = 1e-05) / -5.02 (p = 4e-11); time -5.13 (p = 0.03) / -8.24 (p = 7e-07); events/min -4.67 (p = 0.005) / -7.41 (p = 2e-07)",
+     "ok": true,
+     "flip": false
+    },
+    {
+     "text": "het social H->O (36 pools): #50 (mice resting in a huddle in the nesting material) mean activation -3.81 [-4.94, -2.68], p = 6.4e-08; rate-matched total time (%) -4.74 [-7.47, -2.02], p = 1.2e-03; rate-matched events/min -4.95 [-7.46, -2.44], p = 3.1e-04 [threshold rate-matched to human nose-nose]. Day split, annotated-day (24) / other-day (48) pools (both genotypes): mean -4.19 (p = 1e-05) / -5.02 (p = 4e-11); time -5.13 (p = 0.03) / -8.24 (p = 7e-07); events/min -4.67 (p = 0.005) / -7.41 (p = 2e-07)",
+     "ok": true,
+     "flip": false
+    },
+    {
+     "text": "fear-minus-social change at odour onset (all 72 pools): #50 (mice resting in a huddle in the nesting material) mean activation +0.848 [-0.776, +2.47], p = 3.0e-01; rate-matched total time (%) -0.636 [-5.62, +4.35], p = 8.0e-01; rate-matched events/min +4.75 [+2.66, +6.83], p = 2.3e-05 [threshold rate-matched to human nose-nose]. Day split, annotated-day (24) / other-day (48) pools (both genotypes): mean +1.01 (p = 0.4) / +0.769 (p = 0.5); time -1.72 (p = 0.6) / -0.0968 (p = 1); events/min +3.16 (p = 0.05) / +5.54 (p = 0.0002)",
+     "ok": true,
+     "flip": false
+    },
+    {
+     "text": "fear-minus-social change at odour onset (all 72 pools): #120 (outer edge of a resting huddle of mice) mean activation -3.98 [-5.3, -2.65], p = 7.7e-08; rate-matched total time (%) -13.7 [-18, -9.38], p = 2.0e-08; rate-matched events/min -2.62 [-4.09, -1.16], p = 6.4e-04 [threshold rate-matched to human nose-nose]. Day split, annotated-day (24) / other-day (48) pools (both genotypes): mean -3.74 (p = 0.002) / -4.1 (p = 2e-05); time -12 (p = 0.002) / -14.6 (p = 4e-06); events/min -2.33 (p = 0.1) / -2.77 (p = 0.002)",
+     "ok": true,
+     "flip": false
+    }
+   ]
+  },
+  {
+   "id": "F1",
+   "rank": 4,
+   "dom": "frogs",
+   "contrast": "frogs juveniles (unilateral crispants, mutant side mirrored to the frog right) FoxP1 vs WT, hour 1 [representation: frozen PREDk16_s3001 (frogs)]",
+   "neuron": "#122 (hind-limb region)",
+   "title": "FoxP1 juvenile frogs: one neuron, firing on the hind-limb region, separates every FoxP1 frog from every WT and En1 frog",
+   "evidence": [
+    {
+     "kind": "nes",
+     "analysis": "FoxP1_vs_WT",
+     "outcome": "mean",
+     "neuron": 122
+    },
+    {
+     "kind": "nes",
+     "analysis": "FoxP1_vs_WT",
+     "outcome": "bouts",
+     "neuron": 1069
+    },
+    {
+     "kind": "text",
+     "text": "Per-video mean activation of #122 (measured, frogs NES cache): all 14 FoxP1 frogs 9.97 to 16.06; all 13 WT frogs 0.22 to 2.86; the 8 En1 juveniles (also unilateral crispants, mirrored the same way) 0.34 to 2.62. Firing rate on all frames: FoxP1 100%, WT 29.5%, En1 40.4%."
+    },
+    {
+     "kind": "text",
+     "text": "Recording sessions: the 14 FoxP1 frogs come from 9 sessions on 9 dates (2022-12-30 to 2023-07-29), the 13 WT frogs from 3 sessions (2023-01-17, 2023-01-18, 2023-10-14); no session holds both groups (chi-square on session, p = 0.0046). One date (2023-01-17) has 5 WT frogs and 1 FoxP1 frog in different sessions: the FoxP1 frog is high and the 5 WT are low there too. The separation holds in every FoxP1 session."
+    }
+   ],
+   "interpretation": "#122 fires on the hind-limb region of the juvenile frog. It is high in every FoxP1 frog and low in every WT and En1 frog. This matches the main FoxP1 juvenile phenotype in the paper (Vijatovic et al., Cell Reports 2026: mutant-side hind leg held extended, with reduced range) and the earlier v2 finding (#52, 'extended, immobile mutant-side hind limb', checked side by side). A second neuron, #1069 ('hind foot / toes near the dish wall'), has fewer bouts in FoxP1 (-22 bouts/min), which fits a less mobile foot. Naming confidence for #1069 is low.",
+   "confounds": [
+    "Genotype is fully confounded with the recording session (no session holds two groups). The separation holding across 9 FoxP1 sessions and the En1 juveniles staying low argue against a single-session or mirroring artefact, but they do not remove the confound.",
+    "The SIDE has not been checked on this dictionary: the claim 'mutant-side hind limb' needs the right-versus-left share of #122's peak tokens (as scripts/eci/v2/frog_neuron_check.py did for v2 #52).",
+    "One seed (s3001); the replication seeds s3002 / s3003 are on hold (slow storage).",
+    "NESS (frogs juveniles) keeps no neuron on any outcome; n = 27 frogs."
+   ],
+   "validation": [
+    "Side check: share of #122's peak tokens on the mutant (right) side versus the WT left / right split.",
+    "Correlate #122 with the lab's per-frog knee angle and knee range (paper Fig 7F-H) within FoxP1.",
+    "Replicate on seeds s3002 / s3003 (jobs ready, on hold)."
+   ],
+   "confidence": "high that #122 separates FoxP1 from WT and En1 frogs; medium that it is the extended hind-leg phenotype (side and kinematics not yet checked on this dictionary)",
+   "artefact": "no edge / lighting pattern on the sheet (tokens on the frog's hind limb); FoxP1 dishes look brighter in some tiles, so lighting should be checked with the side test",
+   "evidence_built": [
+    {
+     "text": "frogs FoxP1_vs_WT (n = 27), per-video mean activation (code units): #122 (hind limb region of the juvenile frog; fires on 100% of FoxP1 frames vs 30% of WT (likely the FoxP1 extended hind-leg phenotype; side not yet checked on this dictionary)) +12.5 [+11.5, +13.5], p = 2.8e-15; round-1 rank 1 by p of 3730 (Bonferroni passed); NES round 1; NESS: not reported",
+     "ok": true,
+     "tau": 12.488947779079277,
+     "p": 2.800572138409573e-15,
+     "selected_nes": true,
+     "png": "results/vision/eci_v212d/sheets/frogs/v212d_PREDk16_s3001_WT_vs_FoxP1/n122.png"
+    },
+    {
+     "text": "frogs FoxP1_vs_WT (n = 27), bout rate (bouts/min): #1069 (hind foot / toes of a frog near the dish wall) -22.1 [-29.2, -15], p = 8.9e-06; round-1 rank 29 by p of 3730 (Bonferroni passed); NES round 1; NESS: not reported",
+     "ok": true,
+     "tau": -22.08434082736476,
+     "p": 8.932802533099693e-06,
+     "selected_nes": true,
+     "png": "results/vision/eci_v212d/sheets/frogs/v212d_PREDk16_s3001_WT_vs_FoxP1/n1069.png"
+    },
+    {
+     "text": "Per-video mean activation of #122 (measured, frogs NES cache): all 14 FoxP1 frogs 9.97 to 16.06; all 13 WT frogs 0.22 to 2.86; the 8 En1 juveniles (also unilateral crispants, mirrored the same way) 0.34 to 2.62. Firing rate on all frames: FoxP1 100%, WT 29.5%, En1 40.4%.",
+     "ok": true
+    },
+    {
+     "text": "Recording sessions: the 14 FoxP1 frogs come from 9 sessions on 9 dates (2022-12-30 to 2023-07-29), the 13 WT frogs from 3 sessions (2023-01-17, 2023-01-18, 2023-10-14); no session holds both groups (chi-square on session, p = 0.0046). One date (2023-01-17) has 5 WT frogs and 1 FoxP1 frog in different sessions: the FoxP1 frog is high and the 5 WT are low there too. The separation holds in every FoxP1 session.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "A1",
+   "rank": 5,
+   "dom": "ants",
+   "contrast": "ants treatment: v2 1 vs 2; v3 t=2 vs 6; v4 t=2 vs 6; v4_infested t=2 vs 6 [representation: PREDk_s2703 (pre-freeze dictionary)]",
+   "neuron": "none",
+   "title": "No neuron changes with treatment in any unconfounded ants contrast (null result, consistent with the human labels)",
+   "evidence": [
+    {
+     "kind": "nes",
+     "analysis": "v2_1_vs_2",
+     "outcome": "mean",
+     "neuron": 33
+    },
+    {
+     "kind": "nes",
+     "analysis": "v3_2_vs_6",
+     "outcome": "mean",
+     "neuron": 33
+    },
+    {
+     "kind": "nes",
+     "analysis": "v4_2_vs_6",
+     "outcome": "mean",
+     "neuron": 33
+    },
+    {
+     "kind": "nes",
+     "analysis": "v4_infested_2_vs_6",
+     "outcome": "mean",
+     "neuron": 33
+    },
+    {
+     "kind": "nes",
+     "analysis": "v3_2_vs_6",
+     "outcome": "bouts",
+     "neuron": 33
+    }
+   ],
+   "interpretation": "NES selects nothing (no neuron passes Bonferroni at round 1) in v2 (ISTAnt), v3 t=2 vs 6, v4 t=2 vs 6 and v4_infested t=2 vs 6, with or without the eligibility filter. The grooming-to-focal neuron #33 does not move either. This agrees with the human annotations: annotated grooming-to-focal does not differ between arms in any of these contrasts (see the positive-control section). The v2 proof of concept therefore reproduces the null at the video level; the SAEnce paper's grooming hit used frames as units and no correction.",
+   "confounds": [
+    "n = 40-73 videos per contrast: effects below roughly 0.7 SD are not detectable.",
+    "Human labels cover only the first 10 min of v3 / v4 and 21 of 41 v4_infested videos.",
+    "NESS (direct-effect set, n_fg covariate) keeps nothing on mean activation or bout rate. On latency it keeps one neuron in v4 t=2 vs 6 (#1912, -875 s) and one in v4_infested (#879, -39 s), which NES does not select. Both are unnamed (no sheet) and latency outcomes are prone to censoring ties, so they are not proposed."
+   ],
+   "validation": [
+    "Pool v3 + v4 t=2 vs 6 in a pre-registered meta-analysis (same direction?).",
+    "Frame-level or bout-level human grooming rates on all 30 min."
+   ],
+   "confidence": "high that there is no large video-level effect",
+   "artefact": "not applicable",
+   "evidence_built": [
+    {
+     "text": "ants v2 (ISTAnt) treatment 1 vs 2 (proof of concept) (n = 44), per-video mean activation (code units): #33 (grooming-to-focal (behaviour neuron, v2.7 pick)) +0.283 [-0.235, +0.801], p = 2.8e-01; round-1 rank 1319 by p of 4082 (Bonferroni NOT passed); NES: not selected; NES-f: not selected; NESS: not reported",
+     "ok": true,
+     "tau": 0.2827773735894097,
+     "p": 0.27691057866417723,
+     "selected_nes": false,
+     "png": "results/vision/eci_v2_8/sheets/ants/PREDk_s2703/n33.png"
+    },
+    {
+     "text": "ants v3 t=2 vs t=6 (n = 72), per-video mean activation (code units): #33 (grooming-to-focal (behaviour neuron, v2.7 pick)) +0.343 [-0.13, +0.816], p = 1.5e-01; round-1 rank 655 by p of 4096 (Bonferroni NOT passed); NES: not selected; NES-f: not selected; NESS: not reported",
+     "ok": true,
+     "tau": 0.3429778343492007,
+     "p": 0.15254959967370024,
+     "selected_nes": false,
+     "png": "results/vision/eci_v2_8/sheets/ants/PREDk_s2703/n33.png"
+    },
+    {
+     "text": "ants v4 t=2 vs t=6 (n = 40), per-video mean activation (code units): #33 (grooming-to-focal (behaviour neuron, v2.7 pick)) -0.26 [-0.846, +0.327], p = 3.8e-01; round-1 rank 1712 by p of 4091 (Bonferroni NOT passed); NES: not selected; NES-f: not selected; NESS: not reported",
+     "ok": true,
+     "tau": -0.2595463107638891,
+     "p": 0.3753620917408995,
+     "selected_nes": false,
+     "png": "results/vision/eci_v2_8/sheets/ants/PREDk_s2703/n33.png"
+    },
+    {
+     "text": "ants v4_infested t=2 vs t=6 (n = 41), per-video mean activation (code units): #33 (grooming-to-focal (behaviour neuron, v2.7 pick)) -0.226 [-0.755, +0.303], p = 3.9e-01; round-1 rank 1525 by p of 4095 (Bonferroni NOT passed); NES: not selected; NES-f: not selected; NESS: not reported",
+     "ok": true,
+     "tau": -0.2261060678970408,
+     "p": 0.39222949296013154,
+     "selected_nes": false,
+     "png": "results/vision/eci_v2_8/sheets/ants/PREDk_s2703/n33.png"
+    },
+    {
+     "text": "ants v3 t=2 vs t=6 (n = 72), bout rate (bouts/min): #33 (grooming-to-focal (behaviour neuron, v2.7 pick)) +1.02 [-0.53, +2.58], p = 1.9e-01; round-1 rank 983 by p of 4096 (Bonferroni NOT passed); NES: not selected; NES-f: not selected; NESS: not reported",
+     "ok": true,
+     "tau": 1.024871001031992,
+     "p": 0.19282895320908527,
+     "selected_nes": false,
+     "png": "results/vision/eci_v2_8/sheets/ants/PREDk_s2703/n33.png"
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "rank": 6,
+   "dom": "ants",
+   "contrast": "ants v3 t=2 vs t=8 (FULLY confounded with recording day) [representation: PREDk_s2703 (pre-freeze dictionary)]",
+   "neuron": "#256, #3922, #3652, #99",
+   "title": "v3 t=2 vs t=8: neurons are found, but they cannot be attributed to treatment (t=8 was filmed only on day C)",
+   "evidence": [
+    {
+     "kind": "nes",
+     "analysis": "v3_2_vs_8",
+     "outcome": "mean",
+     "neuron": 256
+    },
+    {
+     "kind": "nes",
+     "analysis": "v3_2_vs_8",
+     "outcome": "mean",
+     "neuron": 3922
+    },
+    {
+     "kind": "nes",
+     "analysis": "v3_2_vs_8",
+     "outcome": "bouts",
+     "neuron": 3652
+    },
+    {
+     "kind": "nes",
+     "analysis": "v3_2_vs_8",
+     "outcome": "bouts",
+     "neuron": 99
+    }
+   ],
+   "interpretation": "#256 'two ants in body contact' and #3922 'ant at the arena rim' are higher in t=8, but t=2 was filmed on days A/B and t=8 only on day C, so every difference here is also a day difference (lighting, colony batch, arena placement). The arena-rim neuron is a typical setup / position signal.",
+   "confounds": [
+    "Treatment and recording day are identical partitions: no covariate can separate them.",
+    "#3922 is an edge / position neuron (artefact class)."
+   ],
+   "validation": [
+    "A new t=8 recording on the same days as t=2 controls."
+   ],
+   "confidence": "not interpretable as a treatment effect",
+   "artefact": "#3922 arena rim (edge / position); day confound for all",
+   "evidence_built": [
+    {
+     "text": "ants v3 t=2 vs t=8 (FULLY confounded with recording day) (n = 73), per-video mean activation (code units): #256 (two ants in body contact) +0.358 [+0.227, +0.489], p = 1.4e-06; round-1 rank 2 by p of 4096 (Bonferroni passed); NES round 1; NES-f: selected; NESS: not reported",
+     "ok": true,
+     "tau": 0.3581793663847119,
+     "p": 1.4417952680134023e-06,
+     "selected_nes": true,
+     "png": "results/vision/eci_v2_8/sheets/ants/v2nes_PREDk_s2703_c1/n256.png"
+    },
+    {
+     "text": "ants v3 t=2 vs t=8 (FULLY confounded with recording day) (n = 73), per-video mean activation (code units): #3922 (ant at the arena rim) +0.182 [+0.0635, +0.301], p = 3.3e-03; round-1 rank 122 by p of 4096 (Bonferroni NOT passed); NES round 2; NES-f: selected; NESS: not reported",
+     "ok": true,
+     "tau": 0.18241860991998224,
+     "p": 0.0033024123740641033,
+     "selected_nes": true,
+     "png": "results/vision/eci_v2_8/sheets/ants/v2nes_PREDk_s2703_c2/n3922.png"
+    },
+    {
+     "text": "ants v3 t=2 vs t=8 (FULLY confounded with recording day) (n = 73), bout rate (bouts/min): #3652 +8.56 [+5.9, +11.2], p = 3.4e-08; round-1 rank 1 by p of 4096 (Bonferroni passed); NES round 1; NES-f: selected; NESS: not reported",
+     "ok": true,
+     "tau": 8.556716791979953,
+     "p": 3.3906325076648184e-08,
+     "selected_nes": true,
+     "png": "results/vision/eci_v2_8/sheets/ants/v2nes_PREDk_s2703_c2/n3652.png"
+    },
+    {
+     "text": "ants v3 t=2 vs t=8 (FULLY confounded with recording day) (n = 73), bout rate (bouts/min): #99 (leg / antenna tip of an ant near another) -3.68 [-6.1, -1.26], p = 3.4e-03; round-1 rank 215 by p of 4096 (Bonferroni NOT passed); NES round 2; NES-f: selected; NESS: not reported",
+     "ok": true,
+     "tau": -3.681754385964913,
+     "p": 0.00343016324953841,
+     "selected_nes": true,
+     "png": "results/vision/eci_v2_8/sheets/ants/v2nes_PREDk_s2703_c1/n99.png"
+    }
+   ]
+  }
+ ]
+}
