@@ -59,6 +59,12 @@ def fname(name):
 def spec_of(name, rep):
     """events.json name -> (key, behaviour, latent j, H latent or None, readout text)."""
     key, tag = name.split('|')
+    if 'primary' in rep:  # v2.18 report: the PREDk16 picks; comparators v1 / V_s1001 (WC raw)
+        if key == rep['primary']['key']:
+            r = rep['primary']['behaviours'][tag]
+            return key, tag, int(r['neuron']), None, f'{r["setting"]} #{r["neuron"]}'
+        j = {('v1', 'nose_nose'): 164, ('v1', 'nt'): 414, ('V_s1001', 'nose_nose'): 222, ('V_s1001', 'nt'): 453}[(key, tag)]
+        return ('v1_s0' if key == 'v1' else key), tag, j, None, f'WC/raw #{j}'
     if tag.startswith('x:'):  # exploratory readouts (v217_explore.py): '#J SET/T' or 'CJ(T,H)/T'
         ro = tag[2:]
         if ro.startswith('CJ('):
@@ -80,11 +86,16 @@ def main():
     import matplotlib.pyplot as plt
     ap = argparse.ArgumentParser()
     ap.add_argument('--names', required=True)
+    ap.add_argument('--rep', default='', help='report dir (default results/vision/eci_v217); v2.18: results/vision/eci_v218')
     a = ap.parse_args()
+    global REP
+    if a.rep:
+        REP = VC.REPO / a.rep
     EV = json.loads((REP / 'events.json').read_text()) if (REP / 'events.json').exists() else {}
     if (REP / 'events_explore.json').exists():
         EV.update(json.loads((REP / 'events_explore.json').read_text()))
     rep = json.loads((REP / 'report.json').read_text()) if (REP / 'report.json').exists() else {}
+    pre = 'v218_' if 'primary' in rep else ''
     V13, plans, oc, ROT = VC.plans_rot()
     OUT.mkdir(parents=True, exist_ok=True)
     for name in a.names.split(';'):
@@ -141,7 +152,7 @@ def main():
                 draw(ax, t, False)
             fig.suptitle(f'{name} ({ro}) top held-out events {p0 + 1}-{min(p0 + 10, len(tiles))}', fontsize=9)
             fig.tight_layout()
-            fig.savefig(OUT / f'{fname(name)}_p{p0 // 10}.png', dpi=105)
+            fig.savefig(OUT / f'{pre}{fname(name)}_p{p0 // 10}.png', dpi=105)
             plt.close(fig)
         nh = sum(t[0]['hit'] for t in tiles)
         fig, axs = plt.subplots(5, 10, figsize=(15, 8.2))
@@ -154,7 +165,7 @@ def main():
         fig.suptitle(f'{NAME[b]} | {key} {ro} | top-50 held-out events (all 72 non-SG videos): {nh}/50 with a {NAME[b]} label '
                      f'within +-1 s (green); orange = within +-3 s only; red = none', fontsize=9)
         fig.tight_layout(rect=(0, 0, 1, 0.96))
-        fig.savefig(OUT / f'{fname(name)}_sheet.png', dpi=55)
+        fig.savefig(OUT / f'{pre}{fname(name)}_sheet.png', dpi=55)
         plt.close(fig)
         VC.log(f'{name}: {nh}/50 hits; sheets written')
 
