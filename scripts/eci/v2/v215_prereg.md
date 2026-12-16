@@ -76,3 +76,15 @@ Decisions (applied literally):
   VPk16 frogs do not and would have to be trained, not scored).
 Reported regardless: held-out metrics of all 3 VPk16 seeds per domain, training health (eval FVE, L0, dead latents), the
 median ||c_t|| / ||x_t||.
+
+## P2 Amendment 1 (2026-12-16 ~13:05, before any VPk16 score exists; no VPk16 code array has been built or scored)
+
+- Codes step moved to GPU (partition visualize, RTX 2080 Ti; scripts/eci/v2/v215_codes.sh, plans mice_n6 / ants_n2).
+  The first CPU array (jobs 5608730 / 5608731) did not finish: mice V_s1001 identity passed on all 16 tasks (863,424 rows,
+  active sets equal on >= 99.99% of rows, rows bit-equal >= 93.5%, max |diff| 2.23), then 15 / 16 tasks never saw the
+  VPk16 train.json files created at 18:59 (BeeGFS lookup) and timed out at 10 h; ants failed at once because the 4,096 column
+  cap was applied to the 2,048-latent V_s1001 (fixed: width = min(cap, latents) per dictionary). All dictionaries now exist,
+  so every key is encoded in one pass (no waiting). T2 tolerance unchanged; the GPU run repeats T2 on every mice task
+  (V_s1001 vs eci_codes/v2_12s/first512/V_s1001.npy) and on ants in build (vs the v2.3 cache).
+- D2 seed when D1 does not pick a VPk16 dictionary (the rule above names "the D1-picked VPk16 dictionary", which then does
+  not exist): use the VPk16 seed with the best mice SG score (the D3 mice seed); same v2.9 ants criteria / fallback after that.

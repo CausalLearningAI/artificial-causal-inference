@@ -101,7 +101,8 @@ def stage(dom, root, ser, obs, tenc):
 def encode_video(V, saes, tenc, dev, cap, chunk=32768, wf=100):
     """{key: (tenc, cap) fp16} frame-max codes, frames L..tenc-L-1 (others zero); V-input keys get x + (x+1 - x-1) / 2."""
     import torch
-    out = {k: np.zeros((tenc, cap), np.float16) for k in saes}
+    cw = {k: min(cap, sae.n_latents) for k, (sae, _) in saes.items()}  # ants: cap 4096, V has 2,048 latents
+    out = {k: np.zeros((tenc, cw[k]), np.float16) for k in saes}
     needv = any(k.split('_s')[0] in V_ARMS for k in saes)
     ntok = 0
     for i0 in range(L, tenc - L, wf):
@@ -130,7 +131,7 @@ def encode_video(V, saes, tenc, dev, cap, chunk=32768, wf=100):
                 for b0 in range(0, len(xi), chunk):
                     cc = sae.encode(norm(xi[b0:b0 + chunk]), mode='threshold')
                     m.index_reduce_(0, fl[b0:b0 + chunk], cc.float(), 'amax', include_self=True)
-            out[k][i0:i1] = m.half().cpu().numpy()[:, :cap]
+            out[k][i0:i1] = m.half().cpu().numpy()[:, :cw[k]]
     return out, ntok
 
 
@@ -140,8 +141,9 @@ def cmd_encode(a):
     import v21_train as T
     root, work = Path(a.root), Path(a.work)
     T.STORE = root
-    dev = torch.device('cpu')
+    dev = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     torch.set_num_threads(int(os.environ.get('SLURM_CPUS_PER_TASK', 8)))
+    log(f'device {dev}' + (f' ({torch.cuda.get_device_name(0)})' if dev.type == 'cuda' else ''))
     cap = a.cap or CAP[a.dom]
     vids = json.loads(Path(a.plan).read_text())['tasks'][a.task]
     R = rows(a.dom)
@@ -183,6 +185,9 @@ def cmd_encode(a):
             codes, ntok = encode_video(V, saes, tenc, dev, cap)
             for k in saes:
                 acc[k].append(codes[k][fi])
+            del V
+            if not a.later:  # no second pass: free the staged copy (bounds /localhome use to the videos in flight)
+                (root / a.dom / VER / 'videos' / s / o / 'tok.f16').unlink()
             te_s += time.time() - tt
             log(f'{list(saes)[0]}..: {vi + 1}/{len(vids)} {s}/{o}: {tenc} frames, {ntok:,} tokens, {b / 1e9:.2f} GB staged '
                 f'({b / 1e6 / max(st_s, 1e-3):.1f} MB/s this video), encode {time.time() - tt:.0f}s; waited for staging {tb:.0f}s total')
