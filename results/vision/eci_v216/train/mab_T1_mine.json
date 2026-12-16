@@ -1,0 +1,73 @@
+{
+ "run": {
+  "node": "gpu148",
+  "gpus": [
+   "NVIDIA GeForce RTX 2080 Ti"
+  ],
+  "arm": "VPk16",
+  "input": "x_t",
+  "steps_run": 101,
+  "steps_schedule": 26662,
+  "tokens_used_per_sae": 413696,
+  "passes": 0.08712670940697455,
+  "passes_planned": 23,
+  "train_time_s": 6.986583232879639,
+  "steps_per_s": 14.456279505078069,
+  "n_saes_in_job": 1,
+  "contact_w": 16.527310853883574,
+  "chunk_windows": 256,
+  "loader": "v216 host-memory chunks, per-seed threads"
+ },
+ "history": {
+  "VPk16_s3001": [
+   {
+    "loss": 13101.4990234375,
+    "L0": 6313.5791015625,
+    "L1": 6787.919921875,
+    "aux": 0.0,
+    "n_dead": 0,
+    "fve": 0.10941767692565918,
+    "l0": 16.0,
+    "step": 0,
+    "elapsed_s": 0.8
+   },
+   {
+    "loss": 12810.09765625,
+    "L0": 6222.87451171875,
+    "L1": 6587.2236328125,
+    "aux": 0.0,
+    "n_dead": 0,
+    "fve": 0.14913702011108398,
+    "l0": 16.0,
+    "step": 50,
+    "elapsed_s": 4.4
+   },
+   {
+    "loss": 12049.951171875,
+    "L0": 5792.939453125,
+    "L1": 6257.01123046875,
+    "aux": 0.0,
+    "n_dead": 0,
+    "fve": 0.2370266318321228,
+    "l0": 16.0,
+    "step": 100,
+    "elapsed_s": 7.0
+   }
+  ]
+ },
+ "identity": {
+  "reference": "results/vision/eci_v216/train/mab_T1_ref.json",
+  "common_steps": 3,
+  "fields": [
+   "loss",
+   "L0",
+   "L1",
+   "aux",
+   "n_dead",
+   "fve",
+   "l0"
+  ],
+  "mismatches": [],
+  "pass": true
+ }
+}
