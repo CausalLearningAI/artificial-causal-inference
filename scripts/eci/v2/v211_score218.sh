@@ -1,7 +1,7 @@
 #!/bin/bash
 # ECI v2.11 amendment score (v211_score218.py). Inputs staged to $LOCAL_DIR, removed at exit.
 #SBATCH --partition=defaultp
-#SBATCH --exclude=eta295,eta310,eta380
+#SBATCH --exclude=eta295,eta296,eta310,eta380
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=200G
 #SBATCH --time=04:00:00

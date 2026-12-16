@@ -3,7 +3,7 @@
 #   test: sbatch --array=0 scripts/eci/v2/v211_enc218.sh --frames 400 --out /mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_11/mice/v218_test
 #   full: sbatch --array=0-137%24 scripts/eci/v2/v211_enc218.sh
 #SBATCH --partition=defaultp
-#SBATCH --exclude=eta295,eta310,eta380
+#SBATCH --exclude=eta295,eta296,eta310,eta380
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=64G
 #SBATCH --time=02:00:00
