@@ -238,6 +238,9 @@ VZ.load_full_codes = _load_full_codes
 import build_explorer as BE  # noqa: E402
 
 DOMOBJ = {'mice': BE.MICE, 'ants': BE.ANTS, 'frogs': BE.FROGS}
+_md = BE.motion_delta
+# the frozen v2 (PREDk16) has no motion input and no sae.pt in the dataset tree: motion delta 0
+BE.motion_delta = lambda cfg: 0 if cfg.sae in V2F_SAE.values() else _md(cfg)
 if HEAT_STYLE != 'patch':  # clip heat style (src/eci/viz.py _overlay_rgb; 'alpha' = one pink colour + max-patch outline)
     _tile_frames = BE.tile_frames
     BE.tile_frames = lambda *a, **k: _tile_frames(*a, **{**k, 'style': k.get('style', HEAT_STYLE)})
