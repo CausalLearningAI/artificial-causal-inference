@@ -46,6 +46,14 @@ def graft(page, live):
     # the live page is the frozen-v2 page itself once published (its note already replaced): keep it then
     assert payload.count(OLD_NOTE) == 1 or payload.count(NEW_NOTE) == 1, 'live V2F data: the clips note changed'
     payload = payload.replace(OLD_NOTE, NEW_NOTE)
+    if os.environ.get('ATLAS_V222_BOX'):  # ECI v2.22 R9: the box is labelled superseded, the explorer's own summary above it
+        bx = json.loads(Path(os.environ['ATLAS_V222_BOX']).read_text())
+        h0 = 'h += `<h3>Discoveries on the frozen v2 <span class="tag">RANKED</span></h3>`;'
+        assert payload.count(h0) == 1, 'live V2F renderer: discoveries heading not found once'
+        payload = payload.replace(h0, 'h += (window.V222BOX||{}).summary_html + `<h3>Discoveries on the frozen v2 '
+                                  '<span class="pre">SUPERSEDED</span></h3>` + (window.V222BOX||{}).superseded_html;')
+        assert payload.startswith('\n<script>\nwindow.V2F = ')
+        payload = '\n<script>\nwindow.V222BOX = ' + json.dumps(bx) + ';\n' + payload[len('\n<script>\n'):]
     for s in (VF.BTN, VF.BOX, VF.CSS):
         assert s in live, f'live page lacks the frozen-v2 box part {s[:60]!r}'
     anchor = '>Alignment</button>'

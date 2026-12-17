@@ -653,7 +653,7 @@ class Cfg:
 
 
 def extra_cols(tidy):
-    return [c for c in tidy.columns if c not in KNOWN]
+    return [c for c in tidy.columns if c not in KNOWN and not str(c).startswith('v222_')]  # v2.22 row annotations are not settings
 
 
 def default_primary(tidy, kv):
