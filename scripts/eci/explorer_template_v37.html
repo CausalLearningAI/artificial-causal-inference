@@ -984,7 +984,7 @@ function conceptChip(j){
   const [rep, r, mem] = c, others = mem.filter(x => x!==+j);
   return rep===+j
     ? `<span class="chip na" title="${esc(`Concept group of #${rep}: neurons whose frame codes correlate r ≥ 0.8 with it (${others.map(x=>'#'+x).join(', ')}) are listed elsewhere on this model's ${DATA.domain} searches as the same concept.`)}">concept of ${others.length + 1}</span>`
-    : `<span class="chip na" title="${esc(`Same concept as #${rep}: frame codes correlate r = ${r} (≥ 0.8) with #${rep}, which has the smaller p on this model's ${DATA.domain} searches. Group: ${mem.map(x=>'#'+x).join(', ')}.`)}">≈ #${rep}</span>`;
+    : `<span class="chip na" title="${esc(`Same concept as #${rep}: frame codes correlate ${r!=null ? `r = ${r}` : 'r ≥ 0.8'} with #${rep}, which has the smaller p on this model's ${DATA.domain} searches. Group: ${mem.map(x=>'#'+x).join(', ')}.`)}">≈ #${rep}</span>`;
 }
 function chipsHTML(r){
   // the stability chip was removed (user, 2026-10-22: ambiguous); only warning chips remain

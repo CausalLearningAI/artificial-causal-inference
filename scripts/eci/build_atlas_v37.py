@@ -1011,15 +1011,16 @@ def prep_v1_p(dom_name, sae, V):
     have = []
     for root, dst in [(base, V / 'nesP')] + [(s, V / 'nesP_sub' / s.name) for s in sorted((base / 'subsets').glob('*'))
                                               if s.is_dir()]:
+        if dst.exists():  # fresh mirror (the base outcome dir holds the other outcomes' sub dirs)
+            shutil.rmtree(dst)
         for kind, sub, *_ in OUTS:
             s = root / sub if sub != '.' else root
             d = dst / sub if sub != '.' else dst
             if not (s / 'summary.csv').exists():
                 continue
-            if d.exists():
-                shutil.rmtree(d) if not d.is_symlink() else d.unlink()
             mirror_outcome(d, [s])
-            hw = v1_page_window(d, kind) if dom_name == 'mice' else []
+            # latency keeps the runners' primary common window (its W check needs window = W frames)
+            hw = v1_page_window(d, kind) if dom_name == 'mice' and kind != 'latency' else []
             if dst.name == 'nesP':
                 have.append(kind)
             log(f'prep v1 p-rule: {s} -> {d}' + (f'; whole-habituation window for {hw}' if hw else ''))

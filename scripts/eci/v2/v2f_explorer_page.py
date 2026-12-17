@@ -13,6 +13,7 @@ live files to remove, sizes. Checks: every script of the page passes node --chec
   python scripts/eci/v2/v2f_explorer_page.py
 """
 import hashlib
+import os
 import json
 import re
 import shutil
@@ -22,12 +23,12 @@ import time
 from pathlib import Path
 
 REPO = Path('/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference')
-SITE = REPO / 'results/vision/eci_atlas_v2f/site'
+SITE = REPO / os.environ.get('ATLAS_SITE', 'results/vision/eci_atlas_v2f/site')  # ECI v2.20: env overrides
 LIVE = REPO / 'atlas/index.html'
 LIVE_MAN = REPO / 'atlas/manifest.json'
 AMAP = REPO / 'atlas/asset_map.json'
-LIVE_SITE = REPO / 'results/vision/eci_atlas_v37/site'
-OUT = REPO / 'atlas/draft_v2_explorer'
+LIVE_SITE = REPO / os.environ.get('ATLAS_LIVE_SITE', 'results/vision/eci_atlas_v37/site')
+OUT = REPO / os.environ.get('ATLAS_DRAFT', 'atlas/draft_v2_explorer')
 sys.path.insert(0, str(REPO / 'scripts/eci/v2'))
 import v2freeze_page as VF  # noqa: E402  (BTN, BOX, CSS of the frozen-v2 box)
 
