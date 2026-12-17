@@ -1,0 +1,83 @@
+"""
+Budget check of the frozen-v2 explorer (task: no budget-handling bug): for every v2 (frozen) entry of the assembled page,
+outcome, comparison and neuron budget (prefix 128 / 256), the number of discoveries the page lists (full cohort) must
+equal the number of selected neurons in the NES / NESS output files (summary.csv rows of the runner's primary setting
+with a neuron, round >= 1). Also the selected neuron ids must match. Writes <site>/../budget_check.json, fails loud.
+  python scripts/eci/v2/v2f_explorer_check.py [--site results/vision/eci_atlas_v2f/site]
+"""
+import argparse
+import json
+from pathlib import Path
+
+import pandas as pd
+
+REPO = Path('/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference')
+SUB = {'boutratemaxpool': 'maxpool_bouts', 'meanactivationma': '.', 'xlatencymax': 'maxpool_latency'}
+NES = {'v2fmice': 'results/vision/eci_v2_nes/mice/nes/v2tmp_PREDk16_s2901',
+       'v2fants': 'results/vision/eci_v212d/ants/nes/v2tmp_PREDk16_s2903',
+       'v2ffrogs': 'results/vision/eci_v212d/frogs/nes/v2tmp_PREDk16_s3001',
+       'v2ftad': 'results/vision/eci_v212d/tadpoles/nes/v2tmp_PREDk16_s3001'}
+NESS = {'v2fmice': 'results/vision/eci_v212d/ness/mice/v2tmp_PREDk16_s2901/dines',
+        'v2fants': 'results/vision/eci_v212d/ness/ants_eci30/v2tmp_PREDk16_s2903/dines',
+        'v2ffrogs': 'results/vision/eci_v212d/ness/frogs/v2tmp_PREDk16_s3001/dines',
+        'v2ftad': 'results/vision/eci_v212d/ness/frogs_tadpole/v2tmp_PREDk16_s3001/dines'}
+
+
+def page_data(site):
+    s = (site / 'index.html').read_text()
+    i = s.find('const ALL = ')
+    return json.loads(s[i + len('const ALL = '):s.find('\n', i)].rstrip(';'))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--site', default=str(REPO / 'results/vision/eci_atlas_v2f/site'))
+    site = Path(ap.parse_args().site)
+    D = page_data(site)
+    rows, bad = [], []
+    for e in D['saes']:
+        if e['model']['model'] != 'new':
+            continue
+        base = next(t for t in NES if e['tag'].startswith(t))
+        meth = e['model']['method']
+        root = REPO / (NES if meth == 'NES' else NESS)[base]
+        for o in e['outcomes']:
+            oid = o['id']
+            sub = SUB[oid[1:] if meth != 'NES' and oid.startswith('d') else oid]
+            R = json.loads((site / e['rfiles'][oid]).read_text())['results']
+            t = pd.read_csv(root / sub / 'summary.csv') if sub != '.' else pd.read_csv(root / 'summary.csv')
+            st = o['setting']
+            for aid in sorted({k.split('|')[1] for k in R if k.startswith(oid + '|')}):
+                a0 = aid[4:] if aid.startswith('tad_') else aid
+                for p in (128, 256):
+                    k = f'{oid}|{aid}|{p}|full'
+                    if k not in R:
+                        continue
+                    if R[k].get('blocked'):
+                        continue
+                    pg = sorted(int(r['neuron']) for r in R[k]['rows'])
+                    sp = f'p{p}' + st[st.index('_'):]
+                    q = t[(t['analysis_id'].astype(str) == a0) & (t['setting'] == sp) & t['neuron'].notna()]
+                    if 'round' in q.columns:
+                        q = q[q['round'] >= 1]
+                    fs = sorted(int(x) for x in q['neuron'])
+                    ok = pg == fs
+                    rows.append({'entry': e['sae'], 'method': meth, 'outcome': oid, 'analysis': aid, 'prefix': p,
+                                 'setting': sp, 'page': len(pg), 'files': len(fs), 'ok': ok})
+                    if not ok:
+                        bad.append({**rows[-1], 'page_neurons': pg, 'file_neurons': fs})
+    tot = {}
+    for r in rows:
+        x = tot.setdefault(f'{r["entry"].split("@")[0].split("#")[-1]} {r["method"]} p{r["prefix"]}', [0, 0])
+        x[0] += r['page']
+        x[1] += r['files']
+    out = {'n_checked': len(rows), 'n_mismatch': len(bad), 'mismatches': bad,
+           'totals_page_vs_files': tot, 'rows': rows}
+    (site.parent / 'budget_check.json').write_text(json.dumps(out, indent=1))
+    print(json.dumps({k: v for k, v in out.items() if k != 'rows'}, indent=1))
+    if bad or not rows:
+        raise SystemExit('budget check FAILED')
+
+
+if __name__ == '__main__':
+    main()

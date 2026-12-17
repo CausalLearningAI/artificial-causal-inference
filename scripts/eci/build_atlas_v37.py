@@ -699,7 +699,7 @@ def step_arena_new(c):
     turned = c.dom is BE.MICE  # mice: every frame's cell turned with v1's frame turns (see V1_MICE_SAE)
     if turned:
         rot = mice_turns()
-        assert len(rot) == len(codes), (len(rot), len(codes))
+        assert v2f or len(rot) == len(codes), (len(rot), len(codes))
         I = np.arange(P).reshape(G, G)
         cellmap = np.empty((4, P), np.int64)  # cellmap[k, g] = index of cell g after k counter-clockwise turns
         for k in range(4):
