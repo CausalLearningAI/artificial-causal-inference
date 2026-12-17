@@ -53,7 +53,7 @@ def main():
                             continue
                         if L == 'frame':
                             nh = int((mm >= 0.2 * mm.max()).sum())
-                            before.append(nh * (tile0 / G) ** 2)
+                            before.append(nh * ((bc / G) * (tile0 / max(Wf, Hf))) ** 2)
                             after.append(nh * ((bc / G) * (tile1 / crop)) ** 2)
                         if org is not None:
                             iy, ix = np.unravel_index(int(np.argmax(mm)), mm.shape)
