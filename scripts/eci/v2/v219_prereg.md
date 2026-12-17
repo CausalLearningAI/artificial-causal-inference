@@ -67,3 +67,22 @@ then test the fix.
 ## Budget puzzle (task 3), measured before this file from result.json and the page data only
 To report: hits per budget for v1 / v2.0 / frozen v2 per contrast, and the page mechanism. No change of the NES test
 scheme is proposed unless the measurements show a real budget effect in the result files themselves.
+
+## Amendment A1 (2026-12-17 ~01:50), written after the first C1-C4 scores, BEFORE scoring anything below
+Seen: C3 (bootstrap first-pick stability, mean activation, budget 256) v1 0.894 vs v2 0.607, v2 - v1 -0.288
+[-0.440, -0.118] = v2 WORSE by the pre-declared rule; C2 top-10 day replication v2 better (+0.075 [+0.025, +0.100]).
+Diagnosis (scripts/eci/v2/v219_diag.py, diag_c3.json): in v2 the largest |tau| values are close together (wt 2->3:
+#66 -4.72, #73 -4.49, #94 -4.38, #120 +4.31, #104 -4.22), so NES's pick rule (largest |tau| in CODE UNITS among the
+significant) swaps between them under resampling; v1 has one dominant neuron per transition (#123 16.66 vs 10.12 next).
+The swapping v2 neurons often have a much larger |t| than the pick (#66 t -5.3 vs #73 t -15.5), i.e. the |tau| rule
+prefers the large-scale noisy neuron. Code units are not comparable across neurons (each neuron's scale is arbitrary).
+Tests pre-declared now (both models, same data, same budgets, same 500 resamples):
+- A1a: C1-C3 re-scored with the scale-free pick rule = smallest p among the Bonferroni-significant (= largest |t| =
+  largest standardized paired effect dz within a contrast; NES runner option --select p). PRIMARY for the amendment:
+  C3 pick stability under select-p.
+- A1b: concept-level C3 under the original |tau| rule: a resample pick counts as the same discovery if the Pearson
+  correlation of its per-video mean activation (432 videos) with the full-data pick is >= 0.8.
+Decision: if under A1a v2 is not worse than v1 on C3 (CI not excluding 0 in v1's favour) and not worse on C2, the C3
+deficit is a property of the |tau| rule on v2's flatter effect profile, and I will PROPOSE select-p as the NES pick
+rule for v2 (a test-scheme change; needs PI sign-off; the dictionary stays frozen). If v2 is still worse under A1a,
+v2 discoveries are less stable and I report that as such.
