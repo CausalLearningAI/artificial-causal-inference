@@ -68,7 +68,7 @@ def runner_picks(root, out, budget, aid):
     if 'neuron' not in q or q['neuron'].isna().all():
         return []
     q = q[q['round'] >= 1].sort_values('round')
-    return [(int(r.neuron), int(r['round']), float(r.tau), float(r.p)) for r in q.itertuples()]
+    return [(int(a), int(b), float(c), float(d)) for a, b, c, d in zip(q['neuron'], q['round'], q['tau'], q['p'])]
 
 
 def page_picks(tag):

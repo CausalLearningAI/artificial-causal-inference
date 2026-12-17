@@ -976,11 +976,22 @@ function armCounts(a){
     return [['male pools (control)', pools(v => at(v) && v[4]==='m').size], ['female pools (treatment)', pools(v => at(v) && v[4]==='f').size]]; }
   return [['wt (control)', V.filter(v => v[1]===a.stage && v[2]==='wt').length], ['het (treatment)', V.filter(v => v[1]===a.stage && v[2]==='het').length]];
 }
+/* ECI v2.20 concept groups (DATA.concept: neuron -> [representative, frame-code r, members]): neurons whose frame codes
+   correlate r >= 0.8 with a better-p neuron of the same model and domain are marked as the same concept */
+function conceptChip(j){
+  const c = (DATA.concept||{})[j];
+  if(!c) return '';
+  const [rep, r, mem] = c, others = mem.filter(x => x!==+j);
+  return rep===+j
+    ? `<span class="chip na" title="${esc(`Concept group of #${rep}: neurons whose frame codes correlate r ≥ 0.8 with it (${others.map(x=>'#'+x).join(', ')}) are listed elsewhere on this model's ${DATA.domain} searches as the same concept.`)}">concept of ${others.length + 1}</span>`
+    : `<span class="chip na" title="${esc(`Same concept as #${rep}: frame codes correlate r = ${r} (≥ 0.8) with #${rep}, which has the smaller p on this model's ${DATA.domain} searches. Group: ${mem.map(x=>'#'+x).join(', ')}.`)}">≈ #${rep}</span>`;
+}
 function chipsHTML(r){
   // the stability chip was removed (user, 2026-10-22: ambiguous); only warning chips remain
   const pi = FROGS() ? sessionInfo(r.neuron) : periodInfo(r.neuron);
   let h = '';
   if(isArt(r.neuron)) h+=`<span class="chip warn" title="${esc(DATA.artefact_text[r.neuron]||'likely artefact')}">⚠ artefact</span>`;
+  h += conceptChip(r.neuron);
   return h + pi.warn;
 }
 
@@ -1162,7 +1173,7 @@ function renderAllList(){
   for(const x of L){
     const tags = x.hits.map(({a,r})=>`<span class="tag ${r.tau>0?'up':'down'}" title="${esc(longLabel(a))}: tau ${fmtTau(r.tau)} ${esc(outcome().unit)}, p ${fmtP(r.p)}">${shortLabel(a)}${r.tau>0?'▲':'▼'}</span>`).join('');
     const art = isArt(x.neuron);
-    h+=`<tr data-n="${x.neuron}" class="${x.neuron===state.neuron?'on':''}" tabindex="0"><td class="id">#${x.neuron}</td><td class="num">${x.count}</td><td><span class="tags">${tags}</span></td><td class="num">${fmtP(x.best)}</td><td>${art?`<span class="chip warn" title="${esc(DATA.artefact_text[x.neuron]||'likely artefact')}">⚠</span>`:''}</td></tr>`;
+    h+=`<tr data-n="${x.neuron}" class="${x.neuron===state.neuron?'on':''}" tabindex="0"><td class="id">#${x.neuron}</td><td class="num">${x.count}</td><td><span class="tags">${tags}</span></td><td class="num">${fmtP(x.best)}</td><td>${art?`<span class="chip warn" title="${esc(DATA.artefact_text[x.neuron]||'likely artefact')}">⚠</span>`:''}${conceptChip(x.neuron)}</td></tr>`;
   }
   S.innerHTML = h+'</tbody></table></div>';
   for(const b of S.querySelectorAll('th button')) b.onclick=()=>{ state.sort=b.dataset.s; render(); };

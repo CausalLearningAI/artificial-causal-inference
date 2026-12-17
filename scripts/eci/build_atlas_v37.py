@@ -965,8 +965,65 @@ def step_prep_online():
             ss = [s / sub if sub != '.' else s for s in srcs if (s / sub).is_dir()]
             if ss and mirror_outcome(V / meth / sub if sub != '.' else V / meth, ss):
                 have[meth].append(kind)
+    if V1P:
+        have['nesP'] = prep_v1_p(dom_name, sae, V)
     (V / 'prep.json').write_text(json.dumps({'sae': sae, 'methods_src': str(M), 'have': have}, indent=1))
     log(f'prep online {A.dom}: {V}; outcomes {have}')
+
+
+# ECI v2.20: ATLAS_V1_NES=<root> -> the online (v1) model's NES rows come from the scale-free pick rule runs
+# <root>/<spec>/<sae> (scripts/eci/v2/v220_nes.sh), not from the published v36 data (|tau| rule, NES code before the
+# 2026-10-04 overlap fix). Same settings as the v1 page: mice analyses with a habituation side keep the page's window
+# (habituation on its whole 30 min = the runners' 'hwhole' rows, relabelled to the primary window key).
+V1P = os.environ.get('ATLAS_V1_NES')
+V1P_SPEC = {'mice': 'v1_mice', 'ants': 'v1_ants30', 'frogs': 'v1_frogs'}
+
+
+def v1_page_window(d, kind):
+    """mice: in d/summary.csv every analysis with 'hwhole' rows gets them as its primary-window rows (window and setting
+    renamed, the last-15-min rows dropped); its result.json is copied with the same key renaming (stop reasons)."""
+    pw = 'common' if kind == 'latency' else 'full'
+    t = pd.read_csv(d / 'summary.csv')
+    hw = set(t.loc[t['window'] == 'hwhole', 'analysis_id'].astype(str))
+    if not hw:
+        return []
+    keep = ~(t['analysis_id'].astype(str).isin(hw) & (t['window'] == pw))
+    t = t[keep].copy()
+    m = t['window'] == 'hwhole'
+    t.loc[m, 'setting'] = t.loc[m, 'setting'].str.replace('_hwhole', f'_{pw}', regex=False)
+    t.loc[m, 'window'] = pw
+    t.to_csv(d / 'summary.csv', index=False)
+    for aid in sorted(hw):
+        rd = d / aid
+        if not (rd / 'result.json').exists():
+            continue
+        r = json.loads((rd / 'result.json').read_text())
+        r.update({k.replace('_hwhole', f'_{pw}'): v for k, v in list(r.items()) if k.endswith('_hwhole')})
+        rd.unlink() if rd.is_symlink() else shutil.rmtree(rd)
+        rd.mkdir()
+        (rd / 'result.json').write_text(json.dumps(r))
+    return sorted(hw)
+
+
+def prep_v1_p(dom_name, sae, V):
+    pr = ROOT / V1P / V1P_SPEC[A.dom] / sae
+    base = pr / 'pairs' if (pr / 'pairs' / 'summary.csv').exists() else pr
+    have = []
+    for root, dst in [(base, V / 'nesP')] + [(s, V / 'nesP_sub' / s.name) for s in sorted((base / 'subsets').glob('*'))
+                                              if s.is_dir()]:
+        for kind, sub, *_ in OUTS:
+            s = root / sub if sub != '.' else root
+            d = dst / sub if sub != '.' else dst
+            if not (s / 'summary.csv').exists():
+                continue
+            if d.exists():
+                shutil.rmtree(d) if not d.is_symlink() else d.unlink()
+            mirror_outcome(d, [s])
+            hw = v1_page_window(d, kind) if dom_name == 'mice' else []
+            if dst.name == 'nesP':
+                have.append(kind)
+            log(f'prep v1 p-rule: {s} -> {d}' + (f'; whole-habituation window for {hw}' if hw else ''))
+    return have
 
 
 def step_dump_online():
@@ -986,7 +1043,7 @@ def step_dump_online():
     ar = np.load(src / '_cache' / 'explorer' / 'arena.npz')
     vm = BE._vt(dom)[0]
     res_all, analyses = {}, {}
-    for meth in ('dines', 'nesC'):
+    for meth in ('dines', 'nesC') + (('nesP',) if V1P else ()):
         if not (V / meth).is_dir():
             continue
         c.outcomes, c.extras = [], []
@@ -994,12 +1051,25 @@ def step_dump_online():
         if not outs:
             continue
         R = annotate_status(BE.search_results(c, outs, analyses, top=True), outs)
+        subs = {}  # ECI v2.20: the p-rule runs of the page's line / sex strata (mice)
+        if meth == 'nesP' and (V / 'nesP_sub').is_dir():
+            for sd in sorted(x for x in (V / 'nesP_sub').iterdir() if x.is_dir()):
+                so = []
+                for o in outs:
+                    sub = next(s_ for _, s_, oid_, *_r in OUTS if oid_ == o['id'])
+                    d = sd / sub if sub != '.' else sd
+                    if (d / 'summary.csv').exists():
+                        so.append({**o, 'dir': d, 'tidy': c.trim(pd.read_csv(d / 'summary.csv'))})
+                if so:
+                    subs[sd.name] = BE.search_results(c, so, {}, top=False)
         vals, extra = {}, {}
         for o in outs:
             ids, Y = BE.video_outcome(c, o)
             ix = ids.get_indexer(vm['observation_id'].astype(str))
             js = sorted({r['neuron'] for k, x in R.items() if k.startswith(o['id'] + '|') for r in x['rows']}
-                        | {t[0] for k, x in R.items() if k.startswith(o['id'] + '|') for t in x.get('top', [])})
+                        | {t[0] for k, x in R.items() if k.startswith(o['id'] + '|') for t in x.get('top', [])}
+                        | {r['neuron'] for S_ in subs.values() for k, x in S_.items() if k.startswith(o['id'] + '|')
+                           for r in x['rows']})
             vals[o['id']] = {str(j): [BE.sig4(v) for v in Y[ix, int(j)]] for j in js}
             if o['kind'] != 'latency':
                 print(f'[{tag}] {meth} {o["id"]}: tau check vs per-video values, max relative diff '
@@ -1010,7 +1080,7 @@ def step_dump_online():
                                      'vals': {}}
         for j, e in extra.items():
             e['vals'] = {oid: v[j] for oid, v in vals.items() if j in v}
-        res_all[meth] = {'results': R, 'vals': vals, 'extra': extra,
+        res_all[meth] = {'results': R, 'vals': vals, 'extra': extra, 'subsets': subs,
                          'lwin': {o['id']: {aid: BE.sig4(BE.latency_W(o, aid) / dom.fps) for aid in c.order
                                             if (BE.primary_rows(o)['analysis_id'] == aid).any()}
                                   for o in outs if o['kind'] == 'latency'},
@@ -2464,8 +2534,45 @@ def link_online_builds():
     if OUT.resolve() == OUT37.resolve():
         return
     for b in sorted((OUT37 / 'build').glob('online_*')):
+        if (OUT / 'build' / b.name).is_dir() and not (OUT / 'build' / b.name).is_symlink():
+            log(f'assemble: {OUT / "build" / b.name} is this build\'s own (kept)')
+            continue
         link(b.resolve(), OUT / 'build' / b.name)
         log(f'assemble: {OUT / "build" / b.name} -> {b.resolve()}')
+
+
+def add_v1_p(ent, e, P, Cm, write, load36):
+    """ECI v2.20: entry ent (online NES) gets the p-rule searches P (full cohort + strata) and the family C searches Cm
+    in new data files <tag>v220_r_<outcome>.json; per-video values: the published ones, then family C's, then P's;
+    neurons without a v36 entry get no-clip entries (one extra neuron file)."""
+    for o in ent['outcomes']:
+        oid = o['id']
+        R = {k: v for k, v in P['results'].items() if k.startswith(oid + '|')}
+        if Cm:
+            R.update({k: v for k, v in Cm['results'].items() if k.startswith(oid + '|')})
+        old = load36(e['rfiles'][oid], e)
+        F = {'results': R, 'subsets': {n: {k: v for k, v in S_.items() if k.startswith(oid + '|')}
+                                       for n, S_ in P.get('subsets', {}).items()}}
+        V_ = dict((old.get('vals') or {}).get(oid, {}))
+        for M_ in ([Cm] if Cm else []) + [P]:
+            V_.update(M_['vals'].get(oid, {}))
+        if V_:
+            F['vals'] = {oid: V_}
+        ent['rfiles'][oid] = write(f'{e["tag"]}v220_r_{oid}.json', F)
+    for M_ in ([Cm] if Cm else []) + [P]:
+        for x in M_.get('analyses_meta', []):
+            if not any(a['id'] == x['id'] for a in ent['analyses']):
+                ent['analyses'].append(x)
+        ent['lwin'] = {**ent.get('lwin', {}), **M_.get('lwin', {})}
+    extra = {**(Cm['extra'] if Cm else {}), **P['extra']}
+    if extra:
+        nf = ent['nfile']['max']
+        f = write(f'{e["tag"]}v220_xn.json', {'by': {'max': extra}})
+        nf['files'].append(f)
+        for j in extra:
+            nf['of'][j] = len(nf['files']) - 1
+    ent['note'] = ent.get('note', '') + (' NES rows: the scale-free pick rule (smallest p) on the current NES code '
+                                         '(ECI v2.20); the published |tau|-rule rows are replaced.')
 
 
 def step_assemble():
@@ -2644,7 +2751,9 @@ def step_assemble():
         nes = copy.deepcopy(base)
         for k, v in base['rfiles'].items():
             put36(v, e) if not v.startswith('pre:') else None
-        if 'nesC' in on:
+        if 'nesP' in on:  # ECI v2.20: the p-rule rows replace every published NES row (+ family C, already p-rule)
+            add_v1_p(nes, e, on['nesP'], on.get('nesC'), write, load36)
+        elif 'nesC' in on:
             add_method(nes, on['nesC'], 'v37', replace=False)
         else:
             for oid, rel in base['rfiles'].items():  # materialise an inlined v36 search file
