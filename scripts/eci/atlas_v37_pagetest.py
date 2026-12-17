@@ -42,6 +42,12 @@ VJS = '''() => { const v = document.querySelector('#vM'); if(!v) return null;
           dur: v.duration, err: v.error ? v.error.code : null}; }'''
 
 
+def sel_readout(pg, ro):
+    """Select the Outcome input unless the selector is disabled (a page with one input per model, e.g. the frozen v2)."""
+    if not pg.eval_on_selector('#ax_readout', 'e => e.disabled'):
+        pg.select_option('#ax_readout', ro)
+
+
 def set_chips(pg, root, label, values):
     """Make exactly `values` pressed in the chip group `label` (None = the only group) under root."""
     js = """([root, label]) => { const R = document.querySelector(root); if(!R) return [];
@@ -116,7 +122,7 @@ with sync_playwright() as p:
             pg.select_option('#ax_model', model)
             pg.wait_for_timeout(400)
             if ro and pg.eval_on_selector('#ax_readout', 'e => e.value') != ro:
-                pg.select_option('#ax_readout', ro)
+                sel_readout(pg, ro)
                 pg.wait_for_timeout(400)
             report.append(f'{d} · {model} · outcome {ro}: entry {pg.evaluate("() => DATA.sae")}')
             for meth in pg.eval_on_selector_all('#ax_method option', 'os => os.map(o => [o.value, o.disabled, o.textContent])'):
@@ -137,7 +143,7 @@ with sync_playwright() as p:
                         pg.select_option('#ax_model', model)
                         pg.wait_for_timeout(400)
                         if ro and pg.eval_on_selector('#ax_readout', 'e => e.value') != ro:
-                            pg.select_option('#ax_readout', ro)
+                            sel_readout(pg, ro)
                             pg.wait_for_timeout(400)
                         pg.select_option('#ax_method', meth[0])
                         pg.wait_for_timeout(400)
@@ -338,7 +344,7 @@ with sync_playwright() as p:
         ros = [r[0] for r in pg.eval_on_selector_all('#ax_readout option', 'os => os.map(o => [o.value, o.disabled])') if not r[1]]
         open_al(pg)
         for ro in ros:
-            pg.select_option('#ax_readout', ro)
+            sel_readout(pg, ro)
             pg.wait_for_timeout(900)
             open_al(pg)
             for p_ in (128, 256):
@@ -364,7 +370,7 @@ with sync_playwright() as p:
         pg.select_option('#ax_model', 'new')
         pg.wait_for_timeout(700)
         if pg.eval_on_selector('#ax_readout', 'e => e.value') != 'continuous':
-            pg.select_option('#ax_readout', 'continuous')
+            sel_readout(pg, 'continuous')
             pg.wait_for_timeout(700)
         sers = ['-']
         if d == 'ants':
@@ -414,7 +420,7 @@ with sync_playwright() as p:
     pg.select_option('#ax_model', 'new')
     pg.wait_for_timeout(600)
     if pg.eval_on_selector('#ax_readout', 'e => e.value') != 'continuous':
-        pg.select_option('#ax_readout', 'continuous')
+        sel_readout(pg, 'continuous')
         pg.wait_for_timeout(600)
     set_px(pg, 128)
     pg.click('#tabCmp')
