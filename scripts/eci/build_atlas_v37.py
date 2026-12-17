@@ -1271,6 +1271,85 @@ def step_dump_tadpoles():
     log(f'dump tadpoles -> {bout}/core.json')
 
 
+def step_dump_v2f_frogs():
+    """The frozen v2 (PREDk16_s3001) on the juvenile frogs, NES + NESS entries WITHOUT clips (step 'noclip'): no per-token
+    heat path exists for the frogs dictionary here (its codes come from the v2.10 frogs codes job, another input path),
+    and the page never shows clips without real heat maps. Searches, per-video values (NES caches) and the comparison
+    metadata read through the build_explorer search functions, as step_dump_tadpoles. -> OUT/build/v2f_frogs_raw/."""
+    dom = BE.FROGS
+    sae = V2F_SAE['v2f_frogs']
+    src = ROOT / NEW['v2f_frogs'][2] / sae
+    ness = ROOT / 'results/vision/eci_v212d/ness/frogs' / sae
+    key, tg = 'v2f_frogs_raw', V2F_TAG['v2f_frogs']
+    V, bout = OUT / 'res' / key / sae, OUT / 'build' / key
+    (V / '_cache').mkdir(parents=True, exist_ok=True)
+    for f in (src / '_cache').glob('*.npz'):
+        link(f.resolve(), V / '_cache' / f.name)
+    for meth, base in (('nes', src), ('dines', ness / 'dines')):
+        for kind, sub, *_ in OUTS:
+            if (base / sub / 'summary.csv').exists():
+                mirror_outcome(V / meth / sub if sub != '.' else V / meth, [base / sub if sub != '.' else base])
+    vm, videos, obs, _ = BE._vt(dom)
+    (bout / 'data').mkdir(parents=True, exist_ok=True)
+    for f in (bout / 'data').glob('*.json'):
+        f.unlink()
+    c = make_cfg(V, sae, dom, tg, bout)
+    entries = []
+    for meth, base in (('NES', V / 'nes'), ('DINES', V / 'dines')):
+        if not base.is_dir():
+            log(f'v2f frogs: no {meth} results in {base}')
+            continue
+        c.outcomes, c.extras = [], []
+        outs = add_outcomes(c, base, '' if meth == 'NES' else 'd', V / '_cache', dines=meth == 'DINES')
+        analyses = {}
+        R = annotate_status(BE.search_results(c, outs, analyses, top=True), outs)
+        x = f'{tg}{meth.lower()}'
+        rfiles, nb, lw = {}, {}, {}
+        for o in outs:
+            ids, Y = BE.video_outcome(c, o)
+            ix = ids.get_indexer(vm['observation_id'].astype(str))
+            assert (ix >= 0).all()
+            Ro = {k: v for k, v in R.items() if k.startswith(o['id'] + '|')}
+            js = sorted({str(r['neuron']) for v in Ro.values() for r in v['rows']}
+                        | {str(t[0]) for v in Ro.values() for t in v.get('top', [])} | {str(j) for j in V2F_BEH['v2f_frogs']}, key=int)
+            vals = {j: [BE.sig4(v) for v in Y[ix, int(j)]] for j in js}
+            if o['kind'] != 'latency':
+                print(f'[{x}] {o["id"]}: tau check {BE.tau_check(vm, vals, Ro, o["id"], dom=dom):.2e}')
+            else:
+                lw[o['id']] = {aid: BE.sig4(BE.latency_W(o, aid) / dom.fps) for aid in c.order
+                               if (BE.primary_rows(o)['analysis_id'] == aid).any()}
+            for j in js:
+                nb.setdefault(j, {'noclip': True, 'artefact': False, 'vals': {}})['vals'][o['id']] = vals[j]
+            f = f'{x}_r_{o["id"]}.json'
+            (bout / 'data' / f).write_text(json.dumps({'results': Ro}, separators=(',', ':')))
+            rfiles[o['id']] = f'assets/data/{f}'
+        nf = f'{x}_n.json'
+        (bout / 'data' / nf).write_text(json.dumps({'by': {'max': nb}}, separators=(',', ':')))
+        ans = [analyses[a] for a in c.order if a in analyses]
+        po = []
+        for o in outs:
+            q = {k: o[k] for k in ('id', 'label', 'codes', 'unit', 'kind', 'agg')}
+            q.update(bout=o['kind'] == 'rate', prefixes=sorted(int(p) for p in BE.primary_rows(o)['prefix'].unique()
+                                                               if int(p) in (128, 256)),
+                     setting=str(BE.primary_rows(o)['setting'].iloc[0]))
+            po.append(q)
+        e = {'sae': f'{sae}@{meth.lower()}', 'tag': x, 'model': {'model': 'new', 'method': meth}, 'domain': 'frogs',
+             'outcomes': po, 'analyses': ans, 'subsets': {}, 'rfiles': rfiles, 'pre': {}, 'lwin': lw,
+             'nfile': {'max': {'files': [f'assets/data/{nf}'], 'of': {j: 0 for j in nb}}},
+             'artefact': [], 'artefact_text': {}, 'sub_ui': False, 'videos': videos, 'obs': obs,
+             'arms': ['WT', 'FoxP1', 'En1'], 'subject': 'frog', 'subjects': 'frogs', 'top': 3,
+             'vnote': BE.VIEW['frogs'].get('vnote', ''), 'heat_kind': 'none', 'v2f': True, 'v2spec': V2F_SPEC['v2f_frogs'],
+             'n_frames': int(len(np.load(V2F_BEE / 'frogs' / 'nes_codes' / sae / 'n_fg.npy', mmap_mode='r'))),
+             'noclip_note': 'Frozen v2 on frogs: no clips (the per-token heat maps of the frogs dictionary are not '
+                            'computed for this page); searches and per-video values only'}
+        entries.append(e)
+        log(f'v2f frogs {meth}: ' + ', '.join(
+            f'{o["id"]} {sum(len(v["rows"]) for k, v in R.items() if k.startswith(o["id"] + "|"))} rows' for o in outs)
+            + f'; {len(nb)} neurons (no clips); {len(vm)} videos')
+    (bout / 'core.json').write_text(json.dumps({'entries': entries}, separators=(',', ':')))
+    log(f'dump v2f frogs -> {bout}/core.json')
+
+
 # ---------------------------------------------------------------------- assemble
 def v36_all():
     s = V36_PAGE.read_text()
@@ -2721,7 +2800,9 @@ if __name__ == '__main__':
     if steps == ['assemble']:
         step_assemble()
         sys.exit(0)
-    if A.model == 'new' and A.dom in ('frogs_tad', 'v2_frogs_tad', 'v2f_frogs_tad') and steps == ['tad']:
+    if A.model == 'new' and A.dom == 'v2f_frogs' and steps == ['noclip']:
+        step_dump_v2f_frogs()
+    elif A.model == 'new' and A.dom in ('frogs_tad', 'v2_frogs_tad', 'v2f_frogs_tad') and steps == ['tad']:
         step_dump_tadpoles()
     elif A.model == 'new' and A.dom == 'v2_frogs_tad':  # tadpole clips: the standard steps on the tadpole domain
         tad_setup(clips=True)
