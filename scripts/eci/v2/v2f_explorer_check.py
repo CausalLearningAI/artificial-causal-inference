@@ -66,16 +66,35 @@ def main():
                                  'setting': sp, 'page': len(pg), 'files': len(fs), 'ok': ok})
                     if not ok:
                         bad.append({**rows[-1], 'page_neurons': pg, 'file_neurons': fs})
+    # budget buttons: the page enables a budget for an outcome when it is in outcome.prefixes; each enabled budget must
+    # have been searched (n_tested_total > 0) for EVERY comparison of that outcome (families A and B included), else the
+    # page shows empty lists that are not NES results (the superseded v2.0 bug at 256, results/vision/eci_v219/budget.md)
+    btn = []
+    for e in D['saes']:
+        for o in e['outcomes']:
+            if not e['rfiles'].get(o['id']) or e['rfiles'][o['id']].startswith('pre:'):
+                continue
+            R = json.loads((site / e['rfiles'][o['id']]).read_text())['results']
+            aids = sorted({k.split('|')[1] for k in R if k.startswith(o['id'] + '|')})
+            for p in o.get('prefixes', []):
+                miss = [a for a in aids if not R.get(f'{o["id"]}|{a}|{p}|full', {}).get('blocked') and
+                        not (R.get(f'{o["id"]}|{a}|{p}|full', {}).get('n_tested_total') or 0) > 0]
+                btn.append({'entry': e['sae'], 'model': e['model']['model'], 'outcome': o['id'], 'prefix': p,
+                            'comparisons': len(aids), 'not_searched': miss})
+    bad_btn = [b for b in btn if b['not_searched'] and b['model'] == 'new']
+    info_btn = [b for b in btn if b['not_searched'] and b['model'] != 'new']
     tot = {}
     for r in rows:
         x = tot.setdefault(f'{r["entry"].split("@")[0].split("#")[-1]} {r["method"]} p{r["prefix"]}', [0, 0])
         x[0] += r['page']
         x[1] += r['files']
     out = {'n_checked': len(rows), 'n_mismatch': len(bad), 'mismatches': bad,
+           'budget_buttons_checked': len(btn), 'v2_enabled_budgets_not_searched': bad_btn,
+           'other_models_enabled_budgets_not_searched (info, as published)': info_btn,
            'totals_page_vs_files': tot, 'rows': rows}
     (site.parent / 'budget_check.json').write_text(json.dumps(out, indent=1))
     print(json.dumps({k: v for k, v in out.items() if k != 'rows'}, indent=1))
-    if bad or not rows:
+    if bad or bad_btn or not rows:
         raise SystemExit('budget check FAILED')
 
 
