@@ -1,0 +1,87 @@
+subgroup line=all sex=all: 72 pools (36 het), 432 videos
+stage durations (frames per observation):
+  stage  count  min  max   mean  minutes_at_5fps
+     1     72 9000 9000 9000.0             30.0
+     2     72 4500 4500 4500.0             15.0
+     3     72 4500 4500 4500.0             15.0
+     4     72 9000 9000 9000.0             30.0
+     5     72 4500 4500 4500.0             15.0
+     6     72 4500 4500 4500.0             15.0
+summaries codes_max: 0s
+genotype_balance: {"line": {"counts": {"ash1l": {"het": 12, "wt": 12}, "kdm6b": {"het": 12, "wt": 12}, "kmt5b": {"het": 12, "wt": 12}}, "chi2_p": 1.0}, "sex": {"counts": {"f": {"het": 18, "wt": 18}, "m": {"het": 18, "wt": 18}}, "chi2_p": 1.0}, "seed": {"counts": {"1": {"het": 6, "wt": 6}, "2": {"het": 6, "wt": 6}, "3": {"het": 6, "wt": 6}, "4": {"het": 6, "wt": 6}, "5": {"het": 6, "wt": 6}, "6": {"het": 6, "wt": 6}}, "chi2_p": 1.0}, "cage_pos": {"counts": {"1": {"het": 4, "wt": 12}, "2": {"het": 10, "wt": 11}, "3": {"het": 7, "wt": 7}, "none": {"het": 15, "wt": 6}}, "chi2_p": 0.04802154731254778}, "month": {"counts": {"2024-07": {"het": 0, "wt": 1}, "2024-08": {"het": 2, "wt": 0}, "2024-09": {"het": 0, "wt": 2}, "2024-10": {"het": 2, "wt": 1}, "2024-11": {"het": 2, "wt": 2}, "2024-12": {"het": 2, "wt": 1}, "2025-01": {"het": 4, "wt": 0}, "2025-02": {"het": 2, "wt": 0}, "2025-03": {"het": 2, "wt": 0}, "2025-08": {"het": 3, "wt": 0}, "2025-09": {"het": 0, "wt": 5}, "2025-10": {"het": 4, "wt": 2}, "2025-11": {"het": 4, "wt": 6}, "2025-12": {"het": 6, "wt": 10}, "2026-01": {"het": 2, "wt": 6}, "2026-06": {"het": 1, "wt": 0}}, "chi2_p": 0.030985674703137928}, "hour": {"counts": {"09": {"het": 2, "wt": 1}, "10": {"het": 2, "wt": 4}, "11": {"het": 2, "wt": 9}, "13": {"het": 3, "wt": 1}, "14": {"het": 7, "wt": 8}, "15": {"het": 14, "wt": 12}, "16": {"het": 6, "wt": 1}}, "chi2_p": 0.11464838447583532}, "annotator": {"counts": {"MB": {"het": 1, "wt": 2}, "MF": {"het": 3, "wt": 0}, "MR": {"het": 1, "wt": 0}, "SD": {"het": 3, "wt": 2}, "SG": {"het": 10, "wt": 2}, "none": {"het": 18, "wt": 30}}, "chi2_p": 0.024660803924184127}}
+A_het_1to2 p256_max_mean_t_bonferroni_full: n=36 selected=[169] dropped=0 0.1s
+A_het_1to2 p1024_max_mean_t_bonferroni_full: n=36 selected=[662] dropped=0 0.0s
+A_het_2to3 p256_max_mean_t_bonferroni_full: n=36 selected=[150] dropped=0 0.0s
+A_het_2to3 p1024_max_mean_t_bonferroni_full: n=36 selected=[662] dropped=0 0.0s
+A_het_4to5 p256_max_mean_t_bonferroni_full: n=36 selected=[176] dropped=0 0.0s
+A_het_4to5 p1024_max_mean_t_bonferroni_full: n=36 selected=[662] dropped=0 0.0s
+A_het_5to6 p256_max_mean_t_bonferroni_full: n=36 selected=[234] dropped=0 0.0s
+A_het_5to6 p1024_max_mean_t_bonferroni_full: n=36 selected=[234] dropped=0 0.0s
+A_wt_1to2 p256_max_mean_t_bonferroni_full: n=36 selected=[169] dropped=0 0.0s
+A_wt_1to2 p1024_max_mean_t_bonferroni_full: n=36 selected=[662] dropped=0 0.0s
+A_wt_2to3 p256_max_mean_t_bonferroni_full: n=36 selected=[232] dropped=0 0.0s
+A_wt_2to3 p1024_max_mean_t_bonferroni_full: n=36 selected=[394] dropped=0 0.0s
+A_wt_4to5 p256_max_mean_t_bonferroni_full: n=36 selected=[217] dropped=0 0.0s
+A_wt_4to5 p1024_max_mean_t_bonferroni_full: n=36 selected=[514] dropped=0 0.0s
+A_wt_5to6 p256_max_mean_t_bonferroni_full: n=36 selected=[130, 225] dropped=0 0.0s
+A_wt_5to6 p1024_max_mean_t_bonferroni_full: n=36 selected=[662] dropped=0 0.0s
+B_stage1 p256_max_mean_t_bonferroni_full: n=36+36 selected=[216, 9, 228] dropped=0
+B_stage1 p1024_max_mean_t_bonferroni_full: n=36+36 selected=[337] dropped=0
+B_stage2 p256_max_mean_t_bonferroni_full: n=36+36 selected=[177] dropped=0
+B_stage2 p1024_max_mean_t_bonferroni_full: n=36+36 selected=[177] dropped=0
+B_stage3 p256_max_mean_t_bonferroni_full: n=36+36 selected=[216] dropped=0
+B_stage3 p1024_max_mean_t_bonferroni_full: n=36+36 selected=[731] dropped=0
+B_stage4 p256_max_mean_t_bonferroni_full: n=36+36 selected=[70] dropped=0
+B_stage4 p1024_max_mean_t_bonferroni_full: n=36+36 selected=[] dropped=0
+B_stage5 p256_max_mean_t_bonferroni_full: n=36+36 selected=[201] dropped=0
+B_stage5 p1024_max_mean_t_bonferroni_full: n=36+36 selected=[337] dropped=0
+B_stage6 p256_max_mean_t_bonferroni_full: n=36+36 selected=[38] dropped=0
+B_stage6 p1024_max_mean_t_bonferroni_full: n=36+36 selected=[731] dropped=0
+permutation prefix 256: selected [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] naive [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+permutation prefix 1024: selected [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] naive [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+size check: {'n_round1': 27, 'n_survive': 23}
+done in 5s -> /nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v219/nes_selp/matryoshka_btk_1024_k16_fg448al_s0
+subgroup line=all sex=all: 72 pools (36 het), 432 videos
+stage durations (frames per observation):
+  stage  count  min  max   mean  minutes_at_5fps
+     1     72 9000 9000 9000.0             30.0
+     2     72 4500 4500 4500.0             15.0
+     3     72 4500 4500 4500.0             15.0
+     4     72 9000 9000 9000.0             30.0
+     5     72 4500 4500 4500.0             15.0
+     6     72 4500 4500 4500.0             15.0
+summaries codes_max: 0s
+genotype_balance: {"line": {"counts": {"ash1l": {"het": 12, "wt": 12}, "kdm6b": {"het": 12, "wt": 12}, "kmt5b": {"het": 12, "wt": 12}}, "chi2_p": 1.0}, "sex": {"counts": {"f": {"het": 18, "wt": 18}, "m": {"het": 18, "wt": 18}}, "chi2_p": 1.0}, "seed": {"counts": {"1": {"het": 6, "wt": 6}, "2": {"het": 6, "wt": 6}, "3": {"het": 6, "wt": 6}, "4": {"het": 6, "wt": 6}, "5": {"het": 6, "wt": 6}, "6": {"het": 6, "wt": 6}}, "chi2_p": 1.0}, "cage_pos": {"counts": {"1": {"het": 4, "wt": 12}, "2": {"het": 10, "wt": 11}, "3": {"het": 7, "wt": 7}, "none": {"het": 15, "wt": 6}}, "chi2_p": 0.04802154731254778}, "month": {"counts": {"2024-07": {"het": 0, "wt": 1}, "2024-08": {"het": 2, "wt": 0}, "2024-09": {"het": 0, "wt": 2}, "2024-10": {"het": 2, "wt": 1}, "2024-11": {"het": 2, "wt": 2}, "2024-12": {"het": 2, "wt": 1}, "2025-01": {"het": 4, "wt": 0}, "2025-02": {"het": 2, "wt": 0}, "2025-03": {"het": 2, "wt": 0}, "2025-08": {"het": 3, "wt": 0}, "2025-09": {"het": 0, "wt": 5}, "2025-10": {"het": 4, "wt": 2}, "2025-11": {"het": 4, "wt": 6}, "2025-12": {"het": 6, "wt": 10}, "2026-01": {"het": 2, "wt": 6}, "2026-06": {"het": 1, "wt": 0}}, "chi2_p": 0.030985674703137928}, "hour": {"counts": {"09": {"het": 2, "wt": 1}, "10": {"het": 2, "wt": 4}, "11": {"het": 2, "wt": 9}, "13": {"het": 3, "wt": 1}, "14": {"het": 7, "wt": 8}, "15": {"het": 14, "wt": 12}, "16": {"het": 6, "wt": 1}}, "chi2_p": 0.11464838447583532}, "annotator": {"counts": {"MB": {"het": 1, "wt": 2}, "MF": {"het": 3, "wt": 0}, "MR": {"het": 1, "wt": 0}, "SD": {"het": 3, "wt": 2}, "SG": {"het": 10, "wt": 2}, "none": {"het": 18, "wt": 30}}, "chi2_p": 0.024660803924184127}}
+A_het_1to2 p256_max_mean_t_bonferroni_full: n=36 selected=[67] dropped=0 0.0s
+A_het_1to2 p4096_max_mean_t_bonferroni_full: n=36 selected=[67] dropped=6 0.0s
+A_het_2to3 p256_max_mean_t_bonferroni_full: n=36 selected=[67] dropped=0 0.0s
+A_het_2to3 p4096_max_mean_t_bonferroni_full: n=36 selected=[2814] dropped=4 0.0s
+A_het_4to5 p256_max_mean_t_bonferroni_full: n=36 selected=[67] dropped=0 0.0s
+A_het_4to5 p4096_max_mean_t_bonferroni_full: n=36 selected=[67] dropped=4 0.0s
+A_het_5to6 p256_max_mean_t_bonferroni_full: n=36 selected=[67] dropped=0 0.0s
+A_het_5to6 p4096_max_mean_t_bonferroni_full: n=36 selected=[67] dropped=4 0.0s
+A_wt_1to2 p256_max_mean_t_bonferroni_full: n=36 selected=[67] dropped=0 0.0s
+A_wt_1to2 p4096_max_mean_t_bonferroni_full: n=36 selected=[67] dropped=3 0.0s
+A_wt_2to3 p256_max_mean_t_bonferroni_full: n=36 selected=[67] dropped=0 0.0s
+A_wt_2to3 p4096_max_mean_t_bonferroni_full: n=36 selected=[1379] dropped=6 0.0s
+A_wt_4to5 p256_max_mean_t_bonferroni_full: n=36 selected=[203] dropped=0 0.0s
+A_wt_4to5 p4096_max_mean_t_bonferroni_full: n=36 selected=[203] dropped=3 0.0s
+A_wt_5to6 p256_max_mean_t_bonferroni_full: n=36 selected=[67] dropped=0 0.0s
+A_wt_5to6 p4096_max_mean_t_bonferroni_full: n=36 selected=[67] dropped=3 0.0s
+B_stage1 p256_max_mean_t_bonferroni_full: n=36+36 selected=[] dropped=0
+B_stage1 p4096_max_mean_t_bonferroni_full: n=36+36 selected=[] dropped=3
+B_stage2 p256_max_mean_t_bonferroni_full: n=36+36 selected=[] dropped=0
+B_stage2 p4096_max_mean_t_bonferroni_full: n=36+36 selected=[] dropped=19
+B_stage3 p256_max_mean_t_bonferroni_full: n=36+36 selected=[26] dropped=0
+B_stage3 p4096_max_mean_t_bonferroni_full: n=36+36 selected=[] dropped=2
+B_stage4 p256_max_mean_t_bonferroni_full: n=36+36 selected=[] dropped=0
+B_stage4 p4096_max_mean_t_bonferroni_full: n=36+36 selected=[] dropped=3
+B_stage5 p256_max_mean_t_bonferroni_full: n=36+36 selected=[119] dropped=0
+B_stage5 p4096_max_mean_t_bonferroni_full: n=36+36 selected=[] dropped=5
+B_stage6 p256_max_mean_t_bonferroni_full: n=36+36 selected=[122] dropped=0
+B_stage6 p4096_max_mean_t_bonferroni_full: n=36+36 selected=[122] dropped=2
+permutation prefix 256: selected [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1] naive [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2]
+permutation prefix 4096: selected [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] naive [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+size check: {'n_round1': 20, 'n_survive': 16}
+done in 4s -> /nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v219/nes_selp/v2tmp_PREDk16_s2901
+done
