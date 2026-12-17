@@ -92,7 +92,25 @@ NEW = {'mice': ('mice', None, 'results/vision/mice/eci/nes', 'mice'),
        'v2_ants_v3p': ('ants', 'eci_r4v3p', 'results/vision/ants/eci_r4v3p/nes', 'ants'),
        'v2_ants_v4p': ('ants', 'eci_r4v4p', 'results/vision/ants/eci_r4v4p/nes', 'ants'),
        'v2_frogs': ('frogs', None, 'results/vision/frogs/eci/nes', 'frogs'),
-       'v2_frogs_tad': ('tadpoles', None, 'results/vision/frogs/eci_tadpole_r4/nes', 'frogs')}
+       'v2_frogs_tad': ('tadpoles', None, 'results/vision/frogs/eci_tadpole_r4/nes', 'frogs'),
+       # the FROZEN v2 of 2026-12-16 (docs/eci/decisions.md D11, tag eci-v2.0: PREDk16, Matryoshka BatchTopK 4096 k 16,
+       # raw frame code = max over the mask-v5 tokens), ATLAS_V2F=1 only: its NES result sets (v1 NES settings) and NESS
+       # (results/vision/eci_v212d/ness); codes <V2F_BEE>/<dom>/nes_codes/<sae>; one ants SAE on the eci30 layout (all series)
+       'v2f_mice': ('mice', None, 'results/vision/eci_v2_nes/mice/nes', 'mice'),
+       'v2f_ants': ('ants', 'eci30', 'results/vision/eci_v212d/ants/nes', 'ants'),
+       'v2f_frogs': ('frogs', None, 'results/vision/eci_v212d/frogs/nes', 'frogs'),
+       'v2f_frogs_tad': ('tadpoles', None, 'results/vision/eci_v212d/tadpoles/nes', 'frogs')}
+V2F = os.environ.get('ATLAS_V2F') == '1'
+V2F_SAE = {'v2f_mice': 'v2tmp_PREDk16_s2901', 'v2f_ants': 'v2tmp_PREDk16_s2903', 'v2f_frogs': 'v2tmp_PREDk16_s3001',
+           'v2f_frogs_tad': 'v2tmp_PREDk16_s3001'}
+V2F_BEE = Path('/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_nes')
+V2F_CDOM = {'v2f_mice': 'mice', 'v2f_ants': 'ants', 'v2f_frogs': 'frogs', 'v2f_frogs_tad': 'tadpoles'}
+V2F_NESS = {'v2f_mice': 'mice', 'v2f_ants': 'ants_eci30', 'v2f_frogs': 'frogs', 'v2f_frogs_tad': 'frogs_tadpole'}
+V2F_TAG = {'v2f_mice': 'v2fmice', 'v2f_ants': 'v2fants', 'v2f_frogs': 'v2ffrogs', 'v2f_frogs_tad': 'v2ftad'}
+# the frozen behaviour neurons (D11) always get clips: mice nose-nose #127, nose-tail #287; ants grooming #49; frogs #122
+V2F_BEH = {'v2f_mice': (127, 287), 'v2f_ants': (49,), 'v2f_frogs': (122,)}
+# store geometry (index.npz S / G; scripts/eci/v2/v2f_heat.py GRID = the page heat grid)
+V2F_SPEC = {'v2f_mice': [1024, 64], 'v2f_ants': [None, 52], 'v2f_frogs': [None, None], 'v2f_frogs_tad': [None, None]}
 # the v2 model root (<domain>/best.json, manifest.json): ATLAS_V2_ROOT, default the frozen v2 (results/vision/eci_v2);
 # ECI v2.0 = results/vision/eci_v2_0B (PASS B). NES / NESS of every v2 model are written under results/vision/eci_v2
 # (scripts/eci/v2/nes.sh), so the NESS root V2NS never follows ATLAS_V2_ROOT. V20 = the v2.0 site (labels 'v2.0',
@@ -104,12 +122,12 @@ V2_BEE = os.environ.get('ATLAS_V2_BEE') or (
     '/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/' + V2.name.replace('eci_', '', 1) if V20 else None)
 HEAT_STYLE = os.environ.get('ATLAS_HEAT_STYLE', 'patch')  # build_explorer tile_frames style ('alpha' = pink + outline)
 V2_SERIES = {'v2_mice': 'v1', 'v2_ants_v2p': 'v2', 'v2_ants_v3p': 'v3', 'v2_ants_v4p': 'v4', 'v2_frogs': 'juv',
-             'v2_frogs_tad': 'tad'}
+             'v2_frogs_tad': 'tad', 'v2f_mice': 'v1', 'v2f_ants': 'v2', 'v2f_frogs': 'juv'}  # v2f_ants: one bg dir (eci30)
 V2_NESS = {'v2_mice': 'mice', 'v2_ants_v2p': 'ants_eci_r4v2p', 'v2_ants_v3p': 'ants_eci_r4v3p',
            'v2_ants_v4p': 'ants_eci_r4v4p', 'v2_frogs': 'frogs', 'v2_frogs_tad': 'frogs_tadpole'}
-V2_MODEL = {'smooth': 'new', 'thr': 'new (thr)', 'prob': 'new', 'map': 'new', 'hmm': 'new'}  # page model values of the v2 input sets (readout_axis)
-V2_SUF = {'smooth': '_smooth', 'thr': '', 'prob': '_prob', 'map': '_map', 'hmm': '_hmm'}
-V2_LET = {'smooth': 's', 'thr': 't', 'prob': 'p', 'map': 'm', 'hmm': 'h'}  # build tag letter per variant
+V2_MODEL = {'smooth': 'new', 'thr': 'new (thr)', 'prob': 'new', 'map': 'new', 'hmm': 'new', 'raw': 'new'}  # page model values of the v2 input sets (readout_axis)
+V2_SUF = {'smooth': '_smooth', 'thr': '', 'prob': '_prob', 'map': '_map', 'hmm': '_hmm', 'raw': ''}
+V2_LET = {'smooth': 's', 'thr': 't', 'prob': 'p', 'map': 'm', 'hmm': 'h', 'raw': 'r'}  # build tag letter per variant
 V2_TAG = 'v20' if V20 else 'v2'  # build tag prefix (pack names): v2.0 packs never collide with the frozen v2 ones
 CLIP_VAR = 'hmm' if V20 else 'smooth'  # the variant whose build carries the clip packs (the others share them)
 CLIP_READOUT = 'prob' if V20 else 'continuous'  # its page readout (v2.0: HMM P(on) is shown as readout 'prob')
@@ -138,7 +156,7 @@ TRANS = {'1to2': (1, 2), '2to3': (2, 3), '4to5': (4, 5), '5to6': (5, 6)}
 ap = argparse.ArgumentParser()
 ap.add_argument('--dom', default=None, help='build key: ' + ', '.join(NEW) + ' (new) / mice, ants, frogs (online)')
 ap.add_argument('--model', default='new', choices=('new', 'online'))
-ap.add_argument('--variant', default='d2', choices=('d2', 'd0', 'smooth', 'thr', 'prob', 'map', 'hmm'),
+ap.add_argument('--variant', default='d2', choices=('d2', 'd0', 'smooth', 'thr', 'prob', 'map', 'hmm', 'raw'),
                 help='r4: d2 / d0; v2: smooth / thr / prob / map; v2.0 (ATLAS_V2_ROOT): hmm (primary) / smooth')
 ap.add_argument('--steps', default='prep,data,patch,arena,render,dump', help='frogs_tad: tad')
 ap.add_argument('--max-pages', type=int, default=0, help='clip pages per build (build_explorer --max-pages)')
@@ -203,6 +221,8 @@ def _load_full_codes(sae_name, dataset_dir='dataset', data_dir='data', subject='
     """The R4 thresholded codes sets (<sae>_fnorm) hold codes_max only: codes_mean is then an alias of codes_max (only
     the 'max' key is used by this build)."""
     d = Path(codes_dir) if codes_dir else VZ._eci_dir(Path(dataset_dir), subject, version, domain) / 'codes' / sae_name
+    if codes_dir is None and A.dom in V2F_SAE and sae_name == V2F_SAE[A.dom]:  # the frozen v2's NES codes (BeeGFS)
+        d = V2F_BEE / V2F_CDOM[A.dom] / 'nes_codes' / sae_name
     if (d / 'codes_mean.npy').exists():
         return _lfc(sae_name, dataset_dir, data_dir, subject, version, codes_dir, domain)
     tmp = Path(os.environ.get('LOCAL_DIR') or OUT / 'tmp') / 'codes' / sae_name
@@ -469,6 +489,11 @@ def v2_name(rdom):
 def new_paths():
     dom_name, lay, nes_root, rdom = NEW[A.dom]
     key = f'{A.dom}_{A.variant}'
+    if A.dom.startswith('v2f_'):  # the frozen v2 (PREDk16): one input set (raw frame code), NESS under eci_v212d
+        assert V2F and A.variant == 'raw', (V2F, A.variant)
+        sae = V2F_SAE[A.dom]
+        return dom_name, sae, ROOT / nes_root / sae, OUT / 'res' / key / sae, OUT / 'build' / key, \
+            ROOT / 'results/vision/eci_v212d/ness' / V2F_NESS[A.dom] / sae, key
     if A.dom.startswith('v2_'):
         assert A.variant in V2_MODEL, A.variant
         sae = v2_name(rdom) + V2_SUF[A.variant]
@@ -541,7 +566,7 @@ def step_checks_new():
 def new_cfg():
     dom_name, sae, src, V, bout, M, key = new_paths()
     dom = DOMOBJ[dom_name]
-    tag = (V2_TAG + {'v2_mice': 'mice', 'v2_ants_v2p': 'v2p', 'v2_ants_v3p': 'v3p', 'v2_ants_v4p': 'v4p',
+    tag = V2F_TAG[A.dom] if A.dom.startswith('v2f_') else (V2_TAG + {'v2_mice': 'mice', 'v2_ants_v2p': 'v2p', 'v2_ants_v3p': 'v3p', 'v2_ants_v4p': 'v4p',
                      'v2_frogs': 'frogs', 'v2_frogs_tad': 'tad'}[A.dom] + V2_LET[A.variant]) if A.dom.startswith('v2_') else \
         'r4' + {'mice': 'mice', 'ants_v2': 'v2', 'ants_v3': 'v3', 'ants_v4': 'v4', 'frogs': 'frogs', 'ants_v2p': 'v2p',
                 'ants_v3p': 'v3p', 'ants_v4p': 'v4p'}[A.dom] + A.variant
@@ -562,6 +587,13 @@ def new_cfg():
     if A.dom == 'v2_mice':
         v2_subsets(c, src, sae)
     BE.plan_clips([c], A.max_pages)
+    if A.dom in V2F_BEH:  # the frozen behaviour neurons get clips even where no search lists them
+        for k in c.keys:
+            new = sorted(j for j in V2F_BEH[A.dom] if j not in c.clipplan.setdefault(k, {}))
+            for j in new:
+                c.clipplan[k][j] = set()
+            c.noclip = {x for x in c.noclip if not (x[0] == k and x[1] in V2F_BEH[A.dom])}
+            log(f'{c.tag}: frozen behaviour neurons {V2F_BEH[A.dom]}, {len(new)} added to the clips of codes_{k}')
     # the best-aligned neurons of the Alignment panel get clips for its interpretation box (user, 2026-10-22): in the
     # continuous build only (the clips the page shows for every v2 outcome input; a thresholded input can hold a neuron
     # that never fires in a series, which has no clips to render)
@@ -655,8 +687,15 @@ def step_arena_new(c):
     arena background: median of the per-video backgrounds (as build_explorer step_arena)."""
     from PIL import Image
     out = c.work / 'arena.npz'
-    cc, codes, arg, G = codes_cfg(c)
-    P, m = G * G, codes.shape[1]
+    v2f = A.dom.startswith('v2f_')
+    if v2f:  # the frozen v2: arena.npz from the stored tokens (scripts/eci/v2/v2f_heat.py merge); background only here
+        if not out.exists():
+            raise SystemExit(f'{out} missing: run scripts/eci/v2/v2f_heat.py arena + merge first')
+        cc, G = {}, int(np.load(out)['grid'])
+        P, m = G * G, 0
+    else:
+        cc, codes, arg, G = codes_cfg(c)
+        P, m = G * G, codes.shape[1]
     turned = c.dom is BE.MICE  # mice: every frame's cell turned with v1's frame turns (see V1_MICE_SAE)
     if turned:
         rot = mice_turns()
@@ -667,7 +706,7 @@ def step_arena_new(c):
             cellmap[k, np.rot90(I, k).ravel()] = np.arange(P)
         if out.exists() and not (c.work / 'arena_unturned.npz').exists():
             shutil.copy(out, c.work / 'arena_unturned.npz')
-    if not out.exists() or A.overwrite or (turned and 'turned' not in np.load(out).files):
+    if not v2f and (not out.exists() or A.overwrite or (turned and 'turned' not in np.load(out).files)):
         S = np.zeros(P * m, np.float64)
         cols = np.arange(m, dtype=np.int64)[None]
         for a in range(0, len(codes), 100_000):
@@ -774,7 +813,7 @@ def use_rotated(c):
     """mice render / dump: the v1 frame turns; r4: the turned heat files (patch_rot). The frozen v2 encodes the
     canonical (turned) frame itself, so its heat files are already in turned coordinates (patch/)."""
     c.rot, c.align = mice_turns(), 'odor'
-    if not A.dom.startswith('v2_'):
+    if not A.dom.startswith(('v2_', 'v2f_')):
         BE.patch_file = lambda cfg, key, j: cfg.work / 'patch_rot' / f'{BE.pre(key)}{int(j):04d}.npz'
 
 
@@ -837,7 +876,10 @@ def dump(c, entries, out):
         raise SystemExit(f'dump {c.tag}: {sum(not x.startswith("r4heat-") for x in sigs)} neurons without real heat '
                          f'maps: run scripts/eci/atlas_v37_r4heat_key.sh {A.dom} (MOVE=1) first')
     core['heat_kind'] = heat
-    if A.dom.startswith('v2_'):
+    if A.dom.startswith('v2f_'):
+        core['v2spec'] = V2F_SPEC[A.dom]
+        core['v2f'] = True
+    elif A.dom.startswith('v2_'):
         cc = json.loads((c.dom.eci_dir / 'codes' / c.sae / 'config.json').read_text())
         core['v2spec'] = [cc['S'], cc['G']]
     for a in core.get('analyses', []):  # mice family S: its own page family (BE labels it as a family B contrast)
@@ -1134,8 +1176,11 @@ def step_dump_tadpoles():
     prefix 'tad_' (the juvenile comparisons share the names). -> OUT/build/frogs_tad_<variant>/{core.json, data/}."""
     TAD = tad_setup()
     excl = set(json.loads(TAD_QC.read_text())['excluded'])
-    v2m = A.dom == 'v2_frogs_tad'  # the frozen v2 (its frogs SAE) on the tadpoles
-    if v2m:
+    v2m = A.dom in ('v2_frogs_tad', 'v2f_frogs_tad')  # a v2 (its frogs SAE) on the tadpoles
+    if A.dom == 'v2f_frogs_tad':  # the frozen v2 (PREDk16_s3001)
+        sae = V2F_SAE[A.dom]
+        ness = ROOT / 'results/vision/eci_v212d/ness/frogs_tadpole' / sae
+    elif v2m:
         sae = v2_name('frogs') + V2_SUF[A.variant]
         ness = V2NS / 'ness' / 'frogs_tadpole' / sae
     else:
@@ -1143,7 +1188,7 @@ def step_dump_tadpoles():
         ness = TAD_NESS / sae
     src = ROOT / NEW[A.dom][2] / sae
     key = f'{A.dom}_{A.variant}'
-    tg = (V2_TAG + 'tad' + V2_LET[A.variant]) if v2m else 'r4tad' + A.variant
+    tg = V2F_TAG[A.dom] if A.dom == 'v2f_frogs_tad' else (V2_TAG + 'tad' + V2_LET[A.variant]) if v2m else 'r4tad' + A.variant
     V, bout = OUT / 'res' / key / sae, OUT / 'build' / key
     (V / '_cache').mkdir(parents=True, exist_ok=True)
     for f in (src / '_cache').glob('*.npz'):
@@ -1213,8 +1258,9 @@ def step_dump_tadpoles():
              'artefact': [], 'artefact_text': {}, 'sub_ui': False, 'videos': videos, 'obs': obs,
              'arms': ['WT', 'FoxP1', 'En1'], 'subject': 'tadpole', 'subjects': 'tadpoles', 'top': 3,
              'vnote': 'tadpoles WT, FoxP1, En1 (hour 1)', 'tadpole': True, 'heat_kind': 'none',
-             **({'v2spec': [384, 24]} if v2m else {}),
-             'n_frames': int(len(np.load(TAD.eci_dir / 'codes' / sae / 'n_fg.npy', mmap_mode='r'))),
+             **({'v2spec': [384, 24]} if v2m else {}), **({'v2f': True} if A.dom == 'v2f_frogs_tad' else {}),
+             'n_frames': int(len(np.load((V2F_BEE / 'tadpoles' / 'nes_codes' if A.dom == 'v2f_frogs_tad' else TAD.eci_dir / 'codes')
+                                         / sae / 'n_fg.npy', mmap_mode='r'))),
              'noclip_note': 'Tadpoles: no clips and no arena map: the model sees a crop that follows the tadpole in '
                             'the raw video (no dataset frames, no fixed arena)'}
         entries.append(e)
@@ -1251,6 +1297,12 @@ if V20:
                          'mask keeping thin parts (N2), no temporal channel, one Matryoshka BatchTopK SAE per domain '
                          '(2048 neurons, k 16), max over kept tokens; Outcome selects the expected fraction of time on '
                          '(HMM P(on), primary) or the continuous code (0.6 s mean, secondary)')
+if V2F:
+    MODEL_TIPS['new'] = ('v2 (frozen 2026-12-16, tag eci-v2.0, PREDk16): DINOv3-L/16 patch tokens at native-capped '
+                         'resolution (mice odour corner turned to the top right), animal mask v5, one Matryoshka BatchTopK '
+                         'SAE per domain (4096 neurons, k 16) trained with a second decoder that predicts the tokens 0.4 s '
+                         'ahead (contact-weighted loss); frame code = max over the mask tokens (raw, no smoothing). '
+                         'Searches: NES with the v1 settings, NESS with the foreground-size covariate')
 METHOD_TIPS = {'NES': 'Neural Effect Search (Mencattini, Cadei, Locatello 2025): add the most significant neuron, '
                       're-test the others given the ones found, repeat until nothing is significant (Bonferroni)',
                'DINES': 'Direct-Indirect Neural Effect Search (successor of NES, src/eci/dines.py): a forward phase '
@@ -1295,6 +1347,18 @@ def spec_of(e):
     """The compact Details cells of an entry (page table v0 | v1 | v2; v0 = the ECI paper recipe, not filled yet)."""
     dom, online, meth = e['domain'], e['model']['model'] == 'online', e['model']['method']
     key = e['sae'].split('#')[1].rsplit('_', 1)[0] if '#' in e['sae'] else None
+    if e.get('v2f'):  # the frozen v2 (PREDk16, D11)
+        who = 'tadpoles' if e.get('tadpole') else dom
+        S = {'mice': 'mice 1024 px', 'ants': 'ants 768-832 px per series', 'frogs': 'frogs'}.get(who, who)
+        cells = {'fm': f'DINOv3-L/16 · native-capped resolution ({S})', 'mask': 'animal mask v5',
+                 'canon': CANON[dom] if not e.get('tadpole') else 'none (crop centred on the tadpole)',
+                 'input': 'token (no temporal input; a 2nd decoder predicts the tokens 0.4 s ahead in training)',
+                 'pool': 'max over mask tokens (raw frame code)',
+                 'sae': 'Matryoshka BatchTopK 4096 · k 16 · one per domain (PREDk16)',
+                 'cov': 'none (v1 NES settings)' if meth == 'NES' else 'foreground size (n_fg)'}
+        if dom == 'mice':
+            cells['hab'] = 'last 15 min'
+        return {'cells': cells}
     if e['model']['model'] in ('new', 'new (thr)') and (e.get('v2spec') or (key or '').startswith('v2_')):
         S, G = e.get('v2spec', (None, None))
         # worded like the frozen v2 pipeline figure (scripts/eci/fig_pipeline_v2.py)
@@ -1633,7 +1697,9 @@ def source_table():
 # alignment (scripts/eci/atlas_align.py) of v0 / v1 / v2: ATLAS_ALIGN (default the frozen v2's, OUT37/align); a v2.0
 # site reading the frozen v2's alignment drops its v2 rows (v2.0: 'not measured'), see align_table
 ALIGN = ROOT / os.environ.get('ATLAS_ALIGN', 'results/vision/eci_atlas_v37/align')
-ALIGN_V2_STALE = V20 and ALIGN.resolve() == (OUT37 / 'align').resolve()
+# the alignment runs in OUT37/align are of the 2026-10-20 v2 dictionaries: for v2.0 and the frozen v2 (PREDk16, ATLAS_V2F)
+# their v2 rows are dropped ('not measured' on the panel; the frozen v2's alignment is in the page's v2 (frozen) box)
+ALIGN_V2_STALE = (V20 or V2F) and ALIGN.resolve() == (OUT37 / 'align').resolve()
 ALIGN_CUT = 0.2  # a neuron counts as aligned with a behaviour when its cross-fitted R~ >= this (pre-stated)
 BEH_LAB = {'Y2F': 'grooming by yellow (Y2F)', 'B2F': 'grooming by blue (B2F)', 'groom_any': 'grooming, either (Y2F or B2F)',
            'YOL': 'yellow on the lid (YOL)', 'BOL': 'blue on the lid (BOL)', 'onlid_any': 'on the lid, either (YOL or BOL)',
@@ -1696,6 +1762,7 @@ def ann_check(saes, data):
         else:
             ent = next(e for e in saes if e['domain'] == 'ants' and e['model'] == {'model': 'new', 'method': 'NES'}
                        and (e['sae'].endswith(f'#ants_{ser[5:]}p_d2') or e['sae'].endswith(f'#v2_ants_{ser[5:]}p_smooth')
+                            or e['sae'].endswith('#v2f_ants_raw')
                             or e['sae'].endswith(f'#v2_ants_{ser[5:]}p_hmm')))
             V, O = ent['videos'], ent['obs']
         obs = [o[0] for o in O]
@@ -1768,7 +1835,7 @@ TAD_STRIPS = OUT37 / 'tadpole_strips'
 def tadpole_strips(site, saes):
     """Frame strips with real heat maps of the tadpole neurons (scripts/eci/tadpole_atlas_strips.py) into the
     tadpole entries' neuron files."""
-    ents = [e for e in saes if e.get('tadpole') and not e.get('tadpole_clips')]
+    ents = [e for e in saes if e.get('tadpole') and not e.get('tadpole_clips') and not e.get('v2f')]  # v2f: no strips run
     done = set()
     for e in ents:
         sd = TAD_STRIPS.with_name('tadpole_strips_v2smooth' if e['tag'].startswith('v2tads') else
@@ -1813,7 +1880,8 @@ PICKS = {'r4miced2': OUT37 / 'res/mice_d2', 'r4v2pd2': OUT37 / 'res/ants_v2p_d2'
          **{f'{V2_TAG}{t}{V2_LET[v]}': OUT / f'res/{k}_{v}' for k, t in (('v2_mice', 'mice'), ('v2_ants_v2p', 'v2p'),
                                                                          ('v2_ants_v3p', 'v3p'), ('v2_ants_v4p', 'v4p'),
                                                                          ('v2_frogs', 'frogs'), ('v2_frogs_tad', 'tad'))
-            for v in V2_LET}}
+            for v in V2_LET},
+         **{V2F_TAG[k]: OUT / f'res/{k}_raw' for k in ('v2f_mice', 'v2f_ants', 'v2f_frogs')}}
 
 
 def clip_times(site, saes, data):
@@ -2271,6 +2339,12 @@ def readout_axis(saes, data):
             m['model'] = 'new'
     ax0 = data['axes'][0]
     ax0['values'] = [v for v in ax0['values'] if v != 'new (thr)']
+    if V2F:  # one input set per model: the frame code (frozen v2: raw max over the mask tokens)
+        data['axes'].insert(1, {'key': 'readout', 'label': 'Outcome', 'values': ['continuous'], 'missing': {},
+                                'tips': {'continuous': 'Continuous frame code: v1 = max over the animal patches; v2 (frozen) '
+                                                       '= max over the mask tokens, raw (no smoothing, no threshold)'}})
+        log('readout axis: frozen v2, continuous only')
+        return
     data['axes'].insert(1, {'key': 'readout', 'label': 'Outcome', 'tips': READOUT_TIPS,
                             'values': ['continuous', 'prob', 'binary_map', 'binary'],
                             'missing': {'prob': 'listed in the v2 manifest, page build pending' if has_prob else
@@ -2322,7 +2396,9 @@ def step_assemble():
 
     # ---- new model entries (one build per R4 domain; NES + DINES entries share the build's data files)
     new_entries, builds = {}, {}
-    keys_all = [f'{k}_{v}' for k in NEW for v in ('d2', 'd0', 'smooth', 'thr', 'prob', 'map', 'hmm')]
+    keys_all = [f'{k}_{v}' for k in NEW for v in ('d2', 'd0', 'smooth', 'thr', 'prob', 'map', 'hmm', 'raw')]
+    if V2F:  # the frozen v2 (PREDk16) is the page's v2: no other new-model build enters
+        keys_all = [k for k in keys_all if k.startswith('v2f_')]
     WEBM.mkdir(parents=True, exist_ok=True)
     webm_pairs = []
     v2_built = any(k.startswith('v2_') and (OUT / 'build' / k / 'core.json').exists() for k in keys_all)
@@ -2366,7 +2442,7 @@ def step_assemble():
             series = {'ants_v2': 'v2', 'ants_v3': 'v3', 'ants_v4': 'v4'}.get(k0)
             e['pooled'] = k0.endswith('p') and k0.startswith('ants')
             e['sae'] = f'{e["sae"]}#{key}'  # unique per build (the pooled ants series share one SAE name)
-            e['note'] = (('v2.0. ' if V20 else 'v2. ') if key.startswith('v2_') else 'New model (R4, ' + ('2 s change, d2' if key.endswith('d2') else 'no change half, d0') +
+            e['note'] = ('v2 (frozen). ' if key.startswith('v2f_') else ('v2.0. ' if V20 else 'v2. ') if key.startswith('v2_') else 'New model (R4, ' + ('2 s change, d2' if key.endswith('d2') else 'no change half, d0') +
                          '). ' + (f'Ants: one SAE per series; this is the {series} SAE, so its neuron numbers are '
                                   f'its own. ' if series else '') +
                          ('Ants: one SAE for all series (v2, v3, v4), so a neuron number means the same neuron in '
@@ -2381,20 +2457,23 @@ def step_assemble():
         new_entries[key] = ents
     # the new model on the page (coordinator, 2026-10-16 07:55): ants = the pooled SAE only (the per-series SAEs never
     # appear), variant d2 only (d0 was built for frogs and the per-series ants only: left out rather than partial)
-    v2_on = any(k.startswith('v2_') for k in new_entries)
+    v2_on = any(k.startswith(('v2_', 'v2f_')) for k in new_entries)
     for k in list(new_entries):
+        if k.startswith('v2f_'):
+            continue
         if v2_on and not k.startswith('v2_'):  # the frozen v2 replaces the R4 builds (coordinator, 2026-10-21)
             log(f'assemble: {k} left out (the frozen v2 replaces the R4 builds)')
             new_entries.pop(k)
         elif k.endswith('_d0') or (k.startswith('ants_') and not k.endswith('p_d2')):
             log(f'assemble: {k} left out (new model on the page = d2, pooled ants SAE)')
             new_entries.pop(k)
-    have_v4 = any(k.startswith('ants_v4') for k in new_entries)
+    have_v4 = any(k.startswith(('ants_v4', 'v2f_ants')) for k in new_entries)  # v2f_ants: every series in one set
     order_new = [k for k in ('mice_d2', 'ants_v2p_d2', 'ants_v3p_d2', 'ants_v4p_d2', 'ants_v2_d2', 'ants_v3_d2',
                              'ants_v4_d2', 'frogs_d2', 'frogs_tad_d2', 'mice_d0', 'ants_v2p_d0', 'ants_v3p_d0', 'ants_v4p_d0',
                              'ants_v2_d0', 'ants_v3_d0', 'ants_v4_d0', 'frogs_d0') if k in new_entries] + \
         [f'{k}_{v}' for v in ('hmm', 'smooth', 'thr', 'prob', 'map') for k in ('v2_mice', 'v2_ants_v2p', 'v2_ants_v3p', 'v2_ants_v4p', 'v2_frogs',
-                                                         'v2_frogs_tad') if f'{k}_{v}' in new_entries]
+                                                         'v2_frogs_tad') if f'{k}_{v}' in new_entries] + \
+        [k for k in ('v2f_mice_raw', 'v2f_ants_raw', 'v2f_frogs_raw', 'v2f_frogs_tad_raw') if k in new_entries]
     for k in order_new:
         for e in new_entries[k]:
             if e['domain'] == 'ants' and not have_v4:
@@ -2567,6 +2646,15 @@ def step_assemble():
     clip_times(site, saes, data)
     split_v4_pack(site)
     tpl = TEMPLATE.read_text()
+    if V2F:  # page labels of the 'new' model: the frozen v2 (PREDk16, 2026-12-16)
+        for a, b, n in (("const MLAB = {v0:'v0 (baseline)', online:'v1', new:'v2'}, MSHORT = {v0:'v0', online:'v1', new:'v2'}",
+                         "const MLAB = {v0:'v0 (baseline)', online:'v1', new:'v2 (frozen)'}, MSHORT = {v0:'v0', online:'v1', new:'v2'}", 1),
+                        ("['new','v2']]", "['new','v2 (frozen)']]", 1),
+                        ("v1 = deployed, v2 = frozen\">Model", "v1 = deployed, v2 = frozen 2026-12-16 (PREDk16, tag eci-v2.0)\">Model", 1),
+                        ("(v2 Matryoshka blocks: 128 / 512 / 2048)", "(v2 Matryoshka blocks: 128 / 256 / 512 / 2048 / 4096)", 1),
+                        ("const PFX = {new:[128, 256, 512, 2048],", "const PFX = {new:[128, 256, 512, 2048, 4096],", 1)):
+            assert tpl.count(a) == n, (a, tpl.count(a))
+            tpl = tpl.replace(a, b)
     if V20:  # page labels of the 'new' model: v2.0; its readout 'prob' = the HMM P(on)
         for a, b, n in (("const MLAB = {v0:'v0 (baseline)', online:'v1', new:'v2'}, MSHORT = {v0:'v0', online:'v1', new:'v2'}",
                          "const MLAB = {v0:'v0 (baseline)', online:'v1', new:'v2.0'}, MSHORT = {v0:'v0', online:'v1', new:'v2.0'}", 1),
@@ -2633,7 +2721,7 @@ if __name__ == '__main__':
     if steps == ['assemble']:
         step_assemble()
         sys.exit(0)
-    if A.model == 'new' and A.dom in ('frogs_tad', 'v2_frogs_tad') and steps == ['tad']:
+    if A.model == 'new' and A.dom in ('frogs_tad', 'v2_frogs_tad', 'v2f_frogs_tad') and steps == ['tad']:
         step_dump_tadpoles()
     elif A.model == 'new' and A.dom == 'v2_frogs_tad':  # tadpole clips: the standard steps on the tadpole domain
         tad_setup(clips=True)
@@ -2668,7 +2756,7 @@ if __name__ == '__main__':
                     step_render_new(c)
                 elif s == 'dump':
                     key = new_paths()[-1]
-                    mv = V2_MODEL[A.variant] if A.dom.startswith('v2_') else \
+                    mv = V2_MODEL[A.variant] if A.dom.startswith(('v2_', 'v2f_')) else \
                         'new' if A.variant == 'd2' else 'new (no Δ)'
                     dump(c, lambda core: split_methods(core, key, mv), c.out)
                 else:
