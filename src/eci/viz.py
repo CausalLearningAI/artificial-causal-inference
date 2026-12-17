@@ -637,13 +637,15 @@ def peak_patch(hm):
 ALPHA_RGB = (0xE0 / 255, 0x45 / 255, 0x7B / 255)  # pink for style='alpha'
 
 
-def _overlay_rgb(img, hm, box, vmax, cmap, style='patch', mark=True):
+def _overlay_rgb(img, hm, box, vmax, cmap, style='patch', mark=True, outline=0):
     """Heatmap blended onto the frame, as an RGB uint8 array. hm holds one value per patch.
     style='patch' (default): blocky, nearest-neighbour squares, exactly the values the model computed; with
     mark=True the patch holding the map's max (the max-pooled value) gets a thin white outline with a black edge.
     style='smooth': the old bilinear upsampling (gradients inside patches the model never computed), no mark.
     style='alpha': nearest-neighbour squares in ONE colour (pink); only the opacity scales with activation
-    (0 at zero, 0.75 at vmax, gamma 0.7); mark=True outlines the max-pooled patch as in 'patch'."""
+    (0 at zero, 0.75 at vmax, gamma 0.7); mark=True outlines the max-pooled patch as in 'patch'.
+    outline=w > 0 (ECI v2.22 R12): the union of the active patches (code > 0) gets a white contour w px wide just inside
+    its boundary and a 1-px black edge just outside, so small activations stay visible on dark fur."""
     assert style in ('patch', 'smooth', 'alpha'), style
     out = img.astype(np.float32) / 255
     pk = None
@@ -664,6 +666,16 @@ def _overlay_rgb(img, hm, box, vmax, cmap, style='patch', mark=True):
         out[y0:y0 + H.shape[0], x0:x0 + H.shape[1]] = (1 - a) * sub + a * rgba[..., :3]
         pk = peak_patch(h32) if (style != 'smooth' and mark) else None
     res = (out * 255).astype(np.uint8)
+    if outline and hm is not None and vmax > 0 and (hm > 0).any():
+        from scipy.ndimage import binary_dilation, binary_erosion
+        A = np.array(Image.fromarray((hm > 0).astype(np.uint8) * 255).resize((n, n), Image.NEAREST)) > 0
+        full = np.zeros(res.shape[:2], bool)
+        hh, ww = min(n, full.shape[0] - y0), min(n, full.shape[1] - x0)
+        full[y0:y0 + hh, x0:x0 + ww] = A[:hh, :ww]
+        inner = full & ~binary_erosion(full, iterations=int(outline), border_value=0)
+        edge = binary_dilation(full, iterations=1) & ~full
+        res[edge] = 0
+        res[inner] = 255
     if pk is not None:
         gy, gx = hm.shape[:2]
         px0 = x0 + int(round(pk[1] * c / gx)); px1 = x0 + int(round((pk[1] + 1) * c / gx)) - 1

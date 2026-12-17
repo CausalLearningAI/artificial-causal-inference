@@ -393,6 +393,71 @@ def link(src, dst):
     os.symlink(src, dst)
 
 
+# ECI v2.22 (scripts/eci/v2/v222_prereg.md R1-R4, R6, R7, R15): ATLAS_V222_RULES=<dir of v222_rules.py outputs> -> every
+# mirrored summary.csv loses the rows the declared rules hide and gains the measured columns the page shows (v222_*)
+V222 = os.environ.get('ATLAS_V222_RULES')
+_V222T = {}
+V222_COLS = {'maxT': 'v222_maxT', 'maxT_strat': 'v222_maxTs', 'nsig': 'v222_nsig', 'n_round1': 'v222_nr1',
+             'drift_ratio': 'v222_drift', 'placebo_stage': 'v222_plst'}
+
+
+def v222_table():
+    if not _V222T:
+        for f in sorted(Path(ROOT / V222).glob('*.json')):
+            d = json.loads(f.read_text())
+            for r in d['rows']:
+                _V222T[(d['sae'], r['meth'], r['subset'], r['readout'], r['analysis'], r['setting'], int(r['round']),
+                        int(r['neuron']))] = r
+        log(f'v2.22 rules: {len(_V222T)} rows from {ROOT / V222}')
+    return _V222T
+
+
+def v222_apply(dst, t):
+    """dst = <res>/<key>/<sae>/<nes|nesP|nesP_sub/<name>|dines|nesC>[/<maxpool_bouts|maxpool_latency>]: drop the hidden rows,
+    add the v222_* columns; rows the rules file does not hold (other settings / budgets) are kept unchanged."""
+    T = v222_table()
+    parts = list(dst.parts)
+    readout = {'maxpool_bouts': 'bouts', 'maxpool_latency': 'latency'}.get(parts[-1], 'mean')
+    base = parts[:-1] if readout != 'mean' else parts
+    if 'nesP_sub' in base:
+        i = base.index('nesP_sub')
+        sae, meth, sub = base[i - 1], 'nes', base[i + 1]
+    else:
+        sae, md, sub = base[-2], base[-1], None
+        meth = {'nes': 'nes', 'nesP': 'nes', 'dines': 'ness', 'nesC': 'nesC'}.get(md)
+        if meth is None:
+            return t
+    if 'neuron' not in t.columns:
+        return t
+    t = t.copy()
+    for c in list(V222_COLS.values()) + ['v222_cens', 'v222_status']:
+        t[c] = None
+    keep, n_drop, n_ann = [], {}, 0
+    for i, r in t.iterrows():
+        k = (sae, meth, sub, readout, str(r['analysis_id']), str(r['setting']),
+             int(r['round']) if 'round' in t.columns and pd.notna(r.get('round')) else 1,
+             int(r['neuron']) if pd.notna(r['neuron']) else -1)
+        x = T.get(k)
+        if x is None:
+            keep.append(True)
+            continue
+        if x.get('drop') and x['drop'] != 'not_page':  # not_page: family C (v1) is outside the domain's analyses
+            keep.append(False)
+            n_drop[x['drop']] = n_drop.get(x['drop'], 0) + 1
+            continue
+        keep.append(True)
+        n_ann += 1
+        for a, b in V222_COLS.items():
+            if x.get(a) is not None:
+                t.at[i, b] = x[a]
+        if x.get('cens') is not None:
+            t.at[i, 'v222_cens'] = json.dumps(x['cens'])
+        t.at[i, 'v222_status'] = 'shown'
+    t = t[np.array(keep, bool)].reset_index(drop=True)
+    log(f'v2.22 rules {sae} {meth}{"/" + sub if sub else ""} {readout}: {n_ann} rows annotated, dropped {n_drop}')
+    return t
+
+
 def read_tidy(files):
     """Concatenate summary.csv-shaped files (columns unioned)."""
     ts = [pd.read_csv(f) for f in files if f.exists()]
@@ -417,7 +482,10 @@ def mirror_outcome(dst, srcs):
             parts.append(t)
     if not parts:
         return False
-    pd.concat(parts, ignore_index=True, sort=False).to_csv(dst / 'summary.csv', index=False)
+    tt = pd.concat(parts, ignore_index=True, sort=False)
+    if V222:
+        tt = v222_apply(dst, tt)
+    tt.to_csv(dst / 'summary.csv', index=False)
     for s in srcs:
         if isinstance(s, tuple):
             continue
@@ -590,6 +658,11 @@ def new_cfg():
     if A.dom.startswith('v2f_') and dom.name in V2F_CROP:  # ECI v2.20: context crop around the activation peak
         c.crop, c.tile = V2F_CROP[dom.name]
         log(f'{tag}: top clips cut to {c.crop} px around the peak, shown at {c.tile} px')
+    if A.dom.startswith('v2f_') and os.environ.get('ATLAS_V2F_MASS'):  # ECI v2.22 R13: top clips ranked by activation mass
+        md = Path(os.environ['ATLAS_V2F_MASS']) / dom.name
+        if (md / 'mass.npy').exists():
+            c.mass = md
+            log(f'{tag}: top clips ranked by activation mass ({md})')
     # HMM P(on) (v2.0 primary): its per-video mean (expected fraction of time on) only; bout rate / latency of the
     # HMM come from the Viterbi set (<sae>_hmmv), not from P(on)
     kinds = ('time',) if A.variant == 'hmm' else ('rate', 'time', 'latency')
@@ -976,6 +1049,9 @@ def step_prep_online():
 # 2026-10-04 overlap fix). Same settings as the v1 page: mice analyses with a habituation side keep the page's window
 # (habituation on its whole 30 min = the runners' 'hwhole' rows, relabelled to the primary window key).
 V1P = os.environ.get('ATLAS_V1_NES')
+# ECI v2.22 R4: ATLAS_V1_WINDOW=full -> v1 mice use the runners' 'full' window (habituation = its last 15 min, as v2) for the
+# NES rows and the per-video values; no 'hwhole' relabelling
+V1_FULL = os.environ.get('ATLAS_V1_WINDOW') == 'full'
 V1P_SPEC = {'mice': 'v1_mice', 'ants': 'v1_ants30', 'frogs': 'v1_frogs'}
 
 
@@ -1020,7 +1096,7 @@ def prep_v1_p(dom_name, sae, V):
                 continue
             mirror_outcome(d, [s])
             # latency keeps the runners' primary common window (its W check needs window = W frames)
-            hw = v1_page_window(d, kind) if dom_name == 'mice' and kind != 'latency' else []
+            hw = v1_page_window(d, kind) if dom_name == 'mice' and kind != 'latency' and not V1_FULL else []
             if dst.name == 'nesP':
                 have.append(kind)
             log(f'prep v1 p-rule: {s} -> {d}' + (f'; whole-habituation window for {hw}' if hw else ''))
@@ -1032,7 +1108,7 @@ def step_dump_online():
     entries (arena map, per-video values) for their neurons that have no v36 neuron entry."""
     dom_name, sae, src, V, bout, M, tag = online_paths()
     dom = DOMOBJ[dom_name]
-    if dom is BE.MICE:  # v36 analysed habituation on its whole 30 min
+    if dom is BE.MICE and not V1_FULL:  # v36 analysed habituation on its whole 30 min
         _vw = BE.video_windows
         BE.video_windows = lambda cfg, ids, window='full': _vw(cfg, ids, 'hwhole' if window == 'full' else window)
     v36 = v36_all()

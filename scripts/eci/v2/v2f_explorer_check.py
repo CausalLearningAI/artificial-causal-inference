@@ -36,6 +36,20 @@ NESS = {'v2fmice': 'results/vision/eci_v212d/ness/mice/v2tmp_PREDk16_s2901/dines
         'v2ftad': 'results/vision/eci_v212d/ness/frogs_tadpole/v2tmp_PREDk16_s3001/dines'}
 
 
+# ECI v2.22: ATLAS_V222_RULES=<dir> -> the expected rows are the RAW search outputs minus the rows the declared rules hide
+# (scripts/eci/v2/v222_rules.py; v1 compared against the raw v2.20 p-rule files under ATLAS_V1_NES, 'full' window)
+V222 = os.environ.get('ATLAS_V222_RULES')
+DROP, NESS_ROOT = set(), dict(NESS)
+if V222:
+    for f in sorted((REPO / V222).glob('*.json')):
+        d = json.loads(f.read_text())
+        for r in d['rows']:
+            if r.get('drop') and r['drop'] != 'not_page':
+                DROP.add((d['sae'], r['meth'], r['readout'], r['analysis'], r['setting'], int(r['round']), int(r['neuron'])))
+V1RAW = {'fg448al': 'v1_mice', 'antsfg': 'v1_ants30', 'frogsfg': 'v1_frogs'}
+RO = {'.': 'mean', 'maxpool_bouts': 'bouts', 'maxpool_latency': 'latency'}
+
+
 def page_data(site):
     s = (site / 'index.html').read_text()
     i = s.find('const ALL = ')
@@ -53,6 +67,9 @@ def main():
         if e['model']['model'] == 'online' and e['model']['method'] == 'NES' and V1RES and e['tag'] in V1DOM:
             v1 = True
             root = REPO / V1RES / V1DOM[e['tag']] / e['sae'] / 'nesP'
+            if V222:
+                root = REPO / os.environ['ATLAS_V1_NES'] / V1RAW[e['tag']] / e['sae']
+                root = root / 'pairs' if (root / 'pairs' / 'summary.csv').exists() else root
             meth = 'NES'
         elif e['model']['model'] != 'new':
             continue
@@ -85,6 +102,11 @@ def main():
                     q = t[(t['analysis_id'].astype(str) == a0) & (t['setting'] == sp) & t['neuron'].notna()]
                     if 'round' in q.columns:
                         q = q[q['round'] >= 1]
+                    if V222:
+                        sae0 = e['sae'].split('@')[0]
+                        mk = 'nes' if meth == 'NES' else 'ness'
+                        q = q[[(sae0, mk, RO[sub], a0, sp, int(rr.get('round', 1)), int(rr['neuron'])) not in DROP
+                               for _, rr in q.iterrows()]]
                     fs = sorted(int(x) for x in q['neuron'])
                     ok = pg == fs
                     rows.append({'entry': e['sae'] + ('#v1' if v1 else ''), 'method': meth, 'outcome': oid, 'analysis': aid, 'prefix': p,

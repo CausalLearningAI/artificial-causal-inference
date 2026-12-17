@@ -322,6 +322,10 @@ SHOW_LENGTHS = ('frame', '1s')
 # a crop around a 5-frame clip's summed peak left the outlined per-frame max patch outside the tile in 2-10% of frames)
 import os as _os
 CROP_LENGTHS = tuple(x for x in _os.environ.get('ATLAS_CROP_LENGTHS', ','.join(SHOW_LENGTHS)).split(',') if x)
+# ECI v2.22 R11 / R12: ATLAS_CROP_MASSFRAC=0.8 keeps a top clip whole-frame when any of its frames would keep < 80% of its
+# activation mass inside the crop; ATLAS_OUTLINE_ACTIVE=1 outlines every active token (white, dark edge) on top heat clips
+CROP_MASSFRAC = float(_os.environ.get('ATLAS_CROP_MASSFRAC') or 0)
+OUTLINE_ACTIVE = _os.environ.get('ATLAS_OUTLINE_ACTIVE') == '1'
 # clip sources of a neuron: 'all' (every video) and one per contrast the neuron is found in (aid)
 KINDS = {'all': ('top', 'least'), 'cmp': ('top', 'least')}
 HIST_BINS = 40
@@ -1156,11 +1160,30 @@ def step_data(cfg, overwrite):
                            start=starts if starts.any() else None)
         for ws in wss.values():
             ws.neurons = neurons  # column i of X is neuron neurons[i] (seeds use the neuron id)
+        wtop = wss  # ECI v2.22 R13: the top clips are ranked by activation mass when cfg.mass is set
+        if getattr(cfg, 'mass', None) is not None:
+            mjs = list(np.load(cfg.mass / 'js.npy'))
+            MA = np.load(cfg.mass / 'mass.npy', mmap_mode='r')
+            if MA.shape[0] != len(meta):
+                raise SystemExit(f'{cfg.mass}: {MA.shape[0]} mass rows, the codes have {len(meta)}')
+            miss_m = [int(j) for j in neurons if int(j) not in mjs]
+            if miss_m:
+                raise SystemExit(f'{cfg.mass}: no mass for neurons {miss_m}')
+            Xm = np.empty((len(meta), len(neurons)), np.float32)
+            cix = [mjs.index(int(j)) for j in neurons]
+            for a in range(0, len(meta), 200_000):
+                Xm[a:a + 200_000] = MA[a:a + 200_000][:, cix]
+            wtop = scan_windows(CodeSource('mass', {key: Xm}, meta, DATASET, dict(src.info)), np.arange(len(neurons)),
+                                key, tuple(LENGTHS.values()), seed=0, start=starts if starts.any() else None)
+            for ws in wtop.values():
+                ws.neurons = neurons
+            del Xm
         vids = next(iter(wss.values())).videos
         vmean = np.stack([X[lo + st:hi].mean(0) for lo, hi, st in zip(vids['lo'], vids['hi'], starts)])
         # 'all videos' clips: among the kept videos only (every video for mice)
         vkeep = keep_mask(cfg.view, vids) if cfg.view['keep'] is not None else np.ones(len(vids), bool)
         wall = {w: (ws if vkeep.all() else subset_windows(ws, vkeep)) for w, ws in wss.items()}
+        wallt = {w: (ws if vkeep.all() else subset_windows(ws, vkeep)) for w, ws in wtop.items()}
         kobs = set(vids['observation_id'][vkeep])
         store = res['by_key'].setdefault(key, {})
         for i, j in enumerate(miss):
@@ -1178,14 +1201,14 @@ def step_data(cfg, overwrite):
             for aid in want[key][j]:
                 clips[aid] = {}
             for L, w in LENGTHS.items():
-                ts, _ = pick_top_windows(wall[w], i, K)
+                ts, _ = pick_top_windows(wallt[w], i, K)
                 ls, rule = pick_least_windows(wall[w], i, K, seed=0)
                 clips['all'][L] = {'top': [clip(s, w) for s in ts], 'least': [clip(s, w) for s in ls],
                                    'least_rule': rule}
                 assert all(x['obs'] in kobs for k in ('top', 'least') for x in clips['all'][L][k])
                 for aid in want[key][j]:  # the same rules, among the videos of that contrast only
                     m0, m1 = contrast_groups(cfg, aid, vids)
-                    ts, _ = pick_top_windows(subset_windows(wss[w], m0 | m1), i, K)  # one row: both groups
+                    ts, _ = pick_top_windows(subset_windows(wtop[w], m0 | m1), i, K)  # one row: both groups
                     c = {'top': [clip(s, w) for s in ts]}
                     assert all(x['obs'] in set(vids['observation_id'][m0 | m1]) for x in c['top'])
                     ls, rule = pick_least_windows(subset_windows(wss[w], m0 | m1), i, K, seed=0)
@@ -1205,6 +1228,7 @@ def step_data(cfg, overwrite):
                 tab = group_table(vids[vkeep], vmean[vkeep, i], cfg.view)
             store[str(j)] = {
                 'v': PICKS_V, 'vset': vset, 'win': pwin, 'clips': clips,
+                **({'rank': 'mass'} if getattr(cfg, 'mass', None) is not None else {}),
                 'firing_rate': float((xi > 0).mean()),
                 'max_frame': float(xi.max()),
                 'hist': {'edges': [float(f'{e:.5g}') for e in edges],
@@ -1535,7 +1559,26 @@ def crop_origin(maps, rep, W, H, crop, style='patch'):
     return (int(round(min(max(cx - crop / 2, 0), W - crop))), int(round(min(max(cy - crop / 2, 0), H - crop))))
 
 
-def tile_frames(c, frame_path, vmax, color, rep, tile, maps=None, hvmax=None, origin=None, crop=None, rot=None, style='patch'):
+def crop_share(maps, rep, W, H, origin, crop):
+    """min over the clip's frames of the share of the frame's positive activation mass whose patch centre lies inside the
+    crop square (1.0 for a silent frame)."""
+    from src.eci.viz import frame_box
+    bx, by, bc = frame_box(rep, W, H)
+    g = maps.shape[-1]
+    cen = (np.arange(g) + 0.5) * bc / g
+    inx = ((bx + cen) >= origin[0]) & ((bx + cen) < origin[0] + crop)
+    iny = ((by + cen) >= origin[1]) & ((by + cen) < origin[1] + crop)
+    inside = iny[:, None] & inx[None, :]
+    out = 1.0
+    for m in np.maximum(maps.astype(np.float32), 0):
+        t = m.sum()
+        if t > 0:
+            out = min(out, float(m[inside].sum() / t))
+    return out
+
+
+def tile_frames(c, frame_path, vmax, color, rep, tile, maps=None, hvmax=None, origin=None, crop=None, rot=None, style='patch',
+                outline=False):
     """len(c['rows']) labelled tile x tile frames of one clip; a bar at the bottom shows the activation
     of the current frame relative to vmax. maps: (w, grid, grid) patch codes -> heatmap overlaid (scale hvmax).
     origin / crop: the clip is cut to the crop x crop square at origin (source px, crop_origin), else the
@@ -1554,8 +1597,9 @@ def tile_frames(c, frame_path, vmax, color, rep, tile, maps=None, hvmax=None, or
             im = rotate_image(im, rot[str(r)])
         if maps is not None:
             a = np.asarray(im)
+            lw = max(1, int(np.ceil((crop if origin is not None else a.shape[1]) / tile)))
             im = Image.fromarray(_overlay_rgb(a, maps[t].astype(np.float32), frame_box(rep, a.shape[1], a.shape[0]),
-                                              hvmax, cmap, style=style))
+                                              hvmax, cmap, style=style, outline=lw if outline else 0))
         if origin is not None:
             im = im.crop((origin[0], origin[1], origin[0] + crop, origin[1] + crop))
             if crop != tile:
@@ -1604,7 +1648,7 @@ def _render_page(task):
     rep, L, crf, (tile, cols, kr, crop)[, rot]): one page = BLOCKS of kr tiles, cols per row, encoded as one segment.
     Crop (top rows only): each clip cut around its own activation peak (the same square raw and with heat).
     rot (aligned SAEs): {row: 90-degree CCW turns}, every frame is turned before drawing."""
-    out, blocks, fp, rep, L, crf, (tile, cols, kr, crop), *rest = task
+    out, blocks, fp, rep, L, crf, (tile, cols, kr, crop, *_geo), *rest = task
     rot = rest[0] if rest else None
     w = LENGTHS[L]
     pzs = {}
@@ -1627,7 +1671,10 @@ def _render_page(task):
             if crop and kind == 'top':
                 im0 = Image.open(DATASET / fp[str(c['rows'][0])])
                 org = crop_origin(m, rep, im0.size[0], im0.size[1], crop)
-            cl.append(tile_frames(c, fp, vmax, color, rep, tile, m if heat else None, hv, org, crop, rot))
+                if org is not None and CROP_MASSFRAC and crop_share(m, rep, im0.size[0], im0.size[1], org, crop) < CROP_MASSFRAC:
+                    org = None  # ECI v2.22 R11: a frame would lose >= 20% of its activation mass -> the clip stays whole
+            cl.append(tile_frames(c, fp, vmax, color, rep, tile, m if heat else None, hv, org, crop, rot,
+                                  outline=OUTLINE_ACTIVE and heat and kind == 'top'))
         tiles += cl + [blank] * (kr - len(cl))
     rows = [tiles[r:r + cols] for r in range(0, len(tiles), cols)]
     frames = [np.concatenate([np.concatenate([clip[t] for clip in row], 1) for row in rows], 0) for t in range(w)]
@@ -1669,6 +1716,8 @@ def step_render(cfg, overwrite, pack_mb=8.0):
             blocks = [(src, bn, bn.split('_')[0], None if bn == 'least_heat' and silent else bn.endswith('_heat'),
                        n['clips'][src][L][bn.split('_')[0]], vm[(key, j)], str(pf[(key, j)])) for bn in BLOCKS]
             geoL = geo if L in CROP_LENGTHS else geo[:3] + (None,)
+            if CROP_MASSFRAC or OUTLINE_ACTIVE:
+                geoL = tuple(geoL) + ((CROP_MASSFRAC, OUTLINE_ACTIVE),)
             sig = json.dumps([RENDER_V, cfg.rep, geoL, cfg.crf, vm[(key, j)], hv[(key, j)],
                               [(bn, ht, [x['start'] for x in c[:cfg.kr]]) for _, bn, _, ht, c, _, _ in blocks]]
                              + ([f'align={cfg.align}'] if cfg.rot is not None else []))
@@ -2042,6 +2091,10 @@ def cens_of(cz, arms, j):
     return [[lab, int(cz[m, int(j)].sum()), int(m.sum())] for lab, m in arms]
 
 
+V222_ROW = (('v222_maxT', 'maxT'), ('v222_maxTs', 'maxTs'), ('v222_nsig', 'nsig'), ('v222_nr1', 'nr1'),
+            ('v222_drift', 'drift'), ('v222_plst', 'plst'), ('v222_cens', 'cens'))
+
+
 def search_results(cfg, outs, analyses=None, others=None, top=False):
     """{'<outcome id>|<aid>|<prefix>|<window>': {n_tested_total, rows[, top]}} of the primary searches of
     one result set (full cohort or one subgroup); analyses (dict, filled) gets the per-analysis metadata.
@@ -2071,6 +2124,9 @@ def search_results(cfg, outs, analyses=None, others=None, top=False):
                                                    cfg.view.get('size_text'))})
                     if cz is not None:  # latency: censored videos per arm (side panel)
                         rows[-1]['cens'] = cens_of(*cz, j)
+                    for c_, k_ in V222_ROW:  # ECI v2.22 measured columns (build_atlas_v37 v222_apply)
+                        if c_ in r and r[c_] is not None and not (isinstance(r[c_], float) and np.isnan(r[c_])):
+                            rows[-1][k_] = json.loads(r[c_]) if c_ == 'v222_cens' else float(r[c_])
                 wk = 'full'  # the page's key for the primary window (latency: the common window)
                 results[f'{o["id"]}|{aid}|{int(prefix)}|{wk}'] = {
                     'n_tested_total': int(h['n_tested_total'].iloc[0]), 'rows': rows}
