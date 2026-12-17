@@ -34,7 +34,8 @@ def main():
         r0 = next(iter(fp))
         Wf, Hf = Image.open(REPO / 'dataset' / fp[r0]).size
         bx, by, bc = frame_box('fg448', Wf, Hf)
-        before, after, inside, tot = [], [], 0, 0
+        before, after = [], []
+        inside, tot = {L: 0 for L in LEN}, {L: 0 for L in LEN}
         for j, n in picks['by_key']['max'].items():
             f = W / 'patch' / f'x{int(j):04d}.npz'
             if not f.exists():
@@ -58,14 +59,14 @@ def main():
                         if org is not None:
                             iy, ix = np.unravel_index(int(np.argmax(mm)), mm.shape)
                             cx, cy = bx + (ix + 0.5) * bc / G, by + (iy + 0.5) * bc / G
-                            tot += 1
-                            inside += (org[0] <= cx <= org[0] + crop) and (org[1] <= cy <= org[1] + crop)
+                            tot[L] += 1
+                            inside[L] += (org[0] <= cx <= org[0] + crop) and (org[1] <= cy <= org[1] + crop)
         b, a = np.array(before), np.array(after)
         out[dom] = {'frame_px': [Wf, Hf], 'frame_box': [bx, by, bc], 'grid': int(G), 'n_tiles': int(len(b)),
                     'hot_area_px2_median_before': float(np.median(b)), 'hot_area_px2_median_after': float(np.median(a)),
                     'hard_to_see_share_before (<100 px2)': float((b < 100).mean()),
                     'hard_to_see_share_after (<100 px2)': float((a < 100).mean()),
-                    'honesty_max_patch_inside_crop': f'{inside}/{tot}'}
+                    'honesty_max_patch_inside_crop': {L: f'{inside[L]}/{tot[L]}' for L in LEN}}
         print(dom, json.dumps(out[dom]), flush=True)
     (REPO / 'results/vision/eci_v220/render_check.json').write_text(json.dumps(out, indent=1))
 
