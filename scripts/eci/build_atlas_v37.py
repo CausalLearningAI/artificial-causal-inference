@@ -598,6 +598,8 @@ def new_cfg():
     # continuous build only (the clips the page shows for every v2 outcome input; a thresholded input can hold a neuron
     # that never fires in a series, which has no clips to render)
     al = aligned_neurons(V2_ALIGN_SER[A.dom], 'v2') if A.dom in V2_ALIGN_SER and A.variant == CLIP_VAR else set()
+    if A.dom in V2F_ALIGN_SER:  # frozen v2: the alignment panel's top neurons (ATLAS_ALIGN = its v2f alignment run)
+        al = set().union(*[aligned_neurons(s, 'v2') for s in V2F_ALIGN_SER[A.dom]])
     if al:
         for k in c.keys:
             new = sorted(j for j in al if j not in c.clipplan.setdefault(k, {}))
@@ -1797,6 +1799,7 @@ def aligned_neurons(ser, model):
             for v in x['beh'].values() if v and v.get('top')}
 
 
+V2F_ALIGN_SER = {'v2f_mice': ('mice',), 'v2f_ants': ('ants_v2', 'ants_v3', 'ants_v4')}
 V2_ALIGN_SER = {'v2_mice': 'mice', 'v2_ants_v2p': 'ants_v2', 'v2_ants_v3p': 'ants_v3', 'v2_ants_v4p': 'ants_v4'}
 V0_ALIGN_SER = {'mice_v1': 'mice', 'ants_v2': 'ants_v2', 'ants_v3': 'ants_v3', 'ants_v4': 'ants_v4'}
 
