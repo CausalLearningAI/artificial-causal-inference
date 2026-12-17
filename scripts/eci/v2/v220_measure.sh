@@ -1,0 +1,20 @@
+#!/bin/bash
+# ECI v2.20 measurements (scripts/eci/v2/v220_measure.py). CPU only; stages the mice frame-code arrays to /localhome.
+#SBATCH --job-name=v220_measure
+#SBATCH --output=/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v220/logs/%x_%j.out
+#SBATCH --time=04:00:00
+#SBATCH --partition=defaultp
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=64G
+#SBATCH --exclude=eta296,eta310,eta380
+module load conda
+conda activate crl
+export PYTHONUNBUFFERED=1 TQDM_DISABLE=1 OMP_NUM_THREADS=8
+set -euo pipefail
+cd /nfs/scistore19/locatgrp/rcadei/artificial-causal-inference
+W=/localhome/$USER/${SLURM_JOB_ID}
+mkdir -p $W
+trap 'rm -rf $W' EXIT
+df -h /localhome | tail -1
+python -u scripts/eci/v2/v220_measure.py --work $W
