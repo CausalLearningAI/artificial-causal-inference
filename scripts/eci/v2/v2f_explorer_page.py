@@ -43,7 +43,8 @@ def graft(page, live):
     assert i > 0 and live.count('window.V2F = ') == 1, 'live page: V2F script not found once'
     payload = live[i:].rstrip()
     assert payload.endswith('</script>'), payload[-200:]
-    assert payload.count(OLD_NOTE) == 1, 'live V2F data: the clips note changed'
+    # the live page is the frozen-v2 page itself once published (its note already replaced): keep it then
+    assert payload.count(OLD_NOTE) == 1 or payload.count(NEW_NOTE) == 1, 'live V2F data: the clips note changed'
     payload = payload.replace(OLD_NOTE, NEW_NOTE)
     for s in (VF.BTN, VF.BOX, VF.CSS):
         assert s in live, f'live page lacks the frozen-v2 box part {s[:60]!r}'
