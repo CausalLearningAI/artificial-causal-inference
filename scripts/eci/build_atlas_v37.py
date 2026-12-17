@@ -1594,12 +1594,18 @@ def v0_entries(site, saes, data):
             log(f'v0: {res} missing, {key} left out')
             continue
         R0 = json.loads((res / 'results.json').read_text())
-        ref = next(e for e in saes if e['model'] == {'model': 'new' if ref_key.startswith('#') else 'online',
+        ref = next((e for e in saes if e['model'] == {'model': 'new' if ref_key.startswith('#') else 'online',
                                                        'method': 'NES'}
                    and ((e['sae'].endswith(ref_key) or any(e['sae'].endswith(ref_key.replace('#ants_', '#v2_ants_')
                                                                               .replace('_d2', x)) for x in ('_smooth', '_hmm')))
-                        if ref_key.startswith('#') else e['tag'] == ref_key))
+                        if ref_key.startswith('#') else e['tag'] == ref_key)), None)
         vids = pd.read_csv(res / 'videos.csv', dtype={'observation_id': str})
+        if ref is None and V2F and dom == 'ants':  # the frozen v2's one ants entry (every series): this series' videos
+            r0 = next(e for e in saes if e['model'] == {'model': 'new', 'method': 'NES'} and e['sae'].endswith('#v2f_ants_raw'))
+            keep_o = set(vids.observation_id)
+            ix = [i for i, o in enumerate(r0['obs']) if o[0] in keep_o]
+            ref = dict(r0, obs=[r0['obs'][i] for i in ix], videos=[r0['videos'][i] for i in ix])
+        assert ref is not None, (key, ref_key)
         X = np.load(res / 'video_codes.npy').astype(np.float64)
         obs = ref.get('obs') or data['obs']
         V = ref.get('videos') or data['videos']
