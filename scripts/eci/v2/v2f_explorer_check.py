@@ -12,6 +12,8 @@ from pathlib import Path
 import pandas as pd
 
 REPO = Path('/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference')
+PRIMARY = {'boutratemaxpool': 'bout_rate_q0.95_g0_t_bonferroni_full', 'meanactivationma': 'max_mean_t_bonferroni_full',
+           'xlatencymax': 'latency_q0.95_t_bonferroni_common'}
 SUB = {'boutratemaxpool': 'maxpool_bouts', 'meanactivationma': '.', 'xlatencymax': 'maxpool_latency'}
 NES = {'v2fmice': 'results/vision/eci_v2_nes/mice/nes/v2tmp_PREDk16_s2901',
        'v2fants': 'results/vision/eci_v212d/ants/nes/v2tmp_PREDk16_s2903',
@@ -46,7 +48,10 @@ def main():
             sub = SUB[oid[1:] if meth != 'NES' and oid.startswith('d') else oid]
             R = json.loads((site / e['rfiles'][oid]).read_text())['results']
             t = pd.read_csv(root / sub / 'summary.csv') if sub != '.' else pd.read_csv(root / 'summary.csv')
-            st = o['setting']
+            k0 = oid[1:] if meth != 'NES' and oid.startswith('d') else oid
+            suf = PRIMARY[k0]  # the runners' primary setting (scripts/eci/v2/v212d_collect.py OUTCOMES)
+            if not (t['setting'].astype(str).str.split('_', n=1).str[1] == suf).any() and t['setting'].nunique() <= 5:
+                raise SystemExit(f'{root}/{sub}: no rows of the primary setting {suf}')
             for aid in sorted({k.split('|')[1] for k in R if k.startswith(oid + '|')}):
                 a0 = aid[4:] if aid.startswith('tad_') else aid
                 for p in (128, 256):
@@ -56,7 +61,7 @@ def main():
                     if R[k].get('blocked'):
                         continue
                     pg = sorted(int(r['neuron']) for r in R[k]['rows'])
-                    sp = f'p{p}' + st[st.index('_'):]
+                    sp = f'p{p}_{suf}'
                     q = t[(t['analysis_id'].astype(str) == a0) & (t['setting'] == sp) & t['neuron'].notna()]
                     if 'round' in q.columns:
                         q = q[q['round'] >= 1]

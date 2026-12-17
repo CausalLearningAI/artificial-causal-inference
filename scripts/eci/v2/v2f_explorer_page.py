@@ -56,6 +56,8 @@ def graft(page, live):
 
 
 def node_check(html, tmp):
+    if not shutil.which('node'):  # compute nodes have no node: run `python v2f_explorer_page.py --node-check` on a login node
+        return 'not run (no node here)', []
     bad = []
     for k, m in enumerate(re.finditer(r'<script>(.*?)</script>', html, re.S)):
         f = tmp / f'script_{k}.js'
@@ -77,6 +79,9 @@ def main():
     lm = json.loads(LIVE_MAN.read_text())
     live_files = dict(lm['version_files'])
     live_files.update(lm.get('live_version_file_packs', {}))
+    # the frozen-v2 box images (published with versions 65 / 66 by scripts/eci/v2/v2freeze_page.py; not in atlas/manifest.json)
+    fm = json.loads((REPO / 'atlas/draft_v2_frozen/manifest.json').read_text())['files']
+    live_files.update({k: v for k, v in fm.items() if k.startswith('v2f/')})
     amap = json.loads(AMAP.read_text())
     # every file of the new version: index.html + the site's assets (data files, local packs, webp) + the live v2f/*.webp
     drefs = set(re.findall(r'assets/data/[\w.\-]+\.json', page))
@@ -132,4 +137,11 @@ def main():
 
 
 if __name__ == '__main__':
+    if sys.argv[1:] == ['--node-check']:  # node --check of the staged page's scripts, recorded in its manifest
+        man = json.loads((OUT / 'manifest.json').read_text())
+        n, bad = node_check((OUT / 'index.html').read_text(), OUT)
+        man['checks'].update(scripts=n, node_check_failures=bad)
+        (OUT / 'manifest.json').write_text(json.dumps(man, indent=1))
+        print('node --check:', n, 'scripts,', len(bad), 'failures', bad)
+        sys.exit(1 if bad else 0)
     main()
