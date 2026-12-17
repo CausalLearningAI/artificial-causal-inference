@@ -1,0 +1,308 @@
+[
+{
+"method": "nes",
+"analysis": "FoxP1_vs_WT",
+"readout": "mean",
+"prefix": 128,
+"ours": [
+64
+],
+"page": [
+64
+],
+"match": true,
+"nes_naive": 3
+},
+{
+"method": "ness",
+"analysis": "FoxP1_vs_WT",
+"readout": "mean",
+"prefix": 128,
+"ours": [
+27
+],
+"page": [
+27
+],
+"match": true,
+"nes_naive": 3
+},
+{
+"method": "nes",
+"analysis": "FoxP1_vs_WT",
+"readout": "mean",
+"prefix": 256,
+"ours": [
+64
+],
+"page": [
+64
+],
+"match": true,
+"nes_naive": 2
+},
+{
+"method": "ness",
+"analysis": "FoxP1_vs_WT",
+"readout": "mean",
+"prefix": 256,
+"ours": [
+27
+],
+"page": [
+27
+],
+"match": true,
+"nes_naive": 2
+},
+{
+"method": "nes",
+"analysis": "FoxP1_vs_WT",
+"readout": "bouts",
+"prefix": 128,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "ness",
+"analysis": "FoxP1_vs_WT",
+"readout": "bouts",
+"prefix": 128,
+"ours": [
+64
+],
+"page": [
+64
+],
+"match": true,
+"nes_naive": 0
+},
+{
+"method": "nes",
+"analysis": "FoxP1_vs_WT",
+"readout": "bouts",
+"prefix": 256,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "ness",
+"analysis": "FoxP1_vs_WT",
+"readout": "bouts",
+"prefix": 256,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "nes",
+"analysis": "FoxP1_vs_WT",
+"readout": "latency",
+"prefix": 128,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "ness",
+"analysis": "FoxP1_vs_WT",
+"readout": "latency",
+"prefix": 128,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "nes",
+"analysis": "FoxP1_vs_WT",
+"readout": "latency",
+"prefix": 256,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "ness",
+"analysis": "FoxP1_vs_WT",
+"readout": "latency",
+"prefix": 256,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "nes",
+"analysis": "En1_vs_WT",
+"readout": "mean",
+"prefix": 128,
+"ours": [
+9
+],
+"page": [
+9
+],
+"match": true,
+"nes_naive": 22
+},
+{
+"method": "ness",
+"analysis": "En1_vs_WT",
+"readout": "mean",
+"prefix": 128,
+"ours": [
+9,
+39
+],
+"page": [
+9,
+39
+],
+"match": true,
+"nes_naive": 22
+},
+{
+"method": "nes",
+"analysis": "En1_vs_WT",
+"readout": "mean",
+"prefix": 256,
+"ours": [
+9
+],
+"page": [
+9
+],
+"match": true,
+"nes_naive": 28
+},
+{
+"method": "ness",
+"analysis": "En1_vs_WT",
+"readout": "mean",
+"prefix": 256,
+"ours": [
+9,
+39
+],
+"page": [
+9,
+39
+],
+"match": true,
+"nes_naive": 28
+},
+{
+"method": "nes",
+"analysis": "En1_vs_WT",
+"readout": "bouts",
+"prefix": 128,
+"ours": [
+39,
+9
+],
+"page": [
+39,
+9
+],
+"match": true,
+"nes_naive": 27
+},
+{
+"method": "ness",
+"analysis": "En1_vs_WT",
+"readout": "bouts",
+"prefix": 128,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 27
+},
+{
+"method": "nes",
+"analysis": "En1_vs_WT",
+"readout": "bouts",
+"prefix": 256,
+"ours": [
+39,
+9
+],
+"page": [
+39,
+9
+],
+"match": true,
+"nes_naive": 53
+},
+{
+"method": "ness",
+"analysis": "En1_vs_WT",
+"readout": "bouts",
+"prefix": 256,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 53
+},
+{
+"method": "nes",
+"analysis": "En1_vs_WT",
+"readout": "latency",
+"prefix": 128,
+"ours": [
+115,
+64,
+103
+],
+"page": [
+115,
+64,
+103
+],
+"match": true,
+"nes_naive": 17
+},
+{
+"method": "ness",
+"analysis": "En1_vs_WT",
+"readout": "latency",
+"prefix": 128,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 17
+},
+{
+"method": "nes",
+"analysis": "En1_vs_WT",
+"readout": "latency",
+"prefix": 256,
+"ours": [
+115,
+155
+],
+"page": [
+115,
+155
+],
+"match": true,
+"nes_naive": 23
+},
+{
+"method": "ness",
+"analysis": "En1_vs_WT",
+"readout": "latency",
+"prefix": 256,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 23
+}
+]

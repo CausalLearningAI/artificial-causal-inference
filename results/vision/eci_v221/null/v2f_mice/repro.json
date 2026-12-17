@@ -1,0 +1,1524 @@
+[
+{
+"method": "nes",
+"analysis": "A_het_1to2",
+"readout": "mean",
+"prefix": 128,
+"ours": [
+67
+],
+"page": [
+67
+],
+"match": true,
+"nes_naive": 92
+},
+{
+"method": "nes",
+"analysis": "A_het_1to2",
+"readout": "mean",
+"prefix": 256,
+"ours": [
+67
+],
+"page": [
+67
+],
+"match": true,
+"nes_naive": 179
+},
+{
+"method": "nes",
+"analysis": "A_het_1to2",
+"readout": "bouts",
+"prefix": 128,
+"ours": [
+40
+],
+"page": [
+40
+],
+"match": true,
+"nes_naive": 65
+},
+{
+"method": "nes",
+"analysis": "A_het_1to2",
+"readout": "bouts",
+"prefix": 256,
+"ours": [
+180
+],
+"page": [
+180
+],
+"match": true,
+"nes_naive": 136
+},
+{
+"method": "nes",
+"analysis": "A_het_1to2",
+"readout": "latency",
+"prefix": 128,
+"ours": [
+50,
+25
+],
+"page": [
+50,
+25
+],
+"match": true,
+"nes_naive": 26
+},
+{
+"method": "nes",
+"analysis": "A_het_1to2",
+"readout": "latency",
+"prefix": 256,
+"ours": [
+220
+],
+"page": [
+220
+],
+"match": true,
+"nes_naive": 32
+},
+{
+"method": "nes",
+"analysis": "A_het_2to3",
+"readout": "mean",
+"prefix": 128,
+"ours": [
+67
+],
+"page": [
+67
+],
+"match": true,
+"nes_naive": 93
+},
+{
+"method": "nes",
+"analysis": "A_het_2to3",
+"readout": "mean",
+"prefix": 256,
+"ours": [
+67
+],
+"page": [
+67
+],
+"match": true,
+"nes_naive": 190
+},
+{
+"method": "nes",
+"analysis": "A_het_2to3",
+"readout": "bouts",
+"prefix": 128,
+"ours": [
+121
+],
+"page": [
+121
+],
+"match": true,
+"nes_naive": 77
+},
+{
+"method": "nes",
+"analysis": "A_het_2to3",
+"readout": "bouts",
+"prefix": 256,
+"ours": [
+203
+],
+"page": [
+203
+],
+"match": true,
+"nes_naive": 150
+},
+{
+"method": "nes",
+"analysis": "A_het_2to3",
+"readout": "latency",
+"prefix": 128,
+"ours": [
+80,
+5
+],
+"page": [
+80,
+5
+],
+"match": true,
+"nes_naive": 21
+},
+{
+"method": "nes",
+"analysis": "A_het_2to3",
+"readout": "latency",
+"prefix": 256,
+"ours": [
+80,
+238
+],
+"page": [
+80,
+238
+],
+"match": true,
+"nes_naive": 34
+},
+{
+"method": "nes",
+"analysis": "A_het_4to5",
+"readout": "mean",
+"prefix": 128,
+"ours": [
+67
+],
+"page": [
+67
+],
+"match": true,
+"nes_naive": 90
+},
+{
+"method": "nes",
+"analysis": "A_het_4to5",
+"readout": "mean",
+"prefix": 256,
+"ours": [
+67
+],
+"page": [
+67
+],
+"match": true,
+"nes_naive": 176
+},
+{
+"method": "nes",
+"analysis": "A_het_4to5",
+"readout": "bouts",
+"prefix": 128,
+"ours": [
+121
+],
+"page": [
+121
+],
+"match": true,
+"nes_naive": 73
+},
+{
+"method": "nes",
+"analysis": "A_het_4to5",
+"readout": "bouts",
+"prefix": 256,
+"ours": [
+203
+],
+"page": [
+203
+],
+"match": true,
+"nes_naive": 135
+},
+{
+"method": "nes",
+"analysis": "A_het_4to5",
+"readout": "latency",
+"prefix": 128,
+"ours": [
+88
+],
+"page": [
+88
+],
+"match": true,
+"nes_naive": 82
+},
+{
+"method": "nes",
+"analysis": "A_het_4to5",
+"readout": "latency",
+"prefix": 256,
+"ours": [
+198
+],
+"page": [
+198
+],
+"match": true,
+"nes_naive": 153
+},
+{
+"method": "nes",
+"analysis": "A_het_5to6",
+"readout": "mean",
+"prefix": 128,
+"ours": [
+67
+],
+"page": [
+67
+],
+"match": true,
+"nes_naive": 48
+},
+{
+"method": "nes",
+"analysis": "A_het_5to6",
+"readout": "mean",
+"prefix": 256,
+"ours": [
+67
+],
+"page": [
+67
+],
+"match": true,
+"nes_naive": 83
+},
+{
+"method": "nes",
+"analysis": "A_het_5to6",
+"readout": "bouts",
+"prefix": 128,
+"ours": [
+67
+],
+"page": [
+67
+],
+"match": true,
+"nes_naive": 28
+},
+{
+"method": "nes",
+"analysis": "A_het_5to6",
+"readout": "bouts",
+"prefix": 256,
+"ours": [
+67
+],
+"page": [
+67
+],
+"match": true,
+"nes_naive": 63
+},
+{
+"method": "nes",
+"analysis": "A_het_5to6",
+"readout": "latency",
+"prefix": 128,
+"ours": [
+91
+],
+"page": [
+91
+],
+"match": true,
+"nes_naive": 12
+},
+{
+"method": "nes",
+"analysis": "A_het_5to6",
+"readout": "latency",
+"prefix": 256,
+"ours": [
+247
+],
+"page": [
+247
+],
+"match": true,
+"nes_naive": 16
+},
+{
+"method": "nes",
+"analysis": "A_wt_1to2",
+"readout": "mean",
+"prefix": 128,
+"ours": [
+67
+],
+"page": [
+67
+],
+"match": true,
+"nes_naive": 81
+},
+{
+"method": "nes",
+"analysis": "A_wt_1to2",
+"readout": "mean",
+"prefix": 256,
+"ours": [
+67
+],
+"page": [
+67
+],
+"match": true,
+"nes_naive": 156
+},
+{
+"method": "nes",
+"analysis": "A_wt_1to2",
+"readout": "bouts",
+"prefix": 128,
+"ours": [
+17
+],
+"page": [
+17
+],
+"match": true,
+"nes_naive": 59
+},
+{
+"method": "nes",
+"analysis": "A_wt_1to2",
+"readout": "bouts",
+"prefix": 256,
+"ours": [
+234
+],
+"page": [
+234
+],
+"match": true,
+"nes_naive": 119
+},
+{
+"method": "nes",
+"analysis": "A_wt_1to2",
+"readout": "latency",
+"prefix": 128,
+"ours": [
+27
+],
+"page": [
+27
+],
+"match": true,
+"nes_naive": 22
+},
+{
+"method": "nes",
+"analysis": "A_wt_1to2",
+"readout": "latency",
+"prefix": 256,
+"ours": [
+178,
+248
+],
+"page": [
+178,
+248
+],
+"match": true,
+"nes_naive": 33
+},
+{
+"method": "nes",
+"analysis": "A_wt_2to3",
+"readout": "mean",
+"prefix": 128,
+"ours": [
+67
+],
+"page": [
+67
+],
+"match": true,
+"nes_naive": 97
+},
+{
+"method": "nes",
+"analysis": "A_wt_2to3",
+"readout": "mean",
+"prefix": 256,
+"ours": [
+67
+],
+"page": [
+67
+],
+"match": true,
+"nes_naive": 190
+},
+{
+"method": "nes",
+"analysis": "A_wt_2to3",
+"readout": "bouts",
+"prefix": 128,
+"ours": [
+19
+],
+"page": [
+19
+],
+"match": true,
+"nes_naive": 80
+},
+{
+"method": "nes",
+"analysis": "A_wt_2to3",
+"readout": "bouts",
+"prefix": 256,
+"ours": [
+203
+],
+"page": [
+203
+],
+"match": true,
+"nes_naive": 155
+},
+{
+"method": "nes",
+"analysis": "A_wt_2to3",
+"readout": "latency",
+"prefix": 128,
+"ours": [
+13
+],
+"page": [
+13
+],
+"match": true,
+"nes_naive": 35
+},
+{
+"method": "nes",
+"analysis": "A_wt_2to3",
+"readout": "latency",
+"prefix": 256,
+"ours": [
+13
+],
+"page": [
+13
+],
+"match": true,
+"nes_naive": 61
+},
+{
+"method": "nes",
+"analysis": "A_wt_4to5",
+"readout": "mean",
+"prefix": 128,
+"ours": [
+67
+],
+"page": [
+67
+],
+"match": true,
+"nes_naive": 92
+},
+{
+"method": "nes",
+"analysis": "A_wt_4to5",
+"readout": "mean",
+"prefix": 256,
+"ours": [
+203
+],
+"page": [
+203
+],
+"match": true,
+"nes_naive": 178
+},
+{
+"method": "nes",
+"analysis": "A_wt_4to5",
+"readout": "bouts",
+"prefix": 128,
+"ours": [
+67
+],
+"page": [
+67
+],
+"match": true,
+"nes_naive": 78
+},
+{
+"method": "nes",
+"analysis": "A_wt_4to5",
+"readout": "bouts",
+"prefix": 256,
+"ours": [
+203
+],
+"page": [
+203
+],
+"match": true,
+"nes_naive": 148
+},
+{
+"method": "nes",
+"analysis": "A_wt_4to5",
+"readout": "latency",
+"prefix": 128,
+"ours": [
+105
+],
+"page": [
+105
+],
+"match": true,
+"nes_naive": 87
+},
+{
+"method": "nes",
+"analysis": "A_wt_4to5",
+"readout": "latency",
+"prefix": 256,
+"ours": [
+198
+],
+"page": [
+198
+],
+"match": true,
+"nes_naive": 168
+},
+{
+"method": "nes",
+"analysis": "A_wt_5to6",
+"readout": "mean",
+"prefix": 128,
+"ours": [
+67
+],
+"page": [
+67
+],
+"match": true,
+"nes_naive": 72
+},
+{
+"method": "nes",
+"analysis": "A_wt_5to6",
+"readout": "mean",
+"prefix": 256,
+"ours": [
+67
+],
+"page": [
+67
+],
+"match": true,
+"nes_naive": 135
+},
+{
+"method": "nes",
+"analysis": "A_wt_5to6",
+"readout": "bouts",
+"prefix": 128,
+"ours": [
+67
+],
+"page": [
+67
+],
+"match": true,
+"nes_naive": 40
+},
+{
+"method": "nes",
+"analysis": "A_wt_5to6",
+"readout": "bouts",
+"prefix": 256,
+"ours": [
+67
+],
+"page": [
+67
+],
+"match": true,
+"nes_naive": 79
+},
+{
+"method": "nes",
+"analysis": "A_wt_5to6",
+"readout": "latency",
+"prefix": 128,
+"ours": [
+101,
+108
+],
+"page": [
+101,
+108
+],
+"match": true,
+"nes_naive": 12
+},
+{
+"method": "nes",
+"analysis": "A_wt_5to6",
+"readout": "latency",
+"prefix": 256,
+"ours": [
+243
+],
+"page": [
+243
+],
+"match": true,
+"nes_naive": 18
+},
+{
+"method": "nes",
+"analysis": "B_stage1",
+"readout": "mean",
+"prefix": 128,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "ness",
+"analysis": "B_stage1",
+"readout": "mean",
+"prefix": 128,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "nes",
+"analysis": "B_stage1",
+"readout": "mean",
+"prefix": 256,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "ness",
+"analysis": "B_stage1",
+"readout": "mean",
+"prefix": 256,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "nes",
+"analysis": "B_stage1",
+"readout": "bouts",
+"prefix": 128,
+"ours": [
+32
+],
+"page": [
+32
+],
+"match": true,
+"nes_naive": 2
+},
+{
+"method": "ness",
+"analysis": "B_stage1",
+"readout": "bouts",
+"prefix": 128,
+"ours": [
+32
+],
+"page": [
+32
+],
+"match": true,
+"nes_naive": 2
+},
+{
+"method": "nes",
+"analysis": "B_stage1",
+"readout": "bouts",
+"prefix": 256,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "ness",
+"analysis": "B_stage1",
+"readout": "bouts",
+"prefix": 256,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "nes",
+"analysis": "B_stage1",
+"readout": "latency",
+"prefix": 128,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "ness",
+"analysis": "B_stage1",
+"readout": "latency",
+"prefix": 128,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "nes",
+"analysis": "B_stage1",
+"readout": "latency",
+"prefix": 256,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "ness",
+"analysis": "B_stage1",
+"readout": "latency",
+"prefix": 256,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "nes",
+"analysis": "B_stage2",
+"readout": "mean",
+"prefix": 128,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "ness",
+"analysis": "B_stage2",
+"readout": "mean",
+"prefix": 128,
+"ours": [
+29
+],
+"page": [
+29
+],
+"match": true,
+"nes_naive": 0
+},
+{
+"method": "nes",
+"analysis": "B_stage2",
+"readout": "mean",
+"prefix": 256,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "ness",
+"analysis": "B_stage2",
+"readout": "mean",
+"prefix": 256,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "nes",
+"analysis": "B_stage2",
+"readout": "bouts",
+"prefix": 128,
+"ours": [
+8,
+17
+],
+"page": [
+8,
+17
+],
+"match": true,
+"nes_naive": 1
+},
+{
+"method": "ness",
+"analysis": "B_stage2",
+"readout": "bouts",
+"prefix": 128,
+"ours": [
+8
+],
+"page": [
+8
+],
+"match": true,
+"nes_naive": 1
+},
+{
+"method": "nes",
+"analysis": "B_stage2",
+"readout": "bouts",
+"prefix": 256,
+"ours": [
+8,
+141
+],
+"page": [
+8,
+141
+],
+"match": true,
+"nes_naive": 1
+},
+{
+"method": "ness",
+"analysis": "B_stage2",
+"readout": "bouts",
+"prefix": 256,
+"ours": [
+8
+],
+"page": [
+8
+],
+"match": true,
+"nes_naive": 1
+},
+{
+"method": "nes",
+"analysis": "B_stage2",
+"readout": "latency",
+"prefix": 128,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "ness",
+"analysis": "B_stage2",
+"readout": "latency",
+"prefix": 128,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "nes",
+"analysis": "B_stage2",
+"readout": "latency",
+"prefix": 256,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "ness",
+"analysis": "B_stage2",
+"readout": "latency",
+"prefix": 256,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "nes",
+"analysis": "B_stage3",
+"readout": "mean",
+"prefix": 128,
+"ours": [
+26
+],
+"page": [
+26
+],
+"match": true,
+"nes_naive": 4
+},
+{
+"method": "ness",
+"analysis": "B_stage3",
+"readout": "mean",
+"prefix": 128,
+"ours": [
+26
+],
+"page": [
+26
+],
+"match": true,
+"nes_naive": 4
+},
+{
+"method": "nes",
+"analysis": "B_stage3",
+"readout": "mean",
+"prefix": 256,
+"ours": [
+26
+],
+"page": [
+26
+],
+"match": true,
+"nes_naive": 1
+},
+{
+"method": "ness",
+"analysis": "B_stage3",
+"readout": "mean",
+"prefix": 256,
+"ours": [
+26
+],
+"page": [
+26
+],
+"match": true,
+"nes_naive": 1
+},
+{
+"method": "nes",
+"analysis": "B_stage3",
+"readout": "bouts",
+"prefix": 128,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "ness",
+"analysis": "B_stage3",
+"readout": "bouts",
+"prefix": 128,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "nes",
+"analysis": "B_stage3",
+"readout": "bouts",
+"prefix": 256,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "ness",
+"analysis": "B_stage3",
+"readout": "bouts",
+"prefix": 256,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "nes",
+"analysis": "B_stage3",
+"readout": "latency",
+"prefix": 128,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "ness",
+"analysis": "B_stage3",
+"readout": "latency",
+"prefix": 128,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "nes",
+"analysis": "B_stage3",
+"readout": "latency",
+"prefix": 256,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "ness",
+"analysis": "B_stage3",
+"readout": "latency",
+"prefix": 256,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "nes",
+"analysis": "B_stage4",
+"readout": "mean",
+"prefix": 128,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "ness",
+"analysis": "B_stage4",
+"readout": "mean",
+"prefix": 128,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "nes",
+"analysis": "B_stage4",
+"readout": "mean",
+"prefix": 256,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "ness",
+"analysis": "B_stage4",
+"readout": "mean",
+"prefix": 256,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "nes",
+"analysis": "B_stage4",
+"readout": "bouts",
+"prefix": 128,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "ness",
+"analysis": "B_stage4",
+"readout": "bouts",
+"prefix": 128,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "nes",
+"analysis": "B_stage4",
+"readout": "bouts",
+"prefix": 256,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "ness",
+"analysis": "B_stage4",
+"readout": "bouts",
+"prefix": 256,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "nes",
+"analysis": "B_stage4",
+"readout": "latency",
+"prefix": 128,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "ness",
+"analysis": "B_stage4",
+"readout": "latency",
+"prefix": 128,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "nes",
+"analysis": "B_stage4",
+"readout": "latency",
+"prefix": 256,
+"ours": [
+163
+],
+"page": [
+163
+],
+"match": true,
+"nes_naive": 1
+},
+{
+"method": "ness",
+"analysis": "B_stage4",
+"readout": "latency",
+"prefix": 256,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 1
+},
+{
+"method": "nes",
+"analysis": "B_stage5",
+"readout": "mean",
+"prefix": 128,
+"ours": [
+119
+],
+"page": [
+119
+],
+"match": true,
+"nes_naive": 1
+},
+{
+"method": "ness",
+"analysis": "B_stage5",
+"readout": "mean",
+"prefix": 128,
+"ours": [
+119
+],
+"page": [
+119
+],
+"match": true,
+"nes_naive": 1
+},
+{
+"method": "nes",
+"analysis": "B_stage5",
+"readout": "mean",
+"prefix": 256,
+"ours": [
+119
+],
+"page": [
+119
+],
+"match": true,
+"nes_naive": 2
+},
+{
+"method": "ness",
+"analysis": "B_stage5",
+"readout": "mean",
+"prefix": 256,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 2
+},
+{
+"method": "nes",
+"analysis": "B_stage5",
+"readout": "bouts",
+"prefix": 128,
+"ours": [
+8
+],
+"page": [
+8
+],
+"match": true,
+"nes_naive": 1
+},
+{
+"method": "ness",
+"analysis": "B_stage5",
+"readout": "bouts",
+"prefix": 128,
+"ours": [
+8
+],
+"page": [
+8
+],
+"match": true,
+"nes_naive": 1
+},
+{
+"method": "nes",
+"analysis": "B_stage5",
+"readout": "bouts",
+"prefix": 256,
+"ours": [
+238
+],
+"page": [
+238
+],
+"match": true,
+"nes_naive": 1
+},
+{
+"method": "ness",
+"analysis": "B_stage5",
+"readout": "bouts",
+"prefix": 256,
+"ours": [
+238
+],
+"page": [
+238
+],
+"match": true,
+"nes_naive": 1
+},
+{
+"method": "nes",
+"analysis": "B_stage5",
+"readout": "latency",
+"prefix": 128,
+"ours": [
+120
+],
+"page": [
+120
+],
+"match": true,
+"nes_naive": 1
+},
+{
+"method": "ness",
+"analysis": "B_stage5",
+"readout": "latency",
+"prefix": 128,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 1
+},
+{
+"method": "nes",
+"analysis": "B_stage5",
+"readout": "latency",
+"prefix": 256,
+"ours": [
+120
+],
+"page": [
+120
+],
+"match": true,
+"nes_naive": 1
+},
+{
+"method": "ness",
+"analysis": "B_stage5",
+"readout": "latency",
+"prefix": 256,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 1
+},
+{
+"method": "nes",
+"analysis": "B_stage6",
+"readout": "mean",
+"prefix": 128,
+"ours": [
+122
+],
+"page": [
+122
+],
+"match": true,
+"nes_naive": 16
+},
+{
+"method": "ness",
+"analysis": "B_stage6",
+"readout": "mean",
+"prefix": 128,
+"ours": [
+80
+],
+"page": [
+80
+],
+"match": true,
+"nes_naive": 16
+},
+{
+"method": "nes",
+"analysis": "B_stage6",
+"readout": "mean",
+"prefix": 256,
+"ours": [
+122
+],
+"page": [
+122
+],
+"match": true,
+"nes_naive": 19
+},
+{
+"method": "ness",
+"analysis": "B_stage6",
+"readout": "mean",
+"prefix": 256,
+"ours": [
+229
+],
+"page": [
+229
+],
+"match": true,
+"nes_naive": 19
+},
+{
+"method": "nes",
+"analysis": "B_stage6",
+"readout": "bouts",
+"prefix": 128,
+"ours": [
+122
+],
+"page": [
+122
+],
+"match": true,
+"nes_naive": 5
+},
+{
+"method": "ness",
+"analysis": "B_stage6",
+"readout": "bouts",
+"prefix": 128,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 5
+},
+{
+"method": "nes",
+"analysis": "B_stage6",
+"readout": "bouts",
+"prefix": 256,
+"ours": [
+122
+],
+"page": [
+122
+],
+"match": true,
+"nes_naive": 5
+},
+{
+"method": "ness",
+"analysis": "B_stage6",
+"readout": "bouts",
+"prefix": 256,
+"ours": [
+220
+],
+"page": [
+220
+],
+"match": true,
+"nes_naive": 5
+},
+{
+"method": "nes",
+"analysis": "B_stage6",
+"readout": "latency",
+"prefix": 128,
+"ours": [
+120
+],
+"page": [
+120
+],
+"match": true,
+"nes_naive": 1
+},
+{
+"method": "ness",
+"analysis": "B_stage6",
+"readout": "latency",
+"prefix": 128,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 1
+},
+{
+"method": "nes",
+"analysis": "B_stage6",
+"readout": "latency",
+"prefix": 256,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+},
+{
+"method": "ness",
+"analysis": "B_stage6",
+"readout": "latency",
+"prefix": 256,
+"ours": [],
+"page": null,
+"match": null,
+"nes_naive": 0
+}
+]

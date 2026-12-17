@@ -1,0 +1,11 @@
+v1_ants30: 1596 jobs, 32 workers, ness True
+  0/1596 1s
+  200/1596 2s
+  400/1596 3s
+  600/1596 7s
+  800/1596 7s
+  1000/1596 9s
+  1200/1596 10s
+  1400/1596 11s
+done 16s -> /localhome/rcadei/5813442_v221/out
+done 2026-12-17T19:29:03+01:00 -> /nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v221/null/v1_ants30

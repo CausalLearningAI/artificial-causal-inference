@@ -1,0 +1,105 @@
+{
+ "spec": "v1_mice",
+ "sae": "matryoshka_btk_1024_k16_fg448al_s0",
+ "n_jobs": 1534,
+ "elapsed_s": 11.539648294448853,
+ "r_nes": 200,
+ "r_ness": 50,
+ "dines_kw": {
+  "alpha": 0.05,
+  "delta": 0.0,
+  "gate": "bonferroni",
+  "learner": "ridge",
+  "seed": 0,
+  "keep_first": false,
+  "min_active": 0.01
+ },
+ "code_root": "/localhome/rcadei/5813440_v221",
+ "commit": "c1b86de48e3b2c45893c2306ec443c6b51e323cc",
+ "strata_treat_ctrl": {
+  "B_stage1": {
+   "BL": [
+    14,
+    7
+   ],
+   "BR": [
+    2,
+    0
+   ],
+   "TR": [
+    20,
+    29
+   ]
+  },
+  "B_stage2": {
+   "BL": [
+    14,
+    7
+   ],
+   "BR": [
+    2,
+    0
+   ],
+   "TR": [
+    20,
+    29
+   ]
+  },
+  "B_stage3": {
+   "BL": [
+    14,
+    7
+   ],
+   "BR": [
+    2,
+    0
+   ],
+   "TR": [
+    20,
+    29
+   ]
+  },
+  "B_stage4": {
+   "BL": [
+    14,
+    7
+   ],
+   "BR": [
+    2,
+    0
+   ],
+   "TR": [
+    20,
+    29
+   ]
+  },
+  "B_stage5": {
+   "BL": [
+    14,
+    7
+   ],
+   "BR": [
+    2,
+    0
+   ],
+   "TR": [
+    20,
+    29
+   ]
+  },
+  "B_stage6": {
+   "BL": [
+    14,
+    7
+   ],
+   "BR": [
+    2,
+    0
+   ],
+   "TR": [
+    20,
+    29
+   ]
+  }
+ }
+}

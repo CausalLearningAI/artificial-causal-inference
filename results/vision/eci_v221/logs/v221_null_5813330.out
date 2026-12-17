@@ -1,0 +1,11 @@
+v2f_mice: 1528 jobs, 32 workers, ness True
+  0/1528 1s
+  200/1528 2s
+  400/1528 2s
+  600/1528 3s
+  800/1528 3s
+  1000/1528 3s
+  1200/1528 4s
+  1400/1528 4s
+done 7s -> /localhome/rcadei/5813330_v221/out
+done 2026-12-17T19:24:50+01:00 -> /nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v221/null/v2f_mice

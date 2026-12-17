@@ -1,0 +1,1454 @@
+[
+{
+"method": "nes",
+"analysis": "v3_2_vs_8",
+"readout": "bouts",
+"prefix": 128,
+"round": 1,
+"neuron": 75,
+"page_tau": 8.665037593984962,
+"page_p": 2.363621522792681e-06,
+"threshold": 0.000390625,
+"n_tested": 128,
+"t_round1": 5.28549670855089,
+"p_round1_t": 2.363621522792668e-06,
+"p_perm": 9.99990000099999e-06,
+"p_maxT": 0.00029997000299970003,
+"p_maxT_strat": 1.0,
+"p_strat_ols": null,
+"note": "no stratum holds both arms: the contrast is fully confounded with the stratum",
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.9697777777777777,
+"p_size_adj": 2.10565904127724e-06,
+"rep_half": 1.0
+},
+{
+"method": "nes",
+"analysis": "v3_2_vs_8",
+"readout": "bouts",
+"prefix": 128,
+"round": 2,
+"neuron": 93,
+"page_tau": -6.253789241533813,
+"page_p": 5.106732140713025e-05,
+"threshold": 0.0003937007874015,
+"n_tested": 127,
+"t_round1": -2.75790645846827,
+"p_round1_t": 0.00758493330253346,
+"p_perm": 0.007599924000759992,
+"p_maxT": 0.38506149385061494,
+"p_maxT_strat": 1.0,
+"p_strat_ols": null,
+"note": "no stratum holds both arms: the contrast is fully confounded with the stratum",
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.8668888888888889,
+"p_size_adj": 0.0016594480436745325,
+"rep_half": 0.445
+},
+{
+"method": "nes",
+"analysis": "v3_2_vs_8",
+"readout": "bouts",
+"prefix": 256,
+"round": 1,
+"neuron": 75,
+"page_tau": 8.665037593984962,
+"page_p": 2.363621522792681e-06,
+"threshold": 0.0001953125,
+"n_tested": 256,
+"t_round1": 5.28549670855089,
+"p_round1_t": 2.363621522792668e-06,
+"p_perm": 9.99990000099999e-06,
+"p_maxT": 0.00029997000299970003,
+"p_maxT_strat": 1.0,
+"p_strat_ols": null,
+"note": "no stratum holds both arms: the contrast is fully confounded with the stratum",
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.9697777777777777,
+"p_size_adj": 2.10565904127724e-06,
+"rep_half": 1.0
+},
+{
+"method": "nes",
+"analysis": "v3_2_vs_8",
+"readout": "bouts",
+"prefix": 256,
+"round": 2,
+"neuron": 160,
+"page_tau": -4.092188697749453,
+"page_p": 1.3265330615230325e-05,
+"threshold": 0.0001960784313725,
+"n_tested": 255,
+"t_round1": -1.2140478408177082,
+"p_round1_t": 0.2291044250323862,
+"p_perm": 0.22939770602293977,
+"p_maxT": 1.0,
+"p_maxT_strat": 1.0,
+"p_strat_ols": null,
+"note": "no stratum holds both arms: the contrast is fully confounded with the stratum",
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.5062222222222222,
+"p_size_adj": 0.07982267255144115,
+"rep_half": 0.045
+},
+{
+"method": "nes",
+"analysis": "v3_2_vs_6_8",
+"readout": "bouts",
+"prefix": 256,
+"round": 1,
+"neuron": 169,
+"page_tau": 2.436638698194762,
+"page_p": 0.0001715195075354,
+"threshold": 0.0001953125,
+"n_tested": 256,
+"t_round1": 3.920415318828783,
+"p_round1_t": 0.00017151950753548995,
+"p_perm": 0.0002899971000289997,
+"p_maxT": 0.034996500349965,
+"p_maxT_strat": 0.46835316468353166,
+"p_strat_ols": 0.032214607644091155,
+"strata_counts": {
+"A": [
+15,
+20
+],
+"B": [
+19,
+18
+],
+"C": [
+35,
+0
+]
+},
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.49144444444444446,
+"p_size_adj": 0.00034868234651922874,
+"rep_half": 0.845
+},
+{
+"method": "nes",
+"analysis": "infested_vs_healthy_t2",
+"readout": "bouts",
+"prefix": 128,
+"round": 1,
+"neuron": 73,
+"page_tau": 4.6298148148148135,
+"page_p": 5.008096251466914e-07,
+"threshold": 0.000390625,
+"n_tested": 128,
+"t_round1": 6.4156634742129235,
+"p_round1_t": 5.008096251466896e-07,
+"p_perm": 9.99990000099999e-06,
+"p_maxT": 9.999000099990002e-05,
+"p_maxT_strat": 0.0091990800919908,
+"p_strat_ols": 0.000292894876936559,
+"strata_counts": {
+"D": [
+0,
+12
+],
+"E": [
+12,
+0
+],
+"F": [
+6,
+8
+]
+},
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 1.0,
+"p_size_adj": 0.004385001533278952,
+"rep_half": 1.0
+},
+{
+"method": "nes",
+"analysis": "infested_vs_healthy_t2",
+"readout": "bouts",
+"prefix": 128,
+"round": 2,
+"neuron": 104,
+"page_tau": 4.245438355644713,
+"page_p": 9.444096159442857e-05,
+"threshold": 0.0003937007874015,
+"n_tested": 127,
+"t_round1": 5.208644822354046,
+"p_round1_t": 1.985349177599519e-05,
+"p_perm": 9.99990000099999e-06,
+"p_maxT": 0.0005999400059994001,
+"p_maxT_strat": 0.11838816118388161,
+"p_strat_ols": 0.10129962457301314,
+"strata_counts": {
+"D": [
+0,
+12
+],
+"E": [
+12,
+0
+],
+"F": [
+6,
+8
+]
+},
+"frac_units_nonzero": 0.8157894736842105,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 0.65,
+"median_frame_active": 0.32911111111111113,
+"p_size_adj": 0.0001312905260544648,
+"rep_half": 1.0
+},
+{
+"method": "nes",
+"analysis": "infested_vs_healthy_t2",
+"readout": "bouts",
+"prefix": 256,
+"round": 1,
+"neuron": 195,
+"page_tau": 10.240185185185185,
+"page_p": 8.712938818329873e-09,
+"threshold": 0.0001953125,
+"n_tested": 256,
+"t_round1": 7.490829218343339,
+"p_round1_t": 8.712938818329873e-09,
+"p_perm": 9.99990000099999e-06,
+"p_maxT": 9.999000099990002e-05,
+"p_maxT_strat": 0.0072992700729927005,
+"p_strat_ols": 0.0039985094268571685,
+"strata_counts": {
+"D": [
+0,
+12
+],
+"E": [
+12,
+0
+],
+"F": [
+6,
+8
+]
+},
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.5237222222222222,
+"p_size_adj": 0.001958646910069293,
+"rep_half": 1.0
+},
+{
+"method": "nes",
+"analysis": "infested_vs_healthy_t6",
+"readout": "bouts",
+"prefix": 128,
+"round": 1,
+"neuron": 5,
+"page_tau": 10.038043478260873,
+"page_p": 4.843700279184572e-12,
+"threshold": 0.000390625,
+"n_tested": 128,
+"t_round1": 10.233612594103269,
+"p_round1_t": 4.8437002791845886e-12,
+"p_perm": 9.99990000099999e-06,
+"p_maxT": 9.999000099990002e-05,
+"p_maxT_strat": 0.00029997000299970003,
+"p_strat_ols": 3.457260758848194e-06,
+"strata_counts": {
+"D": [
+0,
+14
+],
+"E": [
+14,
+0
+],
+"F": [
+9,
+6
+]
+},
+"frac_units_nonzero": 0.9767441860465116,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 0.95,
+"median_frame_active": 0.7218888888888889,
+"p_size_adj": 3.2900794079887064e-06,
+"rep_half": 1.0
+},
+{
+"method": "nes",
+"analysis": "infested_vs_healthy_t6",
+"readout": "bouts",
+"prefix": 256,
+"round": 1,
+"neuron": 5,
+"page_tau": 10.038043478260873,
+"page_p": 4.843700279184572e-12,
+"threshold": 0.0001953125,
+"n_tested": 256,
+"t_round1": 10.233612594103269,
+"p_round1_t": 4.8437002791845886e-12,
+"p_perm": 9.99990000099999e-06,
+"p_maxT": 9.999000099990002e-05,
+"p_maxT_strat": 0.00029997000299970003,
+"p_strat_ols": 3.457260758848194e-06,
+"strata_counts": {
+"D": [
+0,
+14
+],
+"E": [
+14,
+0
+],
+"F": [
+9,
+6
+]
+},
+"frac_units_nonzero": 0.9767441860465116,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 0.95,
+"median_frame_active": 0.7218888888888889,
+"p_size_adj": 3.2900794079887064e-06,
+"rep_half": 1.0
+},
+{
+"method": "nes",
+"analysis": "infested_vs_healthy_t2_6",
+"readout": "bouts",
+"prefix": 128,
+"round": 1,
+"neuron": 5,
+"page_tau": 8.545386178861788,
+"page_p": 4.2299038479585065e-15,
+"threshold": 0.000390625,
+"n_tested": 128,
+"t_round1": 10.003148015917494,
+"p_round1_t": 4.229903847958447e-15,
+"p_perm": 9.99990000099999e-06,
+"p_maxT": 9.999000099990002e-05,
+"p_maxT_strat": 9.999000099990002e-05,
+"p_strat_ols": 1.1044457277927636e-05,
+"strata_counts": {
+"D": [
+0,
+26
+],
+"E": [
+26,
+0
+],
+"F": [
+15,
+14
+]
+},
+"frac_units_nonzero": 0.9876543209876543,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 0.975,
+"median_frame_active": 0.7182222222222222,
+"p_size_adj": 3.363102554984949e-05,
+"rep_half": 1.0
+},
+{
+"method": "nes",
+"analysis": "infested_vs_healthy_t2_6",
+"readout": "bouts",
+"prefix": 256,
+"round": 1,
+"neuron": 244,
+"page_tau": 11.314247967479677,
+"page_p": 8.921955994767657e-19,
+"threshold": 0.0001953125,
+"n_tested": 256,
+"t_round1": 11.887673146490974,
+"p_round1_t": 8.921955994767784e-19,
+"p_perm": 9.99990000099999e-06,
+"p_maxT": 9.999000099990002e-05,
+"p_maxT_strat": 9.999000099990002e-05,
+"p_strat_ols": 3.8201334065342226e-08,
+"strata_counts": {
+"D": [
+0,
+26
+],
+"E": [
+26,
+0
+],
+"F": [
+15,
+14
+]
+},
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.5357777777777778,
+"p_size_adj": 3.1051893648346556e-07,
+"rep_half": 1.0
+},
+{
+"method": "ness",
+"analysis": "v3_2_vs_8",
+"readout": "bouts",
+"prefix": 128,
+"round": 1,
+"neuron": 75,
+"page_tau": 8.665037593984962,
+"page_p": 5.054565960947254e-06,
+"threshold": 0.000390625,
+"n_tested": 128,
+"t_round1": 5.28549670855089,
+"p_round1_t": 2.363621522792668e-06,
+"p_perm": 9.99990000099999e-06,
+"p_maxT": 0.00029997000299970003,
+"p_maxT_strat": 1.0,
+"p_strat_ols": null,
+"note": "no stratum holds both arms: the contrast is fully confounded with the stratum",
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.9697777777777777,
+"p_size_adj": 2.10565904127724e-06,
+"rep_half": 1.0
+},
+{
+"method": "ness",
+"analysis": "v3_2_vs_8",
+"readout": "bouts",
+"prefix": 128,
+"round": 2,
+"neuron": 95,
+"page_tau": -2.3980952380952365,
+"page_p": 0.0001230658970572,
+"threshold": 0.000390625,
+"n_tested": 128,
+"t_round1": -3.5218993738963866,
+"p_round1_t": 0.0007672915471396643,
+"p_perm": 0.0006499935000649994,
+"p_maxT": 0.061693830616938304,
+"p_maxT_strat": 1.0,
+"p_strat_ols": null,
+"note": "no stratum holds both arms: the contrast is fully confounded with the stratum",
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.922,
+"p_size_adj": 0.0006760751821565317,
+"rep_half": 0.735
+},
+{
+"method": "ness",
+"analysis": "v3_2_vs_8",
+"readout": "bouts",
+"prefix": 256,
+"round": 1,
+"neuron": 75,
+"page_tau": 8.665037593984962,
+"page_p": 7.317070993948088e-07,
+"threshold": 0.0001953125,
+"n_tested": 256,
+"t_round1": 5.28549670855089,
+"p_round1_t": 2.363621522792668e-06,
+"p_perm": 9.99990000099999e-06,
+"p_maxT": 0.00029997000299970003,
+"p_maxT_strat": 1.0,
+"p_strat_ols": null,
+"note": "no stratum holds both arms: the contrast is fully confounded with the stratum",
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.9697777777777777,
+"p_size_adj": 2.10565904127724e-06,
+"rep_half": 1.0
+},
+{
+"method": "ness",
+"analysis": "v3_2_vs_6_8",
+"readout": "bouts",
+"prefix": 256,
+"round": 1,
+"neuron": 169,
+"page_tau": 2.436638698194762,
+"page_p": 0.0001013557146486,
+"threshold": 0.0001953125,
+"n_tested": 256,
+"t_round1": 3.920415318828783,
+"p_round1_t": 0.00017151950753548995,
+"p_perm": 0.0002899971000289997,
+"p_maxT": 0.034996500349965,
+"p_maxT_strat": 0.46835316468353166,
+"p_strat_ols": 0.032214607644091155,
+"strata_counts": {
+"A": [
+15,
+20
+],
+"B": [
+19,
+18
+],
+"C": [
+35,
+0
+]
+},
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.49144444444444446,
+"p_size_adj": 0.00034868234651922874,
+"rep_half": 0.845
+},
+{
+"method": "ness",
+"analysis": "infested_vs_healthy_t6",
+"readout": "bouts",
+"prefix": 128,
+"round": 1,
+"neuron": 5,
+"page_tau": 10.038043478260873,
+"page_p": 1.0115338225269632e-06,
+"threshold": 0.000390625,
+"n_tested": 128,
+"t_round1": 10.233612594103269,
+"p_round1_t": 4.8437002791845886e-12,
+"p_perm": 9.99990000099999e-06,
+"p_maxT": 9.999000099990002e-05,
+"p_maxT_strat": 0.00029997000299970003,
+"p_strat_ols": 3.457260758848194e-06,
+"strata_counts": {
+"D": [
+0,
+14
+],
+"E": [
+14,
+0
+],
+"F": [
+9,
+6
+]
+},
+"frac_units_nonzero": 0.9767441860465116,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 0.95,
+"median_frame_active": 0.7218888888888889,
+"p_size_adj": 3.2900794079887064e-06,
+"rep_half": 1.0
+},
+{
+"method": "ness",
+"analysis": "infested_vs_healthy_t6",
+"readout": "bouts",
+"prefix": 256,
+"round": 1,
+"neuron": 5,
+"page_tau": 10.038043478260873,
+"page_p": 1.0115338225269632e-06,
+"threshold": 0.0001953125,
+"n_tested": 256,
+"t_round1": 10.233612594103269,
+"p_round1_t": 4.8437002791845886e-12,
+"p_perm": 9.99990000099999e-06,
+"p_maxT": 9.999000099990002e-05,
+"p_maxT_strat": 0.00029997000299970003,
+"p_strat_ols": 3.457260758848194e-06,
+"strata_counts": {
+"D": [
+0,
+14
+],
+"E": [
+14,
+0
+],
+"F": [
+9,
+6
+]
+},
+"frac_units_nonzero": 0.9767441860465116,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 0.95,
+"median_frame_active": 0.7218888888888889,
+"p_size_adj": 3.2900794079887064e-06,
+"rep_half": 1.0
+},
+{
+"method": "ness",
+"analysis": "infested_vs_healthy_t2_6",
+"readout": "bouts",
+"prefix": 128,
+"round": 1,
+"neuron": 5,
+"page_tau": 8.545386178861788,
+"page_p": 3.695889531691592e-05,
+"threshold": 0.000390625,
+"n_tested": 128,
+"t_round1": 10.003148015917494,
+"p_round1_t": 4.229903847958447e-15,
+"p_perm": 9.99990000099999e-06,
+"p_maxT": 9.999000099990002e-05,
+"p_maxT_strat": 9.999000099990002e-05,
+"p_strat_ols": 1.1044457277927636e-05,
+"strata_counts": {
+"D": [
+0,
+26
+],
+"E": [
+26,
+0
+],
+"F": [
+15,
+14
+]
+},
+"frac_units_nonzero": 0.9876543209876543,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 0.975,
+"median_frame_active": 0.7182222222222222,
+"p_size_adj": 3.363102554984949e-05,
+"rep_half": 1.0
+},
+{
+"method": "ness",
+"analysis": "infested_vs_healthy_t2_6",
+"readout": "bouts",
+"prefix": 256,
+"round": 1,
+"neuron": 156,
+"page_tau": -0.4533333333333331,
+"page_p": 0.0058721414037574,
+"threshold": 0.0001953125,
+"n_tested": 256,
+"t_round1": -0.6531729584853432,
+"p_round1_t": 0.5156935461182341,
+"p_perm": 0.5189148108518915,
+"p_maxT": 1.0,
+"p_maxT_strat": 1.0,
+"p_strat_ols": 0.7101429644330306,
+"strata_counts": {
+"D": [
+0,
+26
+],
+"E": [
+26,
+0
+],
+"F": [
+15,
+14
+]
+},
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.6558888888888889,
+"p_size_adj": 1.3338164069072596e-05,
+"rep_half": 0.005
+},
+{
+"method": "ness",
+"analysis": "v3_2_vs_8",
+"readout": "mean",
+"prefix": 128,
+"round": 1,
+"neuron": 75,
+"page_tau": 1.7404929205337574,
+"page_p": 1.633329658477376e-06,
+"threshold": 0.000390625,
+"n_tested": 128,
+"t_round1": 4.948625092429011,
+"p_round1_t": 4.865441796692104e-06,
+"p_perm": 9.99990000099999e-06,
+"p_maxT": 0.00039996000399960006,
+"p_maxT_strat": 1.0,
+"p_strat_ols": null,
+"note": "no stratum holds both arms: the contrast is fully confounded with the stratum",
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.9697777777777777,
+"p_size_adj": 8.11376622942069e-06,
+"rep_half": 0.985
+},
+{
+"method": "ness",
+"analysis": "v3_2_vs_8",
+"readout": "mean",
+"prefix": 256,
+"round": 1,
+"neuron": 75,
+"page_tau": 1.7404929205337574,
+"page_p": 1.633329658477376e-06,
+"threshold": 0.0001953125,
+"n_tested": 256,
+"t_round1": 4.948625092429011,
+"p_round1_t": 4.865441796692104e-06,
+"p_perm": 2.999970000299997e-05,
+"p_maxT": 0.000999900009999,
+"p_maxT_strat": 1.0,
+"p_strat_ols": null,
+"note": "no stratum holds both arms: the contrast is fully confounded with the stratum",
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.9697777777777777,
+"p_size_adj": 8.11376622942069e-06,
+"rep_half": 0.98
+},
+{
+"method": "ness",
+"analysis": "v3_2_vs_6_8",
+"readout": "mean",
+"prefix": 256,
+"round": 1,
+"neuron": 169,
+"page_tau": 0.3879161516518212,
+"page_p": 6.668788743673126e-05,
+"threshold": 0.0001953125,
+"n_tested": 256,
+"t_round1": 4.092395653531402,
+"p_round1_t": 9.586979638679679e-05,
+"p_perm": 0.00012999870001299986,
+"p_maxT": 0.017998200179982,
+"p_maxT_strat": 0.1974802519748025,
+"p_strat_ols": 0.015526651201170855,
+"strata_counts": {
+"A": [
+15,
+20
+],
+"B": [
+19,
+18
+],
+"C": [
+35,
+0
+]
+},
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.49144444444444446,
+"p_size_adj": 0.00018620388085773207,
+"rep_half": 0.83
+},
+{
+"method": "ness",
+"analysis": "infested_vs_healthy_t6",
+"readout": "mean",
+"prefix": 128,
+"round": 1,
+"neuron": 5,
+"page_tau": 1.6571876743187652,
+"page_p": 1.8187143207217342e-05,
+"threshold": 0.000390625,
+"n_tested": 128,
+"t_round1": 10.2881377090398,
+"p_round1_t": 2.2318767011116867e-11,
+"p_perm": 9.99990000099999e-06,
+"p_maxT": 9.999000099990002e-05,
+"p_maxT_strat": 0.00039996000399960006,
+"p_strat_ols": 7.5551228315584905e-06,
+"strata_counts": {
+"D": [
+0,
+14
+],
+"E": [
+14,
+0
+],
+"F": [
+9,
+6
+]
+},
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.7218888888888889,
+"p_size_adj": 1.5769971743029313e-05,
+"rep_half": 1.0
+},
+{
+"method": "ness",
+"analysis": "infested_vs_healthy_t6",
+"readout": "mean",
+"prefix": 256,
+"round": 1,
+"neuron": 5,
+"page_tau": 1.6571876743187652,
+"page_p": 1.8187143207217342e-05,
+"threshold": 0.0001953125,
+"n_tested": 256,
+"t_round1": 10.2881377090398,
+"p_round1_t": 2.2318767011116867e-11,
+"p_perm": 9.99990000099999e-06,
+"p_maxT": 9.999000099990002e-05,
+"p_maxT_strat": 0.0006999300069993001,
+"p_strat_ols": 7.5551228315584905e-06,
+"strata_counts": {
+"D": [
+0,
+14
+],
+"E": [
+14,
+0
+],
+"F": [
+9,
+6
+]
+},
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.7218888888888889,
+"p_size_adj": 1.5769971743029313e-05,
+"rep_half": 1.0
+},
+{
+"method": "ness",
+"analysis": "infested_vs_healthy_t2_6",
+"readout": "mean",
+"prefix": 256,
+"round": 1,
+"neuron": 156,
+"page_tau": 0.0709603444830833,
+"page_p": 0.0089062872759617,
+"threshold": 0.0001953125,
+"n_tested": 256,
+"t_round1": 0.46837649193803416,
+"p_round1_t": 0.6408328648187516,
+"p_perm": 0.6414335856641433,
+"p_maxT": 1.0,
+"p_maxT_strat": 1.0,
+"p_strat_ols": 0.031184507691681386,
+"strata_counts": {
+"D": [
+0,
+26
+],
+"E": [
+26,
+0
+],
+"F": [
+15,
+14
+]
+},
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.6558888888888889,
+"p_size_adj": 6.205474092342956e-06,
+"rep_half": 0.01
+},
+{
+"method": "nes",
+"analysis": "v3_2_vs_8",
+"readout": "mean",
+"prefix": 128,
+"round": 1,
+"neuron": 75,
+"page_tau": 1.7404929205337574,
+"page_p": 4.865441796692104e-06,
+"threshold": 0.000390625,
+"n_tested": 128,
+"t_round1": 4.948625092429011,
+"p_round1_t": 4.865441796692104e-06,
+"p_perm": 9.99990000099999e-06,
+"p_maxT": 0.00039996000399960006,
+"p_maxT_strat": 1.0,
+"p_strat_ols": null,
+"note": "no stratum holds both arms: the contrast is fully confounded with the stratum",
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.9697777777777777,
+"p_size_adj": 8.11376622942069e-06,
+"rep_half": 0.985
+},
+{
+"method": "nes",
+"analysis": "v3_2_vs_8",
+"readout": "mean",
+"prefix": 128,
+"round": 2,
+"neuron": 93,
+"page_tau": -0.5419011579540515,
+"page_p": 0.0001648610594172,
+"threshold": 0.0003937007874015,
+"n_tested": 127,
+"t_round1": -2.7103721083014887,
+"p_round1_t": 0.008870917223112632,
+"p_perm": 0.008249917500824992,
+"p_maxT": 0.3468653134686531,
+"p_maxT_strat": 1.0,
+"p_strat_ols": null,
+"note": "no stratum holds both arms: the contrast is fully confounded with the stratum",
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.8668888888888889,
+"p_size_adj": 0.0025153108879008273,
+"rep_half": 0.395
+},
+{
+"method": "nes",
+"analysis": "v3_2_vs_8",
+"readout": "mean",
+"prefix": 256,
+"round": 1,
+"neuron": 75,
+"page_tau": 1.7404929205337574,
+"page_p": 4.865441796692104e-06,
+"threshold": 0.0001953125,
+"n_tested": 256,
+"t_round1": 4.948625092429011,
+"p_round1_t": 4.865441796692104e-06,
+"p_perm": 2.999970000299997e-05,
+"p_maxT": 0.000999900009999,
+"p_maxT_strat": 1.0,
+"p_strat_ols": null,
+"note": "no stratum holds both arms: the contrast is fully confounded with the stratum",
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.9697777777777777,
+"p_size_adj": 8.11376622942069e-06,
+"rep_half": 0.98
+},
+{
+"method": "nes",
+"analysis": "v3_2_vs_8",
+"readout": "mean",
+"prefix": 256,
+"round": 2,
+"neuron": 93,
+"page_tau": -0.5419011579540515,
+"page_p": 0.0001648610594172,
+"threshold": 0.0001960784313725,
+"n_tested": 255,
+"t_round1": -2.7103721083014887,
+"p_round1_t": 0.008870917223112632,
+"p_perm": 0.008389916100838992,
+"p_maxT": 0.5082491750824918,
+"p_maxT_strat": 1.0,
+"p_strat_ols": null,
+"note": "no stratum holds both arms: the contrast is fully confounded with the stratum",
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.8668888888888889,
+"p_size_adj": 0.0025153108879008273,
+"rep_half": 0.45
+},
+{
+"method": "nes",
+"analysis": "v3_2_vs_8",
+"readout": "mean",
+"prefix": 256,
+"round": 3,
+"neuron": 193,
+"page_tau": 0.5906782792758019,
+"page_p": 0.000183391888257,
+"threshold": 0.0001968503937007,
+"n_tested": 254,
+"t_round1": 1.9742376860983128,
+"p_round1_t": 0.05248906167270806,
+"p_perm": 0.05276947230527695,
+"p_maxT": 0.9694030596940306,
+"p_maxT_strat": 1.0,
+"p_strat_ols": null,
+"note": "no stratum holds both arms: the contrast is fully confounded with the stratum",
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.6737777777777778,
+"p_size_adj": 0.06055891513124983,
+"rep_half": 0.18
+},
+{
+"method": "nes",
+"analysis": "v3_2_vs_6_8",
+"readout": "mean",
+"prefix": 256,
+"round": 1,
+"neuron": 169,
+"page_tau": 0.3879161516518212,
+"page_p": 9.586979638679776e-05,
+"threshold": 0.0001953125,
+"n_tested": 256,
+"t_round1": 4.092395653531402,
+"p_round1_t": 9.586979638679679e-05,
+"p_perm": 0.00012999870001299986,
+"p_maxT": 0.017998200179982,
+"p_maxT_strat": 0.1974802519748025,
+"p_strat_ols": 0.015526651201170855,
+"strata_counts": {
+"A": [
+15,
+20
+],
+"B": [
+19,
+18
+],
+"C": [
+35,
+0
+]
+},
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.49144444444444446,
+"p_size_adj": 0.00018620388085773207,
+"rep_half": 0.83
+},
+{
+"method": "nes",
+"analysis": "infested_vs_healthy_t2",
+"readout": "mean",
+"prefix": 128,
+"round": 1,
+"neuron": 91,
+"page_tau": 2.308778241946372,
+"page_p": 1.189835686577946e-06,
+"threshold": 0.000390625,
+"n_tested": 128,
+"t_round1": 5.985072713837952,
+"p_round1_t": 1.189835686577944e-06,
+"p_perm": 9.99990000099999e-06,
+"p_maxT": 0.00019998000199980003,
+"p_maxT_strat": 0.0313968603139686,
+"p_strat_ols": 0.009906752921696375,
+"strata_counts": {
+"D": [
+0,
+12
+],
+"E": [
+12,
+0
+],
+"F": [
+6,
+8
+]
+},
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.6392222222222222,
+"p_size_adj": 0.05433930746791494,
+"rep_half": 1.0
+},
+{
+"method": "nes",
+"analysis": "infested_vs_healthy_t2",
+"readout": "mean",
+"prefix": 128,
+"round": 2,
+"neuron": 127,
+"page_tau": -0.9288930013631318,
+"page_p": 0.0003469196825874,
+"threshold": 0.0003937007874015,
+"n_tested": 127,
+"t_round1": 3.9557428413691915,
+"p_round1_t": 0.0004027214300185985,
+"p_perm": 0.00044999550004499957,
+"p_maxT": 0.024797520247975203,
+"p_maxT_strat": 0.5814418558144185,
+"p_strat_ols": 0.030648755701056414,
+"strata_counts": {
+"D": [
+0,
+12
+],
+"E": [
+12,
+0
+],
+"F": [
+6,
+8
+]
+},
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.5784444444444444,
+"p_size_adj": 0.7407830811279408,
+"rep_half": 0.705
+},
+{
+"method": "nes",
+"analysis": "infested_vs_healthy_t2",
+"readout": "mean",
+"prefix": 256,
+"round": 1,
+"neuron": 237,
+"page_tau": 1.2133102961033957,
+"page_p": 1.2456963536767538e-08,
+"threshold": 0.0001953125,
+"n_tested": 256,
+"t_round1": 7.349861123848501,
+"p_round1_t": 1.2456963536767578e-08,
+"p_perm": 9.99990000099999e-06,
+"p_maxT": 9.999000099990002e-05,
+"p_maxT_strat": 0.0045995400459954,
+"p_strat_ols": 0.003206562951656726,
+"strata_counts": {
+"D": [
+0,
+12
+],
+"E": [
+12,
+0
+],
+"F": [
+6,
+8
+]
+},
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.4304444444444444,
+"p_size_adj": 0.001900299810051692,
+"rep_half": 1.0
+},
+{
+"method": "nes",
+"analysis": "infested_vs_healthy_t6",
+"readout": "mean",
+"prefix": 128,
+"round": 1,
+"neuron": 5,
+"page_tau": 1.6571876743187652,
+"page_p": 2.2318767011116867e-11,
+"threshold": 0.000390625,
+"n_tested": 128,
+"t_round1": 10.2881377090398,
+"p_round1_t": 2.2318767011116867e-11,
+"p_perm": 9.99990000099999e-06,
+"p_maxT": 9.999000099990002e-05,
+"p_maxT_strat": 0.00039996000399960006,
+"p_strat_ols": 7.5551228315584905e-06,
+"strata_counts": {
+"D": [
+0,
+14
+],
+"E": [
+14,
+0
+],
+"F": [
+9,
+6
+]
+},
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.7218888888888889,
+"p_size_adj": 1.5769971743029313e-05,
+"rep_half": 1.0
+},
+{
+"method": "nes",
+"analysis": "infested_vs_healthy_t6",
+"readout": "mean",
+"prefix": 256,
+"round": 1,
+"neuron": 237,
+"page_tau": 1.258011557169007,
+"page_p": 1.3821929993463452e-11,
+"threshold": 0.0001953125,
+"n_tested": 256,
+"t_round1": 9.26656910505347,
+"p_round1_t": 1.3821929993463452e-11,
+"p_perm": 9.99990000099999e-06,
+"p_maxT": 9.999000099990002e-05,
+"p_maxT_strat": 0.0023997600239976003,
+"p_strat_ols": 0.0007276987754892128,
+"strata_counts": {
+"D": [
+0,
+14
+],
+"E": [
+14,
+0
+],
+"F": [
+9,
+6
+]
+},
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.41655555555555557,
+"p_size_adj": 2.946074318876878e-05,
+"rep_half": 1.0
+},
+{
+"method": "nes",
+"analysis": "infested_vs_healthy_t2_6",
+"readout": "mean",
+"prefix": 128,
+"round": 1,
+"neuron": 5,
+"page_tau": 1.406319928888255,
+"page_p": 1.2437626093761011e-16,
+"threshold": 0.000390625,
+"n_tested": 128,
+"t_round1": 10.826332185676986,
+"p_round1_t": 1.2437626093761366e-16,
+"p_perm": 9.99990000099999e-06,
+"p_maxT": 9.999000099990002e-05,
+"p_maxT_strat": 9.999000099990002e-05,
+"p_strat_ols": 6.485891410153294e-07,
+"strata_counts": {
+"D": [
+0,
+26
+],
+"E": [
+26,
+0
+],
+"F": [
+15,
+14
+]
+},
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.7182222222222222,
+"p_size_adj": 0.00010067084857076625,
+"rep_half": 1.0
+},
+{
+"method": "nes",
+"analysis": "infested_vs_healthy_t2_6",
+"readout": "mean",
+"prefix": 256,
+"round": 1,
+"neuron": 237,
+"page_tau": 1.2328862345046785,
+"page_p": 4.601174481400339e-19,
+"threshold": 0.0001953125,
+"n_tested": 256,
+"t_round1": 11.774227658547975,
+"p_round1_t": 4.601174481400307e-19,
+"p_perm": 9.99990000099999e-06,
+"p_maxT": 9.999000099990002e-05,
+"p_maxT_strat": 9.999000099990002e-05,
+"p_strat_ols": 8.320101647864184e-06,
+"strata_counts": {
+"D": [
+0,
+26
+],
+"E": [
+26,
+0
+],
+"F": [
+15,
+14
+]
+},
+"frac_units_nonzero": 1.0,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.42333333333333334,
+"p_size_adj": 2.256265613338512e-07,
+"rep_half": 1.0
+},
+{
+"method": "nes",
+"analysis": "infested_vs_healthy_t6",
+"readout": "latency",
+"prefix": 128,
+"round": 1,
+"neuron": 100,
+"page_tau": -888.2895652173913,
+"page_p": 3.2975487767189816e-06,
+"threshold": 0.000390625,
+"n_tested": 128,
+"t_round1": -5.721687737082717,
+"p_round1_t": 3.2975487767189752e-06,
+"p_perm": 1.999980000199998e-05,
+"p_maxT": 9.999000099990002e-05,
+"p_maxT_strat": 0.0268973102689731,
+"p_strat_ols": 0.039651982392045114,
+"strata_counts": {
+"D": [
+0,
+14
+],
+"E": [
+14,
+0
+],
+"F": [
+9,
+6
+]
+},
+"frac_units_nonzero": 0.813953488372093,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.16066666666666668,
+"p_size_adj": 0.24504235151816614,
+"rep_half": 1.0
+},
+{
+"method": "nes",
+"analysis": "infested_vs_healthy_t6",
+"readout": "latency",
+"prefix": 256,
+"round": 1,
+"neuron": 100,
+"page_tau": -888.2895652173913,
+"page_p": 3.2975487767189816e-06,
+"threshold": 0.0001953125,
+"n_tested": 256,
+"t_round1": -5.721687737082717,
+"p_round1_t": 3.2975487767189752e-06,
+"p_perm": 9.99990000099999e-06,
+"p_maxT": 9.999000099990002e-05,
+"p_maxT_strat": 0.026197380261973803,
+"p_strat_ols": 0.039651982392045114,
+"strata_counts": {
+"D": [
+0,
+14
+],
+"E": [
+14,
+0
+],
+"F": [
+9,
+6
+]
+},
+"frac_units_nonzero": 0.813953488372093,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.16066666666666668,
+"p_size_adj": 0.24504235151816614,
+"rep_half": 1.0
+},
+{
+"method": "nes",
+"analysis": "infested_vs_healthy_t2_6",
+"readout": "latency",
+"prefix": 128,
+"round": 1,
+"neuron": 100,
+"page_tau": -689.8045121951218,
+"page_p": 6.016364064507973e-07,
+"threshold": 0.000390625,
+"n_tested": 128,
+"t_round1": -5.588411520801907,
+"p_round1_t": 6.016364064507916e-07,
+"p_perm": 9.99990000099999e-06,
+"p_maxT": 9.999000099990002e-05,
+"p_maxT_strat": 0.0143985601439856,
+"p_strat_ols": 0.030446278828973102,
+"strata_counts": {
+"D": [
+0,
+26
+],
+"E": [
+26,
+0
+],
+"F": [
+15,
+14
+]
+},
+"frac_units_nonzero": 0.8271604938271605,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.13133333333333333,
+"p_size_adj": 0.23890817823523644,
+"rep_half": 0.995
+},
+{
+"method": "nes",
+"analysis": "infested_vs_healthy_t2_6",
+"readout": "latency",
+"prefix": 256,
+"round": 1,
+"neuron": 100,
+"page_tau": -689.8045121951218,
+"page_p": 6.016364064507973e-07,
+"threshold": 0.0001953125,
+"n_tested": 256,
+"t_round1": -5.588411520801907,
+"p_round1_t": 6.016364064507916e-07,
+"p_perm": 9.99990000099999e-06,
+"p_maxT": 9.999000099990002e-05,
+"p_maxT_strat": 0.021097890210978902,
+"p_strat_ols": 0.030446278828973102,
+"strata_counts": {
+"D": [
+0,
+26
+],
+"E": [
+26,
+0
+],
+"F": [
+15,
+14
+]
+},
+"frac_units_nonzero": 0.8271604938271605,
+"frac_nonzero_treat": 1.0,
+"frac_nonzero_ctrl": 1.0,
+"median_frame_active": 0.13133333333333333,
+"p_size_adj": 0.23890817823523644,
+"rep_half": 1.0
+}
+]

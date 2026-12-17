@@ -1,0 +1,12 @@
+v2f_ants: 1609 jobs, 32 workers, ness True
+  0/1609 1s
+  200/1609 2s
+  400/1609 3s
+  600/1609 4s
+  800/1609 5s
+  1000/1609 6s
+  1200/1609 7s
+  1400/1609 9s
+  1600/1609 14s
+done 15s -> /localhome/rcadei/5813441_v221/out
+done 2026-12-17T19:29:02+01:00 -> /nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v221/null/v2f_ants
