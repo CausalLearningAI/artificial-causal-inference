@@ -58,6 +58,11 @@ PREFIXES = (128, 256)  # the two smallest page prefixes of v1 and v2 (the others
 V2_READOUT = {'continuous': '_smooth', 'binary': '', 'prob': '_prob', 'binary_map': '_map'}
 # ECI v2.0 as the 'v2' model (ATLAS_ALIGN_V2_ROOT = its model root, e.g. results/vision/eci_v2_0B): the deployed SAE of
 # <root>/<domain>/best.json; outcome inputs continuous = <name>_smooth, prob = <name>_hmm (HMM P(on), the page's 'prob')
+# the FROZEN v2 of 2026-12-16 (PREDk16, D11) as the 'v2' model (ATLAS_ALIGN_V2F=1): its raw frame codes on the NES
+# layouts (mice dataset/mice/v1 rows, ants eci30 rows), one outcome input (continuous = the raw frame code)
+V2F = os.environ.get('ATLAS_ALIGN_V2F') == '1'
+V2F_CODES = {'mice': Path('/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_nes/mice/nes_codes/v2tmp_PREDk16_s2901'),
+             'ants': Path('/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_nes/ants/nes_codes/v2tmp_PREDk16_s2903')}
 if os.environ.get('ATLAS_ALIGN_V2_ROOT'):
     _r = REPO / os.environ['ATLAS_ALIGN_V2_ROOT']
     V2SAE = {d: json.loads((_r / d / 'best.json').read_text())['name'] + '_smooth' for d in ('mice', 'ants')}
@@ -209,7 +214,14 @@ def main():
             rr2 = S['row'].to_numpy()
             c1 = REPO / f'dataset/ants/{l1}/codes' / V1SAE[dom]
             c2 = REPO / f'dataset/ants/{l2}/codes' / V2SAE[dom]
-        ok = np.isfinite(r0) & (rr1 >= 0)
+            if V2F:  # the frozen v2's codes are in the eci30 row order
+                a2 = pd.read_csv(REPO / 'dataset/ants/eci30/annotations.csv', usecols=['observation_id', 'frame_idx'],
+                                 dtype={'observation_id': str})
+                a2['row'] = np.arange(len(a2))
+                rr2 = rows_of(a2, keys)
+        if V2F:
+            c2 = V2F_CODES[dom]
+        ok = np.isfinite(r0) & (rr1 >= 0) & (rr2 >= 0)
         log(f'{ser}: {len(S)} labelled 1 fps frames, {int(ok.sum())} with codes in every model '
             f'(missing v0 {int((~np.isfinite(r0)).sum())}, v1 {int((rr1 < 0).sum())})')
         S, keys = S[ok], keys[ok]
@@ -238,8 +250,8 @@ def main():
         # (model key, loader, source, prefixes): v1 / v2 at their two smallest page prefixes (the Matryoshka prefix =
         # the first p neurons), every v2 outcome input; v0 = its full 4608-code representation (no nested blocks)
         runs = [('v1|continuous', load_codes(c1, rr1), f'{c1}/codes_max.npy', PREFIXES)]
-        for ro, suf in V2_READOUT.items():
-            cv = c2.with_name(c2.name[:-len('_smooth')] + suf)
+        for ro, suf in ({'continuous': ''} if V2F else V2_READOUT).items():
+            cv = c2 if V2F else c2.with_name(c2.name[:-len('_smooth')] + suf)
             runs.append((f'v2|{ro}', load_codes(cv, rr2), f'{cv}/codes_max.npy', PREFIXES))
         runs.append(('v0|continuous', lambda: get0(np.sort(r0))[np.argsort(np.argsort(r0))],
                      f'{BIG / bd} frame codes (mean-pooled token)', None))
