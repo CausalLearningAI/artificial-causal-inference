@@ -1390,7 +1390,7 @@ function renderDetail(){
       ? `<div class="clip" title="${esc(clipTip(C.info[kind][i], i))}"><canvas width="${M.tile}" height="${M.tile}" data-kind="${kind}" data-i="${i}"></canvas><span class="rk">${i+1}</span></div>`
       : `<div class="clip miss">no more videos</div>`).join('')}</div>`;
   const what = L==='frame' ? 'frame' : 'window';
-  const cropTip = M.crop ? ` Each tile is a ${M.crop} px cut of the ${M.crop===M.tile?'full-resolution ':''}frame around where the neuron fires most in that clip (least-activated tiles show the whole frame).` : '';
+  const cropTip = M.crop && (!M.crop_lengths || M.crop_lengths.includes(L)) ? ` Each tile is a ${M.crop} px cut of the ${M.crop===M.tile?'full-resolution ':''}frame around where the neuron fires most in that clip (least-activated tiles show the whole frame).` : '';
   const topTip = (L==='frame'
     ? `The ${KR} highest single frames of this neuron (codes_${cd}), at most one per video: each video's highest frame, videos ranked by it.`
     : `Windows of ${w} consecutive frames (${LAB[L]} at 5 fps). In each video, the window with the highest MEAN activation (codes_${cd}) over its ${w} frames; the ${KR} videos with the highest such mean, ranked. Sustained events, not one-frame peaks.`) + cropTip;

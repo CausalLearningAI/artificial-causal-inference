@@ -85,3 +85,12 @@ Rebuild with the p-rule NES sets: v2 (frozen) through the build pipeline (clips 
 neuron); v1 rows replaced by the p-rule rows of the same settings, new v1 neurons without a v1 clip get the existing
 no-clip entry (arena map, per-video values). Checks: explorer counts == NES output files per budget (v1 and v2),
 browser render test, publish file list. Not published.
+
+## Amendment A1 (2026-12-17, AFTER scoring the declared fix R; labelled post hoc)
+- Result that triggered it: the declared honesty check (must be 100%) passed on the single-frame top clips (mice 336/336,
+  ants 1456/1456 tiles) but FAILED on the 1 s top clips: the per-frame max patch was outside the crop in mice 166/1680 and
+  ants 188/7277 frames (the crop follows the clip's summed peak; the outlined max moves within 5 frames).
+- Change: the crop applies to the single-frame top clips only (build_explorer ATLAS_CROP_LENGTHS=frame); 1 s clips stay
+  whole-frame exactly as published. Ants crop 320 px of the 512 px frame shown at 320 px (was declared 256 at 256) so both
+  lengths keep the published 320 px tile. Mice unchanged (192 px at 224 px).
+- Scored after: M2 on the frame tiles (the only cropped ones) and the honesty check on every cropped tile (must be 100%).

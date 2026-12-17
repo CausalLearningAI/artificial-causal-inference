@@ -318,6 +318,10 @@ LENGTHS = {'frame': 1, '1s': 5, '3s': 15}
 # the lengths rendered and shown (render, page): the 3 s clips are picked (picks.json and the patch files keep them, so
 # their caches stay valid) but not rendered, which keeps the clip packs inside the artifact's 1 GiB asset store
 SHOW_LENGTHS = ('frame', '1s')
+# the lengths whose top clips are cut (a VIEW crop): ATLAS_CROP_LENGTHS='frame' keeps the 1 s clips whole-frame (ECI v2.20:
+# a crop around a 5-frame clip's summed peak left the outlined per-frame max patch outside the tile in 2-10% of frames)
+import os as _os
+CROP_LENGTHS = tuple(x for x in _os.environ.get('ATLAS_CROP_LENGTHS', ','.join(SHOW_LENGTHS)).split(',') if x)
 # clip sources of a neuron: 'all' (every video) and one per contrast the neuron is found in (aid)
 KINDS = {'all': ('top', 'least'), 'cmp': ('top', 'least')}
 HIST_BINS = 40
@@ -1664,7 +1668,8 @@ def step_render(cfg, overwrite, pack_mb=8.0):
             silent = n['clips'][src][L]['least_rule'] == 'silent' and key in ('max', 'mean')
             blocks = [(src, bn, bn.split('_')[0], None if bn == 'least_heat' and silent else bn.endswith('_heat'),
                        n['clips'][src][L][bn.split('_')[0]], vm[(key, j)], str(pf[(key, j)])) for bn in BLOCKS]
-            sig = json.dumps([RENDER_V, cfg.rep, geo, cfg.crf, vm[(key, j)], hv[(key, j)],
+            geoL = geo if L in CROP_LENGTHS else geo[:3] + (None,)
+            sig = json.dumps([RENDER_V, cfg.rep, geoL, cfg.crf, vm[(key, j)], hv[(key, j)],
                               [(bn, ht, [x['start'] for x in c[:cfg.kr]]) for _, bn, _, ht, c, _, _ in blocks]]
                              + ([f'align={cfg.align}'] if cfg.rot is not None else []))
             h = hashlib.md5(sig.encode()).hexdigest()
@@ -1672,7 +1677,7 @@ def step_render(cfg, overwrite, pack_mb=8.0):
             segs[L].append((pid, h, out))
             if overwrite or not out.exists():
                 out.parent.mkdir(parents=True, exist_ok=True)
-                tasks.append((out, blocks, fp, cfg.rep, L, cfg.crf, geo) + ((rot,) if rot is not None else ()))
+                tasks.append((out, blocks, fp, cfg.rep, L, cfg.crf, geoL) + ((rot,) if rot is not None else ()))
     tasks = list({str(t[0]): t for t in tasks}.values())
     if tasks:
         nproc = max(1, min(len(tasks), len(os.sched_getaffinity(0))))
@@ -2372,6 +2377,7 @@ def page_data(cfg):
             'n_frames': int(sum(next(iter(picks['by_key'][cfg.keys[0]].values()))['hist']['counts']['all'])),
             'xresults': xres, 'xids': [o['id'] for o in cfg.extras],
             'montage': {'K': K, 'kr': cfg.kr, 'cols': cfg.cols, 'tile': cfg.tile, 'crop': cfg.crop,
+                        'crop_lengths': [L for L in SHOW_LENGTHS if L in CROP_LENGTHS] if cfg.crop else None,
                         'lengths': {L: LENGTHS[L] for L in SHOW_LENGTHS}},
             'domain': cfg.dom.name, 'obs': _vt(cfg.dom)[2]}
 

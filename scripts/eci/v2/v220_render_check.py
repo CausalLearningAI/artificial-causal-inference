@@ -3,7 +3,7 @@ ECI v2.20 M2 rendered visibility + the crop honesty check (scripts/eci/v2/v220_p
 heat maps of the v2.20 build (merged per-token maps, <res>/_cache/explorer/patch/x<j>.npz; the same maps the page renders).
   hot area of a tile = cells >= 0.2 x the tile's map max, in rendered tile pixels; hard-to-see tile := < 100 px^2.
   before = the published geometry (whole frame: mice 224 px tile, ants 320 px tile); after = the context crop (mice 192 px
-  of the 512 px frame shown at 224 px; ants 256 px of the full-resolution frame shown at 256 px).
+  of the 512 px frame shown at 224 px; ants 320 px of the 512 px frame at 320 px; amendment A1: frame clips only).
   honesty: every frame of every rendered top clip (frame and 1 s) has its max patch inside the clip's crop square.
   python v220_render_check.py  -> results/vision/eci_v220/render_check.json
 """
@@ -18,7 +18,9 @@ REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO / 'scripts/eci'))
 sys.path.insert(0, str(REPO))
 B = REPO / 'results/vision/eci_atlas_v220/res'
-GEO = {'mice': ('v2f_mice_raw/v2tmp_PREDk16_s2901', 224, 192, 224), 'ants': ('v2f_ants_raw/v2tmp_PREDk16_s2903', 320, 256, 256)}
+GEO = {'mice': ('v2f_mice_raw/v2tmp_PREDk16_s2901', 224, 192, 224), 'ants': ('v2f_ants_raw/v2tmp_PREDk16_s2903', 320, 320, 320)}
+# amendment A1 (v220_prereg.md): the crop applies to the 'frame' clips only; 1 s clips stay whole-frame as published
+CROPPED = ('frame',)
 LEN = {'frame': 1, '1s': 5}
 KR = 8
 
@@ -56,7 +58,7 @@ def main():
                             nh = int((mm >= 0.2 * mm.max()).sum())
                             before.append(nh * ((bc / G) * (tile0 / max(Wf, Hf))) ** 2)
                             after.append(nh * ((bc / G) * (tile1 / crop)) ** 2)
-                        if org is not None:
+                        if org is not None and L in CROPPED:
                             iy, ix = np.unravel_index(int(np.argmax(mm)), mm.shape)
                             cx, cy = bx + (ix + 0.5) * bc / G, by + (iy + 0.5) * bc / G
                             tot[L] += 1
