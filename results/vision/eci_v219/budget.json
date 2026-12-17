@@ -1,0 +1,6288 @@
+[
+ {
+  "dom": "mice",
+  "model": "v1 (fg448al, 1024)",
+  "outcome": "mean",
+  "contrast": "A_wt_1to2",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/matryoshka_btk_1024_k16_fg448al_s0/A_wt_1to2/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 56,
+    "sel": [
+     123,
+     49
+    ],
+    "sel_p": [
+     1.939861698863824e-06,
+     7.620630790406093e-05
+    ],
+    "stopped": "round 3: no overlap on conditioning column 1 (1 pools with change <= 0, 35 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "123": 26,
+     "49": 3
+    },
+    "base_p": {
+     "123": 1.939861698863824e-06,
+     "49": 7.13646947873955e-10
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 110,
+    "sel": [
+     123,
+     49
+    ],
+    "sel_p": [
+     1.939861698863824e-06,
+     7.620630790406093e-05
+    ],
+    "stopped": "round 3: no overlap on conditioning column 1 (1 pools with change <= 0, 35 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "123": 61,
+     "49": 10
+    },
+    "base_p": {
+     "123": 1.939861698863824e-06,
+     "49": 7.13646947873955e-10
+    }
+   },
+   "1024": {
+    "n_tested": 1024,
+    "thr1": 4.8828125e-05,
+    "n_sig1": 342,
+    "sel": [
+     123,
+     47,
+     209
+    ],
+    "sel_p": [
+     1.939861698863824e-06,
+     1.3206188455117845e-06,
+     3.546631879613356e-05
+    ],
+    "stopped": "",
+    "base_rank": {
+     "123": 240,
+     "49": 81
+    },
+    "base_p": {
+     "123": 1.939861698863824e-06,
+     "49": 7.13646947873955e-10
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v1 (fg448al, 1024)",
+  "outcome": "mean",
+  "contrast": "A_wt_2to3",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/matryoshka_btk_1024_k16_fg448al_s0/A_wt_2to3/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 81,
+    "sel": [
+     123
+    ],
+    "sel_p": [
+     5.589279602288794e-12
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "123": 19
+    },
+    "base_p": {
+     "123": 5.589279602288794e-12
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 151,
+    "sel": [
+     123
+    ],
+    "sel_p": [
+     5.589279602288794e-12
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "123": 36
+    },
+    "base_p": {
+     "123": 5.589279602288794e-12
+    }
+   },
+   "1024": {
+    "n_tested": 1024,
+    "thr1": 4.8828125e-05,
+    "n_sig1": 457,
+    "sel": [
+     123
+    ],
+    "sel_p": [
+     5.589279602288794e-12
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "123": 134
+    },
+    "base_p": {
+     "123": 5.589279602288794e-12
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v1 (fg448al, 1024)",
+  "outcome": "mean",
+  "contrast": "A_wt_4to5",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/matryoshka_btk_1024_k16_fg448al_s0/A_wt_4to5/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 90,
+    "sel": [
+     123
+    ],
+    "sel_p": [
+     3.3334399948739083e-18
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "123": 3
+    },
+    "base_p": {
+     "123": 3.3334399948739083e-18
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 159,
+    "sel": [
+     123
+    ],
+    "sel_p": [
+     3.3334399948739083e-18
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "123": 8
+    },
+    "base_p": {
+     "123": 3.3334399948739083e-18
+    }
+   },
+   "1024": {
+    "n_tested": 1024,
+    "thr1": 4.8828125e-05,
+    "n_sig1": 509,
+    "sel": [
+     123
+    ],
+    "sel_p": [
+     3.3334399948739083e-18
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "123": 16
+    },
+    "base_p": {
+     "123": 3.3334399948739083e-18
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v1 (fg448al, 1024)",
+  "outcome": "mean",
+  "contrast": "A_wt_5to6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/matryoshka_btk_1024_k16_fg448al_s0/A_wt_5to6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 59,
+    "sel": [
+     123,
+     49
+    ],
+    "sel_p": [
+     7.610722111259355e-08,
+     6.9184791776942e-05
+    ],
+    "stopped": "round 3: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "123": 6,
+     "49": 9
+    },
+    "base_p": {
+     "123": 7.610722111259355e-08,
+     "49": 1.0826909967591573e-07
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 98,
+    "sel": [
+     123,
+     49
+    ],
+    "sel_p": [
+     7.610722111259355e-08,
+     6.9184791776942e-05
+    ],
+    "stopped": "round 3: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "123": 15,
+     "49": 18
+    },
+    "base_p": {
+     "123": 7.610722111259355e-08,
+     "49": 1.0826909967591573e-07
+    }
+   },
+   "1024": {
+    "n_tested": 1024,
+    "thr1": 4.8828125e-05,
+    "n_sig1": 235,
+    "sel": [
+     123,
+     234
+    ],
+    "sel_p": [
+     7.610722111259355e-08,
+     3.096041626715395e-07
+    ],
+    "stopped": "",
+    "base_rank": {
+     "123": 55,
+     "49": 63
+    },
+    "base_p": {
+     "123": 7.610722111259355e-08,
+     "49": 1.0826909967591573e-07
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v1 (fg448al, 1024)",
+  "outcome": "mean",
+  "contrast": "A_het_1to2",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/matryoshka_btk_1024_k16_fg448al_s0/A_het_1to2/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 72,
+    "sel": [
+     49
+    ],
+    "sel_p": [
+     1.627971890372438e-11
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (1 pools with change <= 0, 35 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "49": 8
+    },
+    "base_p": {
+     "49": 1.627971890372438e-11
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 127,
+    "sel": [
+     49
+    ],
+    "sel_p": [
+     1.627971890372438e-11
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (1 pools with change <= 0, 35 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "49": 15
+    },
+    "base_p": {
+     "49": 1.627971890372438e-11
+    }
+   },
+   "1024": {
+    "n_tested": 1024,
+    "thr1": 4.8828125e-05,
+    "n_sig1": 390,
+    "sel": [
+     49
+    ],
+    "sel_p": [
+     1.627971890372438e-11
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (1 pools with change <= 0, 35 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "49": 56
+    },
+    "base_p": {
+     "49": 1.627971890372438e-11
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v1 (fg448al, 1024)",
+  "outcome": "mean",
+  "contrast": "A_het_2to3",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/matryoshka_btk_1024_k16_fg448al_s0/A_het_2to3/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 74,
+    "sel": [
+     49
+    ],
+    "sel_p": [
+     8.702959153490336e-12
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "49": 4
+    },
+    "base_p": {
+     "49": 8.702959153490336e-12
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 132,
+    "sel": [
+     49
+    ],
+    "sel_p": [
+     8.702959153490336e-12
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "49": 11
+    },
+    "base_p": {
+     "49": 8.702959153490336e-12
+    }
+   },
+   "1024": {
+    "n_tested": 1024,
+    "thr1": 4.8828125e-05,
+    "n_sig1": 411,
+    "sel": [
+     49
+    ],
+    "sel_p": [
+     8.702959153490336e-12
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "49": 66
+    },
+    "base_p": {
+     "49": 8.702959153490336e-12
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v1 (fg448al, 1024)",
+  "outcome": "mean",
+  "contrast": "A_het_4to5",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/matryoshka_btk_1024_k16_fg448al_s0/A_het_4to5/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 78,
+    "sel": [
+     123
+    ],
+    "sel_p": [
+     1.1775183238213816e-13
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "123": 7
+    },
+    "base_p": {
+     "123": 1.1775183238213816e-13
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 135,
+    "sel": [
+     123
+    ],
+    "sel_p": [
+     1.1775183238213816e-13
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "123": 17
+    },
+    "base_p": {
+     "123": 1.1775183238213816e-13
+    }
+   },
+   "1024": {
+    "n_tested": 1024,
+    "thr1": 4.8828125e-05,
+    "n_sig1": 447,
+    "sel": [
+     123
+    ],
+    "sel_p": [
+     1.1775183238213816e-13
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "123": 58
+    },
+    "base_p": {
+     "123": 1.1775183238213816e-13
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v1 (fg448al, 1024)",
+  "outcome": "mean",
+  "contrast": "A_het_5to6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/matryoshka_btk_1024_k16_fg448al_s0/A_het_5to6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 21,
+    "sel": [
+     49
+    ],
+    "sel_p": [
+     1.2043360790746004e-08
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "49": 1
+    },
+    "base_p": {
+     "49": 1.2043360790746004e-08
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 37,
+    "sel": [
+     49
+    ],
+    "sel_p": [
+     1.2043360790746004e-08
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "49": 2
+    },
+    "base_p": {
+     "49": 1.2043360790746004e-08
+    }
+   },
+   "1024": {
+    "n_tested": 1024,
+    "thr1": 4.8828125e-05,
+    "n_sig1": 96,
+    "sel": [
+     49
+    ],
+    "sel_p": [
+     1.2043360790746004e-08
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "49": 9
+    },
+    "base_p": {
+     "49": 1.2043360790746004e-08
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v1 (fg448al, 1024)",
+  "outcome": "bouts",
+  "contrast": "A_wt_1to2",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/matryoshka_btk_1024_k16_fg448al_s0/maxpool_bouts/A_wt_1to2/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 71,
+    "sel": [
+     40
+    ],
+    "sel_p": [
+     1.5620216707765044e-13
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "40": 6
+    },
+    "base_p": {
+     "40": 1.5620216707765044e-13
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 125,
+    "sel": [
+     169
+    ],
+    "sel_p": [
+     5.100029097135489e-15
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "40": 11
+    },
+    "base_p": {
+     "40": 1.5620216707765044e-13
+    }
+   },
+   "1024": {
+    "n_tested": 1024,
+    "thr1": 4.8828125e-05,
+    "n_sig1": 377,
+    "sel": [
+     800
+    ],
+    "sel_p": [
+     7.26527666215882e-15
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "40": 39
+    },
+    "base_p": {
+     "40": 1.5620216707765044e-13
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v1 (fg448al, 1024)",
+  "outcome": "bouts",
+  "contrast": "A_wt_2to3",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/matryoshka_btk_1024_k16_fg448al_s0/maxpool_bouts/A_wt_2to3/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 83,
+    "sel": [
+     17
+    ],
+    "sel_p": [
+     8.148006111103657e-18
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "17": 5
+    },
+    "base_p": {
+     "17": 8.148006111103657e-18
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 143,
+    "sel": [
+     17
+    ],
+    "sel_p": [
+     8.148006111103657e-18
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "17": 8
+    },
+    "base_p": {
+     "17": 8.148006111103657e-18
+    }
+   },
+   "1024": {
+    "n_tested": 1024,
+    "thr1": 4.8828125e-05,
+    "n_sig1": 486,
+    "sel": [
+     17
+    ],
+    "sel_p": [
+     8.148006111103657e-18
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "17": 20
+    },
+    "base_p": {
+     "17": 8.148006111103657e-18
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v1 (fg448al, 1024)",
+  "outcome": "bouts",
+  "contrast": "A_wt_4to5",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/matryoshka_btk_1024_k16_fg448al_s0/maxpool_bouts/A_wt_4to5/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 99,
+    "sel": [
+     17
+    ],
+    "sel_p": [
+     2.534202418648211e-13
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "17": 20
+    },
+    "base_p": {
+     "17": 2.534202418648211e-13
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 188,
+    "sel": [
+     17
+    ],
+    "sel_p": [
+     2.534202418648211e-13
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "17": 45
+    },
+    "base_p": {
+     "17": 2.534202418648211e-13
+    }
+   },
+   "1024": {
+    "n_tested": 1024,
+    "thr1": 4.8828125e-05,
+    "n_sig1": 668,
+    "sel": [
+     815
+    ],
+    "sel_p": [
+     1.5198727789343403e-16
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "17": 158
+    },
+    "base_p": {
+     "17": 2.534202418648211e-13
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v1 (fg448al, 1024)",
+  "outcome": "bouts",
+  "contrast": "A_wt_5to6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/matryoshka_btk_1024_k16_fg448al_s0/maxpool_bouts/A_wt_5to6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 54,
+    "sel": [
+     17,
+     79
+    ],
+    "sel_p": [
+     3.1083024577265e-08,
+     6.117510246084556e-09
+    ],
+    "stopped": "round 3: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "17": 8,
+     "79": 1
+    },
+    "base_p": {
+     "17": 3.1083024577265e-08,
+     "79": 1.0339172066249833e-10
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 91,
+    "sel": [
+     234
+    ],
+    "sel_p": [
+     1.0211345133219519e-12
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "17": 17,
+     "79": 3
+    },
+    "base_p": {
+     "17": 3.1083024577265e-08,
+     "79": 1.0339172066249833e-10
+    }
+   },
+   "1024": {
+    "n_tested": 1024,
+    "thr1": 4.8828125e-05,
+    "n_sig1": 274,
+    "sel": [
+     234
+    ],
+    "sel_p": [
+     1.0211345133219519e-12
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "17": 59,
+     "79": 15
+    },
+    "base_p": {
+     "17": 3.1083024577265e-08,
+     "79": 1.0339172066249833e-10
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v1 (fg448al, 1024)",
+  "outcome": "bouts",
+  "contrast": "A_het_1to2",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/matryoshka_btk_1024_k16_fg448al_s0/maxpool_bouts/A_het_1to2/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 59,
+    "sel": [
+     40
+    ],
+    "sel_p": [
+     1.595117459980601e-14
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (1 pools with change <= 0, 35 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "40": 3
+    },
+    "base_p": {
+     "40": 1.595117459980601e-14
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 111,
+    "sel": [
+     40
+    ],
+    "sel_p": [
+     1.595117459980601e-14
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (1 pools with change <= 0, 35 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "40": 3
+    },
+    "base_p": {
+     "40": 1.595117459980601e-14
+    }
+   },
+   "1024": {
+    "n_tested": 1024,
+    "thr1": 4.8828125e-05,
+    "n_sig1": 377,
+    "sel": [
+     800
+    ],
+    "sel_p": [
+     6.1813599579168e-15
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "40": 16
+    },
+    "base_p": {
+     "40": 1.595117459980601e-14
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v1 (fg448al, 1024)",
+  "outcome": "bouts",
+  "contrast": "A_het_2to3",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/matryoshka_btk_1024_k16_fg448al_s0/maxpool_bouts/A_het_2to3/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 66,
+    "sel": [
+     17
+    ],
+    "sel_p": [
+     3.130275493059117e-17
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "17": 1
+    },
+    "base_p": {
+     "17": 3.130275493059117e-17
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 121,
+    "sel": [
+     150
+    ],
+    "sel_p": [
+     8.814712421611249e-16
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "17": 2
+    },
+    "base_p": {
+     "17": 3.130275493059117e-17
+    }
+   },
+   "1024": {
+    "n_tested": 1024,
+    "thr1": 4.8828125e-05,
+    "n_sig1": 422,
+    "sel": [
+     673
+    ],
+    "sel_p": [
+     1.4616458019273712e-15
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "17": 2
+    },
+    "base_p": {
+     "17": 3.130275493059117e-17
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v1 (fg448al, 1024)",
+  "outcome": "bouts",
+  "contrast": "A_het_4to5",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/matryoshka_btk_1024_k16_fg448al_s0/maxpool_bouts/A_het_4to5/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 94,
+    "sel": [
+     71
+    ],
+    "sel_p": [
+     7.108393714648248e-17
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "71": 1
+    },
+    "base_p": {
+     "71": 7.108393714648248e-17
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 171,
+    "sel": [
+     71
+    ],
+    "sel_p": [
+     7.108393714648248e-17
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "71": 2
+    },
+    "base_p": {
+     "71": 7.108393714648248e-17
+    }
+   },
+   "1024": {
+    "n_tested": 1024,
+    "thr1": 4.8828125e-05,
+    "n_sig1": 606,
+    "sel": [
+     526
+    ],
+    "sel_p": [
+     1.753409591022367e-14
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "71": 5
+    },
+    "base_p": {
+     "71": 7.108393714648248e-17
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v1 (fg448al, 1024)",
+  "outcome": "bouts",
+  "contrast": "A_het_5to6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/matryoshka_btk_1024_k16_fg448al_s0/maxpool_bouts/A_het_5to6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 30,
+    "sel": [
+     17,
+     49
+    ],
+    "sel_p": [
+     9.767759618102517e-07,
+     1.0116577850814228e-06
+    ],
+    "stopped": "round 3: no overlap on conditioning column 1 (36 pools with change <= 0, 2 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "17": 14,
+     "49": 2
+    },
+    "base_p": {
+     "17": 9.767759618102517e-07,
+     "49": 2.5859196626487434e-09
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 58,
+    "sel": [
+     234
+    ],
+    "sel_p": [
+     1.0529288852663587e-11
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (35 pools with change <= 0, 1 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "17": 26,
+     "49": 4
+    },
+    "base_p": {
+     "17": 9.767759618102517e-07,
+     "49": 2.5859196626487434e-09
+    }
+   },
+   "1024": {
+    "n_tested": 1024,
+    "thr1": 4.8828125e-05,
+    "n_sig1": 164,
+    "sel": [
+     234
+    ],
+    "sel_p": [
+     1.0529288852663587e-11
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (35 pools with change <= 0, 1 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "17": 71,
+     "49": 16
+    },
+    "base_p": {
+     "17": 9.767759618102517e-07,
+     "49": 2.5859196626487434e-09
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 smooth (2048)",
+  "outcome": "mean",
+  "contrast": "A_wt_1to2",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7_smooth/A_wt_1to2/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 64,
+    "sel": [
+     9
+    ],
+    "sel_p": [
+     2.748829160973829e-15
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "9": 1
+    },
+    "base_p": {
+     "9": 2.748829160973829e-15
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 202,
+    "sel": [
+     259
+    ],
+    "sel_p": [
+     1.0472694869939072e-17
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "9": 6
+    },
+    "base_p": {
+     "9": 2.748829160973829e-15
+    }
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": 2.44140625e-05,
+    "n_sig1": 513,
+    "sel": [
+     259
+    ],
+    "sel_p": [
+     1.0472694869939072e-17
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "9": 10
+    },
+    "base_p": {
+     "9": 2.748829160973829e-15
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 smooth (2048)",
+  "outcome": "mean",
+  "contrast": "A_wt_2to3",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7_smooth/A_wt_2to3/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 57,
+    "sel": [
+     123
+    ],
+    "sel_p": [
+     3.436673963559521e-13
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "123": 1
+    },
+    "base_p": {
+     "123": 3.436673963559521e-13
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 162,
+    "sel": [
+     315
+    ],
+    "sel_p": [
+     4.707870286491782e-16
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "123": 9
+    },
+    "base_p": {
+     "123": 3.436673963559521e-13
+    }
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": 2.44140625e-05,
+    "n_sig1": 350,
+    "sel": [
+     315
+    ],
+    "sel_p": [
+     4.707870286491782e-16
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "123": 12
+    },
+    "base_p": {
+     "123": 3.436673963559521e-13
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 smooth (2048)",
+  "outcome": "mean",
+  "contrast": "A_wt_4to5",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7_smooth/A_wt_4to5/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 36,
+    "sel": [
+     109
+    ],
+    "sel_p": [
+     8.78882283565121e-11
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 1
+    },
+    "base_p": {
+     "109": 8.78882283565121e-11
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 109,
+    "sel": [
+     292
+    ],
+    "sel_p": [
+     1.0082723265697127e-13
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 8
+    },
+    "base_p": {
+     "109": 8.78882283565121e-11
+    }
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": 2.44140625e-05,
+    "n_sig1": 283,
+    "sel": [
+     292
+    ],
+    "sel_p": [
+     1.0082723265697127e-13
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 26
+    },
+    "base_p": {
+     "109": 8.78882283565121e-11
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 smooth (2048)",
+  "outcome": "mean",
+  "contrast": "A_wt_5to6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7_smooth/A_wt_5to6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 14,
+    "sel": [
+     9
+    ],
+    "sel_p": [
+     8.672074688998581e-10
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (35 pools with change <= 0, 1 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "9": 1
+    },
+    "base_p": {
+     "9": 8.672074688998581e-10
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 35,
+    "sel": [
+     259
+    ],
+    "sel_p": [
+     4.3333975197959896e-11
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (35 pools with change <= 0, 1 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "9": 3
+    },
+    "base_p": {
+     "9": 8.672074688998581e-10
+    }
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": 2.44140625e-05,
+    "n_sig1": 97,
+    "sel": [
+     259
+    ],
+    "sel_p": [
+     4.3333975197959896e-11
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (35 pools with change <= 0, 1 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "9": 6
+    },
+    "base_p": {
+     "9": 8.672074688998581e-10
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 smooth (2048)",
+  "outcome": "mean",
+  "contrast": "A_het_1to2",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7_smooth/A_het_1to2/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 79,
+    "sel": [
+     60
+    ],
+    "sel_p": [
+     4.5511130037353617e-17
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "60": 1
+    },
+    "base_p": {
+     "60": 4.5511130037353617e-17
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 260,
+    "sel": [
+     259
+    ],
+    "sel_p": [
+     4.2028254071473927e-19
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "60": 4
+    },
+    "base_p": {
+     "60": 4.5511130037353617e-17
+    }
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": 2.44140625e-05,
+    "n_sig1": 652,
+    "sel": [
+     259
+    ],
+    "sel_p": [
+     4.2028254071473927e-19
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "60": 6
+    },
+    "base_p": {
+     "60": 4.5511130037353617e-17
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 smooth (2048)",
+  "outcome": "mean",
+  "contrast": "A_het_2to3",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7_smooth/A_het_2to3/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 61,
+    "sel": [
+     60
+    ],
+    "sel_p": [
+     1.5059995379298133e-11
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (35 pools with change <= 0, 1 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "60": 1
+    },
+    "base_p": {
+     "60": 1.5059995379298133e-11
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 176,
+    "sel": [
+     178
+    ],
+    "sel_p": [
+     4.455573746032081e-14
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "60": 10
+    },
+    "base_p": {
+     "60": 1.5059995379298133e-11
+    }
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": 2.44140625e-05,
+    "n_sig1": 385,
+    "sel": [
+     880
+    ],
+    "sel_p": [
+     3.386475002979236e-14
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "60": 15
+    },
+    "base_p": {
+     "60": 1.5059995379298133e-11
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 smooth (2048)",
+  "outcome": "mean",
+  "contrast": "A_het_4to5",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7_smooth/A_het_4to5/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 35,
+    "sel": [
+     109
+    ],
+    "sel_p": [
+     1.280646099550223e-10
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 1
+    },
+    "base_p": {
+     "109": 1.280646099550223e-10
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 82,
+    "sel": [
+     259
+    ],
+    "sel_p": [
+     4.844492106480484e-12
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 6
+    },
+    "base_p": {
+     "109": 1.280646099550223e-10
+    }
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": 2.44140625e-05,
+    "n_sig1": 188,
+    "sel": [
+     259
+    ],
+    "sel_p": [
+     4.844492106480484e-12
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 9
+    },
+    "base_p": {
+     "109": 1.280646099550223e-10
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 smooth (2048)",
+  "outcome": "mean",
+  "contrast": "A_het_5to6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7_smooth/A_het_5to6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 6,
+    "sel": [
+     108
+    ],
+    "sel_p": [
+     0.00011100683126777674
+    ],
+    "stopped": "",
+    "base_rank": {
+     "108": 1
+    },
+    "base_p": {
+     "108": 0.00011100683126777674
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 19,
+    "sel": [
+     259
+    ],
+    "sel_p": [
+     5.0624614724420916e-09
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "108": 20
+    },
+    "base_p": {
+     "108": 0.00011100683126777674
+    }
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": 2.44140625e-05,
+    "n_sig1": 49,
+    "sel": [
+     259
+    ],
+    "sel_p": [
+     5.0624614724420916e-09
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "108": 75
+    },
+    "base_p": {
+     "108": 0.00011100683126777674
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 smooth (2048)",
+  "outcome": "bouts",
+  "contrast": "A_wt_1to2",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7_smooth/maxpool_bouts/A_wt_1to2/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 47,
+    "sel": [
+     9
+    ],
+    "sel_p": [
+     1.1501594661679313e-15
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "9": 1
+    },
+    "base_p": {
+     "9": 1.1501594661679313e-15
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 163,
+    "sel": [
+     292
+    ],
+    "sel_p": [
+     4.750598241741159e-17
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "9": 4
+    },
+    "base_p": {
+     "9": 1.1501594661679313e-15
+    }
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": 2.44140625e-05,
+    "n_sig1": 532,
+    "sel": [
+     292
+    ],
+    "sel_p": [
+     4.750598241741159e-17
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "9": 15
+    },
+    "base_p": {
+     "9": 1.1501594661679313e-15
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 smooth (2048)",
+  "outcome": "bouts",
+  "contrast": "A_wt_2to3",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7_smooth/maxpool_bouts/A_wt_2to3/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 36,
+    "sel": [
+     55
+    ],
+    "sel_p": [
+     4.612141602364437e-13
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "55": 1
+    },
+    "base_p": {
+     "55": 4.612141602364437e-13
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 115,
+    "sel": [
+     292
+    ],
+    "sel_p": [
+     1.3511714899000377e-15
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "55": 5
+    },
+    "base_p": {
+     "55": 4.612141602364437e-13
+    }
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": 2.44140625e-05,
+    "n_sig1": 351,
+    "sel": [
+     292
+    ],
+    "sel_p": [
+     1.3511714899000377e-15
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "55": 11
+    },
+    "base_p": {
+     "55": 4.612141602364437e-13
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 smooth (2048)",
+  "outcome": "bouts",
+  "contrast": "A_wt_4to5",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7_smooth/maxpool_bouts/A_wt_4to5/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 40,
+    "sel": [
+     13
+    ],
+    "sel_p": [
+     8.370860427125131e-13
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "13": 1
+    },
+    "base_p": {
+     "13": 8.370860427125131e-13
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 135,
+    "sel": [
+     13
+    ],
+    "sel_p": [
+     8.370860427125131e-13
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "13": 1
+    },
+    "base_p": {
+     "13": 8.370860427125131e-13
+    }
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": 2.44140625e-05,
+    "n_sig1": 375,
+    "sel": [
+     1487
+    ],
+    "sel_p": [
+     2.17597645683068e-15
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "13": 5
+    },
+    "base_p": {
+     "13": 8.370860427125131e-13
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 smooth (2048)",
+  "outcome": "bouts",
+  "contrast": "A_wt_5to6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7_smooth/maxpool_bouts/A_wt_5to6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 18,
+    "sel": [
+     109
+    ],
+    "sel_p": [
+     3.136815659136134e-11
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 1
+    },
+    "base_p": {
+     "109": 3.136815659136134e-11
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 47,
+    "sel": [
+     109
+    ],
+    "sel_p": [
+     3.136815659136134e-11
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 1
+    },
+    "base_p": {
+     "109": 3.136815659136134e-11
+    }
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": 2.44140625e-05,
+    "n_sig1": 128,
+    "sel": [
+     1487
+    ],
+    "sel_p": [
+     5.707960237625021e-12
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 2
+    },
+    "base_p": {
+     "109": 3.136815659136134e-11
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 smooth (2048)",
+  "outcome": "bouts",
+  "contrast": "A_het_1to2",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7_smooth/maxpool_bouts/A_het_1to2/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 58,
+    "sel": [
+     55
+    ],
+    "sel_p": [
+     1.2626191134396115e-16
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "55": 1
+    },
+    "base_p": {
+     "55": 1.2626191134396115e-16
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 206,
+    "sel": [
+     406
+    ],
+    "sel_p": [
+     1.1838131427236813e-18
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "55": 3
+    },
+    "base_p": {
+     "55": 1.2626191134396115e-16
+    }
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": 2.44140625e-05,
+    "n_sig1": 643,
+    "sel": [
+     1362
+    ],
+    "sel_p": [
+     1.354451976758634e-20
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "55": 14
+    },
+    "base_p": {
+     "55": 1.2626191134396115e-16
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 smooth (2048)",
+  "outcome": "bouts",
+  "contrast": "A_het_2to3",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7_smooth/maxpool_bouts/A_het_2to3/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 40,
+    "sel": [
+     67
+    ],
+    "sel_p": [
+     5.576318750395765e-11
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "67": 1
+    },
+    "base_p": {
+     "67": 5.576318750395765e-11
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 131,
+    "sel": [
+     178
+    ],
+    "sel_p": [
+     1.1135128940655749e-14
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "67": 9
+    },
+    "base_p": {
+     "67": 5.576318750395765e-11
+    }
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": 2.44140625e-05,
+    "n_sig1": 395,
+    "sel": [
+     880
+    ],
+    "sel_p": [
+     4.534892777684559e-15
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "67": 36
+    },
+    "base_p": {
+     "67": 5.576318750395765e-11
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 smooth (2048)",
+  "outcome": "bouts",
+  "contrast": "A_het_4to5",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7_smooth/maxpool_bouts/A_het_4to5/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 30,
+    "sel": [
+     9
+    ],
+    "sel_p": [
+     4.6155986668838634e-10
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "9": 1
+    },
+    "base_p": {
+     "9": 4.6155986668838634e-10
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 97,
+    "sel": [
+     377
+    ],
+    "sel_p": [
+     2.974222391725044e-10
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "9": 3
+    },
+    "base_p": {
+     "9": 4.6155986668838634e-10
+    }
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": 2.44140625e-05,
+    "n_sig1": 246,
+    "sel": [
+     517
+    ],
+    "sel_p": [
+     2.766859141670676e-12
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "9": 9
+    },
+    "base_p": {
+     "9": 4.6155986668838634e-10
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 smooth (2048)",
+  "outcome": "bouts",
+  "contrast": "A_het_5to6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7_smooth/maxpool_bouts/A_het_5to6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 12,
+    "sel": [
+     109
+    ],
+    "sel_p": [
+     1.364333022249619e-07
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 1
+    },
+    "base_p": {
+     "109": 1.364333022249619e-07
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 18,
+    "sel": [
+     292
+    ],
+    "sel_p": [
+     5.160556082841336e-08
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 3
+    },
+    "base_p": {
+     "109": 1.364333022249619e-07
+    }
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": 2.44140625e-05,
+    "n_sig1": 55,
+    "sel": [
+     1269
+    ],
+    "sel_p": [
+     1.968127077014489e-08
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (35 pools with change <= 0, 1 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 9
+    },
+    "base_p": {
+     "109": 1.364333022249619e-07
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 thr (2048)",
+  "outcome": "mean",
+  "contrast": "A_wt_1to2",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7/A_wt_1to2/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 52,
+    "thr1": 0.0009615384615384616,
+    "n_sig1": 6,
+    "sel": [
+     109
+    ],
+    "sel_p": [
+     2.0364992927397447e-10
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 1
+    },
+    "base_p": {
+     "109": 2.0364992927397447e-10
+    }
+   },
+   "512": {
+    "n_tested": 419,
+    "thr1": 0.00011933174224343676,
+    "n_sig1": 39,
+    "sel": [
+     197
+    ],
+    "sel_p": [
+     6.332316813470377e-14
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 4
+    },
+    "base_p": {
+     "109": 2.0364992927397447e-10
+    }
+   },
+   "2048": {
+    "n_tested": 1821,
+    "thr1": 2.7457440966501925e-05,
+    "n_sig1": 160,
+    "sel": [
+     197
+    ],
+    "sel_p": [
+     6.332316813470377e-14
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 11
+    },
+    "base_p": {
+     "109": 2.0364992927397447e-10
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 thr (2048)",
+  "outcome": "mean",
+  "contrast": "A_wt_2to3",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7/A_wt_2to3/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 54,
+    "thr1": 0.000925925925925926,
+    "n_sig1": 4,
+    "sel": [
+     83
+    ],
+    "sel_p": [
+     5.032475441306401e-05
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (2 pools with change <= 0, 34 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "83": 1
+    },
+    "base_p": {
+     "83": 5.032475441306401e-05
+    }
+   },
+   "512": {
+    "n_tested": 426,
+    "thr1": 0.00011737089201877935,
+    "n_sig1": 22,
+    "sel": [
+     292
+    ],
+    "sel_p": [
+     8.793311538824916e-10
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "83": 19
+    },
+    "base_p": {
+     "83": 5.032475441306401e-05
+    }
+   },
+   "2048": {
+    "n_tested": 1845,
+    "thr1": 2.7100271002710027e-05,
+    "n_sig1": 58,
+    "sel": [
+     1904
+    ],
+    "sel_p": [
+     3.6207753018804505e-10
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "83": 70
+    },
+    "base_p": {
+     "83": 5.032475441306401e-05
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 thr (2048)",
+  "outcome": "mean",
+  "contrast": "A_wt_4to5",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7/A_wt_4to5/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 52,
+    "thr1": 0.0009615384615384616,
+    "n_sig1": 3,
+    "sel": [
+     109
+    ],
+    "sel_p": [
+     4.5389071214440224e-05
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 1
+    },
+    "base_p": {
+     "109": 4.5389071214440224e-05
+    }
+   },
+   "512": {
+    "n_tested": 421,
+    "thr1": 0.00011876484560570071,
+    "n_sig1": 15,
+    "sel": [
+     173
+    ],
+    "sel_p": [
+     2.2648623610081686e-08
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 14
+    },
+    "base_p": {
+     "109": 4.5389071214440224e-05
+    }
+   },
+   "2048": {
+    "n_tested": 1870,
+    "thr1": 2.6737967914438505e-05,
+    "n_sig1": 74,
+    "sel": [
+     1753
+    ],
+    "sel_p": [
+     1.2500208056388566e-09
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 78
+    },
+    "base_p": {
+     "109": 4.5389071214440224e-05
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 thr (2048)",
+  "outcome": "mean",
+  "contrast": "A_wt_5to6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7/A_wt_5to6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 52,
+    "thr1": 0.0009615384615384616,
+    "n_sig1": 1,
+    "sel": [
+     109
+    ],
+    "sel_p": [
+     6.0245332850123016e-05
+    ],
+    "stopped": "",
+    "base_rank": {
+     "109": 1
+    },
+    "base_p": {
+     "109": 6.0245332850123016e-05
+    }
+   },
+   "512": {
+    "n_tested": 423,
+    "thr1": 0.0001182033096926714,
+    "n_sig1": 11,
+    "sel": [
+     242
+    ],
+    "sel_p": [
+     4.712780807721304e-08
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (35 pools with change <= 0, 1 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 10
+    },
+    "base_p": {
+     "109": 6.0245332850123016e-05
+    }
+   },
+   "2048": {
+    "n_tested": 1874,
+    "thr1": 2.6680896478121665e-05,
+    "n_sig1": 35,
+    "sel": [
+     1753
+    ],
+    "sel_p": [
+     3.4196549224987153e-10
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 43
+    },
+    "base_p": {
+     "109": 6.0245332850123016e-05
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 thr (2048)",
+  "outcome": "mean",
+  "contrast": "A_het_1to2",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7/A_het_1to2/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 48,
+    "thr1": 0.0010416666666666667,
+    "n_sig1": 5,
+    "sel": [
+     109
+    ],
+    "sel_p": [
+     1.3393475145209768e-11
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (1 pools with change <= 0, 35 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 1
+    },
+    "base_p": {
+     "109": 1.3393475145209768e-11
+    }
+   },
+   "512": {
+    "n_tested": 407,
+    "thr1": 0.00012285012285012285,
+    "n_sig1": 39,
+    "sel": [
+     197
+    ],
+    "sel_p": [
+     9.42903852484559e-14
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 3
+    },
+    "base_p": {
+     "109": 1.3393475145209768e-11
+    }
+   },
+   "2048": {
+    "n_tested": 1782,
+    "thr1": 2.8058361391694725e-05,
+    "n_sig1": 174,
+    "sel": [
+     703
+    ],
+    "sel_p": [
+     7.924347929456915e-14
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 7
+    },
+    "base_p": {
+     "109": 1.3393475145209768e-11
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 thr (2048)",
+  "outcome": "mean",
+  "contrast": "A_het_2to3",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7/A_het_2to3/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 51,
+    "thr1": 0.000980392156862745,
+    "n_sig1": 5,
+    "sel": [
+     83
+    ],
+    "sel_p": [
+     1.5037706026114537e-05
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "83": 1
+    },
+    "base_p": {
+     "83": 1.5037706026114537e-05
+    }
+   },
+   "512": {
+    "n_tested": 419,
+    "thr1": 0.00011933174224343676,
+    "n_sig1": 15,
+    "sel": [
+     178
+    ],
+    "sel_p": [
+     1.0046043863826469e-11
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "83": 10
+    },
+    "base_p": {
+     "83": 1.5037706026114537e-05
+    }
+   },
+   "2048": {
+    "n_tested": 1824,
+    "thr1": 2.7412280701754386e-05,
+    "n_sig1": 49,
+    "sel": [
+     880
+    ],
+    "sel_p": [
+     3.51625501384388e-12
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (35 pools with change <= 0, 1 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "83": 43
+    },
+    "base_p": {
+     "83": 1.5037706026114537e-05
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 thr (2048)",
+  "outcome": "mean",
+  "contrast": "A_het_4to5",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7/A_het_4to5/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 51,
+    "thr1": 0.000980392156862745,
+    "n_sig1": 2,
+    "sel": [
+     109
+    ],
+    "sel_p": [
+     1.1699502420511596e-05
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 1
+    },
+    "base_p": {
+     "109": 1.1699502420511596e-05
+    }
+   },
+   "512": {
+    "n_tested": 420,
+    "thr1": 0.00011904761904761905,
+    "n_sig1": 16,
+    "sel": [
+     246
+    ],
+    "sel_p": [
+     2.1612482107202384e-09
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (1 pools with change <= 0, 35 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 9
+    },
+    "base_p": {
+     "109": 1.1699502420511596e-05
+    }
+   },
+   "2048": {
+    "n_tested": 1860,
+    "thr1": 2.6881720430107527e-05,
+    "n_sig1": 38,
+    "sel": [
+     246
+    ],
+    "sel_p": [
+     2.1612482107202384e-09
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (1 pools with change <= 0, 35 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 33
+    },
+    "base_p": {
+     "109": 1.1699502420511596e-05
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 thr (2048)",
+  "outcome": "mean",
+  "contrast": "A_het_5to6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7/A_het_5to6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 53,
+    "thr1": 0.0009433962264150943,
+    "n_sig1": 1,
+    "sel": [
+     109
+    ],
+    "sel_p": [
+     8.897918217305633e-05
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (35 pools with change <= 0, 1 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 1
+    },
+    "base_p": {
+     "109": 8.897918217305633e-05
+    }
+   },
+   "512": {
+    "n_tested": 423,
+    "thr1": 0.0001182033096926714,
+    "n_sig1": 6,
+    "sel": [
+     283
+    ],
+    "sel_p": [
+     4.663029559362463e-07
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (35 pools with change <= 0, 1 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 5
+    },
+    "base_p": {
+     "109": 8.897918217305633e-05
+    }
+   },
+   "2048": {
+    "n_tested": 1851,
+    "thr1": 2.7012425715829283e-05,
+    "n_sig1": 13,
+    "sel": [
+     890
+    ],
+    "sel_p": [
+     1.1856560814656134e-07
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (34 pools with change <= 0, 2 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 25
+    },
+    "base_p": {
+     "109": 8.897918217305633e-05
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 thr (2048)",
+  "outcome": "bouts",
+  "contrast": "A_wt_1to2",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7/maxpool_bouts/A_wt_1to2/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 52,
+    "thr1": 0.0009615384615384616,
+    "n_sig1": 9,
+    "sel": [
+     109
+    ],
+    "sel_p": [
+     4.496428309033764e-11
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 1
+    },
+    "base_p": {
+     "109": 4.496428309033764e-11
+    }
+   },
+   "512": {
+    "n_tested": 419,
+    "thr1": 0.00011933174224343676,
+    "n_sig1": 67,
+    "sel": [
+     197
+    ],
+    "sel_p": [
+     1.0226701992499243e-15
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 9
+    },
+    "base_p": {
+     "109": 4.4964283090337793e-11
+    }
+   },
+   "2048": {
+    "n_tested": 1821,
+    "thr1": 2.7457440966501925e-05,
+    "n_sig1": 272,
+    "sel": [
+     197
+    ],
+    "sel_p": [
+     1.0226701992499243e-15
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 22
+    },
+    "base_p": {
+     "109": 4.4964283090337793e-11
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 thr (2048)",
+  "outcome": "bouts",
+  "contrast": "A_wt_2to3",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7/maxpool_bouts/A_wt_2to3/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 54,
+    "thr1": 0.000925925925925926,
+    "n_sig1": 2,
+    "sel": [
+     109
+    ],
+    "sel_p": [
+     6.795113631484168e-05
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 1
+    },
+    "base_p": {
+     "109": 6.795113631484168e-05
+    }
+   },
+   "512": {
+    "n_tested": 426,
+    "thr1": 0.00011737089201877935,
+    "n_sig1": 27,
+    "sel": [
+     197
+    ],
+    "sel_p": [
+     5.33536720155366e-11
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 27
+    },
+    "base_p": {
+     "109": 6.795113631484168e-05
+    }
+   },
+   "2048": {
+    "n_tested": 1845,
+    "thr1": 2.7100271002710027e-05,
+    "n_sig1": 126,
+    "sel": [
+     703
+    ],
+    "sel_p": [
+     1.9201303024764322e-11
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 148
+    },
+    "base_p": {
+     "109": 6.795113631484168e-05
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 thr (2048)",
+  "outcome": "bouts",
+  "contrast": "A_wt_4to5",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7/maxpool_bouts/A_wt_4to5/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 52,
+    "thr1": 0.0009615384615384616,
+    "n_sig1": 3,
+    "sel": [
+     109
+    ],
+    "sel_p": [
+     1.8225410134199382e-07
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 1
+    },
+    "base_p": {
+     "109": 1.8225410134199382e-07
+    }
+   },
+   "512": {
+    "n_tested": 421,
+    "thr1": 0.00011876484560570071,
+    "n_sig1": 30,
+    "sel": [
+     283
+    ],
+    "sel_p": [
+     1.7427483592365817e-11
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 11
+    },
+    "base_p": {
+     "109": 1.8225410134199382e-07
+    }
+   },
+   "2048": {
+    "n_tested": 1870,
+    "thr1": 2.6737967914438505e-05,
+    "n_sig1": 140,
+    "sel": [
+     1952
+    ],
+    "sel_p": [
+     1.9486550708705365e-12
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 53
+    },
+    "base_p": {
+     "109": 1.8225410134199382e-07
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 thr (2048)",
+  "outcome": "bouts",
+  "contrast": "A_wt_5to6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7/maxpool_bouts/A_wt_5to6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 52,
+    "thr1": 0.0009615384615384616,
+    "n_sig1": 2,
+    "sel": [
+     109
+    ],
+    "sel_p": [
+     1.2459031747301395e-06
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (35 pools with change <= 0, 1 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 1
+    },
+    "base_p": {
+     "109": 1.2459031747301395e-06
+    }
+   },
+   "512": {
+    "n_tested": 423,
+    "thr1": 0.0001182033096926714,
+    "n_sig1": 15,
+    "sel": [
+     292
+    ],
+    "sel_p": [
+     6.137998379704037e-09
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (35 pools with change <= 0, 1 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 8
+    },
+    "base_p": {
+     "109": 1.2459031747301442e-06
+    }
+   },
+   "2048": {
+    "n_tested": 1874,
+    "thr1": 2.6680896478121665e-05,
+    "n_sig1": 62,
+    "sel": [
+     1805
+    ],
+    "sel_p": [
+     1.4973766390561987e-09
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (34 pools with change <= 0, 2 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 30
+    },
+    "base_p": {
+     "109": 1.2459031747301442e-06
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 thr (2048)",
+  "outcome": "bouts",
+  "contrast": "A_het_1to2",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7/maxpool_bouts/A_het_1to2/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 48,
+    "thr1": 0.0010416666666666667,
+    "n_sig1": 7,
+    "sel": [
+     109
+    ],
+    "sel_p": [
+     4.410806561870292e-13
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (1 pools with change <= 0, 35 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 1
+    },
+    "base_p": {
+     "109": 4.410806561870292e-13
+    }
+   },
+   "512": {
+    "n_tested": 407,
+    "thr1": 0.00012285012285012285,
+    "n_sig1": 62,
+    "sel": [
+     197
+    ],
+    "sel_p": [
+     2.8926428319505192e-15
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 3
+    },
+    "base_p": {
+     "109": 4.410806561870292e-13
+    }
+   },
+   "2048": {
+    "n_tested": 1782,
+    "thr1": 2.8058361391694725e-05,
+    "n_sig1": 284,
+    "sel": [
+     197
+    ],
+    "sel_p": [
+     2.8926428319505192e-15
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 12
+    },
+    "base_p": {
+     "109": 4.410806561870292e-13
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 thr (2048)",
+  "outcome": "bouts",
+  "contrast": "A_het_2to3",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7/maxpool_bouts/A_het_2to3/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 51,
+    "thr1": 0.000980392156862745,
+    "n_sig1": 4,
+    "sel": [
+     83
+    ],
+    "sel_p": [
+     5.743194449544216e-09
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "83": 1
+    },
+    "base_p": {
+     "83": 5.743194449544216e-09
+    }
+   },
+   "512": {
+    "n_tested": 419,
+    "thr1": 0.00011933174224343676,
+    "n_sig1": 31,
+    "sel": [
+     178
+    ],
+    "sel_p": [
+     8.036376981991463e-13
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "83": 6
+    },
+    "base_p": {
+     "83": 5.743194449544257e-09
+    }
+   },
+   "2048": {
+    "n_tested": 1824,
+    "thr1": 2.7412280701754386e-05,
+    "n_sig1": 125,
+    "sel": [
+     880
+    ],
+    "sel_p": [
+     2.1768755684878042e-13
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (35 pools with change <= 0, 1 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "83": 16
+    },
+    "base_p": {
+     "83": 5.743194449544257e-09
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 thr (2048)",
+  "outcome": "bouts",
+  "contrast": "A_het_4to5",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7/maxpool_bouts/A_het_4to5/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 51,
+    "thr1": 0.000980392156862745,
+    "n_sig1": 2,
+    "sel": [
+     109
+    ],
+    "sel_p": [
+     7.815245595187145e-07
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 1
+    },
+    "base_p": {
+     "109": 7.815245595187145e-07
+    }
+   },
+   "512": {
+    "n_tested": 420,
+    "thr1": 0.00011904761904761905,
+    "n_sig1": 26,
+    "sel": [
+     246
+    ],
+    "sel_p": [
+     1.0802235720500742e-10
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (1 pools with change <= 0, 35 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 10
+    },
+    "base_p": {
+     "109": 7.815245595187145e-07
+    }
+   },
+   "2048": {
+    "n_tested": 1860,
+    "thr1": 2.6881720430107527e-05,
+    "n_sig1": 100,
+    "sel": [
+     246
+    ],
+    "sel_p": [
+     1.0802235720500742e-10
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (1 pools with change <= 0, 35 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 35
+    },
+    "base_p": {
+     "109": 7.815245595187145e-07
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2.0 thr (2048)",
+  "outcome": "bouts",
+  "contrast": "A_het_5to6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/mice/eci/nes/v2_mice_c0_w2048_s7/maxpool_bouts/A_het_5to6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 53,
+    "thr1": 0.0009433962264150943,
+    "n_sig1": 1,
+    "sel": [
+     109
+    ],
+    "sel_p": [
+     5.148232308179729e-06
+    ],
+    "stopped": "",
+    "base_rank": {
+     "109": 1
+    },
+    "base_p": {
+     "109": 5.148232308179729e-06
+    }
+   },
+   "512": {
+    "n_tested": 423,
+    "thr1": 0.0001182033096926714,
+    "n_sig1": 9,
+    "sel": [
+     283
+    ],
+    "sel_p": [
+     1.278916484311472e-07
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (35 pools with change <= 0, 1 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 3
+    },
+    "base_p": {
+     "109": 5.148232308179729e-06
+    }
+   },
+   "2048": {
+    "n_tested": 1850,
+    "thr1": 2.702702702702703e-05,
+    "n_sig1": 26,
+    "sel": [
+     601
+    ],
+    "sel_p": [
+     2.593095346868984e-08
+    ],
+    "stopped": "round 2: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "109": 11
+    },
+    "base_p": {
+     "109": 5.148232308179729e-06
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2 frozen PREDk16_s2901 (4096)",
+  "outcome": "mean",
+  "contrast": "A_wt_1to2",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v2_nes/mice/nes/v2tmp_PREDk16_s2901/A_wt_1to2/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 81,
+    "sel": [
+     50,
+     70
+    ],
+    "sel_p": [
+     2.507329059100042e-09,
+     2.347382569799208e-08
+    ],
+    "stopped": "round 3: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "50": 37,
+     "70": 2
+    },
+    "base_p": {
+     "50": 2.507329059100042e-09,
+     "70": 1.473912528061216e-17
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 156,
+    "sel": [
+     50,
+     70
+    ],
+    "sel_p": [
+     2.507329059100042e-09,
+     2.347382569799208e-08
+    ],
+    "stopped": "round 3: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "50": 65,
+     "70": 2
+    },
+    "base_p": {
+     "50": 2.507329059100042e-09,
+     "70": 1.473912528061216e-17
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 266,
+    "sel": [
+     50,
+     70
+    ],
+    "sel_p": [
+     2.507329059100042e-09,
+     2.347382569799208e-08
+    ],
+    "stopped": "round 3: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "50": 108,
+     "70": 2
+    },
+    "base_p": {
+     "50": 2.507329059100042e-09,
+     "70": 1.473912528061216e-17
+    }
+   },
+   "2048": {
+    "n_tested": 2047,
+    "thr1": 2.442598925256473e-05,
+    "n_sig1": 592,
+    "sel": [
+     50,
+     70
+    ],
+    "sel_p": [
+     2.507329059100042e-09,
+     2.347382569799208e-08
+    ],
+    "stopped": "round 3: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "50": 264,
+     "70": 10
+    },
+    "base_p": {
+     "50": 2.507329059100042e-09,
+     "70": 1.473912528061216e-17
+    }
+   },
+   "4096": {
+    "n_tested": 4093,
+    "thr1": 1.2215978499877842e-05,
+    "n_sig1": 899,
+    "sel": [
+     50,
+     70
+    ],
+    "sel_p": [
+     2.507329059100042e-09,
+     2.347382569799208e-08
+    ],
+    "stopped": "round 3: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "50": 431,
+     "70": 17
+    },
+    "base_p": {
+     "50": 2.507329059100042e-09,
+     "70": 1.473912528061216e-17
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2 frozen PREDk16_s2901 (4096)",
+  "outcome": "mean",
+  "contrast": "A_wt_2to3",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v2_nes/mice/nes/v2tmp_PREDk16_s2901/A_wt_2to3/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 97,
+    "sel": [
+     66,
+     73
+    ],
+    "sel_p": [
+     7.097885831099062e-06,
+     2.5427805470970277e-10
+    ],
+    "stopped": "round 3: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "66": 85,
+     "73": 7
+    },
+    "base_p": {
+     "66": 7.097885831099062e-06,
+     "73": 3.268715293523374e-17
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 190,
+    "sel": [
+     66,
+     73
+    ],
+    "sel_p": [
+     7.097885831099062e-06,
+     2.5427805470970277e-10
+    ],
+    "stopped": "round 3: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "66": 167,
+     "73": 12
+    },
+    "base_p": {
+     "66": 7.097885831099062e-06,
+     "73": 3.268715293523374e-17
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 325,
+    "sel": [
+     66,
+     73
+    ],
+    "sel_p": [
+     7.097885831099062e-06,
+     2.5427805470970277e-10
+    ],
+    "stopped": "round 3: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "66": 294,
+     "73": 25
+    },
+    "base_p": {
+     "66": 7.097885831099062e-06,
+     "73": 3.268715293523374e-17
+    }
+   },
+   "2048": {
+    "n_tested": 2045,
+    "thr1": 2.4449877750611248e-05,
+    "n_sig1": 756,
+    "sel": [
+     66,
+     73
+    ],
+    "sel_p": [
+     7.097885831099062e-06,
+     2.5427805470970277e-10
+    ],
+    "stopped": "round 3: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "66": 709,
+     "73": 65
+    },
+    "base_p": {
+     "66": 7.097885831099062e-06,
+     "73": 3.268715293523374e-17
+    }
+   },
+   "4096": {
+    "n_tested": 4090,
+    "thr1": 1.2224938875305624e-05,
+    "n_sig1": 1085,
+    "sel": [
+     66,
+     73
+    ],
+    "sel_p": [
+     7.097885831099062e-06,
+     2.5427805470970277e-10
+    ],
+    "stopped": "round 3: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "66": 1055,
+     "73": 89
+    },
+    "base_p": {
+     "66": 7.097885831099062e-06,
+     "73": 3.268715293523374e-17
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2 frozen PREDk16_s2901 (4096)",
+  "outcome": "mean",
+  "contrast": "A_wt_4to5",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v2_nes/mice/nes/v2tmp_PREDk16_s2901/A_wt_4to5/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 92,
+    "sel": [
+     66,
+     14
+    ],
+    "sel_p": [
+     4.828700037838568e-10,
+     9.048049948742565e-05
+    ],
+    "stopped": "round 3: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "66": 60,
+     "14": 45
+    },
+    "base_p": {
+     "66": 4.828700037838568e-10,
+     "14": 4.519048470387581e-13
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 178,
+    "sel": [
+     66,
+     14
+    ],
+    "sel_p": [
+     4.828700037838568e-10,
+     9.048049948742565e-05
+    ],
+    "stopped": "round 3: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "66": 114,
+     "14": 88
+    },
+    "base_p": {
+     "66": 4.828700037838568e-10,
+     "14": 4.519048470387581e-13
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 304,
+    "sel": [
+     66,
+     14
+    ],
+    "sel_p": [
+     4.828700037838568e-10,
+     9.048049948742565e-05
+    ],
+    "stopped": "round 3: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "66": 193,
+     "14": 150
+    },
+    "base_p": {
+     "66": 4.828700037838568e-10,
+     "14": 4.519048470387581e-13
+    }
+   },
+   "2048": {
+    "n_tested": 2047,
+    "thr1": 2.442598925256473e-05,
+    "n_sig1": 780,
+    "sel": [
+     66,
+     94
+    ],
+    "sel_p": [
+     4.828700037838568e-10,
+     1.4031206138279059e-05
+    ],
+    "stopped": "round 3: no overlap on conditioning column 1 (2 pools with change <= 0, 34 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "66": 482,
+     "14": 330
+    },
+    "base_p": {
+     "66": 4.828700037838568e-10,
+     "14": 4.519048470387581e-13
+    }
+   },
+   "4096": {
+    "n_tested": 4093,
+    "thr1": 1.2215978499877842e-05,
+    "n_sig1": 1237,
+    "sel": [
+     66,
+     6
+    ],
+    "sel_p": [
+     4.828700037838568e-10,
+     7.475838490419659e-07
+    ],
+    "stopped": "round 3: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "66": 756,
+     "14": 481
+    },
+    "base_p": {
+     "66": 4.828700037838568e-10,
+     "14": 4.519048470387581e-13
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2 frozen PREDk16_s2901 (4096)",
+  "outcome": "mean",
+  "contrast": "A_wt_5to6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v2_nes/mice/nes/v2tmp_PREDk16_s2901/A_wt_5to6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 72,
+    "sel": [
+     66,
+     15,
+     105
+    ],
+    "sel_p": [
+     0.00017711772548189195,
+     0.0003004720663705529,
+     4.1301033536644114e-05
+    ],
+    "stopped": "round 4: no overlap on conditioning column 2 (35 pools with change <= 0, 1 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "66": 69,
+     "15": 19,
+     "105": 7
+    },
+    "base_p": {
+     "66": 0.00017711772548189195,
+     "15": 2.8295849781801493e-08,
+     "105": 2.7401898426681798e-09
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 135,
+    "sel": [
+     66,
+     40,
+     67
+    ],
+    "sel_p": [
+     0.00017711772548189195,
+     0.00017618291610298147,
+     2.506528936837483e-07
+    ],
+    "stopped": "round 4: no overlap on conditioning column 2 (35 pools with change <= 0, 1 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "66": 135,
+     "15": 38,
+     "105": 15
+    },
+    "base_p": {
+     "66": 0.00017711772548189195,
+     "15": 2.8295849781801493e-08,
+     "105": 2.7401898426681798e-09
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 210,
+    "sel": [
+     14,
+     67
+    ],
+    "sel_p": [
+     1.453066194663784e-07,
+     7.206805974806335e-08
+    ],
+    "stopped": "round 3: no overlap on conditioning column 1 (35 pools with change <= 0, 1 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "66": 221,
+     "15": 61,
+     "105": 32
+    },
+    "base_p": {
+     "66": 0.00017711772548189195,
+     "15": 2.8295849781801493e-08,
+     "105": 2.7401898426681798e-09
+    }
+   },
+   "2048": {
+    "n_tested": 2047,
+    "thr1": 2.442598925256473e-05,
+    "n_sig1": 408,
+    "sel": [
+     14,
+     67
+    ],
+    "sel_p": [
+     1.453066194663784e-07,
+     7.206805974806335e-08
+    ],
+    "stopped": "round 3: no overlap on conditioning column 1 (35 pools with change <= 0, 1 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "66": 506,
+     "15": 157,
+     "105": 96
+    },
+    "base_p": {
+     "66": 0.00017711772548189195,
+     "15": 2.8295849781801493e-08,
+     "105": 2.7401898426681798e-09
+    }
+   },
+   "4096": {
+    "n_tested": 4093,
+    "thr1": 1.2215978499877842e-05,
+    "n_sig1": 600,
+    "sel": [
+     14,
+     67
+    ],
+    "sel_p": [
+     1.453066194663784e-07,
+     7.206805974806335e-08
+    ],
+    "stopped": "round 3: no overlap on conditioning column 1 (35 pools with change <= 0, 1 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "66": 788,
+     "15": 249,
+     "105": 147
+    },
+    "base_p": {
+     "66": 0.00017711772548189195,
+     "15": 2.8295849781801493e-08,
+     "105": 2.7401898426681798e-09
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2 frozen PREDk16_s2901 (4096)",
+  "outcome": "mean",
+  "contrast": "A_het_1to2",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v2_nes/mice/nes/v2tmp_PREDk16_s2901/A_het_1to2/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 92,
+    "sel": [
+     50
+    ],
+    "sel_p": [
+     6.386660596126545e-08
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (34 pools with change <= 0, 2 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "50": 60
+    },
+    "base_p": {
+     "50": 6.386660596126545e-08
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 179,
+    "sel": [
+     50
+    ],
+    "sel_p": [
+     6.386660596126545e-08
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (34 pools with change <= 0, 2 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "50": 108
+    },
+    "base_p": {
+     "50": 6.386660596126545e-08
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 313,
+    "sel": [
+     50
+    ],
+    "sel_p": [
+     6.386660596126545e-08
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (34 pools with change <= 0, 2 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "50": 179
+    },
+    "base_p": {
+     "50": 6.386660596126545e-08
+    }
+   },
+   "2048": {
+    "n_tested": 2046,
+    "thr1": 2.4437927663734115e-05,
+    "n_sig1": 671,
+    "sel": [
+     50
+    ],
+    "sel_p": [
+     6.386660596126545e-08
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (34 pools with change <= 0, 2 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "50": 386
+    },
+    "base_p": {
+     "50": 6.386660596126545e-08
+    }
+   },
+   "4096": {
+    "n_tested": 4090,
+    "thr1": 1.2224938875305624e-05,
+    "n_sig1": 968,
+    "sel": [
+     50
+    ],
+    "sel_p": [
+     6.386660596126545e-08
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (34 pools with change <= 0, 2 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "50": 595
+    },
+    "base_p": {
+     "50": 6.386660596126545e-08
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2 frozen PREDk16_s2901 (4096)",
+  "outcome": "mean",
+  "contrast": "A_het_2to3",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v2_nes/mice/nes/v2tmp_PREDk16_s2901/A_het_2to3/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 93,
+    "sel": [
+     73
+    ],
+    "sel_p": [
+     1.1044670117419696e-14
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "73": 5
+    },
+    "base_p": {
+     "73": 1.1044670117419696e-14
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 190,
+    "sel": [
+     73
+    ],
+    "sel_p": [
+     1.1044670117419696e-14
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "73": 13
+    },
+    "base_p": {
+     "73": 1.1044670117419696e-14
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 324,
+    "sel": [
+     73
+    ],
+    "sel_p": [
+     1.1044670117419696e-14
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "73": 22
+    },
+    "base_p": {
+     "73": 1.1044670117419696e-14
+    }
+   },
+   "2048": {
+    "n_tested": 2047,
+    "thr1": 2.442598925256473e-05,
+    "n_sig1": 733,
+    "sel": [
+     73
+    ],
+    "sel_p": [
+     1.1044670117419696e-14
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "73": 54
+    },
+    "base_p": {
+     "73": 1.1044670117419696e-14
+    }
+   },
+   "4096": {
+    "n_tested": 4092,
+    "thr1": 1.2218963831867058e-05,
+    "n_sig1": 1035,
+    "sel": [
+     73
+    ],
+    "sel_p": [
+     1.1044670117419696e-14
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "73": 82
+    },
+    "base_p": {
+     "73": 1.1044670117419696e-14
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2 frozen PREDk16_s2901 (4096)",
+  "outcome": "mean",
+  "contrast": "A_het_4to5",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v2_nes/mice/nes/v2tmp_PREDk16_s2901/A_het_4to5/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 90,
+    "sel": [
+     14
+    ],
+    "sel_p": [
+     1.656888640796391e-10
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (1 pools with change <= 0, 35 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "14": 50
+    },
+    "base_p": {
+     "14": 1.656888640796391e-10
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 176,
+    "sel": [
+     14
+    ],
+    "sel_p": [
+     1.656888640796391e-10
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (1 pools with change <= 0, 35 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "14": 100
+    },
+    "base_p": {
+     "14": 1.656888640796391e-10
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 295,
+    "sel": [
+     14
+    ],
+    "sel_p": [
+     1.656888640796391e-10
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (1 pools with change <= 0, 35 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "14": 166
+    },
+    "base_p": {
+     "14": 1.656888640796391e-10
+    }
+   },
+   "2048": {
+    "n_tested": 2046,
+    "thr1": 2.4437927663734115e-05,
+    "n_sig1": 739,
+    "sel": [
+     14
+    ],
+    "sel_p": [
+     1.656888640796391e-10
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (1 pools with change <= 0, 35 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "14": 359
+    },
+    "base_p": {
+     "14": 1.656888640796391e-10
+    }
+   },
+   "4096": {
+    "n_tested": 4092,
+    "thr1": 1.2218963831867058e-05,
+    "n_sig1": 1147,
+    "sel": [
+     14
+    ],
+    "sel_p": [
+     1.656888640796391e-10
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (1 pools with change <= 0, 35 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "14": 536
+    },
+    "base_p": {
+     "14": 1.656888640796391e-10
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2 frozen PREDk16_s2901 (4096)",
+  "outcome": "mean",
+  "contrast": "A_het_5to6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v2_nes/mice/nes/v2tmp_PREDk16_s2901/A_het_5to6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 48,
+    "sel": [
+     40,
+     67
+    ],
+    "sel_p": [
+     1.6837791501994214e-05,
+     2.927954754141193e-09
+    ],
+    "stopped": "round 3: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "40": 22,
+     "67": 1
+    },
+    "base_p": {
+     "40": 1.6837791501994214e-05,
+     "67": 3.397634192612939e-13
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 83,
+    "sel": [
+     40,
+     67
+    ],
+    "sel_p": [
+     1.6837791501994214e-05,
+     2.927954754141193e-09
+    ],
+    "stopped": "round 3: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "40": 50,
+     "67": 1
+    },
+    "base_p": {
+     "40": 1.6837791501994214e-05,
+     "67": 3.397634192612939e-13
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 129,
+    "sel": [
+     40,
+     67
+    ],
+    "sel_p": [
+     1.6837791501994214e-05,
+     2.927954754141193e-09
+    ],
+    "stopped": "round 3: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "40": 87,
+     "67": 1
+    },
+    "base_p": {
+     "40": 1.6837791501994214e-05,
+     "67": 3.397634192612939e-13
+    }
+   },
+   "2048": {
+    "n_tested": 2046,
+    "thr1": 2.4437927663734115e-05,
+    "n_sig1": 244,
+    "sel": [
+     40,
+     67
+    ],
+    "sel_p": [
+     1.6837791501994214e-05,
+     2.927954754141193e-09
+    ],
+    "stopped": "round 3: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "40": 229,
+     "67": 1
+    },
+    "base_p": {
+     "40": 1.6837791501994214e-05,
+     "67": 3.397634192612939e-13
+    }
+   },
+   "4096": {
+    "n_tested": 4092,
+    "thr1": 1.2218963831867058e-05,
+    "n_sig1": 353,
+    "sel": [
+     73,
+     67
+    ],
+    "sel_p": [
+     1.071344281348081e-06,
+     2.0746888092933723e-08
+    ],
+    "stopped": "round 3: no overlap on conditioning column 1 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "40": 373,
+     "67": 1
+    },
+    "base_p": {
+     "40": 1.6837791501994214e-05,
+     "67": 3.397634192612939e-13
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2 frozen PREDk16_s2901 (4096)",
+  "outcome": "bouts",
+  "contrast": "A_wt_1to2",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v2_nes/mice/nes/v2tmp_PREDk16_s2901/maxpool_bouts/A_wt_1to2/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 59,
+    "sel": [
+     17
+    ],
+    "sel_p": [
+     2.031124664807887e-18
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "17": 1
+    },
+    "base_p": {
+     "17": 2.031124664807887e-18
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 119,
+    "sel": [
+     17
+    ],
+    "sel_p": [
+     2.031124664807887e-18
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "17": 2
+    },
+    "base_p": {
+     "17": 2.031124664807887e-18
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 226,
+    "sel": [
+     17
+    ],
+    "sel_p": [
+     2.031124664807887e-18
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "17": 3
+    },
+    "base_p": {
+     "17": 2.031124664807887e-18
+    }
+   },
+   "2048": {
+    "n_tested": 2047,
+    "thr1": 2.442598925256473e-05,
+    "n_sig1": 618,
+    "sel": [
+     17
+    ],
+    "sel_p": [
+     2.031124664807887e-18
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "17": 10
+    },
+    "base_p": {
+     "17": 2.031124664807887e-18
+    }
+   },
+   "4096": {
+    "n_tested": 4093,
+    "thr1": 1.2215978499877842e-05,
+    "n_sig1": 1001,
+    "sel": [
+     17
+    ],
+    "sel_p": [
+     2.031124664807887e-18
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "17": 23
+    },
+    "base_p": {
+     "17": 2.031124664807887e-18
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2 frozen PREDk16_s2901 (4096)",
+  "outcome": "bouts",
+  "contrast": "A_wt_2to3",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v2_nes/mice/nes/v2tmp_PREDk16_s2901/maxpool_bouts/A_wt_2to3/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 80,
+    "sel": [
+     24
+    ],
+    "sel_p": [
+     2.1578874943300934e-17
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "24": 12
+    },
+    "base_p": {
+     "24": 2.1578874943300934e-17
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 155,
+    "sel": [
+     24
+    ],
+    "sel_p": [
+     2.1578874943300934e-17
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "24": 21
+    },
+    "base_p": {
+     "24": 2.1578874943300934e-17
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 287,
+    "sel": [
+     24
+    ],
+    "sel_p": [
+     2.1578874943300934e-17
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "24": 32
+    },
+    "base_p": {
+     "24": 2.1578874943300934e-17
+    }
+   },
+   "2048": {
+    "n_tested": 2045,
+    "thr1": 2.4449877750611248e-05,
+    "n_sig1": 808,
+    "sel": [
+     24
+    ],
+    "sel_p": [
+     2.1578874943300934e-17
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "24": 73
+    },
+    "base_p": {
+     "24": 2.1578874943300934e-17
+    }
+   },
+   "4096": {
+    "n_tested": 4090,
+    "thr1": 1.2224938875305624e-05,
+    "n_sig1": 1276,
+    "sel": [
+     24
+    ],
+    "sel_p": [
+     2.1578874943300934e-17
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "24": 128
+    },
+    "base_p": {
+     "24": 2.1578874943300934e-17
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2 frozen PREDk16_s2901 (4096)",
+  "outcome": "bouts",
+  "contrast": "A_wt_4to5",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v2_nes/mice/nes/v2tmp_PREDk16_s2901/maxpool_bouts/A_wt_4to5/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 78,
+    "sel": [
+     25,
+     91
+    ],
+    "sel_p": [
+     4.129856500539694e-09,
+     2.5248383364859264e-07
+    ],
+    "stopped": "round 3: no overlap on conditioning column 1 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "25": 40,
+     "91": 23
+    },
+    "base_p": {
+     "25": 4.129856500539694e-09,
+     "91": 5.033494242527243e-14
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 148,
+    "sel": [
+     211
+    ],
+    "sel_p": [
+     6.271415484416757e-15
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "25": 81,
+     "91": 49
+    },
+    "base_p": {
+     "25": 4.129856500539694e-09,
+     "91": 5.033494242527243e-14
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 270,
+    "sel": [
+     273
+    ],
+    "sel_p": [
+     4.168752689392086e-12
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (35 pools with change <= 0, 1 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "25": 161,
+     "91": 84
+    },
+    "base_p": {
+     "25": 4.129856500539694e-09,
+     "91": 5.033494242527243e-14
+    }
+   },
+   "2048": {
+    "n_tested": 2047,
+    "thr1": 2.442598925256473e-05,
+    "n_sig1": 814,
+    "sel": [
+     963
+    ],
+    "sel_p": [
+     8.151477118606202e-14
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (1 pools with change <= 0, 35 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "25": 550,
+     "91": 260
+    },
+    "base_p": {
+     "25": 4.129856500539694e-09,
+     "91": 5.033494242527243e-14
+    }
+   },
+   "4096": {
+    "n_tested": 4093,
+    "thr1": 1.2215978499877842e-05,
+    "n_sig1": 1439,
+    "sel": [
+     2150
+    ],
+    "sel_p": [
+     2.3629127159920863e-17
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "25": 986,
+     "91": 447
+    },
+    "base_p": {
+     "25": 4.129856500539694e-09,
+     "91": 5.033494242527243e-14
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2 frozen PREDk16_s2901 (4096)",
+  "outcome": "bouts",
+  "contrast": "A_wt_5to6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v2_nes/mice/nes/v2tmp_PREDk16_s2901/maxpool_bouts/A_wt_5to6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 40,
+    "sel": [
+     17
+    ],
+    "sel_p": [
+     1.4290391182452568e-11
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "17": 3
+    },
+    "base_p": {
+     "17": 1.4290391182452568e-11
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 79,
+    "sel": [
+     211
+    ],
+    "sel_p": [
+     1.4486574112994822e-09
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (34 pools with change <= 0, 2 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "17": 3
+    },
+    "base_p": {
+     "17": 1.4290391182452568e-11
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 139,
+    "sel": [
+     211
+    ],
+    "sel_p": [
+     1.4486574112994822e-09
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (34 pools with change <= 0, 2 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "17": 5
+    },
+    "base_p": {
+     "17": 1.4290391182452568e-11
+    }
+   },
+   "2048": {
+    "n_tested": 2047,
+    "thr1": 2.442598925256473e-05,
+    "n_sig1": 388,
+    "sel": [
+     1537
+    ],
+    "sel_p": [
+     1.5955478883042387e-11
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (35 pools with change <= 0, 1 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "17": 21
+    },
+    "base_p": {
+     "17": 1.4290391182452568e-11
+    }
+   },
+   "4096": {
+    "n_tested": 4093,
+    "thr1": 1.2215978499877842e-05,
+    "n_sig1": 653,
+    "sel": [
+     1537
+    ],
+    "sel_p": [
+     1.5955478883042387e-11
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (35 pools with change <= 0, 1 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "17": 38
+    },
+    "base_p": {
+     "17": 1.4290391182452568e-11
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2 frozen PREDk16_s2901 (4096)",
+  "outcome": "bouts",
+  "contrast": "A_het_1to2",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v2_nes/mice/nes/v2tmp_PREDk16_s2901/maxpool_bouts/A_het_1to2/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 65,
+    "sel": [
+     24
+    ],
+    "sel_p": [
+     1.0864696648117738e-16
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "24": 2
+    },
+    "base_p": {
+     "24": 1.0864696648117738e-16
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 136,
+    "sel": [
+     24
+    ],
+    "sel_p": [
+     1.0864696648117738e-16
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "24": 3
+    },
+    "base_p": {
+     "24": 1.0864696648117738e-16
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 248,
+    "sel": [
+     24
+    ],
+    "sel_p": [
+     1.0864696648117738e-16
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "24": 4
+    },
+    "base_p": {
+     "24": 1.0864696648117738e-16
+    }
+   },
+   "2048": {
+    "n_tested": 2046,
+    "thr1": 2.4437927663734115e-05,
+    "n_sig1": 663,
+    "sel": [
+     24
+    ],
+    "sel_p": [
+     1.0864696648117738e-16
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "24": 18
+    },
+    "base_p": {
+     "24": 1.0864696648117738e-16
+    }
+   },
+   "4096": {
+    "n_tested": 4090,
+    "thr1": 1.2224938875305624e-05,
+    "n_sig1": 1031,
+    "sel": [
+     24
+    ],
+    "sel_p": [
+     1.0864696648117738e-16
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "24": 43
+    },
+    "base_p": {
+     "24": 1.0864696648117738e-16
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2 frozen PREDk16_s2901 (4096)",
+  "outcome": "bouts",
+  "contrast": "A_het_2to3",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v2_nes/mice/nes/v2tmp_PREDk16_s2901/maxpool_bouts/A_het_2to3/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 77,
+    "sel": [
+     24
+    ],
+    "sel_p": [
+     7.289532122190669e-15
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "24": 10
+    },
+    "base_p": {
+     "24": 7.289532122190669e-15
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 150,
+    "sel": [
+     24
+    ],
+    "sel_p": [
+     7.289532122190669e-15
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "24": 20
+    },
+    "base_p": {
+     "24": 7.289532122190669e-15
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 280,
+    "sel": [
+     24
+    ],
+    "sel_p": [
+     7.289532122190669e-15
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "24": 32
+    },
+    "base_p": {
+     "24": 7.289532122190669e-15
+    }
+   },
+   "2048": {
+    "n_tested": 2047,
+    "thr1": 2.442598925256473e-05,
+    "n_sig1": 761,
+    "sel": [
+     24
+    ],
+    "sel_p": [
+     7.289532122190669e-15
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "24": 74
+    },
+    "base_p": {
+     "24": 7.289532122190669e-15
+    }
+   },
+   "4096": {
+    "n_tested": 4091,
+    "thr1": 1.2221950623319483e-05,
+    "n_sig1": 1167,
+    "sel": [
+     24
+    ],
+    "sel_p": [
+     7.289532122190669e-15
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (36 pools with change <= 0, 0 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "24": 135
+    },
+    "base_p": {
+     "24": 7.289532122190669e-15
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2 frozen PREDk16_s2901 (4096)",
+  "outcome": "bouts",
+  "contrast": "A_het_4to5",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v2_nes/mice/nes/v2tmp_PREDk16_s2901/maxpool_bouts/A_het_4to5/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 73,
+    "sel": [
+     91
+    ],
+    "sel_p": [
+     7.400613153381947e-12
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "91": 19
+    },
+    "base_p": {
+     "91": 7.400613153381947e-12
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 135,
+    "sel": [
+     255
+    ],
+    "sel_p": [
+     4.515868121417345e-13
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "91": 43
+    },
+    "base_p": {
+     "91": 7.400613153381947e-12
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 258,
+    "sel": [
+     255
+    ],
+    "sel_p": [
+     4.515868121417345e-13
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "91": 84
+    },
+    "base_p": {
+     "91": 7.400613153381947e-12
+    }
+   },
+   "2048": {
+    "n_tested": 2046,
+    "thr1": 2.4437927663734115e-05,
+    "n_sig1": 785,
+    "sel": [
+     255
+    ],
+    "sel_p": [
+     4.515868121417345e-13
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "91": 259
+    },
+    "base_p": {
+     "91": 7.400613153381947e-12
+    }
+   },
+   "4096": {
+    "n_tested": 4091,
+    "thr1": 1.2221950623319483e-05,
+    "n_sig1": 1351,
+    "sel": [
+     255
+    ],
+    "sel_p": [
+     4.515868121417345e-13
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (0 pools with change <= 0, 36 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "91": 457
+    },
+    "base_p": {
+     "91": 7.400613153381947e-12
+    }
+   }
+  }
+ },
+ {
+  "dom": "mice",
+  "model": "v2 frozen PREDk16_s2901 (4096)",
+  "outcome": "bouts",
+  "contrast": "A_het_5to6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v2_nes/mice/nes/v2tmp_PREDk16_s2901/maxpool_bouts/A_het_5to6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 28,
+    "sel": [
+     91
+    ],
+    "sel_p": [
+     6.8036150640702965e-09
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (34 pools with change <= 0, 2 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "91": 2
+    },
+    "base_p": {
+     "91": 6.8036150640702965e-09
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 63,
+    "sel": [
+     91
+    ],
+    "sel_p": [
+     6.8036150640702965e-09
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (34 pools with change <= 0, 2 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "91": 2
+    },
+    "base_p": {
+     "91": 6.8036150640702965e-09
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 109,
+    "sel": [
+     271
+    ],
+    "sel_p": [
+     2.1184522574826038e-07
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (34 pools with change <= 0, 2 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "91": 6
+    },
+    "base_p": {
+     "91": 6.8036150640702965e-09
+    }
+   },
+   "2048": {
+    "n_tested": 2046,
+    "thr1": 2.4437927663734115e-05,
+    "n_sig1": 269,
+    "sel": [
+     271
+    ],
+    "sel_p": [
+     2.1184522574826038e-07
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (34 pools with change <= 0, 2 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "91": 40
+    },
+    "base_p": {
+     "91": 6.8036150640702965e-09
+    }
+   },
+   "4096": {
+    "n_tested": 4092,
+    "thr1": 1.2218963831867058e-05,
+    "n_sig1": 425,
+    "sel": [
+     271
+    ],
+    "sel_p": [
+     2.1184522574826038e-07
+    ],
+    "stopped": "round 2: no overlap on conditioning column 0 (34 pools with change <= 0, 2 with change >= 0, < 3 on a side of 0)",
+    "base_rank": {
+     "91": 73
+    },
+    "base_p": {
+     "91": 6.8036150640702965e-09
+    }
+   }
+  }
+ },
+ {
+  "dom": "ants",
+  "model": "v1 (antsfg, 1024)",
+  "outcome": "mean",
+  "contrast": "v2_1_vs_2",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/ants/eci30/nes/matryoshka_btk_1024_k16_antsfg_s0/v2_1_vs_2/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "1024": {
+    "n_tested": 1023,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   }
+  }
+ },
+ {
+  "dom": "ants",
+  "model": "v1 (antsfg, 1024)",
+  "outcome": "mean",
+  "contrast": "v3_2_vs_6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/ants/eci30/nes/matryoshka_btk_1024_k16_antsfg_s0/v3_2_vs_6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "1024": {
+    "n_tested": 1024,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   }
+  }
+ },
+ {
+  "dom": "ants",
+  "model": "v1 (antsfg, 1024)",
+  "outcome": "mean",
+  "contrast": "v3_2_vs_8",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/ants/eci30/nes/matryoshka_btk_1024_k16_antsfg_s0/v3_2_vs_8/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 5,
+    "sel": [
+     74,
+     37
+    ],
+    "sel_p": [
+     4.096324888277812e-06,
+     1.1173790127543345e-05
+    ],
+    "stopped": "",
+    "base_rank": {
+     "74": 2,
+     "37": 15
+    },
+    "base_p": {
+     "74": 4.096324888277812e-06,
+     "37": 0.01178867143920921
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 12,
+    "sel": [
+     74,
+     37,
+     133
+    ],
+    "sel_p": [
+     4.096324888277812e-06,
+     1.1173790127543345e-05,
+     0.0001760120784129095
+    ],
+    "stopped": "",
+    "base_rank": {
+     "74": 6,
+     "37": 33
+    },
+    "base_p": {
+     "74": 4.096324888277812e-06,
+     "37": 0.01178867143920921
+    }
+   },
+   "1024": {
+    "n_tested": 1024,
+    "thr1": 4.8828125e-05,
+    "n_sig1": 26,
+    "sel": [
+     74,
+     37,
+     275,
+     223,
+     680
+    ],
+    "sel_p": [
+     4.096324888277812e-06,
+     1.1173790127543345e-05,
+     4.340097360693079e-05,
+     2.623434448779673e-05,
+     3.0663067216263576e-05
+    ],
+    "stopped": "",
+    "base_rank": {
+     "74": 12,
+     "37": 126
+    },
+    "base_p": {
+     "74": 4.096324888277812e-06,
+     "37": 0.01178867143920921
+    }
+   }
+  }
+ },
+ {
+  "dom": "ants",
+  "model": "v1 (antsfg, 1024)",
+  "outcome": "mean",
+  "contrast": "v4_2_vs_6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/ants/eci30/nes/matryoshka_btk_1024_k16_antsfg_s0/v4_2_vs_6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "1024": {
+    "n_tested": 1023,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   }
+  }
+ },
+ {
+  "dom": "ants",
+  "model": "v1 (antsfg, 1024)",
+  "outcome": "mean",
+  "contrast": "v4_infested_2_vs_6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/ants/eci30/nes/matryoshka_btk_1024_k16_antsfg_s0/v4_infested_2_vs_6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "1024": {
+    "n_tested": 1023,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   }
+  }
+ },
+ {
+  "dom": "ants",
+  "model": "v1 (antsfg, 1024)",
+  "outcome": "bouts",
+  "contrast": "v2_1_vs_2",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/ants/eci30/nes/matryoshka_btk_1024_k16_antsfg_s0/maxpool_bouts/v2_1_vs_2/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "1024": {
+    "n_tested": 1023,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   }
+  }
+ },
+ {
+  "dom": "ants",
+  "model": "v1 (antsfg, 1024)",
+  "outcome": "bouts",
+  "contrast": "v3_2_vs_6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/ants/eci30/nes/matryoshka_btk_1024_k16_antsfg_s0/maxpool_bouts/v3_2_vs_6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "1024": {
+    "n_tested": 1024,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   }
+  }
+ },
+ {
+  "dom": "ants",
+  "model": "v1 (antsfg, 1024)",
+  "outcome": "bouts",
+  "contrast": "v3_2_vs_8",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/ants/eci30/nes/matryoshka_btk_1024_k16_antsfg_s0/maxpool_bouts/v3_2_vs_8/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 5,
+    "sel": [
+     74,
+     37
+    ],
+    "sel_p": [
+     6.61978778163701e-08,
+     4.443310625535159e-05
+    ],
+    "stopped": "",
+    "base_rank": {
+     "74": 1,
+     "37": 32
+    },
+    "base_p": {
+     "74": 6.61978778163701e-08,
+     "37": 0.0518919510843625
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 12,
+    "sel": [
+     240,
+     133
+    ],
+    "sel_p": [
+     3.081394142378839e-07,
+     7.981913214708776e-07
+    ],
+    "stopped": "",
+    "base_rank": {
+     "74": 1,
+     "37": 65
+    },
+    "base_p": {
+     "74": 6.61978778163701e-08,
+     "37": 0.0518919510843625
+    }
+   },
+   "1024": {
+    "n_tested": 1024,
+    "thr1": 4.8828125e-05,
+    "n_sig1": 25,
+    "sel": [
+     240,
+     275,
+     896
+    ],
+    "sel_p": [
+     3.081394142378839e-07,
+     2.362185461508295e-06,
+     4.844331334834801e-05
+    ],
+    "stopped": "",
+    "base_rank": {
+     "74": 2,
+     "37": 279
+    },
+    "base_p": {
+     "74": 6.61978778163701e-08,
+     "37": 0.0518919510843625
+    }
+   }
+  }
+ },
+ {
+  "dom": "ants",
+  "model": "v1 (antsfg, 1024)",
+  "outcome": "bouts",
+  "contrast": "v4_2_vs_6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/ants/eci30/nes/matryoshka_btk_1024_k16_antsfg_s0/maxpool_bouts/v4_2_vs_6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "1024": {
+    "n_tested": 1023,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   }
+  }
+ },
+ {
+  "dom": "ants",
+  "model": "v1 (antsfg, 1024)",
+  "outcome": "bouts",
+  "contrast": "v4_infested_2_vs_6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/ants/eci30/nes/matryoshka_btk_1024_k16_antsfg_s0/maxpool_bouts/v4_infested_2_vs_6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "1024": {
+    "n_tested": 1023,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   }
+  }
+ },
+ {
+  "dom": "ants",
+  "model": "v2.0 smooth (2048)",
+  "outcome": "mean",
+  "contrast": "v2_1_vs_2",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/ants/eci_r4v2p/nes/v2_ants_c0_w2048_s6_smooth/v2_1_vs_2/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   }
+  }
+ },
+ {
+  "dom": "ants",
+  "model": "v2.0 smooth (2048)",
+  "outcome": "mean",
+  "contrast": "v3_2_vs_6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/ants/eci_r4v3p/nes/v2_ants_c0_w2048_s6_smooth/v3_2_vs_6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   }
+  }
+ },
+ {
+  "dom": "ants",
+  "model": "v2.0 smooth (2048)",
+  "outcome": "mean",
+  "contrast": "v3_2_vs_8",
+  "missing": true
+ },
+ {
+  "dom": "ants",
+  "model": "v2.0 smooth (2048)",
+  "outcome": "mean",
+  "contrast": "v4_2_vs_6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/ants/eci_r4v4p/nes/v2_ants_c0_w2048_s6_smooth/v4_2_vs_6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   }
+  }
+ },
+ {
+  "dom": "ants",
+  "model": "v2.0 smooth (2048)",
+  "outcome": "mean",
+  "contrast": "v4_infested_2_vs_6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/ants/eci_r4v4p/nes/v2_ants_c0_w2048_s6_smooth/v4_infested_2_vs_6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   }
+  }
+ },
+ {
+  "dom": "ants",
+  "model": "v2.0 smooth (2048)",
+  "outcome": "bouts",
+  "contrast": "v2_1_vs_2",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/ants/eci_r4v2p/nes/v2_ants_c0_w2048_s6_smooth/maxpool_bouts/v2_1_vs_2/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   }
+  }
+ },
+ {
+  "dom": "ants",
+  "model": "v2.0 smooth (2048)",
+  "outcome": "bouts",
+  "contrast": "v3_2_vs_6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/ants/eci_r4v3p/nes/v2_ants_c0_w2048_s6_smooth/maxpool_bouts/v3_2_vs_6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   }
+  }
+ },
+ {
+  "dom": "ants",
+  "model": "v2.0 smooth (2048)",
+  "outcome": "bouts",
+  "contrast": "v3_2_vs_8",
+  "missing": true
+ },
+ {
+  "dom": "ants",
+  "model": "v2.0 smooth (2048)",
+  "outcome": "bouts",
+  "contrast": "v4_2_vs_6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/ants/eci_r4v4p/nes/v2_ants_c0_w2048_s6_smooth/maxpool_bouts/v4_2_vs_6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   }
+  }
+ },
+ {
+  "dom": "ants",
+  "model": "v2.0 smooth (2048)",
+  "outcome": "bouts",
+  "contrast": "v4_infested_2_vs_6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/ants/eci_r4v4p/nes/v2_ants_c0_w2048_s6_smooth/maxpool_bouts/v4_infested_2_vs_6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   }
+  }
+ },
+ {
+  "dom": "ants",
+  "model": "v2 frozen PREDk16_s2903 (4096)",
+  "outcome": "mean",
+  "contrast": "v2_1_vs_2",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v212d/ants/nes/v2tmp_PREDk16_s2903/v2_1_vs_2/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "2048": {
+    "n_tested": 2043,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "4096": {
+    "n_tested": 4086,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   }
+  }
+ },
+ {
+  "dom": "ants",
+  "model": "v2 frozen PREDk16_s2903 (4096)",
+  "outcome": "mean",
+  "contrast": "v3_2_vs_6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v212d/ants/nes/v2tmp_PREDk16_s2903/v3_2_vs_6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "4096": {
+    "n_tested": 4095,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   }
+  }
+ },
+ {
+  "dom": "ants",
+  "model": "v2 frozen PREDk16_s2903 (4096)",
+  "outcome": "mean",
+  "contrast": "v3_2_vs_8",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v212d/ants/nes/v2tmp_PREDk16_s2903/v3_2_vs_8/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 5,
+    "sel": [
+     75,
+     93
+    ],
+    "sel_p": [
+     4.865441796692104e-06,
+     0.00016486105941726525
+    ],
+    "stopped": "",
+    "base_rank": {
+     "75": 1,
+     "93": 17
+    },
+    "base_p": {
+     "75": 4.865441796692104e-06,
+     "93": 0.008870917223112309
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 7,
+    "sel": [
+     75,
+     93,
+     193
+    ],
+    "sel_p": [
+     4.865441796692104e-06,
+     0.00016486105941726525,
+     0.0001833918882570316
+    ],
+    "stopped": "",
+    "base_rank": {
+     "75": 1,
+     "93": 29
+    },
+    "base_p": {
+     "75": 4.865441796692104e-06,
+     "93": 0.008870917223112309
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 8,
+    "sel": [
+     75,
+     453
+    ],
+    "sel_p": [
+     4.865441796692104e-06,
+     2.708963899775711e-05
+    ],
+    "stopped": "",
+    "base_rank": {
+     "75": 1,
+     "93": 46
+    },
+    "base_p": {
+     "75": 4.865441796692104e-06,
+     "93": 0.008870917223112309
+    }
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": 2.44140625e-05,
+    "n_sig1": 6,
+    "sel": [
+     75,
+     415
+    ],
+    "sel_p": [
+     4.865441796692104e-06,
+     2.6855201028642957e-06
+    ],
+    "stopped": "",
+    "base_rank": {
+     "75": 1,
+     "93": 146
+    },
+    "base_p": {
+     "75": 4.865441796692104e-06,
+     "93": 0.008870917223112309
+    }
+   },
+   "4096": {
+    "n_tested": 4095,
+    "thr1": 1.221001221001221e-05,
+    "n_sig1": 8,
+    "sel": [
+     75,
+     415
+    ],
+    "sel_p": [
+     4.865441796692104e-06,
+     2.6855201028642957e-06
+    ],
+    "stopped": "",
+    "base_rank": {
+     "75": 4,
+     "93": 251
+    },
+    "base_p": {
+     "75": 4.865441796692104e-06,
+     "93": 0.008870917223112309
+    }
+   }
+  }
+ },
+ {
+  "dom": "ants",
+  "model": "v2 frozen PREDk16_s2903 (4096)",
+  "outcome": "mean",
+  "contrast": "v4_2_vs_6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v212d/ants/nes/v2tmp_PREDk16_s2903/v4_2_vs_6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "4096": {
+    "n_tested": 4095,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   }
+  }
+ },
+ {
+  "dom": "ants",
+  "model": "v2 frozen PREDk16_s2903 (4096)",
+  "outcome": "mean",
+  "contrast": "v4_infested_2_vs_6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v212d/ants/nes/v2tmp_PREDk16_s2903/v4_infested_2_vs_6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "4096": {
+    "n_tested": 4094,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   }
+  }
+ },
+ {
+  "dom": "ants",
+  "model": "v2 frozen PREDk16_s2903 (4096)",
+  "outcome": "bouts",
+  "contrast": "v2_1_vs_2",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v212d/ants/nes/v2tmp_PREDk16_s2903/maxpool_bouts/v2_1_vs_2/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "2048": {
+    "n_tested": 2043,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "4096": {
+    "n_tested": 4086,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   }
+  }
+ },
+ {
+  "dom": "ants",
+  "model": "v2 frozen PREDk16_s2903 (4096)",
+  "outcome": "bouts",
+  "contrast": "v3_2_vs_6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v212d/ants/nes/v2tmp_PREDk16_s2903/maxpool_bouts/v3_2_vs_6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "4096": {
+    "n_tested": 4095,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   }
+  }
+ },
+ {
+  "dom": "ants",
+  "model": "v2 frozen PREDk16_s2903 (4096)",
+  "outcome": "bouts",
+  "contrast": "v3_2_vs_8",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v212d/ants/nes/v2tmp_PREDk16_s2903/maxpool_bouts/v3_2_vs_8/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": 0.000390625,
+    "n_sig1": 4,
+    "sel": [
+     75,
+     93
+    ],
+    "sel_p": [
+     2.363621522792681e-06,
+     5.106732140713025e-05
+    ],
+    "stopped": "",
+    "base_rank": {
+     "75": 1,
+     "93": 10
+    },
+    "base_p": {
+     "75": 2.363621522792681e-06,
+     "93": 0.007584933302533511
+    }
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": 0.0001953125,
+    "n_sig1": 4,
+    "sel": [
+     75,
+     93,
+     220
+    ],
+    "sel_p": [
+     2.363621522792681e-06,
+     5.106732140713025e-05,
+     0.00010740957612393099
+    ],
+    "stopped": "",
+    "base_rank": {
+     "75": 1,
+     "93": 18
+    },
+    "base_p": {
+     "75": 2.363621522792681e-06,
+     "93": 0.007584933302533511
+    }
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": 9.765625e-05,
+    "n_sig1": 6,
+    "sel": [
+     75,
+     93
+    ],
+    "sel_p": [
+     2.363621522792681e-06,
+     5.106732140713025e-05
+    ],
+    "stopped": "",
+    "base_rank": {
+     "75": 2,
+     "93": 41
+    },
+    "base_p": {
+     "75": 2.363621522792681e-06,
+     "93": 0.007584933302533511
+    }
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": 2.44140625e-05,
+    "n_sig1": 12,
+    "sel": [
+     778
+    ],
+    "sel_p": [
+     2.9349793278952934e-06
+    ],
+    "stopped": "",
+    "base_rank": {
+     "75": 3,
+     "93": 193
+    },
+    "base_p": {
+     "75": 2.363621522792681e-06,
+     "93": 0.007584933302533511
+    }
+   },
+   "4096": {
+    "n_tested": 4095,
+    "thr1": 1.221001221001221e-05,
+    "n_sig1": 20,
+    "sel": [
+     778,
+     2532
+    ],
+    "sel_p": [
+     2.9349793278952934e-06,
+     3.933924056894467e-06
+    ],
+    "stopped": "",
+    "base_rank": {
+     "75": 9,
+     "93": 353
+    },
+    "base_p": {
+     "75": 2.363621522792681e-06,
+     "93": 0.007584933302533511
+    }
+   }
+  }
+ },
+ {
+  "dom": "ants",
+  "model": "v2 frozen PREDk16_s2903 (4096)",
+  "outcome": "bouts",
+  "contrast": "v4_2_vs_6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v212d/ants/nes/v2tmp_PREDk16_s2903/maxpool_bouts/v4_2_vs_6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "4096": {
+    "n_tested": 4095,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   }
+  }
+ },
+ {
+  "dom": "ants",
+  "model": "v2 frozen PREDk16_s2903 (4096)",
+  "outcome": "bouts",
+  "contrast": "v4_infested_2_vs_6",
+  "file": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/results/vision/eci_v212d/ants/nes/v2tmp_PREDk16_s2903/maxpool_bouts/v4_infested_2_vs_6/result.json",
+  "prefixes": {
+   "128": {
+    "n_tested": 128,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "256": {
+    "n_tested": 256,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "512": {
+    "n_tested": 512,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "2048": {
+    "n_tested": 2048,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   },
+   "4096": {
+    "n_tested": 4094,
+    "thr1": null,
+    "n_sig1": 0,
+    "sel": [],
+    "sel_p": [],
+    "stopped": "",
+    "base_rank": {},
+    "base_p": {}
+   }
+  }
+ }
+]
