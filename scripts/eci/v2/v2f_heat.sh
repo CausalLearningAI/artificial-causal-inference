@@ -17,7 +17,7 @@ conda activate crl
 export PYTHONUNBUFFERED=1 TQDM_DISABLE=1 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8
 set -euo pipefail
 cd /nfs/scistore19/locatgrp/rcadei/artificial-causal-inference
-OUTD=/mnt/beegfs/locatgrp/shared/rcadei/eci_atlas_v2f/${DOM:?}
+OUTD=${OUTD:-/mnt/beegfs/locatgrp/shared/rcadei/eci_atlas_v2f/${DOM:?}}  # ECI v2.20: OUTD=<dir> (another build)
 mkdir -p $OUTD
 echo "host $(hostname) step ${STEP:?} dom $DOM key ${KEY:?} task ${SLURM_ARRAY_TASK_ID:-0}/${NTASK:?} (CPU only, no GPU used) $(date -Is)"
 python -u scripts/eci/v2/v2f_heat.py $STEP --dom $DOM --key $KEY --picks "${PICKS:-}" --task ${SLURM_ARRAY_TASK_ID:-0} \

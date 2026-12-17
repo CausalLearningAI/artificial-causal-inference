@@ -101,6 +101,15 @@ NEW = {'mice': ('mice', None, 'results/vision/mice/eci/nes', 'mice'),
        'v2f_frogs': ('frogs', None, 'results/vision/eci_v212d/frogs/nes', 'frogs'),
        'v2f_frogs_tad': ('tadpoles', None, 'results/vision/eci_v212d/tadpoles/nes', 'frogs')}
 V2F = os.environ.get('ATLAS_V2F') == '1'
+# ECI v2.20: ATLAS_V2F_NES=<root> reads the frozen v2's NES from <root>/<spec>/<sae> (the scale-free pick rule runs,
+# scripts/eci/v2/v220_nes.sh: results/vision/eci_v220/nes) instead of the |tau|-rule runs above
+if V2F and os.environ.get('ATLAS_V2F_NES'):
+    for _k, _s in (('v2f_mice', 'v2f_mice'), ('v2f_ants', 'v2f_ants'), ('v2f_frogs', 'v2f_frogs'),
+                   ('v2f_frogs_tad', 'v2f_tad')):
+        NEW[_k] = NEW[_k][:2] + (f'{os.environ["ATLAS_V2F_NES"].rstrip("/")}/{_s}',) + NEW[_k][3:]
+# ECI v2.20 map readability: ATLAS_V2F_CROP='mice:192:224,ants:256:256' cuts the frozen v2's top clips (raw and heat) to a
+# <crop> px square of the frame around each clip's activation peak, shown at <tile> px (build_explorer crop rule)
+V2F_CROP = {d: (int(c), int(t)) for d, c, t in (x.split(':') for x in os.environ.get('ATLAS_V2F_CROP', '').split(',') if x)}
 V2F_SAE = {'v2f_mice': 'v2tmp_PREDk16_s2901', 'v2f_ants': 'v2tmp_PREDk16_s2903', 'v2f_frogs': 'v2tmp_PREDk16_s3001',
            'v2f_frogs_tad': 'v2tmp_PREDk16_s3001'}
 V2F_BEE = Path('/mnt/beegfs/locatgrp/shared/rcadei/eci_codes/v2_nes')
@@ -578,6 +587,9 @@ def new_cfg():
         c.kr = A.kr
     elif dom is BE.MICE:
         c.kr = 8  # the page shows 8 per row by default; 16 doubles the packs (asset store budget)
+    if A.dom.startswith('v2f_') and dom.name in V2F_CROP:  # ECI v2.20: context crop around the activation peak
+        c.crop, c.tile = V2F_CROP[dom.name]
+        log(f'{tag}: top clips cut to {c.crop} px around the peak, shown at {c.tile} px')
     # HMM P(on) (v2.0 primary): its per-video mean (expected fraction of time on) only; bout rate / latency of the
     # HMM come from the Viterbi set (<sae>_hmmv), not from P(on)
     kinds = ('time',) if A.variant == 'hmm' else ('rate', 'time', 'latency')
