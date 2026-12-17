@@ -1,0 +1,261 @@
+{
+ "dom": "ants",
+ "frames": 23200,
+ "videos": 232,
+ "neurons": [
+  5,
+  73,
+  75,
+  91,
+  93,
+  100,
+  104,
+  127,
+  156,
+  160,
+  169,
+  193,
+  195,
+  237,
+  244
+ ],
+ "mask_tokens_per_frame_median": 56.0,
+ "per_neuron": {
+  "5": {
+   "fire_frames": 0.6959913793103448,
+   "n_active_tokens_when_active_median": 2.0,
+   "share_of_mask_when_active_median": 0.03333333333333333,
+   "single_token_frames_share_of_active": 0.37654053384529634,
+   "top8_by_max": {
+    "n_active_tokens_median": 4.0,
+    "fmax_median": 8.083515167236328
+   },
+   "top8_by_sum": {
+    "n_active_tokens_median": 9.0,
+    "fmax_median": 6.198516845703125
+   },
+   "top8_overlap_videos": 2
+  },
+  "73": {
+   "fire_frames": 0.9994396551724138,
+   "n_active_tokens_when_active_median": 8.0,
+   "share_of_mask_when_active_median": 0.14545454545454545,
+   "single_token_frames_share_of_active": 0.001811359813688705,
+   "top8_by_max": {
+    "n_active_tokens_median": 9.0,
+    "fmax_median": 25.144184112548828
+   },
+   "top8_by_sum": {
+    "n_active_tokens_median": 13.5,
+    "fmax_median": 21.37673568725586
+   },
+   "top8_overlap_videos": 1
+  },
+  "75": {
+   "fire_frames": 0.9449568965517241,
+   "n_active_tokens_when_active_median": 4.0,
+   "share_of_mask_when_active_median": 0.07272727272727272,
+   "single_token_frames_share_of_active": 0.10673721662181271,
+   "top8_by_max": {
+    "n_active_tokens_median": 6.5,
+    "fmax_median": 20.300378799438477
+   },
+   "top8_by_sum": {
+    "n_active_tokens_median": 13.0,
+    "fmax_median": 16.41412353515625
+   },
+   "top8_overlap_videos": 0
+  },
+  "91": {
+   "fire_frames": 0.6473706896551724,
+   "n_active_tokens_when_active_median": 3.0,
+   "share_of_mask_when_active_median": 0.05357142857142857,
+   "single_token_frames_share_of_active": 0.20034622811105932,
+   "top8_by_max": {
+    "n_active_tokens_median": 6.5,
+    "fmax_median": 19.283647537231445
+   },
+   "top8_by_sum": {
+    "n_active_tokens_median": 12.0,
+    "fmax_median": 16.770755767822266
+   },
+   "top8_overlap_videos": 3
+  },
+  "93": {
+   "fire_frames": 0.8228879310344828,
+   "n_active_tokens_when_active_median": 3.0,
+   "share_of_mask_when_active_median": 0.046875,
+   "single_token_frames_share_of_active": 0.2499083337698392,
+   "top8_by_max": {
+    "n_active_tokens_median": 7.5,
+    "fmax_median": 10.257993698120117
+   },
+   "top8_by_sum": {
+    "n_active_tokens_median": 14.5,
+    "fmax_median": 7.2841267585754395
+   },
+   "top8_overlap_videos": 1
+  },
+  "100": {
+   "fire_frames": 0.21258620689655172,
+   "n_active_tokens_when_active_median": 3.0,
+   "share_of_mask_when_active_median": 0.05555555555555555,
+   "single_token_frames_share_of_active": 0.2802108678021087,
+   "top8_by_max": {
+    "n_active_tokens_median": 13.0,
+    "fmax_median": 8.089322090148926
+   },
+   "top8_by_sum": {
+    "n_active_tokens_median": 18.0,
+    "fmax_median": 6.969504356384277
+   },
+   "top8_overlap_videos": 4
+  },
+  "104": {
+   "fire_frames": 0.38362068965517243,
+   "n_active_tokens_when_active_median": 4.0,
+   "share_of_mask_when_active_median": 0.07017543859649122,
+   "single_token_frames_share_of_active": 0.24595505617977528,
+   "top8_by_max": {
+    "n_active_tokens_median": 7.5,
+    "fmax_median": 11.6809720993042
+   },
+   "top8_by_sum": {
+    "n_active_tokens_median": 17.5,
+    "fmax_median": 8.97268009185791
+   },
+   "top8_overlap_videos": 2
+  },
+  "127": {
+   "fire_frames": 0.5704310344827587,
+   "n_active_tokens_when_active_median": 9.0,
+   "share_of_mask_when_active_median": 0.14909495077802476,
+   "single_token_frames_share_of_active": 0.16057125585612816,
+   "top8_by_max": {
+    "n_active_tokens_median": 25.0,
+    "fmax_median": 28.78081512451172
+   },
+   "top8_by_sum": {
+    "n_active_tokens_median": 59.0,
+    "fmax_median": 23.93319320678711
+   },
+   "top8_overlap_videos": 2
+  },
+  "156": {
+   "fire_frames": 0.5872413793103448,
+   "n_active_tokens_when_active_median": 2.0,
+   "share_of_mask_when_active_median": 0.029411764705882353,
+   "single_token_frames_share_of_active": 0.46043746330005875,
+   "top8_by_max": {
+    "n_active_tokens_median": 3.0,
+    "fmax_median": 12.164115905761719
+   },
+   "top8_by_sum": {
+    "n_active_tokens_median": 10.0,
+    "fmax_median": 8.126514434814453
+   },
+   "top8_overlap_videos": 3
+  },
+  "160": {
+   "fire_frames": 0.46706896551724136,
+   "n_active_tokens_when_active_median": 2.0,
+   "share_of_mask_when_active_median": 0.02666666666666667,
+   "single_token_frames_share_of_active": 0.48643410852713176,
+   "top8_by_max": {
+    "n_active_tokens_median": 3.5,
+    "fmax_median": 7.445516586303711
+   },
+   "top8_by_sum": {
+    "n_active_tokens_median": 9.0,
+    "fmax_median": 5.407902240753174
+   },
+   "top8_overlap_videos": 0
+  },
+  "169": {
+   "fire_frames": 0.44797413793103447,
+   "n_active_tokens_when_active_median": 2.0,
+   "share_of_mask_when_active_median": 0.028169014084507043,
+   "single_token_frames_share_of_active": 0.4773405176561147,
+   "top8_by_max": {
+    "n_active_tokens_median": 5.0,
+    "fmax_median": 6.090085029602051
+   },
+   "top8_by_sum": {
+    "n_active_tokens_median": 8.0,
+    "fmax_median": 4.634603500366211
+   },
+   "top8_overlap_videos": 3
+  },
+  "193": {
+   "fire_frames": 0.5619827586206897,
+   "n_active_tokens_when_active_median": 2.0,
+   "share_of_mask_when_active_median": 0.029411764705882353,
+   "single_token_frames_share_of_active": 0.4670194815155699,
+   "top8_by_max": {
+    "n_active_tokens_median": 3.0,
+    "fmax_median": 7.31544303894043
+   },
+   "top8_by_sum": {
+    "n_active_tokens_median": 10.5,
+    "fmax_median": 5.03671407699585
+   },
+   "top8_overlap_videos": 3
+  },
+  "195": {
+   "fire_frames": 0.5476293103448275,
+   "n_active_tokens_when_active_median": 2.0,
+   "share_of_mask_when_active_median": 0.03636363636363636,
+   "single_token_frames_share_of_active": 0.3338842975206612,
+   "top8_by_max": {
+    "n_active_tokens_median": 7.0,
+    "fmax_median": 9.225502014160156
+   },
+   "top8_by_sum": {
+    "n_active_tokens_median": 11.5,
+    "fmax_median": 8.026573181152344
+   },
+   "top8_overlap_videos": 2
+  },
+  "237": {
+   "fire_frames": 0.4956896551724138,
+   "n_active_tokens_when_active_median": 2.0,
+   "share_of_mask_when_active_median": 0.031746031746031744,
+   "single_token_frames_share_of_active": 0.4031304347826087,
+   "top8_by_max": {
+    "n_active_tokens_median": 6.0,
+    "fmax_median": 9.373553276062012
+   },
+   "top8_by_sum": {
+    "n_active_tokens_median": 9.0,
+    "fmax_median": 7.707793235778809
+   },
+   "top8_overlap_videos": 3
+  },
+  "244": {
+   "fire_frames": 0.540603448275862,
+   "n_active_tokens_when_active_median": 2.0,
+   "share_of_mask_when_active_median": 0.028985507246376812,
+   "single_token_frames_share_of_active": 0.44793493860628286,
+   "top8_by_max": {
+    "n_active_tokens_median": 3.5,
+    "fmax_median": 8.139382362365723
+   },
+   "top8_by_sum": {
+    "n_active_tokens_median": 9.0,
+    "fmax_median": 6.41406774520874
+   },
+   "top8_overlap_videos": 1
+  }
+ },
+ "median_over_neurons": {
+  "fire": 0.5619827586206897,
+  "nact_when_active": 2.0,
+  "share_mask_when_active": 0.03636363636363636,
+  "single_token_share": 0.3338842975206612,
+  "top_max_nact": 6.5,
+  "top_sum_nact": 11.5,
+  "top_max_fmax": 9.373553276062012,
+  "top_sum_fmax": 7.707793235778809
+ },
+ "grid": 52
+}
