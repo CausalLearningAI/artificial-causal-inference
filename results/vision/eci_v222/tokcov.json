@@ -1,0 +1,2571 @@
+{
+"mice": {
+"0": {
+"median_tokens_when_active": 14.0,
+"share_frames_active": 0.9999027777777778,
+"single_token_share_of_active": 0.0005660272526495631
+},
+"1": {
+"median_tokens_when_active": 18.0,
+"share_frames_active": 0.9999729938271605,
+"single_token_share_of_active": 8.102070657772394e-05
+},
+"2": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.5715752314814815,
+"single_token_share_of_active": 0.4193900465939442
+},
+"3": {
+"median_tokens_when_active": 10.0,
+"share_frames_active": 0.8259004629629629,
+"single_token_share_of_active": 0.1010550586854789
+},
+"4": {
+"median_tokens_when_active": 18.0,
+"share_frames_active": 0.9788070987654321,
+"single_token_share_of_active": 0.01424833705679154
+},
+"5": {
+"median_tokens_when_active": 8.0,
+"share_frames_active": 0.4234429012345679,
+"single_token_share_of_active": 0.17649266922020038
+},
+"6": {
+"median_tokens_when_active": 7.0,
+"share_frames_active": 0.8561793981481481,
+"single_token_share_of_active": 0.07651212116706027
+},
+"7": {
+"median_tokens_when_active": 8.0,
+"share_frames_active": 0.6752422839506173,
+"single_token_share_of_active": 0.08417360481034471
+},
+"8": {
+"median_tokens_when_active": 7.0,
+"share_frames_active": 0.9862507716049382,
+"single_token_share_of_active": 0.03197356242973413
+},
+"9": {
+"median_tokens_when_active": 7.0,
+"share_frames_active": 0.8834309413580247,
+"single_token_share_of_active": 0.10237862430470428
+},
+"10": {
+"median_tokens_when_active": 13.0,
+"share_frames_active": 0.9357337962962963,
+"single_token_share_of_active": 0.04108810755406688
+},
+"11": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.7187731481481482,
+"single_token_share_of_active": 0.26976264854594056
+},
+"12": {
+"median_tokens_when_active": 12.0,
+"share_frames_active": 0.6687337962962963,
+"single_token_share_of_active": 0.11609488634200206
+},
+"13": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.8615694444444445,
+"single_token_share_of_active": 0.14774752506282499
+},
+"14": {
+"median_tokens_when_active": 33.0,
+"share_frames_active": 0.9776053240740741,
+"single_token_share_of_active": 0.01719645155217954
+},
+"15": {
+"median_tokens_when_active": 11.0,
+"share_frames_active": 0.9156975308641976,
+"single_token_share_of_active": 0.053300037750348854
+},
+"16": {
+"median_tokens_when_active": 31.0,
+"share_frames_active": 0.9999610339506173,
+"single_token_share_of_active": 6.404570548466587e-05
+},
+"17": {
+"median_tokens_when_active": 10.0,
+"share_frames_active": 0.9993194444444444,
+"single_token_share_of_active": 0.00273797445483732
+},
+"18": {
+"median_tokens_when_active": 5.0,
+"share_frames_active": 0.8338043981481481,
+"single_token_share_of_active": 0.13359300136358104
+},
+"19": {
+"median_tokens_when_active": 11.0,
+"share_frames_active": 0.7344074074074074,
+"single_token_share_of_active": 0.07836691209844168
+},
+"20": {
+"median_tokens_when_active": 7.0,
+"share_frames_active": 0.9406597222222223,
+"single_token_share_of_active": 0.05018394792858637
+},
+"21": {
+"median_tokens_when_active": 8.0,
+"share_frames_active": 0.8040825617283951,
+"single_token_share_of_active": 0.11978320511356494
+},
+"22": {
+"median_tokens_when_active": 7.0,
+"share_frames_active": 0.877664737654321,
+"single_token_share_of_active": 0.0859665911617486
+},
+"23": {
+"median_tokens_when_active": 16.0,
+"share_frames_active": 0.9999768518518518,
+"single_token_share_of_active": 0.00014275021798344098
+},
+"24": {
+"median_tokens_when_active": 19.0,
+"share_frames_active": 0.9442766203703704,
+"single_token_share_of_active": 0.0459072588470582
+},
+"25": {
+"median_tokens_when_active": 10.0,
+"share_frames_active": 0.9781242283950617,
+"single_token_share_of_active": 0.0373597107716726
+},
+"26": {
+"median_tokens_when_active": 9.0,
+"share_frames_active": 0.4264116512345679,
+"single_token_share_of_active": 0.11085184558551435
+},
+"27": {
+"median_tokens_when_active": 9.0,
+"share_frames_active": 0.824815586419753,
+"single_token_share_of_active": 0.11244329774425821
+},
+"28": {
+"median_tokens_when_active": 12.0,
+"share_frames_active": 0.9993969907407407,
+"single_token_share_of_active": 0.002504596714762799
+},
+"29": {
+"median_tokens_when_active": 59.0,
+"share_frames_active": 0.999988425925926,
+"single_token_share_of_active": 1.929034672469203e-06
+},
+"30": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.5920293209876544,
+"single_token_share_of_active": 0.39588476025388714
+},
+"31": {
+"median_tokens_when_active": 7.0,
+"share_frames_active": 0.5695324074074074,
+"single_token_share_of_active": 0.1679720205821865
+},
+"32": {
+"median_tokens_when_active": 8.0,
+"share_frames_active": 0.9784876543209876,
+"single_token_share_of_active": 0.03464183200328045
+},
+"33": {
+"median_tokens_when_active": 19.0,
+"share_frames_active": 0.9951701388888889,
+"single_token_share_of_active": 0.007664332476184163
+},
+"34": {
+"median_tokens_when_active": 10.0,
+"share_frames_active": 0.9882955246913581,
+"single_token_share_of_active": 0.02243035966493628
+},
+"35": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.7371450617283951,
+"single_token_share_of_active": 0.19457522976113217
+},
+"36": {
+"median_tokens_when_active": 9.0,
+"share_frames_active": 0.6152685185185185,
+"single_token_share_of_active": 0.10613151941087651
+},
+"37": {
+"median_tokens_when_active": 13.0,
+"share_frames_active": 0.9592426697530865,
+"single_token_share_of_active": 0.052530670374367
+},
+"38": {
+"median_tokens_when_active": 9.0,
+"share_frames_active": 0.9893645833333333,
+"single_token_share_of_active": 0.02789427526474663
+},
+"39": {
+"median_tokens_when_active": 9.0,
+"share_frames_active": 0.83334375,
+"single_token_share_of_active": 0.09661129235884551
+},
+"40": {
+"median_tokens_when_active": 12.0,
+"share_frames_active": 0.7625644290123457,
+"single_token_share_of_active": 0.0812580600607012
+},
+"41": {
+"median_tokens_when_active": 8.0,
+"share_frames_active": 0.9868356481481482,
+"single_token_share_of_active": 0.030641805434035555
+},
+"42": {
+"median_tokens_when_active": 6.0,
+"share_frames_active": 0.8463746141975309,
+"single_token_share_of_active": 0.13053906845783328
+},
+"43": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.29840123456790124,
+"single_token_share_of_active": 0.3181305723919654
+},
+"44": {
+"median_tokens_when_active": 14.0,
+"share_frames_active": 0.8329189814814815,
+"single_token_share_of_active": 0.06372890965229934
+},
+"45": {
+"median_tokens_when_active": 9.0,
+"share_frames_active": 0.5578306327160494,
+"single_token_share_of_active": 0.12964132299880282
+},
+"46": {
+"median_tokens_when_active": 11.0,
+"share_frames_active": 0.7248680555555556,
+"single_token_share_of_active": 0.07652307944506716
+},
+"47": {
+"median_tokens_when_active": 13.0,
+"share_frames_active": 0.9971037808641975,
+"single_token_share_of_active": 0.006315358563555792
+},
+"48": {
+"median_tokens_when_active": 7.0,
+"share_frames_active": 0.7471469907407408,
+"single_token_share_of_active": 0.12895815099103844
+},
+"49": {
+"median_tokens_when_active": 6.0,
+"share_frames_active": 0.8200991512345679,
+"single_token_share_of_active": 0.12665445733799313
+},
+"50": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.6292148919753087,
+"single_token_share_of_active": 0.33215813112190934
+},
+"51": {
+"median_tokens_when_active": 46.0,
+"share_frames_active": 0.9999880401234568,
+"single_token_share_of_active": 1.9290354167044436e-06
+},
+"52": {
+"median_tokens_when_active": 23.0,
+"share_frames_active": 0.893795524691358,
+"single_token_share_of_active": 0.030584214392947263
+},
+"53": {
+"median_tokens_when_active": 13.0,
+"share_frames_active": 0.9980964506172839,
+"single_token_share_of_active": 0.004616426484674144
+},
+"54": {
+"median_tokens_when_active": 6.0,
+"share_frames_active": 0.4212422839506173,
+"single_token_share_of_active": 0.1441540124191746
+},
+"55": {
+"median_tokens_when_active": 10.0,
+"share_frames_active": 0.9838468364197531,
+"single_token_share_of_active": 0.03275949353190091
+},
+"56": {
+"median_tokens_when_active": 17.0,
+"share_frames_active": 0.9999648919753087,
+"single_token_share_of_active": 2.5849672963055415e-05
+},
+"57": {
+"median_tokens_when_active": 12.0,
+"share_frames_active": 0.7947202932098766,
+"single_token_share_of_active": 0.07199860188405832
+},
+"58": {
+"median_tokens_when_active": 11.0,
+"share_frames_active": 0.9119301697530864,
+"single_token_share_of_active": 0.07736481812801246
+},
+"59": {
+"median_tokens_when_active": 21.0,
+"share_frames_active": 0.9999610339506173,
+"single_token_share_of_active": 0.0001388943010510826
+},
+"60": {
+"median_tokens_when_active": 110.0,
+"share_frames_active": 0.9289436728395062,
+"single_token_share_of_active": 0.006398728809687759
+},
+"61": {
+"median_tokens_when_active": 16.0,
+"share_frames_active": 0.8434081790123457,
+"single_token_share_of_active": 0.08640080069017443
+},
+"62": {
+"median_tokens_when_active": 8.0,
+"share_frames_active": 0.6721049382716049,
+"single_token_share_of_active": 0.06898299519659078
+},
+"63": {
+"median_tokens_when_active": 13.0,
+"share_frames_active": 0.9724641203703703,
+"single_token_share_of_active": 0.03127674185827574
+},
+"64": {
+"median_tokens_when_active": 6.0,
+"share_frames_active": 0.9375138888888889,
+"single_token_share_of_active": 0.08047123581708254
+},
+"65": {
+"median_tokens_when_active": 11.0,
+"share_frames_active": 0.9925304783950617,
+"single_token_share_of_active": 0.01718080150382545
+},
+"66": {
+"median_tokens_when_active": 98.0,
+"share_frames_active": 0.8499444444444444,
+"single_token_share_of_active": 0.0073788410280991494
+},
+"67": {
+"median_tokens_when_active": 13.0,
+"share_frames_active": 0.3454259259259259,
+"single_token_share_of_active": 0.14158245322468235
+},
+"68": {
+"median_tokens_when_active": 7.0,
+"share_frames_active": 0.9737534722222222,
+"single_token_share_of_active": 0.0302634461833723
+},
+"69": {
+"median_tokens_when_active": 62.0,
+"share_frames_active": 0.9999891975308642,
+"single_token_share_of_active": 1.9290331840004444e-06
+},
+"70": {
+"median_tokens_when_active": 8.0,
+"share_frames_active": 0.4421057098765432,
+"single_token_share_of_active": 0.1762739345409612
+},
+"71": {
+"median_tokens_when_active": 19.0,
+"share_frames_active": 0.5522712191358025,
+"single_token_share_of_active": 0.12691348227402693
+},
+"72": {
+"median_tokens_when_active": 38.0,
+"share_frames_active": 0.9999822530864197,
+"single_token_share_of_active": 2.0833703067261224e-05
+},
+"73": {
+"median_tokens_when_active": 21.0,
+"share_frames_active": 0.7240902777777778,
+"single_token_share_of_active": 0.06339052514809451
+},
+"74": {
+"median_tokens_when_active": 12.0,
+"share_frames_active": 0.5523510802469136,
+"single_token_share_of_active": 0.1480120752060147
+},
+"75": {
+"median_tokens_when_active": 19.0,
+"share_frames_active": 0.9990308641975308,
+"single_token_share_of_active": 0.002116634639743455
+},
+"76": {
+"median_tokens_when_active": 5.0,
+"share_frames_active": 0.7701180555555556,
+"single_token_share_of_active": 0.1469461652604569
+},
+"77": {
+"median_tokens_when_active": 22.0,
+"share_frames_active": 0.8493101851851852,
+"single_token_share_of_active": 0.04097188531724184
+},
+"78": {
+"median_tokens_when_active": 14.0,
+"share_frames_active": 0.9958468364197531,
+"single_token_share_of_active": 0.010195119777935755
+},
+"79": {
+"median_tokens_when_active": 5.0,
+"share_frames_active": 0.9467986111111111,
+"single_token_share_of_active": 0.09431066842372485
+},
+"80": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.45644675925925926,
+"single_token_share_of_active": 0.3300580672972082
+},
+"81": {
+"median_tokens_when_active": 15.0,
+"share_frames_active": 0.9999537037037037,
+"single_token_share_of_active": 9.298269981634952e-05
+},
+"82": {
+"median_tokens_when_active": 13.0,
+"share_frames_active": 0.9867164351851851,
+"single_token_share_of_active": 0.022124525281624854
+},
+"83": {
+"median_tokens_when_active": 8.0,
+"share_frames_active": 0.9065864197530864,
+"single_token_share_of_active": 0.08577914031062117
+},
+"84": {
+"median_tokens_when_active": 6.0,
+"share_frames_active": 0.9346612654320988,
+"single_token_share_of_active": 0.08316705481040947
+},
+"85": {
+"median_tokens_when_active": 19.0,
+"share_frames_active": 0.9981566358024692,
+"single_token_share_of_active": 0.004473137597005591
+},
+"86": {
+"median_tokens_when_active": 11.0,
+"share_frames_active": 0.8642550154320988,
+"single_token_share_of_active": 0.0711291972096499
+},
+"87": {
+"median_tokens_when_active": 22.0,
+"share_frames_active": 0.9997322530864198,
+"single_token_share_of_active": 0.0006147479301942726
+},
+"88": {
+"median_tokens_when_active": 5.0,
+"share_frames_active": 0.7811558641975309,
+"single_token_share_of_active": 0.15401065609880893
+},
+"89": {
+"median_tokens_when_active": 17.0,
+"share_frames_active": 0.9667804783950618,
+"single_token_share_of_active": 0.0361739019392273
+},
+"90": {
+"median_tokens_when_active": 9.0,
+"share_frames_active": 0.9094201388888888,
+"single_token_share_of_active": 0.08801014077193572
+},
+"91": {
+"median_tokens_when_active": 9.0,
+"share_frames_active": 0.9454429012345679,
+"single_token_share_of_active": 0.06770619949171383
+},
+"92": {
+"median_tokens_when_active": 13.0,
+"share_frames_active": 0.9999633487654321,
+"single_token_share_of_active": 0.00015702736018488332
+},
+"93": {
+"median_tokens_when_active": 27.0,
+"share_frames_active": 0.9999371141975308,
+"single_token_share_of_active": 0.00017362202947176076
+},
+"94": {
+"median_tokens_when_active": 6.0,
+"share_frames_active": 0.9348587962962963,
+"single_token_share_of_active": 0.08973552650801393
+},
+"95": {
+"median_tokens_when_active": 13.0,
+"share_frames_active": 0.8464706790123456,
+"single_token_share_of_active": 0.05199785602164397
+},
+"96": {
+"median_tokens_when_active": 17.0,
+"share_frames_active": 0.960883487654321,
+"single_token_share_of_active": 0.0366813752454218
+},
+"97": {
+"median_tokens_when_active": 7.0,
+"share_frames_active": 0.9787326388888888,
+"single_token_share_of_active": 0.04140290711998029
+},
+"98": {
+"median_tokens_when_active": 15.0,
+"share_frames_active": 0.9340717592592592,
+"single_token_share_of_active": 0.060878174261930665
+},
+"99": {
+"median_tokens_when_active": 6.0,
+"share_frames_active": 0.8983730709876543,
+"single_token_share_of_active": 0.10458119809343279
+},
+"100": {
+"median_tokens_when_active": 10.0,
+"share_frames_active": 0.8961774691358024,
+"single_token_share_of_active": 0.060964091313758885
+},
+"101": {
+"median_tokens_when_active": 7.0,
+"share_frames_active": 0.7465003858024691,
+"single_token_share_of_active": 0.11991706155626382
+},
+"102": {
+"median_tokens_when_active": 27.0,
+"share_frames_active": 0.9999695216049382,
+"single_token_share_of_active": 3.240839516327851e-05
+},
+"103": {
+"median_tokens_when_active": 8.0,
+"share_frames_active": 0.9822623456790124,
+"single_token_share_of_active": 0.03306960185764156
+},
+"104": {
+"median_tokens_when_active": 12.0,
+"share_frames_active": 0.7229899691358025,
+"single_token_share_of_active": 0.04491646166735148
+},
+"105": {
+"median_tokens_when_active": 7.0,
+"share_frames_active": 0.6048078703703703,
+"single_token_share_of_active": 0.13268612749431957
+},
+"106": {
+"median_tokens_when_active": 7.0,
+"share_frames_active": 0.45664930555555555,
+"single_token_share_of_active": 0.16286862081638342
+},
+"107": {
+"median_tokens_when_active": 107.0,
+"share_frames_active": 0.9578746141975308,
+"single_token_share_of_active": 0.006171633684561572
+},
+"108": {
+"median_tokens_when_active": 8.0,
+"share_frames_active": 0.982994212962963,
+"single_token_share_of_active": 0.03658865404382632
+},
+"109": {
+"median_tokens_when_active": 9.0,
+"share_frames_active": 0.9359008487654321,
+"single_token_share_of_active": 0.07008415589555023
+},
+"110": {
+"median_tokens_when_active": 18.0,
+"share_frames_active": 0.4665925925925926,
+"single_token_share_of_active": 0.14357851113933429
+},
+"111": {
+"median_tokens_when_active": 8.0,
+"share_frames_active": 0.9909371141975308,
+"single_token_share_of_active": 0.019707542391325085
+},
+"112": {
+"median_tokens_when_active": 18.0,
+"share_frames_active": 0.9980474537037037,
+"single_token_share_of_active": 0.003608125278562811
+},
+"113": {
+"median_tokens_when_active": 13.0,
+"share_frames_active": 0.8537183641975309,
+"single_token_share_of_active": 0.07837627517242564
+},
+"114": {
+"median_tokens_when_active": 10.0,
+"share_frames_active": 0.9817287808641976,
+"single_token_share_of_active": 0.03657686879996039
+},
+"115": {
+"median_tokens_when_active": 100.0,
+"share_frames_active": 0.8573279320987655,
+"single_token_share_of_active": 0.011867550717894117
+},
+"116": {
+"median_tokens_when_active": 12.0,
+"share_frames_active": 0.9939949845679013,
+"single_token_share_of_active": 0.015095277000972273
+},
+"117": {
+"median_tokens_when_active": 11.0,
+"share_frames_active": 0.9826913580246913,
+"single_token_share_of_active": 0.027450438453227467
+},
+"118": {
+"median_tokens_when_active": 12.0,
+"share_frames_active": 0.9725856481481482,
+"single_token_share_of_active": 0.03226174977448906
+},
+"119": {
+"median_tokens_when_active": 5.0,
+"share_frames_active": 0.8043738425925926,
+"single_token_share_of_active": 0.14931722157552002
+},
+"120": {
+"median_tokens_when_active": 6.0,
+"share_frames_active": 0.7562353395061728,
+"single_token_share_of_active": 0.12844244506321417
+},
+"121": {
+"median_tokens_when_active": 8.0,
+"share_frames_active": 0.6547310956790123,
+"single_token_share_of_active": 0.11577649150326182
+},
+"122": {
+"median_tokens_when_active": 7.0,
+"share_frames_active": 0.7891797839506173,
+"single_token_share_of_active": 0.09292054866310055
+},
+"123": {
+"median_tokens_when_active": 48.0,
+"share_frames_active": 0.9999899691358025,
+"single_token_share_of_active": 7.716126782135932e-07
+},
+"124": {
+"median_tokens_when_active": 18.0,
+"share_frames_active": 0.9999791666666666,
+"single_token_share_of_active": 1.388917824676903e-05
+},
+"125": {
+"median_tokens_when_active": 13.0,
+"share_frames_active": 0.943230324074074,
+"single_token_share_of_active": 0.03669423069607866
+},
+"126": {
+"median_tokens_when_active": 5.0,
+"share_frames_active": 0.736778163580247,
+"single_token_share_of_active": 0.15075594495344627
+},
+"127": {
+"median_tokens_when_active": 16.0,
+"share_frames_active": 0.9998981481481481,
+"single_token_share_of_active": 0.00040590553976176585
+},
+"128": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.6078356481481482,
+"single_token_share_of_active": 0.369854205939664
+},
+"129": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.2298364197530864,
+"single_token_share_of_active": 0.27918574670659485
+},
+"130": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.4357758487654321,
+"single_token_share_of_active": 0.32715525293241177
+},
+"131": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.7362708333333333,
+"single_token_share_of_active": 0.18116823708063345
+},
+"132": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.9006936728395062,
+"single_token_share_of_active": 0.16567220566452984
+},
+"133": {
+"median_tokens_when_active": 5.0,
+"share_frames_active": 0.6386103395061729,
+"single_token_share_of_active": 0.17879534434699187
+},
+"134": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.693454475308642,
+"single_token_share_of_active": 0.27520899237468527
+},
+"135": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.5418329475308642,
+"single_token_share_of_active": 0.21246469210662539
+},
+"136": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.028773919753086418,
+"single_token_share_of_active": 0.38789520259580057
+},
+"137": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.35612307098765433,
+"single_token_share_of_active": 0.21522829771491034
+},
+"138": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.6395771604938272,
+"single_token_share_of_active": 0.20673199886113028
+},
+"139": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.8040713734567901,
+"single_token_share_of_active": 0.2608527301018687
+},
+"140": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.4368441358024691,
+"single_token_share_of_active": 0.541925284818511
+},
+"141": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.41704861111111113,
+"single_token_share_of_active": 0.3642096596638267
+},
+"142": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.5928734567901235,
+"single_token_share_of_active": 0.3886588908381965
+},
+"143": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.3897060185185185,
+"single_token_share_of_active": 0.22279377260874472
+},
+"144": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.5689452160493828,
+"single_token_share_of_active": 0.3907531399478947
+},
+"145": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.8029405864197531,
+"single_token_share_of_active": 0.2048882819804903
+},
+"146": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.6479513888888889,
+"single_token_share_of_active": 0.2593060988752538
+},
+"147": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.7604834104938272,
+"single_token_share_of_active": 0.18844718347907566
+},
+"148": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.5119104938271605,
+"single_token_share_of_active": 0.1870557220289523
+},
+"149": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.46304475308641974,
+"single_token_share_of_active": 0.2688158425344856
+},
+"150": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.4676045524691358,
+"single_token_share_of_active": 0.5495816526144959
+},
+"151": {
+"median_tokens_when_active": 8.0,
+"share_frames_active": 0.9689170524691358,
+"single_token_share_of_active": 0.04910981101227865
+},
+"152": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.01755516975308642,
+"single_token_share_of_active": 0.4132035250423049
+},
+"153": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.6342943672839506,
+"single_token_share_of_active": 0.23640966345536835
+},
+"154": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.6134166666666667,
+"single_token_share_of_active": 0.3341773712307607
+},
+"155": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.48777006172839504,
+"single_token_share_of_active": 0.22142529462943922
+},
+"156": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.47711381172839507,
+"single_token_share_of_active": 0.4914816213423208
+},
+"157": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.5676612654320987,
+"single_token_share_of_active": 0.25419028964684803
+},
+"158": {
+"median_tokens_when_active": 5.0,
+"share_frames_active": 0.6959675925925926,
+"single_token_share_of_active": 0.169340801397823
+},
+"159": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.6553499228395062,
+"single_token_share_of_active": 0.2769436269733856
+},
+"160": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.3650308641975309,
+"single_token_share_of_active": 0.30947936923987485
+},
+"161": {
+"median_tokens_when_active": 5.0,
+"share_frames_active": 0.5792932098765432,
+"single_token_share_of_active": 0.18200925990058128
+},
+"162": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.4607291666666667,
+"single_token_share_of_active": 0.5890496646318487
+},
+"163": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.598966049382716,
+"single_token_share_of_active": 0.22628243114420427
+},
+"164": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.4289610339506173,
+"single_token_share_of_active": 0.38059318245797386
+},
+"165": {
+"median_tokens_when_active": 5.0,
+"share_frames_active": 0.5857588734567901,
+"single_token_share_of_active": 0.2009699088512251
+},
+"166": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.922375,
+"single_token_share_of_active": 0.1227582779961151
+},
+"167": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.8271909722222223,
+"single_token_share_of_active": 0.2536963423455945
+},
+"168": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.5910258487654321,
+"single_token_share_of_active": 0.36919746804539866
+},
+"169": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.8882191358024691,
+"single_token_share_of_active": 0.1372158014893166
+},
+"170": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.7295655864197531,
+"single_token_share_of_active": 0.2670089485434953
+},
+"171": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.1605239197530864,
+"single_token_share_of_active": 0.7260922230927855
+},
+"172": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.3009151234567901,
+"single_token_share_of_active": 0.304590421194607
+},
+"173": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.5985578703703703,
+"single_token_share_of_active": 0.3663879618063478
+},
+"174": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.4343325617283951,
+"single_token_share_of_active": 0.2929649401753435
+},
+"175": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.5332932098765432,
+"single_token_share_of_active": 0.24537580952270716
+},
+"176": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.5597237654320988,
+"single_token_share_of_active": 0.2212793733681462
+},
+"177": {
+"median_tokens_when_active": 5.0,
+"share_frames_active": 0.9546523919753086,
+"single_token_share_of_active": 0.09271764050242902
+},
+"178": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.015705632716049384,
+"single_token_share_of_active": 0.5564371514898425
+},
+"179": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.55384375,
+"single_token_share_of_active": 0.18486475341033448
+},
+"180": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.47955015432098763,
+"single_token_share_of_active": 0.23742270678699978
+},
+"181": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.7155516975308642,
+"single_token_share_of_active": 0.37954828517665834
+},
+"182": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.6758688271604938,
+"single_token_share_of_active": 0.22208211652582524
+},
+"183": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.08324189814814814,
+"single_token_share_of_active": 0.6974180003058912
+},
+"184": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.6299911265432099,
+"single_token_share_of_active": 0.2623401882620089
+},
+"185": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.4407064043209877,
+"single_token_share_of_active": 0.2586300928556234
+},
+"186": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.9107218364197531,
+"single_token_share_of_active": 0.15934060580591894
+},
+"187": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.529945987654321,
+"single_token_share_of_active": 0.25648432608727306
+},
+"188": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.7261701388888889,
+"single_token_share_of_active": 0.21416742773078573
+},
+"189": {
+"median_tokens_when_active": 8.0,
+"share_frames_active": 0.24063618827160493,
+"single_token_share_of_active": 0.18517336856230832
+},
+"190": {
+"median_tokens_when_active": 6.0,
+"share_frames_active": 0.372883487654321,
+"single_token_share_of_active": 0.177415950519082
+},
+"191": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.7140351080246914,
+"single_token_share_of_active": 0.2570468975496264
+},
+"192": {
+"median_tokens_when_active": 17.0,
+"share_frames_active": 0.3990466820987654,
+"single_token_share_of_active": 0.15747117213188452
+},
+"193": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.30385609567901234,
+"single_token_share_of_active": 0.4018804080777557
+},
+"194": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.7810354938271605,
+"single_token_share_of_active": 0.2559349628836362
+},
+"195": {
+"median_tokens_when_active": 5.0,
+"share_frames_active": 0.8572851080246914,
+"single_token_share_of_active": 0.13499360734950044
+},
+"196": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.43843479938271607,
+"single_token_share_of_active": 0.33815225492620266
+},
+"197": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.6775856481481481,
+"single_token_share_of_active": 0.20616044393276328
+},
+"198": {
+"median_tokens_when_active": 7.0,
+"share_frames_active": 0.4534363425925926,
+"single_token_share_of_active": 0.11706473287404907
+},
+"199": {
+"median_tokens_when_active": 7.0,
+"share_frames_active": 0.33484027777777775,
+"single_token_share_of_active": 0.147905418328713
+},
+"200": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.7169969135802469,
+"single_token_share_of_active": 0.2545521658839381
+},
+"201": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.2884486882716049,
+"single_token_share_of_active": 0.36692395864959826
+},
+"202": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.3348036265432099,
+"single_token_share_of_active": 0.4520281489863576
+},
+"203": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.3565324074074074,
+"single_token_share_of_active": 0.20465582838815236
+},
+"204": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.4157430555555556,
+"single_token_share_of_active": 0.35157747822487995
+},
+"205": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.6746847993827161,
+"single_token_share_of_active": 0.34729294600873867
+},
+"206": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.40197029320987654,
+"single_token_share_of_active": 0.3502855821104955
+},
+"207": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.7209039351851851,
+"single_token_share_of_active": 0.15472151892637362
+},
+"208": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.6538043981481482,
+"single_token_share_of_active": 0.22877967923968273
+},
+"209": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.4776361882716049,
+"single_token_share_of_active": 0.2532016513291649
+},
+"210": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.7721863425925926,
+"single_token_share_of_active": 0.22297099135801174
+},
+"211": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.5830733024691358,
+"single_token_share_of_active": 0.3886242941628742
+},
+"212": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.617625,
+"single_token_share_of_active": 0.23653618875571247
+},
+"213": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.8125046296296297,
+"single_token_share_of_active": 0.18620739103101028
+},
+"214": {
+"median_tokens_when_active": 5.0,
+"share_frames_active": 0.41131172839506175,
+"single_token_share_of_active": 0.17229111169474357
+},
+"215": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.6644783950617283,
+"single_token_share_of_active": 0.2892312033480266
+},
+"216": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.6028846450617283,
+"single_token_share_of_active": 0.2252244065792227
+},
+"217": {
+"median_tokens_when_active": 8.0,
+"share_frames_active": 0.4816338734567901,
+"single_token_share_of_active": 0.1428321965403578
+},
+"218": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.09955748456790123,
+"single_token_share_of_active": 0.3132651044552863
+},
+"219": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.6459490740740741,
+"single_token_share_of_active": 0.2169402138207012
+},
+"220": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.039642361111111114,
+"single_token_share_of_active": 0.5205492783665684
+},
+"221": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.5282573302469136,
+"single_token_share_of_active": 0.19485292238119895
+},
+"222": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.5925378086419754,
+"single_token_share_of_active": 0.22181933486038422
+},
+"223": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.48612962962962963,
+"single_token_share_of_active": 0.237959982476858
+},
+"224": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.2944922839506173,
+"single_token_share_of_active": 0.33987402466056355
+},
+"225": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.32795331790123455,
+"single_token_share_of_active": 0.41486374411067517
+},
+"226": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.6963368055555555,
+"single_token_share_of_active": 0.31538502026422444
+},
+"227": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.5245925925925926,
+"single_token_share_of_active": 0.3707624376353196
+},
+"228": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.8427040895061728,
+"single_token_share_of_active": 0.17867507458948884
+},
+"229": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.41196489197530867,
+"single_token_share_of_active": 0.3671822688054931
+},
+"230": {
+"median_tokens_when_active": 5.0,
+"share_frames_active": 0.5373001543209877,
+"single_token_share_of_active": 0.16216695555769373
+},
+"231": {
+"median_tokens_when_active": 5.0,
+"share_frames_active": 0.326641975308642,
+"single_token_share_of_active": 0.20922428943986696
+},
+"232": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.19119251543209875,
+"single_token_share_of_active": 0.5160249489982263
+},
+"233": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.738141975308642,
+"single_token_share_of_active": 0.2176239138979252
+},
+"234": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.7638518518518519,
+"single_token_share_of_active": 0.2184343281290406
+},
+"235": {
+"median_tokens_when_active": 6.0,
+"share_frames_active": 0.40503086419753087,
+"single_token_share_of_active": 0.18435380629429246
+},
+"236": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.4114382716049383,
+"single_token_share_of_active": 0.6356934421556419
+},
+"237": {
+"median_tokens_when_active": 5.0,
+"share_frames_active": 0.409951774691358,
+"single_token_share_of_active": 0.19557686606844565
+},
+"238": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.23883487654320987,
+"single_token_share_of_active": 0.3901479662714438
+},
+"239": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.6894780092592593,
+"single_token_share_of_active": 0.2031562390361737
+},
+"240": {
+"median_tokens_when_active": 6.0,
+"share_frames_active": 0.3550625,
+"single_token_share_of_active": 0.1685703482042155
+},
+"241": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.5846358024691358,
+"single_token_share_of_active": 0.20813052338165577
+},
+"242": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.3346840277777778,
+"single_token_share_of_active": 0.4285758748404901
+},
+"243": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.6798757716049383,
+"single_token_share_of_active": 0.18059365420561807
+},
+"244": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.6787889660493828,
+"single_token_share_of_active": 0.2583537425096097
+},
+"245": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.5772916666666666,
+"single_token_share_of_active": 0.18910809040726037
+},
+"246": {
+"median_tokens_when_active": 9.0,
+"share_frames_active": 0.49683603395061726,
+"single_token_share_of_active": 0.1362223452572956
+},
+"247": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.3829818672839506,
+"single_token_share_of_active": 0.20093201395401783
+},
+"248": {
+"median_tokens_when_active": 8.0,
+"share_frames_active": 0.5426809413580247,
+"single_token_share_of_active": 0.13673754771158564
+},
+"249": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.8441878858024692,
+"single_token_share_of_active": 0.15863783541691898
+},
+"250": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.5305987654320987,
+"single_token_share_of_active": 0.2645945065556034
+},
+"251": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.9390081018518519,
+"single_token_share_of_active": 0.1434441468436166
+},
+"252": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.44526041666666666,
+"single_token_share_of_active": 0.19001226047664227
+},
+"253": {
+"median_tokens_when_active": 6.0,
+"share_frames_active": 0.39441512345679014,
+"single_token_share_of_active": 0.1828197322962192
+},
+"254": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.6144255401234567,
+"single_token_share_of_active": 0.3565391239809845
+},
+"255": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.7506439043209877,
+"single_token_share_of_active": 0.2024995001719203
+},
+"287": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.08127932098765432,
+"single_token_share_of_active": 0.4372353756479143
+}
+},
+"ants": {
+"0": {
+"median_tokens_when_active": 22.0,
+"share_frames_active": 0.999999451754386,
+"single_token_share_of_active": 2.7412295730425292e-06
+},
+"1": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.6306694078947368,
+"single_token_share_of_active": 0.4227494282130255
+},
+"2": {
+"median_tokens_when_active": 5.0,
+"share_frames_active": 0.9953333333333333,
+"single_token_share_of_active": 0.01596044699827264
+},
+"3": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.9554391447368421,
+"single_token_share_of_active": 0.11735269156680846
+},
+"4": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.6337324561403509,
+"single_token_share_of_active": 0.414043089188946
+},
+"5": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.6750674342105263,
+"single_token_share_of_active": 0.3870998917424591
+},
+"6": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.8069912280701754,
+"single_token_share_of_active": 0.21623531202104415
+},
+"7": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.40272258771929825,
+"single_token_share_of_active": 0.5623238755945688
+},
+"8": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.6182461622807017,
+"single_token_share_of_active": 0.285618007220127
+},
+"9": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.7648382675438596,
+"single_token_share_of_active": 0.3897366789361069
+},
+"10": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.8895855263157895,
+"single_token_share_of_active": 0.21089742167528244
+},
+"11": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.8395844298245614,
+"single_token_share_of_active": 0.16812110732518307
+},
+"12": {
+"median_tokens_when_active": 33.0,
+"share_frames_active": 0.8774594298245614,
+"single_token_share_of_active": 0.01600138957791571
+},
+"13": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.7605142543859649,
+"single_token_share_of_active": 0.19892400254329293
+},
+"14": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.6119769736842106,
+"single_token_share_of_active": 0.3493548913053216
+},
+"15": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.9347713815789473,
+"single_token_share_of_active": 0.14686722701101393
+},
+"16": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.904500548245614,
+"single_token_share_of_active": 0.05058706795756357
+},
+"17": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.7284265350877193,
+"single_token_share_of_active": 0.28756482143529144
+},
+"18": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.45496326754385963,
+"single_token_share_of_active": 0.22100420194901987
+},
+"19": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.4729002192982456,
+"single_token_share_of_active": 0.38633965938996256
+},
+"20": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.7398755482456141,
+"single_token_share_of_active": 0.2728062225970021
+},
+"21": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.7815537280701754,
+"single_token_share_of_active": 0.17333892648051213
+},
+"22": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.5868612938596491,
+"single_token_share_of_active": 0.4308155095825529
+},
+"23": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.6696112938596491,
+"single_token_share_of_active": 0.4226578165029299
+},
+"24": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.4857116228070175,
+"single_token_share_of_active": 0.24043894719495043
+},
+"25": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.9182225877192982,
+"single_token_share_of_active": 0.04716874109615378
+},
+"26": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.9172253289473684,
+"single_token_share_of_active": 0.16497361954646061
+},
+"27": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.7437006578947368,
+"single_token_share_of_active": 0.3754281206920701
+},
+"28": {
+"median_tokens_when_active": 10.0,
+"share_frames_active": 0.9962938596491228,
+"single_token_share_of_active": 0.010457617045629636
+},
+"29": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.6598190789473685,
+"single_token_share_of_active": 0.3474927503718291
+},
+"30": {
+"median_tokens_when_active": 6.0,
+"share_frames_active": 0.8000762061403509,
+"single_token_share_of_active": 0.12779621458756327
+},
+"31": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.5310224780701754,
+"single_token_share_of_active": 0.3734860647232819
+},
+"32": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.7915827850877193,
+"single_token_share_of_active": 0.302980856004826
+},
+"33": {
+"median_tokens_when_active": 22.0,
+"share_frames_active": 0.999954495614035,
+"single_token_share_of_active": 6.030976190254271e-05
+},
+"34": {
+"median_tokens_when_active": 6.0,
+"share_frames_active": 0.9944862938596492,
+"single_token_share_of_active": 0.019573933690308902
+},
+"35": {
+"median_tokens_when_active": 12.0,
+"share_frames_active": 0.9997609649122807,
+"single_token_share_of_active": 0.00092127284811501
+},
+"36": {
+"median_tokens_when_active": 6.0,
+"share_frames_active": 0.9725263157894737,
+"single_token_share_of_active": 0.03743979326766966
+},
+"37": {
+"median_tokens_when_active": 8.0,
+"share_frames_active": 0.9991458333333333,
+"single_token_share_of_active": 0.0042080900242641465
+},
+"38": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.7851003289473685,
+"single_token_share_of_active": 0.22037495207828367
+},
+"39": {
+"median_tokens_when_active": 6.0,
+"share_frames_active": 0.9777604166666667,
+"single_token_share_of_active": 0.04494248458732727
+},
+"40": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.7661732456140351,
+"single_token_share_of_active": 0.24867549194991057
+},
+"41": {
+"median_tokens_when_active": 7.0,
+"share_frames_active": 0.9991655701754386,
+"single_token_share_of_active": 0.006569626629237774
+},
+"42": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.30847149122807016,
+"single_token_share_of_active": 0.4569254174871857
+},
+"43": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.9350767543859649,
+"single_token_share_of_active": 0.11994218975363219
+},
+"44": {
+"median_tokens_when_active": 32.0,
+"share_frames_active": 0.8716979166666666,
+"single_token_share_of_active": 0.016712820374131198
+},
+"45": {
+"median_tokens_when_active": 8.0,
+"share_frames_active": 0.6055356359649123,
+"single_token_share_of_active": 0.12623755428941863
+},
+"46": {
+"median_tokens_when_active": 27.0,
+"share_frames_active": 0.8155175438596491,
+"single_token_share_of_active": 0.024615059858662566
+},
+"47": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.6935910087719298,
+"single_token_share_of_active": 0.24584502533376545
+},
+"48": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.7412291666666667,
+"single_token_share_of_active": 0.29297219974526667
+},
+"49": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.7690805921052631,
+"single_token_share_of_active": 0.20605958213662218
+},
+"50": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.8314950657894736,
+"single_token_share_of_active": 0.24268336666343585
+},
+"51": {
+"median_tokens_when_active": 6.0,
+"share_frames_active": 0.9874868421052632,
+"single_token_share_of_active": 0.0373705845514264
+},
+"52": {
+"median_tokens_when_active": 23.0,
+"share_frames_active": 0.680843201754386,
+"single_token_share_of_active": 0.035541905757341015
+},
+"53": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.9201732456140351,
+"single_token_share_of_active": 0.11759203429941444
+},
+"54": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.931797149122807,
+"single_token_share_of_active": 0.10466298501174984
+},
+"55": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.8277878289473685,
+"single_token_share_of_active": 0.22709212953304392
+},
+"56": {
+"median_tokens_when_active": 6.0,
+"share_frames_active": 0.9462565789473685,
+"single_token_share_of_active": 0.07733381538055079
+},
+"57": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.39130646929824564,
+"single_token_share_of_active": 0.28668442282446205
+},
+"58": {
+"median_tokens_when_active": 5.0,
+"share_frames_active": 0.7643086622807017,
+"single_token_share_of_active": 0.14828000020084656
+},
+"59": {
+"median_tokens_when_active": 6.0,
+"share_frames_active": 0.9974901315789474,
+"single_token_share_of_active": 0.016542616281434434
+},
+"60": {
+"median_tokens_when_active": 7.0,
+"share_frames_active": 0.831844846491228,
+"single_token_share_of_active": 0.10597415778841812
+},
+"61": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.06391502192982457,
+"single_token_share_of_active": 0.673077088033213
+},
+"62": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.9602099780701754,
+"single_token_share_of_active": 0.08675402801036643
+},
+"63": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.9291902412280701,
+"single_token_share_of_active": 0.13882760822093845
+},
+"64": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.9015186403508771,
+"single_token_share_of_active": 0.19670512111021243
+},
+"65": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.8210970394736842,
+"single_token_share_of_active": 0.26503774835896293
+},
+"66": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.4600800438596491,
+"single_token_share_of_active": 0.3841961138531863
+},
+"67": {
+"median_tokens_when_active": 6.0,
+"share_frames_active": 0.9961387061403508,
+"single_token_share_of_active": 0.017760464336800487
+},
+"68": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.6842543859649123,
+"single_token_share_of_active": 0.19791519774373437
+},
+"69": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.9226502192982456,
+"single_token_share_of_active": 0.13851450519753236
+},
+"70": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.7105290570175439,
+"single_token_share_of_active": 0.26356302637721307
+},
+"71": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.7435005482456141,
+"single_token_share_of_active": 0.1971087162508434
+},
+"72": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.695313596491228,
+"single_token_share_of_active": 0.27596408284788826
+},
+"73": {
+"median_tokens_when_active": 8.0,
+"share_frames_active": 0.9998338815789474,
+"single_token_share_of_active": 0.001079126631233149
+},
+"74": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.2187044956140351,
+"single_token_share_of_active": 0.46078256880503965
+},
+"75": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.9422247807017544,
+"single_token_share_of_active": 0.10242823012443719
+},
+"76": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.30273026315789475,
+"single_token_share_of_active": 0.45314571335434095
+},
+"77": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.5068760964912281,
+"single_token_share_of_active": 0.3218014973900591
+},
+"78": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.720702302631579,
+"single_token_share_of_active": 0.2819549644329932
+},
+"79": {
+"median_tokens_when_active": 5.0,
+"share_frames_active": 0.9923015350877193,
+"single_token_share_of_active": 0.035914093034203
+},
+"80": {
+"median_tokens_when_active": 7.0,
+"share_frames_active": 0.98959375,
+"single_token_share_of_active": 0.023961520626652685
+},
+"81": {
+"median_tokens_when_active": 5.0,
+"share_frames_active": 0.982467105263158,
+"single_token_share_of_active": 0.0561790605015569
+},
+"82": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.8108218201754386,
+"single_token_share_of_active": 0.23051119755446303
+},
+"83": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.858952850877193,
+"single_token_share_of_active": 0.17826109157289385
+},
+"84": {
+"median_tokens_when_active": 7.0,
+"share_frames_active": 0.9041222587719299,
+"single_token_share_of_active": 0.0863509546612464
+},
+"85": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.920014802631579,
+"single_token_share_of_active": 0.20825608855692754
+},
+"86": {
+"median_tokens_when_active": 13.0,
+"share_frames_active": 0.0269797149122807,
+"single_token_share_of_active": 0.1976590599662677
+},
+"87": {
+"median_tokens_when_active": 17.0,
+"share_frames_active": 0.9999868421052631,
+"single_token_share_of_active": 2.193011311552345e-05
+},
+"88": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.7543481359649122,
+"single_token_share_of_active": 0.2921832562824735
+},
+"89": {
+"median_tokens_when_active": 9.0,
+"share_frames_active": 0.4758234649122807,
+"single_token_share_of_active": 0.10597048975575583
+},
+"90": {
+"median_tokens_when_active": 7.0,
+"share_frames_active": 0.9993125,
+"single_token_share_of_active": 0.004399406170689717
+},
+"91": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.6201672149122807,
+"single_token_share_of_active": 0.20197403607721107
+},
+"92": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.25955043859649124,
+"single_token_share_of_active": 0.4380169828059651
+},
+"93": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.8179013157894737,
+"single_token_share_of_active": 0.24768140539410075
+},
+"94": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.9617790570175438,
+"single_token_share_of_active": 0.08684221776963265
+},
+"95": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.9033174342105263,
+"single_token_share_of_active": 0.1432651696263347
+},
+"96": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.7116047149122807,
+"single_token_share_of_active": 0.30079963512169416
+},
+"97": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.26038980263157896,
+"single_token_share_of_active": 0.6610597724817928
+},
+"98": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.5200625,
+"single_token_share_of_active": 0.38813443896967514
+},
+"99": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.6297554824561403,
+"single_token_share_of_active": 0.326686248665853
+},
+"100": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.2013108552631579,
+"single_token_share_of_active": 0.27435585294846554
+},
+"101": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.7989292763157895,
+"single_token_share_of_active": 0.22106067125202522
+},
+"102": {
+"median_tokens_when_active": 8.0,
+"share_frames_active": 0.8211518640350877,
+"single_token_share_of_active": 0.10820139926998673
+},
+"103": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.6123607456140351,
+"single_token_share_of_active": 0.376075477238828
+},
+"104": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.3758393640350877,
+"single_token_share_of_active": 0.24299265824594365
+},
+"105": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.47228015350877195,
+"single_token_share_of_active": 0.3501873028734478
+},
+"106": {
+"median_tokens_when_active": 15.0,
+"share_frames_active": 0.9999172149122807,
+"single_token_share_of_active": 0.00030704296243822817
+},
+"107": {
+"median_tokens_when_active": 28.0,
+"share_frames_active": 0.819405701754386,
+"single_token_share_of_active": 0.020001391680427354
+},
+"108": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.4325350877192983,
+"single_token_share_of_active": 0.26138230343345026
+},
+"109": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.881671052631579,
+"single_token_share_of_active": 0.20803299157799435
+},
+"110": {
+"median_tokens_when_active": 7.0,
+"share_frames_active": 0.5999320175438596,
+"single_token_share_of_active": 0.1346963654507638
+},
+"111": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.2977478070175439,
+"single_token_share_of_active": 0.22041937645923712
+},
+"112": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.9704462719298246,
+"single_token_share_of_active": 0.08180864971012838
+},
+"113": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.7312209429824561,
+"single_token_share_of_active": 0.33648360596125054
+},
+"114": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.9363870614035088,
+"single_token_share_of_active": 0.08861631059093544
+},
+"115": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.9265674342105263,
+"single_token_share_of_active": 0.1281020366744593
+},
+"116": {
+"median_tokens_when_active": 6.0,
+"share_frames_active": 0.9879122807017544,
+"single_token_share_of_active": 0.02204775709896823
+},
+"117": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.6304791666666667,
+"single_token_share_of_active": 0.4567502091315259
+},
+"118": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.8617390350877193,
+"single_token_share_of_active": 0.15653017027481658
+},
+"119": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.8874002192982456,
+"single_token_share_of_active": 0.17587658113279353
+},
+"120": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.9353355263157894,
+"single_token_share_of_active": 0.12009071235812273
+},
+"121": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.9201990131578948,
+"single_token_share_of_active": 0.13105360146278425
+},
+"122": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.6417982456140351,
+"single_token_share_of_active": 0.29466531128271717
+},
+"123": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.9248947368421052,
+"single_token_share_of_active": 0.13985944346440563
+},
+"124": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.6160350877192983,
+"single_token_share_of_active": 0.23456990089423022
+},
+"125": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.15771875,
+"single_token_share_of_active": 0.48662224215184285
+},
+"126": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.9503815789473684,
+"single_token_share_of_active": 0.0992624153733265
+},
+"127": {
+"median_tokens_when_active": 8.0,
+"share_frames_active": 0.5441452850877193,
+"single_token_share_of_active": 0.16776974995995048
+},
+"128": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.11045559210526316,
+"single_token_share_of_active": 0.4822480654784063
+},
+"129": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.5232127192982456,
+"single_token_share_of_active": 0.5135538696900476
+},
+"130": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.40867379385964914,
+"single_token_share_of_active": 0.6016747582909524
+},
+"131": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.16210087719298247,
+"single_token_share_of_active": 0.4214873237912281
+},
+"132": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.49969188596491226,
+"single_token_share_of_active": 0.5674714023334555
+},
+"133": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.3673048245614035,
+"single_token_share_of_active": 0.5321823262145429
+},
+"134": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.2610762061403509,
+"single_token_share_of_active": 0.40653880802934883
+},
+"135": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.5057291666666667,
+"single_token_share_of_active": 0.4446105479971814
+},
+"136": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.41905427631578945,
+"single_token_share_of_active": 0.5028435739937595
+},
+"137": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.6429281798245614,
+"single_token_share_of_active": 0.4573058264638642
+},
+"138": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.23664802631578946,
+"single_token_share_of_active": 0.5246405619419617
+},
+"139": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.2964791666666667,
+"single_token_share_of_active": 0.6881696370784315
+},
+"140": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.13798684210526316,
+"single_token_share_of_active": 0.5259289278789613
+},
+"141": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.2597527412280702,
+"single_token_share_of_active": 0.6048430841577158
+},
+"142": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.17963377192982455,
+"single_token_share_of_active": 0.6859350774602322
+},
+"143": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.44021162280701753,
+"single_token_share_of_active": 0.5801672839767555
+},
+"144": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.33162938596491226,
+"single_token_share_of_active": 0.592533873815491
+},
+"145": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.3786452850877193,
+"single_token_share_of_active": 0.6744960175139615
+},
+"146": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.24721875,
+"single_token_share_of_active": 0.6707781969143565
+},
+"147": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.2796200657894737,
+"single_token_share_of_active": 0.6661627717748276
+},
+"148": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.06743201754385965,
+"single_token_share_of_active": 0.5273098312140232
+},
+"149": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.30918969298245613,
+"single_token_share_of_active": 0.5677864820679408
+},
+"150": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.4184956140350877,
+"single_token_share_of_active": 0.5188776633094732
+},
+"151": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.055856359649122805,
+"single_token_share_of_active": 0.8963310496456686
+},
+"152": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.22964035087719298,
+"single_token_share_of_active": 0.5606306581611216
+},
+"153": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.26639473684210524,
+"single_token_share_of_active": 0.5986305936975205
+},
+"154": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.42277412280701754,
+"single_token_share_of_active": 0.37446637445859376
+},
+"155": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.0008256578947368421,
+"single_token_share_of_active": 0.9794156706507304
+},
+"156": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.6006425438596491,
+"single_token_share_of_active": 0.44515467719145796
+},
+"157": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.2369435307017544,
+"single_token_share_of_active": 0.4161504911091315
+},
+"158": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.27734375,
+"single_token_share_of_active": 0.6460074128984433
+},
+"159": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.28303453947368423,
+"single_token_share_of_active": 0.6381400664400345
+},
+"160": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.45597094298245616,
+"single_token_share_of_active": 0.4741652849435668
+},
+"161": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.4666441885964912,
+"single_token_share_of_active": 0.41310965401294
+},
+"162": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.15716831140350876,
+"single_token_share_of_active": 0.403533618208773
+},
+"163": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.48555646929824564,
+"single_token_share_of_active": 0.47907706725530824
+},
+"164": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.7309347587719298,
+"single_token_share_of_active": 0.4329246751298543
+},
+"165": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.2656151315789474,
+"single_token_share_of_active": 0.3069732208833352
+},
+"166": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.583983552631579,
+"single_token_share_of_active": 0.5445621703627348
+},
+"167": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.28249890350877194,
+"single_token_share_of_active": 0.4755064256576062
+},
+"168": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.31784155701754385,
+"single_token_share_of_active": 0.6548763848808868
+},
+"169": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.4596699561403509,
+"single_token_share_of_active": 0.44732586070764924
+},
+"170": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.5263421052631579,
+"single_token_share_of_active": 0.22176391180440977
+},
+"171": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.38584375,
+"single_token_share_of_active": 0.5877654775149586
+},
+"172": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.47941776315789475,
+"single_token_share_of_active": 0.4846076083699846
+},
+"173": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.21813706140350878,
+"single_token_share_of_active": 0.4648463614840581
+},
+"174": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.4429188596491228,
+"single_token_share_of_active": 0.5392618247174099
+},
+"175": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.556641995614035,
+"single_token_share_of_active": 0.4433648670609614
+},
+"176": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.2669627192982456,
+"single_token_share_of_active": 0.2913028299174436
+},
+"177": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.3481984649122807,
+"single_token_share_of_active": 0.5992262806362323
+},
+"178": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.3836957236842105,
+"single_token_share_of_active": 0.4443410905879882
+},
+"179": {
+"median_tokens_when_active": 4.0,
+"share_frames_active": 0.2511891447368421,
+"single_token_share_of_active": 0.24716207338340218
+},
+"180": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.21280701754385964,
+"single_token_share_of_active": 0.5799541426215994
+},
+"181": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.11034758771929824,
+"single_token_share_of_active": 0.42975744507487307
+},
+"182": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.09396820175438597,
+"single_token_share_of_active": 0.7930956020490321
+},
+"183": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.15125054824561404,
+"single_token_share_of_active": 0.5850566004907913
+},
+"184": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.4079440789473684,
+"single_token_share_of_active": 0.547888024298136
+},
+"185": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.23854331140350876,
+"single_token_share_of_active": 0.624976155071328
+},
+"186": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.4777691885964912,
+"single_token_share_of_active": 0.541648354296455
+},
+"187": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.4706940789473684,
+"single_token_share_of_active": 0.5176775618312822
+},
+"188": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.3327297149122807,
+"single_token_share_of_active": 0.6421183755451896
+},
+"189": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.35656469298245613,
+"single_token_share_of_active": 0.6497845854846596
+},
+"190": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.02690076754385965,
+"single_token_share_of_active": 0.3570424113966617
+},
+"191": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.21108662280701754,
+"single_token_share_of_active": 0.45063139249185763
+},
+"192": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.42515625,
+"single_token_share_of_active": 0.4566613151769538
+},
+"193": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.5679769736842105,
+"single_token_share_of_active": 0.4638645160667574
+},
+"194": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.37437609649122805,
+"single_token_share_of_active": 0.5667850898131687
+},
+"195": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.5317675438596491,
+"single_token_share_of_active": 0.34057739415883803
+},
+"196": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.3490142543859649,
+"single_token_share_of_active": 0.5940446307111822
+},
+"197": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.316219298245614,
+"single_token_share_of_active": 0.4385003744902771
+},
+"198": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.44458497807017544,
+"single_token_share_of_active": 0.6358963798042477
+},
+"199": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.2937001096491228,
+"single_token_share_of_active": 0.6475250555805484
+},
+"200": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.39831304824561403,
+"single_token_share_of_active": 0.43649409585106047
+},
+"201": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.6782927631578948,
+"single_token_share_of_active": 0.2993988066659877
+},
+"202": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.28669462719298244,
+"single_token_share_of_active": 0.542362185450853
+},
+"203": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.29040515350877194,
+"single_token_share_of_active": 0.2702799136868297
+},
+"204": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.30934594298245616,
+"single_token_share_of_active": 0.5109269522035562
+},
+"205": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.5887395833333333,
+"single_token_share_of_active": 0.3624975671897946
+},
+"206": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.6601518640350877,
+"single_token_share_of_active": 0.43527663839975683
+},
+"207": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.17487061403508772,
+"single_token_share_of_active": 0.7055843292659987
+},
+"208": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.5415498903508772,
+"single_token_share_of_active": 0.457407315544748
+},
+"209": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.0311140350877193,
+"single_token_share_of_active": 0.830367211728221
+},
+"210": {
+"median_tokens_when_active": 7.0,
+"share_frames_active": 0.3520246710526316,
+"single_token_share_of_active": 0.18448262167629922
+},
+"211": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.04729934210526316,
+"single_token_share_of_active": 0.7176437860769177
+},
+"212": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.23519407894736843,
+"single_token_share_of_active": 0.2942465395786421
+},
+"213": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.4219786184210526,
+"single_token_share_of_active": 0.40356039907027386
+},
+"214": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.3048382675438597,
+"single_token_share_of_active": 0.5370747718178139
+},
+"215": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.2805537280701754,
+"single_token_share_of_active": 0.5822816719754558
+},
+"216": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.034992872807017544,
+"single_token_share_of_active": 0.6827204787942407
+},
+"217": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.19955208333333332,
+"single_token_share_of_active": 0.4975726888343686
+},
+"218": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.3129292763157895,
+"single_token_share_of_active": 0.5557120657062317
+},
+"219": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.39902741228070177,
+"single_token_share_of_active": 0.5167306471601729
+},
+"220": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.021098684210526315,
+"single_token_share_of_active": 0.8031649516682258
+},
+"221": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.0775953947368421,
+"single_token_share_of_active": 0.5132335693190329
+},
+"222": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.3075498903508772,
+"single_token_share_of_active": 0.514627315850552
+},
+"223": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.34469572368421053,
+"single_token_share_of_active": 0.6414600978170106
+},
+"224": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.2502796052631579,
+"single_token_share_of_active": 0.6993866508948325
+},
+"225": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.5386683114035088,
+"single_token_share_of_active": 0.3664342397339117
+},
+"226": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.24613157894736842,
+"single_token_share_of_active": 0.4433559642182544
+},
+"227": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.5543031798245615,
+"single_token_share_of_active": 0.37016603547404725
+},
+"228": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.3570751096491228,
+"single_token_share_of_active": 0.47708370118454485
+},
+"229": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.6318470394736843,
+"single_token_share_of_active": 0.4396597277718052
+},
+"230": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.3378887061403509,
+"single_token_share_of_active": 0.6808208220227191
+},
+"231": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.1426140350877193,
+"single_token_share_of_active": 0.385148849797023
+},
+"232": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.448890899122807,
+"single_token_share_of_active": 0.3432424213186252
+},
+"233": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.4439314692982456,
+"single_token_share_of_active": 0.31506759652279587
+},
+"234": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.3114577850877193,
+"single_token_share_of_active": 0.5983992226706965
+},
+"235": {
+"median_tokens_when_active": 3.0,
+"share_frames_active": 0.28459265350877194,
+"single_token_share_of_active": 0.27798080127606206
+},
+"236": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.306046600877193,
+"single_token_share_of_active": 0.5113349539346755
+},
+"237": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.4595882675438597,
+"single_token_share_of_active": 0.408633538075771
+},
+"238": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.2116825657894737,
+"single_token_share_of_active": 0.585078306902973
+},
+"239": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.35314638157894734,
+"single_token_share_of_active": 0.6278924269451159
+},
+"240": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.26670230263157896,
+"single_token_share_of_active": 0.47792338606066215
+},
+"241": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.29949890350877195,
+"single_token_share_of_active": 0.46665665969839976
+},
+"242": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.03695504385964912,
+"single_token_share_of_active": 0.5131145595347595
+},
+"243": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.22130701754385965,
+"single_token_share_of_active": 0.6040419755043799
+},
+"244": {
+"median_tokens_when_active": 2.0,
+"share_frames_active": 0.5219440789473684,
+"single_token_share_of_active": 0.46485390104892094
+},
+"245": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.5094594298245614,
+"single_token_share_of_active": 0.5713432495313445
+},
+"246": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.018131030701754387,
+"single_token_share_of_active": 0.6037011278763872
+},
+"247": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.16488322368421052,
+"single_token_share_of_active": 0.7036678670111423
+},
+"248": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.148327850877193,
+"single_token_share_of_active": 0.572607651081131
+},
+"249": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.3510855263157895,
+"single_token_share_of_active": 0.5882304256847497
+},
+"250": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.25199122807017543,
+"single_token_share_of_active": 0.7123785985309987
+},
+"251": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.34787280701754386,
+"single_token_share_of_active": 0.5337672571392549
+},
+"252": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.23661184210526315,
+"single_token_share_of_active": 0.7097154641086241
+},
+"253": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.2782845394736842,
+"single_token_share_of_active": 0.6406535970889948
+},
+"254": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.3012796052631579,
+"single_token_share_of_active": 0.6781272860277981
+},
+"255": {
+"median_tokens_when_active": 1.0,
+"share_frames_active": 0.450625,
+"single_token_share_of_active": 0.5081137309292649
+}
+}
+}
