@@ -95,3 +95,22 @@ R13 ranking: top clips are ranked by activation mass (sum of the neuron's token 
   v2 mice and ants, frame and 1 s clips.
 - Checks: v2f_explorer_check.py (page == filtered outputs, 0 mismatches), filtered outputs == raw outputs minus the
   declared drop list (exact), browser test atlas_v37_pagetest.py.
+
+## Amendment A1 (2026-12-18, coordinator request after the v2.21 consistency review; written before any v2.22 page number)
+Source: results/vision/eci_v221/consistency_ness.md / .json (commit b1c087c; rules declared in scripts/eci/v2/v221_prereg.md,
+c701c3b). R8's wording is replaced by R16.
+R14 pooled onset / removal rows (mice, v1 and v2). The v2.21 F2 pooled shared-effect NES (onset = 1->2 + 4->5, removal =
+  2->3 + 5->6; all 72 pools, wt and het; both odours, social only, fear only; budgets 128 / 256; mean activation) is shown
+  as the headline block at the top of the mice transitions view, above the per-transition NES rows (which stay). Values are
+  copied from consistency_ness.json (F2_pooled: neuron picks with tau and paired-t p; replication; sign-flip null), not
+  recomputed. A pooled pick is marked "replicated" only if it passes the review's 4-of-4 rule (p < 0.05, same sign in each
+  of the 4 component transitions); the rule is evaluated there only for the both-odour searches, so single-odour rows show
+  "replication not evaluated". The null line (searches with >= 1 pick out of 20 sign flips) is shown per both-odour search.
+  Known content: v2 #67 in 6/6 pooled searches at both budgets, null 0/20; v1 #175 (onset) and #150 (removal) replicate
+  4/4 at 256, social vs fear disagree. These rows are outside the NES result files and are not part of the budget check.
+R15 every family B (mice het vs wt per stage) row carries an "unconfirmed" label: no neuron recurs across the 6 stages,
+  none of the 12 v2 picks reaches Bonferroni after stratifying by recording month (descriptive), many shrink after the
+  animal-size adjustment (v2.21 false_positives.md). Rows are not hidden.
+R16 the NESS block text for paired transitions reads: "NESS not shown for paired phase transitions: its animal-size
+  covariate is itself changed by the phase (it separates the two phases with AUROC up to 0.997), leaving almost no
+  information; see NES and the pooled rows."
