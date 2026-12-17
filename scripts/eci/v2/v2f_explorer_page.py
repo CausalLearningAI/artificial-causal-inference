@@ -116,8 +116,8 @@ def main():
            'base_sha256': hashlib.sha256(LIVE.read_bytes()).hexdigest(),
            'build': ['ATLAS_V2F=1 ATLAS_OUT=results/vision/eci_atlas_v2f ARGS="--steps assemble --asset-map atlas/asset_map.json" '
                      'sbatch scripts/eci/build_atlas_v37.sh', 'python scripts/eci/v2/v2f_explorer_page.py'],
-           'code_commit_at_build': subprocess.run(['git', '-C', str(REPO), 'rev-parse', 'HEAD'], capture_output=True,
-                                                  text=True).stdout.strip(),
+           'code_commit_at_build': os.environ.get('ATLAS_COMMIT') or subprocess.run(
+               ['git', '-C', str(REPO), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip(),
            'files_to_add_or_replace': new_files, 'files_kept_from_live (same name and size)': same,
            'v2f_box_images_kept_live': keep, 'files_to_remove': {r: live_files[r] for r in remove},
            'asset_store_urls_referenced': len(urls), 'asset_store_urls_not_in_atlas_asset_map': unknown_urls,
