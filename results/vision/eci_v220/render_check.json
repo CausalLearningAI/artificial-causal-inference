@@ -1,0 +1,44 @@
+{
+ "mice": {
+  "frame_px": [
+   512,
+   512
+  ],
+  "frame_box": [
+   0.0,
+   0.0,
+   512.0
+  ],
+  "grid": 64,
+  "n_tiles": 336,
+  "hot_area_px2_median_before": 171.5,
+  "hot_area_px2_median_after": 1219.5555555555559,
+  "hard_to_see_share_before (<100 px2)": 0.22916666666666666,
+  "hard_to_see_share_after (<100 px2)": 0.0,
+  "honesty_max_patch_inside_crop": {
+   "frame": "336/336",
+   "1s": "0/0"
+  }
+ },
+ "ants": {
+  "frame_px": [
+   512,
+   512
+  ],
+  "frame_box": [
+   0.0,
+   0.0,
+   512.0
+  ],
+  "grid": 52,
+  "n_tiles": 1456,
+  "hot_area_px2_median_before": 227.21893491124263,
+  "hot_area_px2_median_after": 581.6804733727811,
+  "hard_to_see_share_before (<100 px2)": 0.11675824175824176,
+  "hard_to_see_share_after (<100 px2)": 0.03983516483516483,
+  "honesty_max_patch_inside_crop": {
+   "frame": "1456/1456",
+   "1s": "0/0"
+  }
+ }
+}
