@@ -7,6 +7,7 @@ with a neuron, round >= 1). Also the selected neuron ids must match. Writes <sit
 """
 import argparse
 import json
+import os
 from pathlib import Path
 
 import pandas as pd
@@ -19,6 +20,16 @@ NES = {'v2fmice': 'results/vision/eci_v2_nes/mice/nes/v2tmp_PREDk16_s2901',
        'v2fants': 'results/vision/eci_v212d/ants/nes/v2tmp_PREDk16_s2903',
        'v2ffrogs': 'results/vision/eci_v212d/frogs/nes/v2tmp_PREDk16_s3001',
        'v2ftad': 'results/vision/eci_v212d/tadpoles/nes/v2tmp_PREDk16_s3001'}
+# v2.20 (p rule): ATLAS_V2F_NES=<root> -> <root>/<spec>/<sae> for the frozen-v2 NES entries (as build_atlas_v37.py)
+_P = os.environ.get('ATLAS_V2F_NES')
+if _P:
+    NES = {k: f'{_P}/{sp}/{v.rsplit("/", 1)[1]}' for (k, v), sp in
+           zip(NES.items(), ('v2f_mice', 'v2f_ants', 'v2f_frogs', 'v2f_tad'))}
+# v2.20: ATLAS_V1_RES=<build res dir> -> the v1 (model 'online') NES entries are checked too, against the p-rule files
+# the build mirrored into <res>/online_<dom>/<sae>/nesP (hwhole rows relabelled to the page window, v1_page_window);
+# family C rows (nesC) on the page are skipped (their analyses are not in nesP)
+V1RES = os.environ.get('ATLAS_V1_RES')
+V1DOM = {'fg448al': 'online_mice', 'antsfg': 'online_ants', 'frogsfg': 'online_frogs'}
 NESS = {'v2fmice': 'results/vision/eci_v212d/ness/mice/v2tmp_PREDk16_s2901/dines',
         'v2fants': 'results/vision/eci_v212d/ness/ants_eci30/v2tmp_PREDk16_s2903/dines',
         'v2ffrogs': 'results/vision/eci_v212d/ness/frogs/v2tmp_PREDk16_s3001/dines',
@@ -38,11 +49,17 @@ def main():
     D = page_data(site)
     rows, bad = [], []
     for e in D['saes']:
-        if e['model']['model'] != 'new':
+        v1 = False
+        if e['model']['model'] == 'online' and e['model']['method'] == 'NES' and V1RES and e['tag'] in V1DOM:
+            v1 = True
+            root = REPO / V1RES / V1DOM[e['tag']] / e['sae'] / 'nesP'
+            meth = 'NES'
+        elif e['model']['model'] != 'new':
             continue
-        base = next(t for t in NES if e['tag'].startswith(t))
-        meth = e['model']['method']
-        root = REPO / (NES if meth == 'NES' else NESS)[base]
+        else:
+            base = next(t for t in NES if e['tag'].startswith(t))
+            meth = e['model']['method']
+            root = REPO / (NES if meth == 'NES' else NESS)[base]
         for o in e['outcomes']:
             oid = o['id']
             sub = SUB[oid[1:] if meth != 'NES' and oid.startswith('d') else oid]
@@ -52,8 +69,11 @@ def main():
             suf = PRIMARY[k0]  # the runners' primary setting (scripts/eci/v2/v212d_collect.py OUTCOMES)
             if not (t['setting'].astype(str).str.split('_', n=1).str[1] == suf).any() and t['setting'].nunique() <= 5:
                 raise SystemExit(f'{root}/{sub}: no rows of the primary setting {suf}')
+            have = set(t['analysis_id'].astype(str))
             for aid in sorted({k.split('|')[1] for k in R if k.startswith(oid + '|')}):
                 a0 = aid[4:] if aid.startswith('tad_') else aid
+                if v1 and a0 not in have:
+                    continue
                 for p in (128, 256):
                     k = f'{oid}|{aid}|{p}|full'
                     if k not in R:
@@ -67,7 +87,7 @@ def main():
                         q = q[q['round'] >= 1]
                     fs = sorted(int(x) for x in q['neuron'])
                     ok = pg == fs
-                    rows.append({'entry': e['sae'], 'method': meth, 'outcome': oid, 'analysis': aid, 'prefix': p,
+                    rows.append({'entry': e['sae'] + ('#v1' if v1 else ''), 'method': meth, 'outcome': oid, 'analysis': aid, 'prefix': p,
                                  'setting': sp, 'page': len(pg), 'files': len(fs), 'ok': ok})
                     if not ok:
                         bad.append({**rows[-1], 'page_neurons': pg, 'file_neurons': fs})
