@@ -1,0 +1,236 @@
+{
+ "ants": {
+  "domain": "ants",
+  "sae": "PREDk16_s2903",
+  "key": 49,
+  "why": "v2 grooming-to-focal neuron (v2.9 rule, PREDk16_s2903)",
+  "series": "v4",
+  "obs": "4_23_5",
+  "frame": 4198,
+  "row": 1405198,
+  "video_frames": 9000,
+  "video_min": 30.0,
+  "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/data/ants/v4/observations/source/4_23_5.mkv",
+  "probe": {
+   "codec": "h264",
+   "w": 812,
+   "h": 812,
+   "rate": "30/1",
+   "nb_frames": null,
+   "duration": 1800.042
+  },
+  "src_wh": [
+   812,
+   812
+  ],
+  "src_fps": 30.0,
+  "hflip": 0,
+  "rot90": 0,
+  "S": 816,
+  "G": 51,
+  "theta_star": 1.8497767448425293,
+  "W": 4096,
+  "k": 16,
+  "prefixes": [
+   128,
+   256,
+   512,
+   2048,
+   4096
+  ],
+  "n_kept": 36,
+  "sel_token": [
+   28,
+   38
+  ],
+  "frame_value": 16.421875,
+  "n_active_frame_code": 226,
+  "n_active_token_code": 16,
+  "n_tokens_neuron_active": 16,
+  "win": [
+   4173,
+   4223
+  ],
+  "verify": {
+   "n_kept": 36,
+   "frame_code_max_abs_diff_vs_codes_max": 0.0,
+   "neuron_frame_value_recomputed": 16.415151596069336,
+   "neuron_frame_value_stored": 16.421875,
+   "sel_token_code_max_abs_diff": 2.86102294921875e-06,
+   "dinov3_vs_store_cos_min": 0.9995057582855225,
+   "dinov3_vs_store_cos_median": 0.9999697208404541
+  },
+  "thumb_pos": [
+   500,
+   1500,
+   2500,
+   3500,
+   4198,
+   5500,
+   6500,
+   7500,
+   8500
+  ],
+  "thumb_ex": 4,
+  "name": "Ants",
+  "species": "$\\it{Lasius\\ neglectus}$",
+  "short": "grooming",
+  "canon": ""
+ },
+ "mice": {
+  "domain": "mice",
+  "sae": "PREDk16_s2901",
+  "key": 127,
+  "why": "v2 nose-nose neuron (v2.18 rule, PREDk16_s2901)",
+  "series": "v1",
+  "obs": "wt_kmt5b_f_2_S_H",
+  "frame": 7615,
+  "row": 1519615,
+  "video_frames": 9000,
+  "video_min": 30.0,
+  "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/data/mice/source/2025-11-24_15-04-08_BHVScreen_rd52_1_SocialOdor_Habit.mp4",
+  "probe": {
+   "codec": "hevc",
+   "w": 2064,
+   "h": 2064,
+   "rate": "30/1",
+   "nb_frames": 54028,
+   "duration": 1800.933333
+  },
+  "src_wh": [
+   2064,
+   2064
+  ],
+  "src_fps": 30.0,
+  "hflip": 0,
+  "rot90": 0,
+  "S": 1024,
+  "G": 64,
+  "theta_star": 1.7248458862304688,
+  "W": 4096,
+  "k": 16,
+  "prefixes": [
+   128,
+   256,
+   512,
+   2048,
+   4096
+  ],
+  "n_kept": 151,
+  "sel_token": [
+   38,
+   14
+  ],
+  "frame_value": 22.40625,
+  "n_active_frame_code": 445,
+  "n_active_token_code": 12,
+  "n_tokens_neuron_active": 24,
+  "win": [
+   7590,
+   7640
+  ],
+  "verify": {
+   "n_kept": 151,
+   "frame_code_max_abs_diff_vs_codes_max": 0.0,
+   "neuron_frame_value_recomputed": 22.403833389282227,
+   "neuron_frame_value_stored": 22.40625,
+   "sel_token_code_max_abs_diff": 2.384185791015625e-06,
+   "dinov3_vs_store_cos_min": 0.9983638525009155,
+   "dinov3_vs_store_cos_median": 0.9998657703399658
+  },
+  "thumb_pos": [
+   500,
+   1500,
+   2500,
+   3500,
+   4500,
+   5500,
+   6500,
+   7615,
+   8500
+  ],
+  "thumb_ex": 7,
+  "name": "Mice",
+  "species": "$\\it{Mus\\ musculus}$",
+  "short": "nose-nose",
+  "canon": "odour corner top right"
+ },
+ "frogs": {
+  "domain": "frogs",
+  "sae": "PREDk16_s3001",
+  "key": 122,
+  "why": "smallest-p NES pick, juveniles FoxP1 vs WT (v2.20, budgets 128 / 256, mean activation)",
+  "series": "juv",
+  "obs": "FoxP1_153_6",
+  "frame": 7138,
+  "row": 277206,
+  "video_frames": 18004,
+  "video_min": 60.013333333333335,
+  "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/data/frogs/v1/observations/source/FoxP1_153_6.mp4",
+  "probe": {
+   "codec": "h264",
+   "w": 800,
+   "h": 800,
+   "rate": "60/1",
+   "nb_frames": 216052,
+   "duration": 3600.873867
+  },
+  "src_wh": [
+   800,
+   800
+  ],
+  "src_fps": 60.0,
+  "hflip": 0,
+  "rot90": 0,
+  "S": 800,
+  "G": 50,
+  "theta_star": 1.7781987190246582,
+  "W": 4096,
+  "k": 16,
+  "prefixes": [
+   128,
+   256,
+   512,
+   2048,
+   4096
+  ],
+  "n_kept": 23,
+  "sel_token": [
+   10,
+   27
+  ],
+  "frame_value": 22.0625,
+  "n_active_frame_code": 142,
+  "n_active_token_code": 11,
+  "n_tokens_neuron_active": 6,
+  "win": [
+   7113,
+   7163
+  ],
+  "verify": {
+   "n_kept": 23,
+   "frame_code_max_abs_diff_vs_codes_max": 0.001953125,
+   "neuron_frame_value_recomputed": 22.06205940246582,
+   "neuron_frame_value_stored": 22.0625,
+   "sel_token_code_max_abs_diff": 9.5367431640625e-06,
+   "dinov3_vs_store_cos_min": 0.9998875856399536,
+   "dinov3_vs_store_cos_median": 0.9999622702598572
+  },
+  "thumb_pos": [
+   1000,
+   3000,
+   5001,
+   7138,
+   9002,
+   11002,
+   13002,
+   15003,
+   17003
+  ],
+  "thumb_ex": 3,
+  "name": "Frogs",
+  "species": "$\\it{Xenopus}$ froglets",
+  "short": "FoxP1 > WT (NES)",
+  "canon": "mutant side right"
+ }
+}

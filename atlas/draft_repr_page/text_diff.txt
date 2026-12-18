@@ -1,0 +1,101 @@
+--- live 1797494231-588b
++++ draft
+@@ -4,35 +4,2 @@
+-Riccardo Cadei · 2026-12-16 · describes v2 FROZEN on 2026-12-16 (git tag eci-v2.0): one recipe, PREDk16, for every domain. Blocks marked October model still show the model of 2026-10-25 and are being re-run.
+-Frozen v2 at a glance
+-[forest-plot SVG]
+-Each line is a difference in event F1 (bouts matched within ±1 s) with its 95% confidence interval. Top: the
+-choices made on public data. Reading the code over a few frames helps a lot; a motion input does not. Bottom: the frozen
+-v2 against v1 on held-out lab frames (431,712 mice frames from 72 videos, all frames;
+-ants: the held-out half). Mice gain on both behaviours; ants are on par (AUROC any +0.005
+-[-0.006, +0.017], slightly lower event F1). Red line: the
+-nose-tail cross-fit inside SG's pools does not confirm the nose-tail gain.
+-Recipe, one for every domain (PREDk16): frozen DINOv3 patch tokens → animal mask v5 → sparse dictionary with
+-4,096 neurons, 16 active per patch, trained to rebuild the patch and to predict it 0.4 s ahead, with patches where animals
+-touch weighted up. One dictionary per domain. Frozen 2026-12-16 (git tag eci-v2.0).
+-Which data decided what
+-The story we aimed for: public data choose the recipe, our lab labels only choose the seed and the neuron,
+-held-out lab data give the number. Two choices do not fit that story and are marked.
+-ChoiceDecided onEvidenceRule
+-Architecture: PREDk16 (second decoder predicts 0.4 s ahead, contact-weighted loss)public benchmarksv2.10: at least as good as recipe V on CalMS21 3/3, CRIM13 11/11, MABe22 4/5 behaviourspre-registered
+-No temporal training arm (pooling, temporal smoothing losses)public benchmarksv2.12: no arm beat PREDk16 at the 512-neuron budget (winner "None")pre-registered
+-Temporal readout: centred 5-frame mean (R1) is allowedpublic benchmarksv2.12t: event F1 +0.121 [+0.102, +0.127] (R1), +0.144 [+0.122, +0.154] (R*) vs one framepre-registered
+-No motion inputpublic benchmarks (lab data agreed)v2.16: event F1 −0.007 [−0.012, +0.000], VA2_excess −0.027 [−0.047, −0.003]; v2.15 lost on mice and ants toopre-registered
+-Encoder: frozen DINOv3-L, block 20October work (v2.0), lab and benchmark probesnot re-opened in v2.10–v2.16 (see "Tried and discarded")earlier design
+-Animal mask v5lab frames (10 hand-checked per domain)approved by the user 2026-10-30; ants failed the background rulepost hoc for ants
+-Sparsity k = 16, 4,096 neuronslab datathe pre-registered v2.9 rule chose k 8; k 16 kept because ants k 8 collapsed in 2 of 3 runs. Never compared on the benchmarkspost hoc, accepted at the freeze
+-Seed, neuron and readout (mice)annotator SG's pools only (66 videos)v2.18 rule: best SG event F1 → PREDk16_s2901 #127 / #287pre-registered
+-Seed and neuron (ants; frogs)ants: selection half of v3 + v4; frogs: lowest seed, declared before any resultants PREDk16_s2903 #49 (v2.9 rule); frogs PREDk16_s3001pre-registered
+-Caveats
+-The mice seed PREDk16_s2901 had been seen doing well on held-out data (v2.17) before the v2.18 rule was written.
+-Nose-tail: the SG 2-fold cross-fit gives -0.022 [-0.045, +0.001]
+-event F1 vs v1, so the held-out gain (+0.055) is not confirmed inside SG's pools.
+-Nose-nose #127 is better read as "a head touching another mouse" (nose-to-body): precision at its top-50 held-out
+-events is 0.24 (base rate 0.055; v1
+-0.08); the recipe-V neuron V_s1001 #222 reaches 0.44, with the same
+-event F1 (difference -0.018 [-0.040, +0.004]).
+-Benchmark masks are keypoint-gated, lab masks are not; the selection ran under a different mask than the test.
+-October model The example neurons and the 2048-neuron dictionary in this figure are from the October model (2026-10-25). The frozen v2 keeps steps a, c and d; in step b it uses a new animal mask and a new 4096-neuron dictionary (see “Pipeline, step by step”), and its behaviour neurons are shown under “v1 vs v2”. Same recipe for every domain. a the video at native resolution in canonical orientation; b DINOv3-L tokens of a frame, tokens outside the tight animal mask dropped, each kept token encoded by a 2048-neuron sparse dictionary; c one neuron's activation, the maximum over kept tokens per frame, smoothed with a centred 0.6 s mean and kept continuous; d the video representation: for every neuron, the mean, bout rate and latency of its smoothed value. Neurons shown, picked by a fixed rule: ants #99 and mice #161, the neurons most aligned with grooming and nose-nose; frogs #52, the strongest discovery (FoxP1 > WT). Open full size
++Riccardo Cadei · 2026-12-18 · describes the model v2. Blocks marked October model show the earlier 2048-neuron model of 2026-10-25.
++Same recipe for every domain. a the video at native resolution in canonical orientation; b DINOv3-L tokens of a frame, tokens outside the animal mask (mask v5) dropped, each kept token encoded by a 4096-neuron sparse dictionary; c one neuron's activation, the maximum over kept tokens per frame, kept continuous; d the video representation: for every neuron, the mean, bout rate and latency of its frame values (bouts and latency: frame value c above the neuron's pooled 95th percentile). Neurons shown, picked by a fixed rule: ants #49 and mice #127, the v2 neurons for grooming-to-focal and nose-nose (v1 vs v2, below); frogs #122, the search hit with the smallest p (FoxP1 > WT, confounded with recording session). Open full size
+@@ -62 +29 @@
+-Local temporal context is enough. What happens within about half a second around a frame is enough to recognise most behaviours, so time can be added around a one-frame code.b, dcode from one frame, trained to also predict 0.4 s ahead; 0.6 s smoothing and bouts (3-state model) after trainingsupportedSame recipe without the prediction decoder (3 runs): best nose-tail neuron held-out average precision 0.048–0.055; with it: 0.155–0.220 (chance 0.0085). Tokens pooled over ±1 frame (T1) tie frame-only on MABe22, CalMS21, CRIM13. runningV-JEPA 2 re-test.
++Local temporal context is enough. What happens within about half a second around a frame is enough to recognise most behaviours, so time can be added around a one-frame code.b, dcode from one frame, trained to also predict 0.4 s ahead; bouts after trainingsupportedSame recipe without the prediction decoder (3 runs): best nose-tail neuron held-out average precision 0.048–0.055; with it: 0.155–0.220 (chance 0.0085). Tokens pooled over ±1 frame (T1) tie frame-only on MABe22, CalMS21, CRIM13. runningV-JEPA 2 re-test.
+@@ -68,0 +36 @@
++bMotion input (VPk16: token plus its change over ±1 frame): benchmark event F1 −0.007 [−0.012, +0.000] against PREDk16; lower on mice and ants too.
+@@ -96 +64 @@
+-Testour data, 3 domains · 7 experiments. For the frozen v2, labels on mice v1 (annotator SG's pools) and ants v3 / v4 (selection half) chose only the training run (seed), the neuron and its readout, never the recipe and never inside training; the other pools / half are the test
++Testour data, 3 domains · 7 experiments. For v2, labels on mice v1 (annotator SG's pools) and ants v3 / v4 (selection half) chose only the training run (seed), the neuron and its readout, never the recipe and never inside training; the other pools / half are the test
+@@ -152 +120 @@
+-v1 = the previously deployed model (DINOv2-B, 448 px, 1024 neurons). v2 = the frozen model: mice
++v1 = the previously deployed model (DINOv2-B, 448 px, 1024 neurons). v2 = mice
+@@ -175,2 +143,2 @@
+-Mice (v2, the frozen dictionary PREDk16_s2901): mouse at the spout (#183, #171, #314, #4007); head at the food hopper (#435); huddles of resting mice (#218, #1630); tails (#317, #1521, #1771, #1217, #3976), including tails of mice queuing at the hopper (#1985, #1496); nest material (#257, #454); rearing or climbing the wall (#901) and sniffing the wall (#3933); a curled, hunched mouse (#3008; possibly self-grooming, paws not visible); a mouse in the odour-bag corner (#540, position only); one artefact, a wall reflection (#396). No tail-contact neuron and no second nose-nose neuron.
+-Ants (pre-freeze ants dictionary PREDk_s2703, not the frozen PREDk16_s2903): antenna movement (#1331, #3388, #3843); antenna touching the dish wall (#660, #1957); climbing the wall (#149, #215); fast walking (#1399); a nestmate's paint dot (#1720). No neuron separates grooming from plain contact.
++Mice (v2, PREDk16_s2901): mouse at the spout (#183, #171, #314, #4007); head at the food hopper (#435); huddles of resting mice (#218, #1630); tails (#317, #1521, #1771, #1217, #3976), including tails of mice queuing at the hopper (#1985, #1496); nest material (#257, #454); rearing or climbing the wall (#901) and sniffing the wall (#3933); a curled, hunched mouse (#3008; possibly self-grooming, paws not visible); a mouse in the odour-bag corner (#540, position only); one artefact, a wall reflection (#396). No tail-contact neuron and no second nose-nose neuron.
++Ants (an earlier dictionary, PREDk_s2703, not the v2 PREDk16_s2903): antenna movement (#1331, #3388, #3843); antenna touching the dish wall (#660, #1957); climbing the wall (#149, #215); fast walking (#1399); a nestmate's paint dot (#1720). No neuron separates grooming from plain contact.
+@@ -197 +165 @@
+-Technical details, mainly for the machine-learning reader. This is the frozen v2 (2026-12-16, git tag eci-v2.0): the October model's steps a, c and d, with a new animal mask and a new dictionary in step b (training code scripts/eci/v2/v27_train.py, v29_train.py; the October specification is configs/eci_v2/representation.json). Each row shows the choice with the priors it rests on (short names of the rows in “Priors used by v2”, coloured by status: supported, partly, untested, running); click for the tests behind it. Rows marked superseded belong to v1.
++Technical details, mainly for the machine-learning reader. This is v2 (fixed on 2026-12-16, git tag eci-v2.0; training code scripts/eci/v2/v27_train.py, v29_train.py). Each row shows the choice with the priors it rests on (short names of the rows in “Priors used by v2”, coloured by status: supported, partly, untested, running); click for the tests behind it. Rows marked superseded belong to v1 or the October model.
+@@ -226 +194 @@
+-Temporal contextEach frame's code comes from that frame alone. In training, a second decoder must also predict the tokens 0.4 s ahead from the same code. At readout, a 0.6 s smoothing (step d).Local temporal context›
++Temporal contextEach frame's code comes from that frame alone. In training, a second decoder must also predict the tokens 0.4 s ahead from the same code. No smoothing at readout (step d).Local temporal context›
+@@ -233 +201 @@
+-Benchmarks: no smoothing (T0u)Loses to 0.6 s smoothing: CalMS21 R̃ −0.090, CRIM13 −0.025; MABe22 tie (−0.001).eci_v2_temporal/table.md0.6 s kept
++Benchmarks: no smoothing (T0u)Loses to 0.6 s smoothing: CalMS21 R̃ −0.090, CRIM13 −0.025; MABe22 tie (−0.001).eci_v2_temporal/table.mdsuperseded
+@@ -238 +206 @@
+-Readout smoothing (mice v1)A centred 0.6–1 s mean of the frame values helps nose-nose (+0.014 R̃); one-sided windows and windows of 2 s or more hurt.eci_nnnt_analysis/q4_temporal.json0.6 s kept
++Readout smoothing (mice v1)A centred 0.6–1 s mean of the frame values helps nose-nose (+0.014 R̃); one-sided windows and windows of 2 s or more hurt.eci_nnnt_analysis/q4_temporal.jsonsuperseded
+@@ -264,0 +233 @@
++Benchmark masks are keypoint-gated, lab masks are not: the recipe was chosen under a different mask than the lab test.
+@@ -284 +253 @@
+-Which training run is used is decided with labels on the selection data only, by rules written before scoring: mice run PREDk16 s2901 (best nose-nose + nose-tail event F1 on SG's pools, v2.18); ants run PREDk16 s2903 (best selection AUROC, v2.9 rule); frogs run PREDk16 s3001 (lowest seed, declared before any result). The neuron meanings are found without labels; the choice of run is not label-free.
++Which training run is used is decided with labels on the selection data only, by rules written before scoring: mice run PREDk16 s2901 (best nose-nose + nose-tail event F1 on SG's pools, v2.18; this run had already looked good on held-out data in v2.17, before the rule was written); ants run PREDk16 s2903 (best selection AUROC, v2.9 rule); frogs run PREDk16 s3001 (lowest seed, declared before any result). The neuron meanings are found without labels; the choice of run is not label-free.
+@@ -312 +281 @@
+-The frozen v2 searches only the first 512 neurons (the v2.12 budget): nose-nose #127 is in the first block (neurons 1–128), nose-tail #287 in the 257–512 block. The earlier candidate picks #3461 / #1780 sat deeper.
++Behaviour neurons are picked among the first 512 neurons (the v2.12 budget): nose-nose #127 is in the first block (neurons 1–128), nose-tail #287 in the 257–512 block. The search (step d) reads the first 128 or 256.
+@@ -321,3 +290,3 @@
+-dVideo representation0.6 s centred smoothing, then per neuron and video: mean, bout rate, latency, all from the continuous smoothed values. No on/off state.Local temporal contextEthogram›
+-Smoothing. Each neuron's frame values are averaged over the frame before, the frame itself and the frame after (0.6 s at 5 fps). This is the only temporal step in v2.
+-Per-video summaries. Three numbers per neuron per video, all computed from the continuous smoothed values (the default for alignment and for the search): the mean value over the video; the bout rate (bouts per minute above a high level of that neuron, its 95th percentile pooled over videos); and the latency (time to the first frame above that level).
++dVideo representationPer neuron and video: mean, bout rate, latency, all from the continuous frame values. No smoothing, no on/off state.Local temporal contextEthogram›
++Smoothing. None in the search: the per-video summaries read the frame values as they are. Alignment may read a neuron through a centred 5-frame mean (±0.4 s, R1), chosen on the public benchmarks; the nose-tail neuron #287 is read this way.
++Per-video summaries. Three numbers per neuron per video, all computed from the continuous frame values: the mean value over the video; the bout rate (bouts per minute above a high level of that neuron, its 95th percentile pooled over videos); and the latency (time to the first frame above that level).
+@@ -325 +294 @@
+-Search. NES (neural effect search) and its successor NESS test, neuron by neuron, whether a per-video summary differs between experimental groups (Bonferroni-corrected). They run on the smoothed values directly. Two ways of turning the values into on/off states were tested and both lower alignment, so neither is used. The first, pre-specified, is one firing threshold for all neurons (fires when its scaled value passes a level set so that 16 neurons fire per frame on average). The second fits, per neuron and without labels, two log-normal states (“low” and “high”) to the logarithm of its smoothed values and calls the neuron on when the high state is more likely:
++Search. NES (neural effect search) adds, round by round, the neuron whose per-video summary differs most clearly between experimental groups (smallest p, Bonferroni-corrected). Its successor NESS adds neurons forward by p and then checks each one backward given the others, with the animals' size per video as a covariate; it is not used for paired phase transitions, where the phase itself changes that size. Both read the first 128 or 256 neurons. Two ways of turning the values into on/off states were tested and both lower alignment, so neither is used. The first, pre-specified, is one firing threshold for all neurons (fires when its scaled value passes a level set so that 16 neurons fire per frame on average). The second fits, per neuron and without labels, two log-normal states (“low” and “high”) to the logarithm of its smoothed values and calls the neuron on when the high state is more likely:
+@@ -331 +300 @@
+-Smoothed, no threshold (v2)0.2020.673
++Smoothed, no threshold0.2020.673
+@@ -344 +313 @@
+-Two-animal interactions. v2 has a precise nose-nose neuron and a precise nose-tail neuron (v1 vs v2, above), with these limits:
++Two-animal interactions. v2 has a nose-nose neuron and a nose-tail neuron that beat v1 on held-out event F1 (v1 vs v2, above), with these limits:
+@@ -358 +327 @@
+-Transfer. The public data has only mice and one beetle. The frozen recipe was chosen on it; our own labels chose only the run and the neuron, and ants gained nothing over v1.
++Transfer. The public data has only mice and one beetle. The v2 recipe was chosen on it; our own labels chose only the run and the neuron, and ants gained nothing over v1.
+@@ -362 +331 @@
+-Discoveries on the frozen v2 (ants NES rerun on PREDk16 s2903 running)
++Discoveries on v2 (do-pilot explorer)
+@@ -371 +340 @@
+-frozen v2: scripts/eci/v2/v218_prereg.md, v218_score.py, v217_encode.py; earlier: scripts/eci/v2/v27_train.py, v29_train.py, v29_sgap.py, v28_card.py, v28_sheets.py
++v2: scripts/eci/v2/v218_prereg.md, v218_score.py, v217_encode.py; earlier: scripts/eci/v2/v27_train.py, v29_train.py, v29_sgap.py, v28_card.py, v28_sheets.py; figure: scripts/eci/v2/fig_pipeline_v2f.py

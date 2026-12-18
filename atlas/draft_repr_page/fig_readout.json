@@ -1,0 +1,59 @@
+{
+ "ants": {
+  "key": 49,
+  "thr95": 9.1328125,
+  "mean": 6.410552501678467,
+  "n_bouts": 458,
+  "bout_rate_per_min": 15.266666666666667,
+  "latency_s": 25.2,
+  "censored": false,
+  "verify": {
+   "n_frames": 9000,
+   "runner_full_frames": 9000,
+   "runner_latency_window": 9000,
+   "mean_max_abs_diff": 1.7901950412735346e-05,
+   "count_max_abs_diff": 0.0,
+   "thr_vs_latency_cache": 1.9073559087701142e-07,
+   "latency_frames_max_abs_diff_uncensored": 0,
+   "censored_agree": true
+  }
+ },
+ "mice": {
+  "key": 127,
+  "thr95": 19.0625,
+  "mean": 16.200021743774414,
+  "n_bouts": 327,
+  "bout_rate_per_min": 10.9,
+  "latency_s": 0.0,
+  "censored": false,
+  "verify": {
+   "n_frames": 9000,
+   "runner_full_frames": 9000,
+   "runner_latency_window": 9000,
+   "mean_max_abs_diff": 2.2203233505990738e-05,
+   "count_max_abs_diff": 0.0,
+   "thr_vs_latency_cache": 3.8147118175402284e-07,
+   "latency_frames_max_abs_diff_uncensored": 0,
+   "censored_agree": true
+  }
+ },
+ "frogs": {
+  "key": 122,
+  "thr95": 17.203125,
+  "mean": 14.811020851135254,
+  "n_bouts": 356,
+  "bout_rate_per_min": 5.932015107753832,
+  "latency_s": 546.2,
+  "censored": false,
+  "verify": {
+   "n_frames": 18004,
+   "runner_full_frames": 18004,
+   "runner_latency_window": 18004,
+   "mean_max_abs_diff": 5.688907781831176e-05,
+   "count_max_abs_diff": 0.0,
+   "thr_vs_latency_cache": 9.536734069115482e-08,
+   "latency_frames_max_abs_diff_uncensored": 0,
+   "censored_agree": true
+  }
+ }
+}
