@@ -453,7 +453,22 @@ def v222_apply(dst, t):
         if x.get('cens') is not None:
             t.at[i, 'v222_cens'] = json.dumps(x['cens'])
         t.at[i, 'v222_status'] = 'shown'
-    t = t[np.array(keep, bool)].reset_index(drop=True)
+    keep = np.array(keep, bool)
+    # a search whose every selection is hidden stays a search (n_tested_total kept): one round-0 row with no neuron,
+    # the runners' own form of "searched, nothing selected", so the page does not show it as "not searched"
+    gk = t['analysis_id'].astype(str) + '|' + t['setting'].astype(str)
+    ph = []
+    for g in sorted(set(gk[~keep]) - set(gk[keep])):
+        r = t[(gk == g).values].iloc[[0]].copy()
+        for c in ('neuron', 'tau', 'se', 't', 'df', 'p', 'threshold', 'n_tested', 'direction'):
+            if c in r.columns:
+                r[c] = np.nan
+        r['round'] = 0
+        r['v222_status'] = 'all selections hidden by the v2.22 rules'
+        ph.append(r)
+    t = pd.concat([t[keep]] + ph, ignore_index=True) if ph else t[keep].reset_index(drop=True)
+    if ph:
+        log(f'v2.22 rules: {len(ph)} searches with every selection hidden kept as searched-nothing rows')
     log(f'v2.22 rules {sae} {meth}{"/" + sub if sub else ""} {readout}: {n_ann} rows annotated, dropped {n_drop}')
     return t
 

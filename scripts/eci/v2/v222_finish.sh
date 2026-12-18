@@ -10,6 +10,7 @@ set -euo pipefail
 cd /nfs/scistore19/locatgrp/rcadei/artificial-causal-inference
 S=results/vision/eci_atlas_v222/site
 if [ "${MODE:-page}" = page ]; then
+  [ "${PAGE_LAYER:-0}" = 1 ] && python scripts/eci/v2/v222_page.py --site $S  # fresh assemble only (edits are count-asserted)
   rm -rf atlas/draft_v222_explorer
   ATLAS_SITE=$S ATLAS_LIVE_SITE=results/vision/eci_atlas_v220/site ATLAS_DRAFT=atlas/draft_v222_explorer \
   ATLAS_V222_BOX=$S/v222_box.json ATLAS_COMMIT=${ATLAS_COMMIT:?pass ATLAS_COMMIT at submission} python scripts/eci/v2/v2f_explorer_page.py

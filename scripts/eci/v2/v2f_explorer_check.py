@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 REPO = Path('/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference')
@@ -102,11 +103,11 @@ def main():
                     q = t[(t['analysis_id'].astype(str) == a0) & (t['setting'] == sp) & t['neuron'].notna()]
                     if 'round' in q.columns:
                         q = q[q['round'] >= 1]
-                    if V222:
+                    if V222 and len(q):  # (an empty boolean list would select no COLUMNS)
                         sae0 = e['sae'].split('@')[0]
                         mk = 'nes' if meth == 'NES' else 'ness'
-                        q = q[[(sae0, mk, RO[sub], a0, sp, int(rr.get('round', 1)), int(rr['neuron'])) not in DROP
-                               for _, rr in q.iterrows()]]
+                        q = q[np.array([(sae0, mk, RO[sub], a0, sp, int(rr.get('round', 1)), int(rr['neuron'])) not in DROP
+                               for _, rr in q.iterrows()], bool)]
                     fs = sorted(int(x) for x in q['neuron'])
                     ok = pg == fs
                     rows.append({'entry': e['sae'] + ('#v1' if v1 else ''), 'method': meth, 'outcome': oid, 'analysis': aid, 'prefix': p,
