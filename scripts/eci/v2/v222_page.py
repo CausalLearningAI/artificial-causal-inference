@@ -98,9 +98,10 @@ EDITS = [
      "  KS.innerHTML = ALL.kinds.filter(k => !ALL.v222 || k.id!=='latency' || state.explo).map(k=>{"),
     ("for(const b of KS.querySelectorAll('button')) b.onclick=()=>{ state.outcome=pickOutcome(b.dataset.kind, outcome().agg); render(); };",
      "for(const b of KS.querySelectorAll('button')) b.onclick=()=>{ state.outcome=pickOutcome(b.dataset.kind, outcome().agg); render(); };\n"
-     "  if(ALL.v222){ KS.insertAdjacentHTML('beforeend', `<button type=\"button\" id=\"exploBtn\" aria-pressed=\"${!!state.explo}\" "
+     "  if(ALL.v222){ if(!$('#exploWrap')) KS.insertAdjacentHTML('afterend', ' <span id=\"exploWrap\"></span>');\n"
+     "    $('#exploWrap').innerHTML = `<button type=\"button\" id=\"exploBtn\" aria-pressed=\"${!!state.explo}\" "
      "title=\"Exploratory readouts: latency to the first bout (censoring-driven; rows with more than half of one arm censored are hidden)\">"
-     "${state.explo ? '− exploratory' : '+ exploratory'}</button>`);\n"
+     "${state.explo ? '− exploratory' : '+ exploratory'}</button>`;\n"
      "    $('#exploBtn').onclick = () => { state.explo = !state.explo; render(); }; }"),
     # rows: v2.22 chips
     ("${chipsHTML(r)}${censChip(r.cens)}${stChip(r)}${v0Chips(r)}</span></button>",

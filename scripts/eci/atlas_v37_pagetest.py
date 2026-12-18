@@ -131,6 +131,10 @@ with sync_playwright() as p:
                     continue
                 pg.select_option('#ax_method', meth[0])
                 pg.wait_for_timeout(400)
+                # ECI v2.22: latency sits behind the exploratory toggle (outside #kindSeg); open it so every readout is walked
+                if pg.evaluate('() => { const b = document.querySelector("#exploBtn"); return !!b && b.getAttribute("aria-pressed") !== "true"; }'):
+                    pg.click('#exploBtn')
+                    pg.wait_for_timeout(400)
                 for kind in pg.eval_on_selector_all('#kindSeg button', 'bs => bs.map(b => [b.dataset.kind, b.disabled])'):
                     if kind[1]:
                         report.append(f'{d} · {model} · {meth[0]} · {kind[0]}: disabled')
