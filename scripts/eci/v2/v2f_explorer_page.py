@@ -39,6 +39,10 @@ NEW_NOTE = ('Clips and per-token heat maps of the frozen neurons: in the explore
 
 
 def graft(page, live):
+    pre = '\n<script>\nwindow.V222BOX = '  # a live page published from a v2.22+ draft: its box summary comes first (dropped, re-added)
+    if live.count(pre) == 1:
+        k = live.find(pre)
+        live = live[:k] + '\n<script>\n' + live[live.find('\nwindow.V2F = ', k) + 1:]
     i = live.rfind('\n<script>\nwindow.V2F = ')
     assert i > 0 and live.count('window.V2F = ') == 1, 'live page: V2F script not found once'
     payload = live[i:].rstrip()
@@ -49,9 +53,10 @@ def graft(page, live):
     if os.environ.get('ATLAS_V222_BOX'):  # ECI v2.22 R9: the box is labelled superseded, the explorer's own summary above it
         bx = json.loads(Path(os.environ['ATLAS_V222_BOX']).read_text())
         h0 = 'h += `<h3>Discoveries on the frozen v2 <span class="tag">RANKED</span></h3>`;'
-        assert payload.count(h0) == 1, 'live V2F renderer: discoveries heading not found once'
-        payload = payload.replace(h0, 'h += (window.V222BOX||{}).summary_html + `<h3>Discoveries on the frozen v2 '
-                                  '<span class="pre">SUPERSEDED</span></h3>` + (window.V222BOX||{}).superseded_html;')
+        h1 = ('h += (window.V222BOX||{}).summary_html + `<h3>Discoveries on the frozen v2 '
+              '<span class="pre">SUPERSEDED</span></h3>` + (window.V222BOX||{}).superseded_html;')
+        assert payload.count(h0) + payload.count(h1) == 1, 'live V2F renderer: discoveries heading not found once'
+        payload = payload.replace(h0, h1)  # a live v2.22+ page already has h1
         assert payload.startswith('\n<script>\nwindow.V2F = ')
         payload = '\n<script>\nwindow.V222BOX = ' + json.dumps(bx) + ';\n' + payload[len('\n<script>\n'):]
     for s in (VF.BTN, VF.BOX, VF.CSS):

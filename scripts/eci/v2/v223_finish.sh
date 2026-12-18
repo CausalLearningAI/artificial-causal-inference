@@ -12,8 +12,10 @@ cd /nfs/scistore19/locatgrp/rcadei/artificial-causal-inference
 S=results/vision/eci_atlas_v223/site
 D=atlas/draft_v223_explorer
 if [ "${MODE:-page}" = page ]; then
-  python scripts/eci/v2/v222_page.py --site $S
-  python scripts/eci/v2/v223_page.py --site $S
+  if [ "${LAYERS:-1}" = 1 ]; then  # in place, count-asserted: LAYERS=0 when the site already holds them (a re-run)
+    python scripts/eci/v2/v222_page.py --site $S
+    python scripts/eci/v2/v223_page.py --site $S
+  fi
   rm -rf $D
   ATLAS_SITE=$S ATLAS_LIVE_SITE=results/vision/eci_atlas_v222/site ATLAS_DRAFT=$D \
   ATLAS_V222_BOX=$S/v222_box.json ATLAS_COMMIT=${ATLAS_COMMIT:?pass ATLAS_COMMIT at submission} python scripts/eci/v2/v2f_explorer_page.py
