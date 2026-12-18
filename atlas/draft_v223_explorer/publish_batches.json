@@ -1,0 +1,182 @@
+{
+ "note": "publish_files batches for the v2.23 draft against live 1797556913-6206 (base_version of the first call); each later call uses the version returned by the previous one; removes go with the last call (the one holding index.html). <=55 MB and <=256 paths per call.",
+ "base_live_version": "1797556913-6206",
+ "batches": [
+  {
+   "n": 1,
+   "mb": 54.96,
+   "n_files": 16,
+   "files": [
+    {
+     "as": "assets/v2fmice_frame_fbf38d696e.webm",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/v2fmice_frame_fbf38d696e.webm"
+    },
+    {
+     "as": "assets/v2fmice_1s_6ccea6f424.webm",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/v2fmice_1s_6ccea6f424.webm"
+    },
+    {
+     "as": "assets/v2fmice_1s_be5ae559d3.webm",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/v2fmice_1s_be5ae559d3.webm"
+    },
+    {
+     "as": "assets/v2fants_frame_31679e241a.webm",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/v2fants_frame_31679e241a.webm"
+    },
+    {
+     "as": "assets/v2fants_frame_17fbec9457.webm",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/v2fants_frame_17fbec9457.webm"
+    },
+    {
+     "as": "assets/v2fants_frame_469c23fe2e.webm",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/v2fants_frame_469c23fe2e.webm"
+    },
+    {
+     "as": "assets/v2fants_frame_ac11970a1a.webm",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/v2fants_frame_ac11970a1a.webm"
+    },
+    {
+     "as": "assets/data/v2fants_max_14.json",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/data/v2fants_max_14.json"
+    },
+    {
+     "as": "assets/data/v2fants_max_7.json",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/data/v2fants_max_7.json"
+    },
+    {
+     "as": "assets/data/v2fants_max_6.json",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/data/v2fants_max_6.json"
+    },
+    {
+     "as": "assets/data/v2fants_max_5.json",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/data/v2fants_max_5.json"
+    },
+    {
+     "as": "assets/data/v2fants_max_0.json",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/data/v2fants_max_0.json"
+    },
+    {
+     "as": "assets/data/v2fants_max_12.json",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/data/v2fants_max_12.json"
+    },
+    {
+     "as": "assets/data/v2fants_max_13.json",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/data/v2fants_max_13.json"
+    },
+    {
+     "as": "assets/data/v2fmice_max_3.json",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/data/v2fmice_max_3.json"
+    },
+    {
+     "as": "assets/data/v2fants_max_15.json",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/data/v2fants_max_15.json"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "mb": 53.57,
+   "n_files": 21,
+   "files": [
+    {
+     "as": "assets/v2fants_frame_5b2ef594b4.webm",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/v2fants_frame_5b2ef594b4.webm"
+    },
+    {
+     "as": "assets/v2fmice_frame_580a8316c7.webm",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/v2fmice_frame_580a8316c7.webm"
+    },
+    {
+     "as": "assets/v2fants_1s_2840bb1478.webm",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/v2fants_1s_2840bb1478.webm"
+    },
+    {
+     "as": "assets/v2fants_1s_bad43f6f06.webm",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/v2fants_1s_bad43f6f06.webm"
+    },
+    {
+     "as": "assets/v2fants_1s_02306b45d3.webm",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/v2fants_1s_02306b45d3.webm"
+    },
+    {
+     "as": "assets/v2fants_1s_fa6f922c81.webm",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/v2fants_1s_fa6f922c81.webm"
+    },
+    {
+     "as": "assets/v2fants_1s_d9fd6003b6.webm",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/v2fants_1s_d9fd6003b6.webm"
+    },
+    {
+     "as": "assets/v2fants_1s_2df6ea00fe.webm",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/v2fants_1s_2df6ea00fe.webm"
+    },
+    {
+     "as": "assets/v2fmice_1s_d1b21c09d4.webm",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/v2fmice_1s_d1b21c09d4.webm"
+    },
+    {
+     "as": "assets/data/v2fants_max_10.json",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/data/v2fants_max_10.json"
+    },
+    {
+     "as": "assets/data/v2fants_max_3.json",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/data/v2fants_max_3.json"
+    },
+    {
+     "as": "assets/data/v2fants_max_8.json",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/data/v2fants_max_8.json"
+    },
+    {
+     "as": "assets/data/v2fants_max_9.json",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/data/v2fants_max_9.json"
+    },
+    {
+     "as": "assets/data/v2fants_max_1.json",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/data/v2fants_max_1.json"
+    },
+    {
+     "as": "assets/data/v2fants_max_2.json",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/data/v2fants_max_2.json"
+    },
+    {
+     "as": "assets/data/v2fants_max_4.json",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/data/v2fants_max_4.json"
+    },
+    {
+     "as": "assets/data/v2fants_max_11.json",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/data/v2fants_max_11.json"
+    },
+    {
+     "as": "assets/data/v2fmice_max_2.json",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/data/v2fmice_max_2.json"
+    },
+    {
+     "as": "assets/data/v2fmice_max_0.json",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/data/v2fmice_max_0.json"
+    },
+    {
+     "as": "assets/data/v2fmice_max_1.json",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/assets/data/v2fmice_max_1.json"
+    },
+    {
+     "as": "index.html",
+     "path": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/atlas/draft_v223_explorer/index.html"
+    }
+   ],
+   "remove": [
+    "assets/v2fants_1s_3eccc0b778.webm",
+    "assets/v2fants_1s_4f5429c8e3.webm",
+    "assets/v2fants_1s_5f639a40fa.webm",
+    "assets/v2fants_1s_7bde78ab40.webm",
+    "assets/v2fants_1s_b00554f95a.webm",
+    "assets/v2fants_frame_1d1e561697.webm",
+    "assets/v2fants_frame_40fc31c877.webm",
+    "assets/v2fants_frame_5bfe9b41ad.webm",
+    "assets/v2fants_frame_8ae6c0a01b.webm",
+    "assets/v2fmice_1s_70f60d7645.webm",
+    "assets/v2fmice_1s_d2fbb12417.webm",
+    "assets/v2fmice_frame_77e1ebb48a.webm"
+   ]
+  }
+ ]
+}
