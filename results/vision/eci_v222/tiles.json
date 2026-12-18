@@ -1,0 +1,34 @@
+{
+ "mice_v220_before": {
+  "neurons": 42,
+  "clips": 336,
+  "clips_cropped": 0,
+  "frames": 1680,
+  "hot_px2_median": 171.5,
+  "hard_lt100_share": 0.24047619047619048
+ },
+ "mice_v222_after": {
+  "neurons": 31,
+  "clips": 248,
+  "clips_cropped": 116,
+  "frames": 1240,
+  "hot_px2_median": 658.56,
+  "hard_lt100_share": 0.0008064516129032258
+ },
+ "ants_v220_before": {
+  "neurons": 182,
+  "clips": 1456,
+  "clips_cropped": 0,
+  "frames": 7277,
+  "hot_px2_median": 227.21893491124263,
+  "hard_lt100_share": 0.11254637900233613
+ },
+ "ants_v222_after": {
+  "neurons": 180,
+  "clips": 1440,
+  "clips_cropped": 1026,
+  "frames": 7197,
+  "hot_px2_median": 1066.4142011834322,
+  "hard_lt100_share": 0.005141030985132695
+ }
+}
