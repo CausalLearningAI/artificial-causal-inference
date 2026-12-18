@@ -24,11 +24,11 @@
   "hard_lt100_share": 0.11254637900233613
  },
  "ants_v222_after": {
-  "neurons": 180,
-  "clips": 1440,
-  "clips_cropped": 1026,
-  "frames": 7197,
+  "neurons": 181,
+  "clips": 1448,
+  "clips_cropped": 1033,
+  "frames": 7237,
   "hot_px2_median": 1066.4142011834322,
-  "hard_lt100_share": 0.005141030985132695
+  "hard_lt100_share": 0.005112615724747823
  }
 }
