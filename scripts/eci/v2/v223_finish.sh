@@ -26,6 +26,6 @@ else
   T=/localhome/$USER/${SLURM_JOB_ID}_v223test; [ -w /localhome/$USER ] || T=$TMPDIR/v223test
   mkdir -p $T && cp -r $S/. $T/ && cp $D/index.html $T/index.html
   mkdir -p $T/v2f && cp atlas/draft_v2_frozen/v2f/*.webp $T/v2f/
-  python scripts/eci/atlas_v37_pagetest.py --site $T --shots results/vision/eci_atlas_v223/pagetest --port 8762
+  python scripts/eci/atlas_v37_pagetest.py --site $T --shots results/vision/eci_atlas_v223/pagetest --port 8762 ${PT_ARGS:-}
   rm -rf $T
 fi

@@ -16,6 +16,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--site', default=str(Path(__file__).resolve().parents[2] / 'results/vision/eci_atlas_v37/site'))
 ap.add_argument('--shots', default=str(Path(__file__).resolve().parents[2] / 'results/vision/eci_atlas_v37/pagetest'))
 ap.add_argument('--port', type=int, default=8737)
+ap.add_argument('--zoom-only', action='store_true', help='only the v2.23 Zoom switch check')
 ap.add_argument('--disc-only', action='store_true', help='only the discoverability / alignment shots')
 a = ap.parse_args()
 Path(a.shots).mkdir(parents=True, exist_ok=True)
@@ -91,12 +92,69 @@ def vcheck(pg, lab):
     page = pg.evaluate('() => { const C = document.querySelector("#vM"); return C ? C.dataset.src : null; }')
     VSTAT['in_page'] += ts[0] > 0 or '_frame_' in a_['ds']
     VSTAT['looping'] += len(set(round(t, 2) for t in ts)) > 1 or '_frame_' in a_['ds']
+def zoom_test(b):
+    # ECI v2.23 Zoom switch (crop vs whole frame) of the frozen-v2 mice and ants top clips: with the clip video paused,
+    # the top tiles change when Zoom is switched off and come back identical when it is switched on again
+    HASH_JS = '''() => [...document.querySelectorAll('#g_top canvas')].slice(0, 4).map(c => { const d = c.toDataURL();
+      let h = 0; for(let i = 0; i < d.length; i += 7) h = (h * 31 + d.charCodeAt(i)) | 0; return h; }).join(',')'''
+    for d in ('mice', 'ants'):
+        ctx = b.new_context(viewport={'width': 1300, 'height': 1000})
+        q = ctx.new_page()
+        q.on('pageerror', lambda e: errors.append(f'pageerror: {e}'))
+        q.goto(f'http://127.0.0.1:{a.port}/index.html')
+        q.wait_for_timeout(1500)
+        q.select_option('#domSel', d)
+        q.wait_for_timeout(1200)
+        if not q.locator('#side .nr:visible').count():  # ants: the default series may list nothing; try the others
+            for e in [o[0] for o in q.eval_on_selector_all('#apE option', 'os => os.map(o => [o.value, o.disabled])') if not o[1]]:
+                q.select_option('#apE', e)
+                q.wait_for_timeout(1200)
+                if q.locator('#side .nr:visible').count():
+                    report.append(f'zoom switch {d}: series {e}')
+                    break
+        if not q.locator('#side .nr:visible').count():
+            report.append(f'zoom switch {d}: no listed neuron in any series (NOT TESTED)')
+            ctx.close()
+            continue
+        q.click('#side .nr:visible >> nth=0')
+        q.wait_for_timeout(1500)
+        for L in ('frame', '1s'):
+            q.click(f'#detail [data-l="{L}"]')
+            vcheck(q, f'zoom switch {d} {L}')
+            q.evaluate('() => { const v = document.querySelector("#vM"); if(v) v.pause(); }')
+            q.wait_for_timeout(1200)
+            has = q.evaluate('() => !!document.querySelector("#cropT")')
+            if not has:
+                report.append(f'zoom switch {d} {L}: model {q.evaluate("() => DATA.sae")}: NO Zoom switch')
+                continue
+            on = q.evaluate('() => document.querySelector("#cropT").checked')
+            h0 = q.evaluate(HASH_JS)
+            q.click('#cropT')
+            q.wait_for_timeout(1200)
+            h1 = q.evaluate(HASH_JS)
+            q.locator('#clipsBox').screenshot(path=f'{a.shots}/zoom_off_{d}_{L}.png')
+            q.click('#cropT')
+            q.wait_for_timeout(1200)
+            h2 = q.evaluate(HASH_JS)
+            ok = h0 != h1 and h0 == h2
+            report.append(f'zoom switch {d} {L}: model {q.evaluate("() => DATA.sae")}, neuron {q.evaluate("() => state.neuron")}, '
+                          f'checked by default {on}; tiles change when off {h0 != h1}; same again when on {h0 == h2} -> '
+                          f'{"PASS" if ok and on else "FAIL"}')
+        ctx.close()
+
+
 with sync_playwright() as p:
     b = p.chromium.launch()
     pg = b.new_page(viewport={'width': 1300, 'height': 1000})
     pg.on('pageerror', lambda e: errors.append(f'pageerror: {e}'))
     pg.on('console', lambda m: errors.append(f'console {m.type}: {m.text}') if m.type == 'error' and '_blob' not in m.text
           and 'Failed to load resource' not in m.text else None)
+    if a.zoom_only:
+        zoom_test(b)
+        b.close()
+        print('\n'.join(report) + f'\nJS errors: {len(errors)}\n' + '\n'.join('   ' + e for e in errors[:30]))
+        srv.shutdown()
+        raise SystemExit(0)
     pg.goto(f'http://127.0.0.1:{a.port}/index.html')
     pg.wait_for_timeout(1500)
     doms = [] if a.disc_only else pg.eval_on_selector_all('#domSel option', 'os => os.map(o => o.value)')
@@ -567,47 +625,7 @@ with sync_playwright() as p:
         report.append(f'fresh {tag} experiment details: {q.eval_on_selector("#expBox", "e => e.innerText")!r}')
         q.locator('#expDet').screenshot(path=f'{a.shots}/expdetails_{tag}.png')
         ctx.close()
-    # ECI v2.23 Zoom switch (crop vs whole frame) of the frozen-v2 mice and ants top clips: with the clip video paused,
-    # the top tiles change when Zoom is switched off and come back identical when it is switched on again
-    HASH_JS = '''() => [...document.querySelectorAll('#g_top canvas')].slice(0, 4).map(c => { const d = c.toDataURL();
-      let h = 0; for(let i = 0; i < d.length; i += 7) h = (h * 31 + d.charCodeAt(i)) | 0; return h; }).join(',')'''
-    for d in ('mice', 'ants'):
-        ctx = b.new_context(viewport={'width': 1300, 'height': 1000})
-        q = ctx.new_page()
-        q.on('pageerror', lambda e: errors.append(f'pageerror: {e}'))
-        q.goto(f'http://127.0.0.1:{a.port}/index.html')
-        q.wait_for_timeout(1500)
-        q.select_option('#domSel', d)
-        q.wait_for_timeout(1200)
-        if not q.locator('#side .nr:visible').count():
-            report.append(f'zoom switch {d}: no listed neuron (NOT TESTED)')
-            ctx.close()
-            continue
-        q.click('#side .nr:visible >> nth=0')
-        q.wait_for_timeout(1500)
-        for L in ('frame', '1s'):
-            q.click(f'#detail [data-l="{L}"]')
-            vcheck(q, f'zoom switch {d} {L}')
-            q.evaluate('() => { const v = document.querySelector("#vM"); if(v) v.pause(); }')
-            q.wait_for_timeout(1200)
-            has = q.evaluate('() => !!document.querySelector("#cropT")')
-            if not has:
-                report.append(f'zoom switch {d} {L}: model {q.evaluate("() => DATA.sae")}: NO Zoom switch')
-                continue
-            on = q.evaluate('() => document.querySelector("#cropT").checked')
-            h0 = q.evaluate(HASH_JS)
-            q.click('#cropT')
-            q.wait_for_timeout(1200)
-            h1 = q.evaluate(HASH_JS)
-            q.locator('#clipsBox').screenshot(path=f'{a.shots}/zoom_off_{d}_{L}.png')
-            q.click('#cropT')
-            q.wait_for_timeout(1200)
-            h2 = q.evaluate(HASH_JS)
-            ok = h0 != h1 and h0 == h2
-            report.append(f'zoom switch {d} {L}: model {q.evaluate("() => DATA.sae")}, neuron {q.evaluate("() => state.neuron")}, '
-                          f'checked by default {on}; tiles change when off {h0 != h1}; same again when on {h0 == h2} -> '
-                          f'{"PASS" if ok and on else "FAIL"}')
-        ctx.close()
+    zoom_test(b)
     b.close()
 report.append(f'clip packs (v2): {json.dumps({k: v for k, v in VSTAT.items() if k != "bad"})}; not loaded: {VSTAT["bad"][:5]}')
 bad = [r for r in report if '(candidates)' in r and "listed []" not in r and ' 0 found' not in r]
