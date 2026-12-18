@@ -1390,7 +1390,8 @@ function renderDetail(){
       ? `<div class="clip" title="${esc(clipTip(C.info[kind][i], i))}"><canvas width="${M.tile}" height="${M.tile}" data-kind="${kind}" data-i="${i}"></canvas><span class="rk">${i+1}</span></div>`
       : `<div class="clip miss">no more videos</div>`).join('')}</div>`;
   const what = L==='frame' ? 'frame' : 'window';
-  const cropTip = M.crop && (!M.crop_lengths || M.crop_lengths.includes(L)) ? ` Each tile is a ${M.crop} px cut of the ${M.crop===M.tile?'full-resolution ':''}frame around where the neuron fires most in that clip (least-activated tiles show the whole frame).` : '';
+  const WH = C.blocks && C.blocks.topw != null;   // ECI v2.23: whole-frame copies of the cropped top clips (Zoom switch)
+  const cropTip = M.crop && (!M.crop_lengths || M.crop_lengths.includes(L)) ? ` ${WH ? 'With Zoom on, each' : 'Each'} tile is a ${M.crop} px cut of the ${M.crop===M.tile?'full-resolution ':''}frame around where the neuron fires most in that clip (least-activated tiles show the whole frame).` : '';
   const topTip = (L==='frame'
     ? `The ${KR} highest single frames of this neuron (codes_${cd}), at most one per video: each video's highest frame, videos ranked by it.`
     : `Windows of ${w} consecutive frames (${LAB[L]} at 5 fps). In each video, the window with the highest MEAN activation (codes_${cd}) over its ${w} frames; the ${KR} videos with the highest such mean, ranked. Sustained events, not one-frame peaks.`) + cropTip;
@@ -1419,6 +1420,7 @@ function renderDetail(){
       <span class="opt"><span class="tip" title="What is selected and shown: single frames, or windows of ${Object.entries(M.lengths).filter(([,w])=>w>1).map(([k,w])=>`${w} (${LAB[k]})`).join(' or ')} consecutive frames ranked by their mean activation">Length</span>${seg('l',state.len,Object.keys(M.lengths),v=>LAB[v])}</span>
       ${KR > 8 ? `<span class="opt"><span class="tip" title="Clips shown per row">Clips</span>${seg('k',N,[8,KR].filter((v,i,x)=>x.indexOf(v)===i),v=>v)}</span>` : ''}
       <label class="switch tip" for="heat" title="${esc(heatTip)}"><input type="checkbox" id="heat"${state.heat?' checked':''}> Show where it fires</label>
+      ${WH ? `<label class="switch tip" for="cropT" title="Most activated tiles: on = a ${M.crop} px cut of the frame around where the neuron fires most in that clip; off = the whole frame.${M.crop_massfrac ? ` A clip whose cut would lose more than ${Math.round((1 - M.crop_massfrac) * 100)}% of the activation of one of its frames is shown whole either way.` : ''}"><input type="checkbox" id="cropT"${state.crop !== false ? ' checked' : ''}> Zoom</label>` : ''}
       ${C.pk ? `<label class="switch tip" for="zoom" title="Most activated tiles: show the region around where the neuron fires most in that clip, enlarged ${ZOOM}× (tiles are rendered above their display size, so the zoom shows real pixels)"><input type="checkbox" id="zoom"${state.zoom?' checked':''}> Zoom</label>` : ''}
     </div>
     ${DATA.tadpole ? '<p class="note">Tadpoles: each clip is a crop that follows the animal, so the heat map and the body map show where on the tadpole the neuron fires, not where in the dish.</p>' : ''}
@@ -1645,7 +1647,8 @@ function startClips(C, nn){
     if(off.width !== W || off.height !== H){ off.width = W; off.height = H; }
     ox.drawImage(v, 0, 0);
     for(const c of vis){
-      const b = C.blocks[c.dataset.kind + (state.heat ? '_heat' : '')], i = +c.dataset.i;
+      const kd = c.dataset.kind === 'top' && state.crop === false && C.blocks.topw != null ? 'topw' : c.dataset.kind;
+      const b = C.blocks[kd + (state.heat ? '_heat' : '')], i = +c.dataset.i;
       const k = b * KR + i, sx = (k % cols) * T, sy = Math.floor(k / cols) * T, g = c.getContext('2d');
       const pk = state.zoom && PK && c.dataset.kind==='top' ? PK[i] : null;
       if(pk){   // zoom: the region around the clip's activation peak (C.pk, fractions of the tile), enlarged ZOOM x
@@ -1664,6 +1667,7 @@ function startClips(C, nn){
   };
   $('#heat').addEventListener('change', () => { last = null; });
   if($('#zoom')) $('#zoom').addEventListener('change', e => { state.zoom = e.target.checked; last = null; save(); });
+  if($('#cropT')) $('#cropT').addEventListener('change', e => { state.crop = e.target.checked; last = null; save(); });
   const tick = () => {
     if(!document.body.contains(v)){ stopClips(); return; }
     draw();

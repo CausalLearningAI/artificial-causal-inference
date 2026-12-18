@@ -326,6 +326,20 @@ CROP_LENGTHS = tuple(x for x in _os.environ.get('ATLAS_CROP_LENGTHS', ','.join(S
 # activation mass inside the crop; ATLAS_OUTLINE_ACTIVE=1 outlines every active token (white, dark edge) on top heat clips
 CROP_MASSFRAC = float(_os.environ.get('ATLAS_CROP_MASSFRAC') or 0)
 OUTLINE_ACTIVE = _os.environ.get('ATLAS_OUTLINE_ACTIVE') == '1'
+# ECI v2.23: ATLAS_CROP_WHOLE=1 adds whole-frame copies of the top blocks to every cropped clip page ('topw',
+# 'topw_heat'), so the page can switch between the crop and the whole frame (its Zoom switch)
+CROP_WHOLE = _os.environ.get('ATLAS_CROP_WHOLE') == '1'
+BLOCKS_WHOLE = ('topw', 'topw_heat')
+
+
+def page_blocks(cropped):
+    """The blocks of one clip page: BLOCKS, + BLOCKS_WHOLE when the page's top clips are cropped and ATLAS_CROP_WHOLE=1."""
+    return BLOCKS + (BLOCKS_WHOLE if cropped and CROP_WHOLE else ())
+
+
+def block_kind(bn):
+    """'top' / 'least' of a block name (the whole-frame blocks show the top clips)."""
+    return 'top' if bn.startswith('topw') else bn.split('_')[0]
 # clip sources of a neuron: 'all' (every video) and one per contrast the neuron is found in (aid)
 KINDS = {'all': ('top', 'least'), 'cmp': ('top', 'least')}
 HIST_BINS = 40
@@ -1654,7 +1668,7 @@ def _render_page(task):
     pzs = {}
     blank = [np.zeros((tile, tile, 3), np.uint8)] * w
     tiles = []
-    for src, _, kind, heat, clips, vmax, maps_file in blocks:
+    for src, bn, kind, heat, clips, vmax, maps_file in blocks:
         if heat is None:  # least heat of silent clips: identical to the raw block, which the page shows instead
             tiles += [blank] * kr
             continue
@@ -1668,7 +1682,7 @@ def _render_page(task):
         for k, c in enumerate(clips[:kr]):
             m = allm[k * w:(k + 1) * w]
             org = None
-            if crop and kind == 'top':
+            if crop and kind == 'top' and not bn.startswith('topw'):  # topw: the whole-frame copy (ATLAS_CROP_WHOLE)
                 im0 = Image.open(DATASET / fp[str(c['rows'][0])])
                 org = crop_origin(m, rep, im0.size[0], im0.size[1], crop)
                 if org is not None and CROP_MASSFRAC and crop_share(m, rep, im0.size[0], im0.size[1], org, crop) < CROP_MASSFRAC:
@@ -1713,9 +1727,10 @@ def step_render(cfg, overwrite, pack_mb=8.0):
         for L in SHOW_LENGTHS:
             # silent least clips of pooled codes have all patch codes 0 (heat = raw): the block is left blank
             silent = n['clips'][src][L]['least_rule'] == 'silent' and key in ('max', 'mean')
-            blocks = [(src, bn, bn.split('_')[0], None if bn == 'least_heat' and silent else bn.endswith('_heat'),
-                       n['clips'][src][L][bn.split('_')[0]], vm[(key, j)], str(pf[(key, j)])) for bn in BLOCKS]
             geoL = geo if L in CROP_LENGTHS else geo[:3] + (None,)
+            blocks = [(src, bn, block_kind(bn), None if bn == 'least_heat' and silent else bn.endswith('_heat'),
+                       n['clips'][src][L][block_kind(bn)], vm[(key, j)], str(pf[(key, j)]))
+                      for bn in page_blocks(geoL[3] is not None)]
             if CROP_MASSFRAC or OUTLINE_ACTIVE:
                 geoL = tuple(geoL) + ((CROP_MASSFRAC, OUTLINE_ACTIVE),)
             sig = json.dumps([RENDER_V, cfg.rep, geoL, cfg.crf, vm[(key, j)], hv[(key, j)],
@@ -2030,7 +2045,7 @@ def page_clips(cfg, key, j, n, where):
         for L in SHOW_LENGTHS:
             name, p = where[L][f'{key}|{int(j)}|{src}']
             c = n['clips'][src][L]
-            blocks = {bn: i for i, bn in enumerate(BLOCKS)}
+            blocks = {bn: i for i, bn in enumerate(page_blocks(bool(cfg.crop) and L in CROP_LENGTHS))}
             if c['least_rule'] == 'silent' and key in ('max', 'mean'):  # heat block blank in the page: heat = raw
                 blocks['least_heat'] = blocks['least']
             out.setdefault(src, {})[L] = {'src': media_url(name), 'page': p, 'blocks': blocks,
@@ -2434,6 +2449,7 @@ def page_data(cfg):
             'xresults': xres, 'xids': [o['id'] for o in cfg.extras],
             'montage': {'K': K, 'kr': cfg.kr, 'cols': cfg.cols, 'tile': cfg.tile, 'crop': cfg.crop,
                         'crop_lengths': [L for L in SHOW_LENGTHS if L in CROP_LENGTHS] if cfg.crop else None,
+                        **({'crop_whole': True, 'crop_massfrac': CROP_MASSFRAC or None} if cfg.crop and CROP_WHOLE else {}),
                         'lengths': {L: LENGTHS[L] for L in SHOW_LENGTHS}},
             'domain': cfg.dom.name, 'obs': _vt(cfg.dom)[2]}
 
