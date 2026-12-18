@@ -1,0 +1,382 @@
+{
+ "coverage": {
+  "layout_rows": 1824000,
+  "annotated_rows_all": 636000,
+  "annotated_rows_in_window": 636000,
+  "annotated_videos": 212
+ },
+ "n_units": 212,
+ "units": "videos",
+ "frames_scored": 636000,
+ "behaviours": [
+  "Y2F",
+  "B2F",
+  "groom_any"
+ ],
+ "base_rate": {
+  "Y2F": [
+   0.20733647798742139,
+   0.20905974842767294
+  ],
+  "B2F": [
+   0.187,
+   0.2040314465408805
+  ],
+  "groom_any": [
+   0.3360943396226415,
+   0.3415943396226415
+  ]
+ },
+ "positives": {
+  "Y2F": 132414,
+  "B2F": 124348,
+  "groom_any": 215505
+ },
+ "models": {
+  "v1": {
+   "source": "/nfs/scistore19/locatgrp/rcadei/artificial-causal-inference/dataset/ants/eci30/codes/matryoshka_btk_1024_k16_antsfg_s0/codes_max.npy",
+   "n_neurons": 1024,
+   "picks": {
+    "Y2F": {
+     "128": {
+      "dirs": [
+       {
+        "select_half": 0,
+        "neuron": 90,
+        "select_AP": 0.573503324563312,
+        "test_AP": 0.5910524939333308,
+        "test_AUROC": 0.8500107065867961,
+        "test_Rprec": 0.559137618829187
+       },
+       {
+        "select_half": 1,
+        "neuron": 90,
+        "select_AP": 0.5910524939333308,
+        "test_AP": 0.573503324563312,
+        "test_AUROC": 0.8503350184375702,
+        "test_Rprec": 0.5458026472418069
+       }
+      ],
+      "cf_test_AP": 0.5822779092483215,
+      "cf_test_AUROC": 0.8501728625121832,
+      "cf_test_Rprec": 0.552470133035497,
+      "mean_half_best": 90,
+      "mean_half_best_AP": [
+       0.573503324563312,
+       0.5910524939333308
+      ],
+      "mean_half_best_AUROC": [
+       0.8503350184375702,
+       0.8500107065867961
+      ],
+      "mean_half_best_firing": 0.6951069182389937
+     },
+     "256": {
+      "dirs": [
+       {
+        "select_half": 0,
+        "neuron": 90,
+        "select_AP": 0.573503324563312,
+        "test_AP": 0.5910524939333308,
+        "test_AUROC": 0.8500107065867961,
+        "test_Rprec": 0.559137618829187
+       },
+       {
+        "select_half": 1,
+        "neuron": 90,
+        "select_AP": 0.5910524939333308,
+        "test_AP": 0.573503324563312,
+        "test_AUROC": 0.8503350184375702,
+        "test_Rprec": 0.5458026472418069
+       }
+      ],
+      "cf_test_AP": 0.5822779092483215,
+      "cf_test_AUROC": 0.8501728625121832,
+      "cf_test_Rprec": 0.552470133035497,
+      "mean_half_best": 90,
+      "mean_half_best_AP": [
+       0.573503324563312,
+       0.5910524939333308
+      ],
+      "mean_half_best_AUROC": [
+       0.8503350184375702,
+       0.8500107065867961
+      ],
+      "mean_half_best_firing": 0.6951069182389937
+     },
+     "1024": {
+      "dirs": [
+       {
+        "select_half": 0,
+        "neuron": 90,
+        "select_AP": 0.573503324563312,
+        "test_AP": 0.5910524939333308,
+        "test_AUROC": 0.8500107065867961,
+        "test_Rprec": 0.559137618829187
+       },
+       {
+        "select_half": 1,
+        "neuron": 90,
+        "select_AP": 0.5910524939333308,
+        "test_AP": 0.573503324563312,
+        "test_AUROC": 0.8503350184375702,
+        "test_Rprec": 0.5458026472418069
+       }
+      ],
+      "cf_test_AP": 0.5822779092483215,
+      "cf_test_AUROC": 0.8501728625121832,
+      "cf_test_Rprec": 0.552470133035497,
+      "mean_half_best": 90,
+      "mean_half_best_AP": [
+       0.573503324563312,
+       0.5910524939333308
+      ],
+      "mean_half_best_AUROC": [
+       0.8503350184375702,
+       0.8500107065867961
+      ],
+      "mean_half_best_firing": 0.6951069182389937
+     },
+     "auroc_all": [
+      {
+       "neuron": 90,
+       "test_AUROC": 0.8500107065867961,
+       "test_AP": 0.5910524939333308
+      },
+      {
+       "neuron": 90,
+       "test_AUROC": 0.8503350184375702,
+       "test_AP": 0.573503324563312
+      }
+     ]
+    },
+    "B2F": {
+     "128": {
+      "dirs": [
+       {
+        "select_half": 0,
+        "neuron": 90,
+        "select_AP": 0.5475216046037373,
+        "test_AP": 0.5977929818835341,
+        "test_AUROC": 0.8609415621078815,
+        "test_Rprec": 0.5629107499907351
+       },
+       {
+        "select_half": 1,
+        "neuron": 90,
+        "select_AP": 0.5977929818835341,
+        "test_AP": 0.5475216046037373,
+        "test_AUROC": 0.8509280346052661,
+        "test_Rprec": 0.524847382842046
+       }
+      ],
+      "cf_test_AP": 0.5726572932436358,
+      "cf_test_AUROC": 0.8559347983565738,
+      "cf_test_Rprec": 0.5438790664163906,
+      "mean_half_best": 90,
+      "mean_half_best_AP": [
+       0.5475216046037373,
+       0.5977929818835341
+      ],
+      "mean_half_best_AUROC": [
+       0.8509280346052661,
+       0.8609415621078815
+      ],
+      "mean_half_best_firing": 0.6951069182389937
+     },
+     "256": {
+      "dirs": [
+       {
+        "select_half": 0,
+        "neuron": 90,
+        "select_AP": 0.5475216046037373,
+        "test_AP": 0.5977929818835341,
+        "test_AUROC": 0.8609415621078815,
+        "test_Rprec": 0.5629107499907351
+       },
+       {
+        "select_half": 1,
+        "neuron": 90,
+        "select_AP": 0.5977929818835341,
+        "test_AP": 0.5475216046037373,
+        "test_AUROC": 0.8509280346052661,
+        "test_Rprec": 0.524847382842046
+       }
+      ],
+      "cf_test_AP": 0.5726572932436358,
+      "cf_test_AUROC": 0.8559347983565738,
+      "cf_test_Rprec": 0.5438790664163906,
+      "mean_half_best": 90,
+      "mean_half_best_AP": [
+       0.5475216046037373,
+       0.5977929818835341
+      ],
+      "mean_half_best_AUROC": [
+       0.8509280346052661,
+       0.8609415621078815
+      ],
+      "mean_half_best_firing": 0.6951069182389937
+     },
+     "1024": {
+      "dirs": [
+       {
+        "select_half": 0,
+        "neuron": 90,
+        "select_AP": 0.5475216046037373,
+        "test_AP": 0.5977929818835341,
+        "test_AUROC": 0.8609415621078815,
+        "test_Rprec": 0.5629107499907351
+       },
+       {
+        "select_half": 1,
+        "neuron": 90,
+        "select_AP": 0.5977929818835341,
+        "test_AP": 0.5475216046037373,
+        "test_AUROC": 0.8509280346052661,
+        "test_Rprec": 0.524847382842046
+       }
+      ],
+      "cf_test_AP": 0.5726572932436358,
+      "cf_test_AUROC": 0.8559347983565738,
+      "cf_test_Rprec": 0.5438790664163906,
+      "mean_half_best": 90,
+      "mean_half_best_AP": [
+       0.5475216046037373,
+       0.5977929818835341
+      ],
+      "mean_half_best_AUROC": [
+       0.8509280346052661,
+       0.8609415621078815
+      ],
+      "mean_half_best_firing": 0.6951069182389937
+     },
+     "auroc_all": [
+      {
+       "neuron": 90,
+       "test_AUROC": 0.8609415621078815,
+       "test_AP": 0.5977929818835341
+      },
+      {
+       "neuron": 90,
+       "test_AUROC": 0.8509280346052661,
+       "test_AP": 0.5475216046037373
+      }
+     ]
+    },
+    "groom_any": {
+     "128": {
+      "dirs": [
+       {
+        "select_half": 0,
+        "neuron": 90,
+        "select_AP": 0.7829874797483753,
+        "test_AP": 0.7870528096760028,
+        "test_AUROC": 0.8893429828655788,
+        "test_Rprec": 0.7459371798244164
+       },
+       {
+        "select_half": 1,
+        "neuron": 90,
+        "select_AP": 0.7870528096760028,
+        "test_AP": 0.7829874797483753,
+        "test_AUROC": 0.8904709758165905,
+        "test_Rprec": 0.7403067048410337
+       }
+      ],
+      "cf_test_AP": 0.7850201447121891,
+      "cf_test_AUROC": 0.8899069793410846,
+      "cf_test_Rprec": 0.7431219423327251,
+      "mean_half_best": 90,
+      "mean_half_best_AP": [
+       0.7829874797483753,
+       0.7870528096760028
+      ],
+      "mean_half_best_AUROC": [
+       0.8904709758165905,
+       0.8893429828655788
+      ],
+      "mean_half_best_firing": 0.6951069182389937
+     },
+     "256": {
+      "dirs": [
+       {
+        "select_half": 0,
+        "neuron": 90,
+        "select_AP": 0.7829874797483753,
+        "test_AP": 0.7870528096760028,
+        "test_AUROC": 0.8893429828655788,
+        "test_Rprec": 0.7459371798244164
+       },
+       {
+        "select_half": 1,
+        "neuron": 90,
+        "select_AP": 0.7870528096760028,
+        "test_AP": 0.7829874797483753,
+        "test_AUROC": 0.8904709758165905,
+        "test_Rprec": 0.7403067048410337
+       }
+      ],
+      "cf_test_AP": 0.7850201447121891,
+      "cf_test_AUROC": 0.8899069793410846,
+      "cf_test_Rprec": 0.7431219423327251,
+      "mean_half_best": 90,
+      "mean_half_best_AP": [
+       0.7829874797483753,
+       0.7870528096760028
+      ],
+      "mean_half_best_AUROC": [
+       0.8904709758165905,
+       0.8893429828655788
+      ],
+      "mean_half_best_firing": 0.6951069182389937
+     },
+     "1024": {
+      "dirs": [
+       {
+        "select_half": 0,
+        "neuron": 90,
+        "select_AP": 0.7829874797483753,
+        "test_AP": 0.7870528096760028,
+        "test_AUROC": 0.8893429828655788,
+        "test_Rprec": 0.7459371798244164
+       },
+       {
+        "select_half": 1,
+        "neuron": 90,
+        "select_AP": 0.7870528096760028,
+        "test_AP": 0.7829874797483753,
+        "test_AUROC": 0.8904709758165905,
+        "test_Rprec": 0.7403067048410337
+       }
+      ],
+      "cf_test_AP": 0.7850201447121891,
+      "cf_test_AUROC": 0.8899069793410846,
+      "cf_test_Rprec": 0.7431219423327251,
+      "mean_half_best": 90,
+      "mean_half_best_AP": [
+       0.7829874797483753,
+       0.7870528096760028
+      ],
+      "mean_half_best_AUROC": [
+       0.8904709758165905,
+       0.8893429828655788
+      ],
+      "mean_half_best_firing": 0.6951069182389937
+     },
+     "auroc_all": [
+      {
+       "neuron": 90,
+       "test_AUROC": 0.8893429828655788,
+       "test_AP": 0.7870528096760028
+      },
+      {
+       "neuron": 90,
+       "test_AUROC": 0.8904709758165905,
+       "test_AP": 0.7829874797483753
+      }
+     ]
+    }
+   }
+  }
+ }
+}
