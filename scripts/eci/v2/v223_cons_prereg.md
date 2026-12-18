@@ -72,3 +72,12 @@ Recommendation criterion (declared): among C1-C6, the rule with the most kept v2
 subject to (i) mean kept per null page <= 0.25 in every spec (v1 and v2), (ii) the v2 mice odour positive control
 (#67, NES mean activation budget 256 transitions) kept in >= 6 of 8 transitions. Ties -> the simpler rule. The ants /
 frogs / tadpole confounds (v2.21) are untouched by any rule here: an exchangeable null cannot see them.
+
+## Amendment A1 (2026-12-18, written AFTER the exchangeable-null results, BEFORE the shared null below is computed)
+Reason: in mice the sibling contrasts share pools (het vs wt: the same 72 pools at all 6 stages; transitions: the same
+36 pools of a genotype in 1->2, 2->3, 4->5, 5->6). Independent permutations per contrast break any pool-level
+idiosyncrasy (camera period, body size, a "weird" pool) that persists across stages, so the exchangeable null of
+Section 3 is too lenient for C3 (sibling) and C5 in mice. Added null (mice v1 and v2 only): 20 pool-shared null pages,
+genotype labels permuted once over pools and applied to all 6 stages; each pool's sign flip drawn once per genotype and
+applied to all 4 transitions of that genotype; shared across readouts and budgets as before. Criterion (i) of Section 3
+must also hold under this null for mice. No other change.
