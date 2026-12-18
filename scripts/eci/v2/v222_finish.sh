@@ -12,7 +12,7 @@ S=results/vision/eci_atlas_v222/site
 if [ "${MODE:-page}" = page ]; then
   rm -rf atlas/draft_v222_explorer
   ATLAS_SITE=$S ATLAS_LIVE_SITE=results/vision/eci_atlas_v220/site ATLAS_DRAFT=atlas/draft_v222_explorer \
-  ATLAS_V222_BOX=$S/v222_box.json ATLAS_COMMIT=$(git rev-parse HEAD) python scripts/eci/v2/v2f_explorer_page.py
+  ATLAS_V222_BOX=$S/v222_box.json ATLAS_COMMIT=${ATLAS_COMMIT:?pass ATLAS_COMMIT at submission} python scripts/eci/v2/v2f_explorer_page.py
   ATLAS_V2F_NES=results/vision/eci_v220/nes ATLAS_V1_NES=results/vision/eci_v220/nes \
   ATLAS_V1_RES=results/vision/eci_atlas_v222/res ATLAS_V222_RULES=results/vision/eci_v222/rules \
   python scripts/eci/v2/v2f_explorer_check.py --site $S

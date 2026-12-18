@@ -87,7 +87,12 @@ def main():
     (OUT / 'index.html').write_text(page)
     n_scripts, bad = node_check(page, OUT)
     lm = json.loads(LIVE_MAN.read_text())
-    live_files = dict(lm['version_files'])
+    if 'version_files' in lm:
+        live_files = dict(lm['version_files'])
+    else:  # a snapshot written from a draft manifest (v2.20 on): the live version = its added + kept + box files
+        live_files = {**lm['files_to_add_or_replace'], **lm['files_kept_from_live (same name and size)'],
+                      **lm['v2f_box_images_kept_live']}
+        assert len(live_files) == lm['version_total_files'], (len(live_files), lm['version_total_files'])
     live_files.update(lm.get('live_version_file_packs', {}))
     # the frozen-v2 box images (published with versions 65 / 66 by scripts/eci/v2/v2freeze_page.py; not in atlas/manifest.json)
     fm = json.loads((REPO / 'atlas/draft_v2_frozen/manifest.json').read_text())['files']
