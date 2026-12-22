@@ -160,7 +160,8 @@ def cmd_run(a):
         box = arena_box(row, k)
         cy, cx = odour_corner_turned(row, k)
         rng = np.random.default_rng(vi + 2231)
-        starts = np.sort(rng.choice(np.arange(4, T - 4 - a.bl), a.nb, replace=False))
+        # sample non-overlapping blocks of length a.bl so frames are strictly increasing and never double-counted
+        starts = np.sort(rng.choice(np.arange(4, T - 4 - a.bl, a.bl), a.nb, replace=False))
         for i0 in starts:
             i0 = int(i0)
             i1 = i0 + a.bl
