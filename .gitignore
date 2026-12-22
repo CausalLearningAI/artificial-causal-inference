@@ -46,3 +46,5 @@ slurm-*.out
 .vscode/
 .idea/
 atlas/draft_*/v2t/
+atlas/draft_*/v2f/
+atlas/draft_*/assets/
