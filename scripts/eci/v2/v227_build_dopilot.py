@@ -314,11 +314,14 @@ def patch_html():
     assert s.count(old_stchip) == 1, f'stChip count={s.count(old_stchip)}'
     s = s.replace(old_stchip, NEW_STCHIP)
 
-    # 3. Drop 'v2 (frozen)' -> 'v2' in UI model display strings
+    # 3. Drop all 'v2 (frozen)' / 'frozen' wording -> 'v2' in UI display strings & tooltips
     for a, b in [
         ("online:'v1', new:'v2 (frozen)'", "online:'v1', new:'v2'"),
         ("<th>v1 (deployed)</th><th>v2 (frozen)</th>", "<th>v1 (Oct 22)</th><th>v2</th>"),
         ("['online','v1'], ['new','v2 (frozen)']", "['online','v1'], ['new','v2']"),
+        ("v2 = frozen 2026-12-16 (PREDk16, tag eci-v2.0)", "v2 = PREDk16"),
+        ("the same frozen v2 SAE", "the same v2 SAE"),
+        ("from the frozen-v2 notes or a measured test", "from the v2 notes or a measured test"),
     ]:
         assert s.count(a) == 1, (a, s.count(a))
         s = s.replace(a, b)
