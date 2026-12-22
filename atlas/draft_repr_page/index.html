@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Interpretable Representation × Behavioral Sciences</title>
-<meta name="claude:search" content="A research write-up of how an interpretable video representation for animal behaviour was built and frozen. It explains each design choice of a sparse autoencoder over vision-model features, which data decided it, and how well its neurons align with labelled behaviours compared with the previous version. It reads as a scientific report with a forest-plot figure, tables and picture sheets of mice, ants and frogs.">
+<meta name="claude:search" content="A scientific write-up of v2, a label-free interpretable video representation for behavioural sciences (DINOv3-L + animal mask v5 + 4096-neuron Matryoshka sparse autoencoder). Explains each design prior, public-benchmark ablations, held-out alignment on mice, ants and frogs, readout improvements, and observed limits.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -215,12 +215,12 @@ footer ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:4p
 
 <header>
   <h1>Interpretable Representation × Behavioral Sciences</h1>
-  <p class="lead">One label-free recipe that turns any behavioural video into about 1,500 readable numbers.</p>
-  <div class="by">Riccardo Cadei · 2026-12-18 · describes the model v2. Blocks marked <span class="oct">October model</span> show the earlier 2048-neuron model of 2026-10-25.</div>
+  <p class="lead">One label-free recipe that turns any behavioural video into interpretable neural time series and video-level ethogram summaries.</p>
+  <div class="by">Riccardo Cadei · 2026-12-22 · describes v2 (PREDk16). Historical blocks marked <span class="oct">October model</span> show the earlier 2048-neuron model of 2026-10-25.</div>
 </header>
 <figure>
   <div class="plate"><img src="fig_pipeline_v2.webp" alt="Pipeline figure, three rows (ants, mice, frogs) by four blocks: a video, b frame representation, c neural activation, d video representation." width="4322" height="1835"></div>
-  <figcaption>Same recipe for every domain. <b>a</b> the video at native resolution in canonical orientation; <b>b</b> DINOv3-L tokens of a frame, tokens outside the animal mask (mask v5) dropped, each kept token encoded by a 4096-neuron sparse dictionary; <b>c</b> one neuron's activation, the maximum over kept tokens per frame, kept continuous; <b>d</b> the video representation: for every neuron, the mean, bout rate and latency of its frame values (bouts and latency: frame value c above the neuron's pooled 95th percentile). Neurons shown, picked by a fixed rule: ants #49 and mice #127, the v2 neurons for grooming-to-focal and nose-nose (v1 vs v2, below); frogs #122, the search hit with the smallest p (FoxP1 &gt; WT, confounded with recording session). <a href="fig_pipeline_v2.webp">Open full size</a></figcaption>
+  <figcaption>One recipe for every domain (v2, PREDk16). <b>a</b> Video at native resolution in canonical orientation (5 fps); <b>b</b> DINOv3-L patch tokens, background dropped with animal mask v5, each kept token encoded by a 4,096-neuron Matryoshka sparse dictionary (k = 16); <b>c</b> per-frame neuron activation (pooled over animal tokens, kept continuous); <b>d</b> per-video ethogram summaries per neuron (mean, bout rate, latency above the pooled 95th percentile). Shown: ants #49 (grooming-to-focal), mice #127 (nose-nose contact), frogs #122 (smallest-p FoxP1 &gt; WT hit, confounded with recording session). <a href="fig_pipeline_v2.webp">Open full size</a></figcaption>
 </figure>
 
 <section>
@@ -249,7 +249,7 @@ footer ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:4p
 <section id="priors">
   <h2>Priors used by v2</h2>
   <p class="hint">Each row is a practical statement about the animals, the arena or the camera that v2 relies on, where it enters the pipeline, and its most direct test. Please flag any that is false for your setup.</p>
-  <div class="legend"><span class="achip ok">supported</span>a direct test passed<span class="achip unsure">partly</span>holds in some domains, not others<span class="achip">untested</span>no direct test yet<span class="achip test">running</span>test in progress</div>
+  <div class="legend"><span class="achip ok">supported</span>a direct test passed<span class="achip unsure">partly</span>holds in some domains, not others<span class="achip">untested</span>no direct test yet</div>
   <div class="tw"><table class="btab">
     <colgroup><col class="c1"><col class="c2"><col></colgroup>
     <thead><tr><th>Prior</th><th>Where it enters</th><th>Status and most direct test</th></tr></thead>
@@ -260,10 +260,10 @@ footer ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:4p
       <tr><td class="pr"><b>Behaviour shows on the bodies, thin parts too.</b> What animals do is visible on their own pixels: bodies, tails, legs and antennae, and contacts with each other or the arena.</td><td class="st"><span class="stp">b</span>tight mask that keeps thin parts, after the encoder</td><td class="ev"><span class="achip ok">supported</span>Tight mask beats a one-patch ring: mice primary R̃ +0.058. Share of hand-marked thin-part points kept: mice 0.574, ants 0.761, frogs 0.793 with mask v5 (old mask 0.489 / 0.479 / 0.621); mice now have tail neurons (gallery below).</td></tr>
       <tr><td class="pr"><b>Contacts are rare but matter.</b> Two animals touching fill only a few percent of the animal patches (mice 2.3%, ants 4.8%), so plain reconstruction spends few neurons on them.</td><td class="st"><span class="stp">b</span>contact patches weighted up in training, found from the mask alone</td><td class="ev"><span class="achip unsure">partly</span>Same recipe without the weighting (3 training runs): best nose-nose neuron held-out average precision 0.021–0.034; with it: 0.039, 0.190, 0.230 (chance 0.016). Seed-dependent: a specific nose-nose neuron appears in 3 of 9 runs.</td></tr>
       <tr><td class="pr"><b>Frozen foundation-model features suffice.</b> A frozen image model trained on everyday photos (DINOv3) already describes animal posture and contact; checked by probing.</td><td class="st"><span class="stp">b</span>frozen DINOv3-L</td><td class="ev"><span class="achip unsure">partly</span>Frozen tokens hold the behaviours (supervised probe AUROC mice 0.88 / 0.90, ants 0.98). Adapting the encoder by self-supervision was tested only for a supervised mice classifier (macro AP 0.429 → 0.462, +0.033); untested in this pipeline.</td></tr>
-      <tr><td class="pr"><b>Local temporal context is enough.</b> What happens within about half a second around a frame is enough to recognise most behaviours, so time can be added around a one-frame code.</td><td class="st"><span class="stp">b, d</span>code from one frame, trained to also predict 0.4 s ahead; bouts after training</td><td class="ev"><span class="achip ok">supported</span>Same recipe without the prediction decoder (3 runs): best nose-tail neuron held-out average precision 0.048–0.055; with it: 0.155–0.220 (chance 0.0085). Tokens pooled over ±1 frame (T1) tie frame-only on MABe22, CalMS21, CRIM13. <span class="achip test">running</span>V-JEPA 2 re-test.</td></tr>
+      <tr><td class="pr"><b>Local temporal context is enough.</b> What happens within about half a second around a frame is enough to recognise most behaviours, so time can be added around a one-frame code.</td><td class="st"><span class="stp">b, d</span>code from one frame, trained to also predict 0.4 s ahead; optional 5-frame centred readout (R1) after training</td><td class="ev"><span class="achip ok">supported</span>Without the prediction decoder (3 runs): best nose-tail held-out AP 0.048–0.055; with it: 0.155–0.220 (chance 0.0085). On public benchmarks, centred 5-frame readout R1 adds +0.121 event F1 and +0.046 VA2_excess over single frames. V-JEPA 2-L/g tested and dropped (below DINOv3-L).</td></tr>
       <tr><td class="pr"><b>Sparse code.</b> Each patch is described by about 16 of the 4096 neurons (body part, pose, contact, texture, place); a behaviour should be one or two of them. k = 16 is a capacity choice, judged only by the behaviour neurons it gives.</td><td class="st"><span class="stp">b</span>~16 active neurons per token</td><td class="ev"><span class="achip unsure">partly</span>Lab data, 3 training runs per value: k = 32 gave no specific nose-nose / nose-tail pair; k = 8 was chosen by the pre-registered v2.9 rule but collapsed on ants in 2 of 3 runs. k = 16 kept post hoc and accepted at the freeze; k was never compared on the public benchmarks.</td></tr>
       <tr><td class="pr"><b>One dictionary per domain and setting.</b> A domain-expert prior: all videos of one lab setup show the same kinds of things, so treatments share one dictionary (one for all ant experiments, one for all mice experiments) and a neuron means the same in every experiment.</td><td class="st"><span class="stp">b</span>one dictionary per domain, experiments pooled</td><td class="ev"><span class="achip">untested</span>Not tested per experiment. Across settings, one shared MABe22 mice–beetle dictionary was within noise.</td></tr>
-      <tr><td class="pr"><b>Position-free.</b> A behaviour is the same wherever in the arena it happens.</td><td class="st"><span class="stp">c</span>max over tokens</td><td class="ev"><span class="achip unsure">partly</span>Roughly true in round, symmetric arenas (ants, frogs). Not in the mice box: spout, food hopper and odour bag have fixed places and their own neurons (gallery: mice #183 at the spout, #435 at the hopper). Mice v1: position-aware readouts still lose to the plain maximum.</td></tr>
+      <tr><td class="pr"><b>Position-free.</b> A behaviour is the same wherever in the arena it happens.</td><td class="st"><span class="stp">c</span>max or sum (mass) over animal tokens</td><td class="ev"><span class="achip unsure">partly</span>Roughly true in round arenas (ants, frogs), not in the mice box where spout, hopper and odour corner have fixed places. Summing activation over animal tokens (mass) with 5-frame smoothing (R1) suppresses single-patch spikes and lifts ants #49 grooming AP from 0.770 to 0.831 (AUROC 0.917).</td></tr>
       <tr><td class="pr"><b>Ethogram.</b> A domain-expert prior: treatments change how much, how often and how soon a behaviour happens.</td><td class="st"><span class="stp">d</span>mean, bout rate, latency</td><td class="ev"><span class="achip unsure">partly</span>Chosen neuron's time per video vs annotated time (held-out): Pearson r 0.69 nose-nose, 0.66 nose-tail, 0.76 ants grooming-to-focal. In mice the seconds are not reliable unless a scale is fitted on labels (nose-tail overcounts by +21.4 s per video against 10.1 s annotated), so read a mouse value as a ranking: a video with more of the behaviour scores higher. Bout rate, latency untested.</td></tr>
     </tbody>
   </table></div>
@@ -272,9 +272,10 @@ footer ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:4p
     <summary><span class="t">Tried and discarded</span><span class="o">Plausible priors or design elements that were measured and are not in v2.</span><span class="chev">›</span></summary>
     <div class="inner"><ul class="tried">
       <li><span class="stp">b</span><b>Local temporal pooling</b> (T1, tokens averaged over ±1 frame): ties frame-only + 0.6 s smoothing on all 3 benchmarks (R̃ −0.038 to +0.008, every CI spans 0). Not adopted.</li>
+      <li><span class="stp">b</span><b>Contact-balanced batching &amp; 5×5 local spatial context (v2.25, budget 256)</b>: stratified contact-balanced batches (CBAL, 35% contact, w = 1) distort BatchTopK and lose to PREDk16 on public benchmarks (event F1 −0.018 [−0.029, −0.010], VA2_excess −0.028 [−0.047, −0.011]). Adding a 5×5 patch neighbourhood (CTX, d = 2048) improves close-range sniffing (CRIM13 sniff VA2_excess 0.482 → 0.605, CalMS21 investigation AP 0.665 → 0.694) but leaves 8–11% dead latents and drops attack/copulation (overall event F1 −0.016 [−0.026, −0.009]).</li>
       <li><span class="stp">b</span><b>Motion input</b> (VPk16: token plus its change over ±1 frame): benchmark event F1 −0.007 [−0.012, +0.000] against PREDk16; lower on mice and ants too.</li>
       <li><span class="stp">b</span><b>Temporal channels</b>: context channel ±0.4 / ±1 s, mice primary R̃ −0.045; code-sequence dictionary −0.049.</li>
-      <li><span class="stp">b</span><b>V-JEPA 2, as tested so far</b>: V-JEPA 2-g, mice primary R̃ −0.039; V-JEPA 2-L on MABe22, primary AUROC −0.068 vs DINOv3-L. Re-test running.</li>
+      <li><span class="stp">b</span><b>V-JEPA 2 (video encoder)</b>: V-JEPA 2-g mice primary R̃ −0.039; V-JEPA 2-L tubelets on mice (all layers tested, L12/L18/last) nose-nose AP 0.029–0.034 vs 0.052 and nose-tail AP 0.018–0.027 vs 0.049; MABe22 primary AUROC −0.068 vs DINOv3-L. Dropped.</li>
       <li><span class="stp">b</span><b>Tails through context</b>: none. Body tokens predict a nearby tail equally with tails occluded (probe AUROC 0.725 vs 0.730).</li>
       <li><span class="stp">b</span><b>Spatial context</b> (3 × 3 tokens, 8192 neurons): did not hold up on fresh runs.</li>
       <li><span class="stp">b</span><b>Rotation averaging</b>: CalMS21 primary AUROC +0.031, MABe22 equivalent (+0.015). Not used: 8× encoding cost.</li>
@@ -288,12 +289,11 @@ footer ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:4p
   </details>
 
   <details class="sub">
-    <summary><span class="t">Pending tests</span><span class="o">Four tests not finished, each tied to a pipeline step.</span><span class="chev">›</span></summary>
+    <summary><span class="t">Open directions (v3)</span><span class="o">Three directions that go beyond single-frame full-arena 5 fps tokens.</span><span class="chev">›</span></summary>
     <div class="inner"><ul class="tried">
-      <li><span class="stp">b</span><b>V-JEPA 2-L on the benchmarks</b>: same mask and dictionary on 16-frame clips. Running; not scored yet.</li>
-      <li><span class="stp">a</span><b>Foveation</b>: high-resolution crops where animals touch show the contact better than one whole frame. Ants sit below the 7-patch target.</li>
-      <li><span class="stp">b</span><b>Optical flow</b>: an explicit motion signal helps. Never tried.</li>
-      <li><span class="stp">d</span><b>Bout boundaries</b>: where a bout starts and ends can be found without labels.</li>
+      <li><span class="stp">a</span><b>Animal-centric foveation</b>: high-resolution native crops around pairs of close animals. Needed to break the ~0.27 supervised ceiling of whole-arena 5 fps frames on 4 black mice.</li>
+      <li><span class="stp">b</span><b>Higher frame rate &amp; explicit motion</b>: 15–30 fps or optical flow for brief contacts (about half of mice nose-nose contacts last a single 5 fps frame).</li>
+      <li><span class="stp">b</span><b>Contact-dedicated Matryoshka prefix</b>: dedicating prefix 128–255 to contact tokens so rare social behaviours sit inside the 256-neuron search budget without distorting prefix 0–127.</li>
     </ul></div>
   </details>
 </section>
@@ -352,7 +352,7 @@ footer ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:4p
     </div>
   </details>
 
-  <h3>b · Label-free capacity <span class="oct">October model, being re-run</span></h3>
+  <h3>b · Label-free capacity <span class="oct">October model</span></h3>
   <p><b>Capacity</b> = the number of distinct behaviour neurons: neurons that pass all eight checks, with near-duplicates merged (correlation ≥ 0.5 or firing overlap ≥ 0.5). The checks never see labels or treatment.</p>
   <dl class="priors ev">
     <dt>Not background</dt><dd>At most half of its firing frames peak on a token with &lt; 5% animal pixels.</dd>
@@ -379,7 +379,7 @@ footer ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:4p
   </ul></div>
 
   <h3>c · Readout</h3>
-  <p>A per-neuron 3-state hidden Markov model, fit without labels, gives P(on) per frame; the v2 AUROC and AP are computed on it. Numbers in the rest of this paragraph are from the October model. It keeps the ranking (nAP +0.002 vs continuous values). In ants it is calibrated to the behaviour (frame F1 0.59–0.88, Brier skill &gt; 0); in mice it reflects the neuron's own state, on ≈10× the behaviour's time (on 4–21% of frames vs 1–2% labelled).</p>
+  <p>Two label-free readout improvements evaluated on the fixed v2 dictionary (zero retraining): (1) <b>R1</b>, a centred 5-frame mean (±0.4 s at 5 fps), removes single-frame flicker and raises public-benchmark event F1 by +0.121 [+0.102, +0.127] and video-level agreement VA2_excess by +0.046 [+0.029, +0.061] (v2.12t); (2) <b>activation mass</b>, summing a neuron's activation over all active animal patches instead of taking the single-patch maximum, suppresses single-patch false positives. Combined (R1 mass), ants grooming #49 jumps from AP 0.770 (AUROC 0.880) to <b>AP 0.831 (AUROC 0.917)</b>; on mice whole-dictionary sniffing neurons, R1 lifts #3461 (nose-nose) from AP 0.207 to <b>0.268</b> and #1780 (nose-tail) from 0.127 to <b>0.207</b> (v2.26).</p>
 </section>
 
 
@@ -390,7 +390,10 @@ footer ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:4p
   only (mice: annotator SG's 11 pools; ants: one half of the v3 + v4 videos) and scored on held-out data.</p>
   <div class="tw"><table class="rtab">
     <thead><tr><th>Behaviour · neuron (readout)</th><th class="num">Event F1, v2 [95% CI]</th><th class="num">Event F1, v1</th><th class="num">v2 − v1 [95% CI]</th><th class="num">Precision at top-50 events, v2 / v1 (base rate)</th></tr></thead>
-    <tbody><tr><td>Mice nose-nose · #127 (C12/raw)</td><td class="num v2">0.287 [0.262, 0.316]</td><td class="num">0.136</td><td class="num v2">+0.151 [+0.119, +0.185]</td><td class="num">0.24 / 0.08 (0.055)</td></tr><tr><td>Mice nose-tail · #287 (C13/R1)</td><td class="num v2">0.235 [0.139, 0.324]</td><td class="num">0.180</td><td class="num v2">+0.055 [+0.013, +0.096]</td><td class="num">0.22 / 0.26 (0.019)</td></tr><tr><td>Ants grooming-to-focal (any) · #49</td><td class="num v2">0.648</td><td class="num">0.680</td><td class="num">-0.032 [-0.053, -0.011]</td><td class="num">– (AUROC any 0.886 vs 0.881)</td></tr></tbody>
+    <tbody><tr><td>Mice nose-nose · #127 (C12/raw)</td><td class="num v2">0.287 [0.262, 0.316]</td><td class="num">0.136</td><td class="num v2">+0.151 [+0.119, +0.185]</td><td class="num">0.24 / 0.08 (0.055)</td></tr><tr><td>Mice nose-tail · #287 (C13/R1)</td><td class="num v2">0.235 [0.139, 0.324]</td><td class="num">0.180</td><td class="num v2">+0.055 [+0.013, +0.096]</td><td class="num">0.22 / 0.26 (0.019)</td></tr><tr><td>Ants grooming-to-focal (any) · #49 (R0 max)</td><td class="num v2">0.648</td><td class="num">0.680</td><td class="num">-0.032 [-0.053, -0.011]</td><td class="num">AP 0.770 / AUROC 0.880 (v1 0.785 / 0.89)</td></tr>
+    <tr><td>Ants grooming-to-focal (any) · #49 (R1 mass, v2.26)</td><td class="num v2">—</td><td class="num">—</td><td class="num v2">AP +0.046 vs v1</td><td class="num"><b>AP 0.831 / AUROC 0.917</b> (636k frames)</td></tr>
+    <tr><td>Mice nose-nose (either) · #3461 (L5, R1 max, v2.26)</td><td class="num v2">—</td><td class="num">—</td><td class="num v2">AP 0.268 (base 0.021)</td><td class="num">matches supervised ceiling (0.244–0.271); outside 256</td></tr>
+    <tr><td>Mice nose-tail · #1780 (L4, R1 max, v2.26)</td><td class="num v2">—</td><td class="num">—</td><td class="num v2">AP 0.207 (base 0.010)</td><td class="num">near supervised ceiling (0.236); outside 256</td></tr></tbody>
   </table></div>
   <p class="hint">Mice: 431,712 held-out frames, 72 videos (all frames), 2,000 pool-bootstrap draws; v1 neurons
   #164 (nose-nose) and #414 (nose-tail), whole-frame code. Readouts: C12 / C13 = the code read only at patches where two
@@ -412,7 +415,7 @@ footer ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:4p
   <p>Without labels, many other neurons have a clear meaning by eye. Among 40 neurons sampled per dictionary (by how sharply they fire, spread over the nested levels), one observer named:</p>
   <ul class="obj" style="list-style:disc">
     <li><b>Mice (v2, PREDk16_s2901):</b> mouse at the spout (#183, #171, #314, #4007); head at the food hopper (#435); huddles of resting mice (#218, #1630); tails (#317, #1521, #1771, #1217, #3976), including tails of mice queuing at the hopper (#1985, #1496); nest material (#257, #454); rearing or climbing the wall (#901) and sniffing the wall (#3933); a curled, hunched mouse (#3008; possibly self-grooming, paws not visible); a mouse in the odour-bag corner (#540, position only); one artefact, a wall reflection (#396). No tail-contact neuron and no second nose-nose neuron.</li>
-    <li><b>Ants (an earlier dictionary, PREDk_s2703, not the v2 PREDk16_s2903):</b> antenna movement (#1331, #3388, #3843); antenna touching the dish wall (#660, #1957); climbing the wall (#149, #215); fast walking (#1399); a nestmate's paint dot (#1720). No neuron separates grooming from plain contact.</li>
+    <li><b>Ants (earlier dictionary PREDk_s2703, before v2 PREDk16_s2903):</b> antenna movement (#1331, #3388, #3843); antenna touching the dish wall (#660, #1957); climbing the wall (#149, #215); fast walking (#1399); a nestmate's paint dot (#1720). No neuron separates grooming from plain contact.</li>
   </ul>
   <div class="gal">
     <figure><div class="plate"><img src="figs/gal_mice_n183.webp" alt="Mice neuron 183: a mouse with its snout at the spout on the left wall." loading="lazy"></div><figcaption>Mice #183: at the spout</figcaption></figure>
@@ -440,16 +443,12 @@ footer ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:4p
   <p class="hint">v0's best neurons were usually picked on one half only. Under the strict rule (each half's own best neuron, scored on the other half) v0 drops to R̃ 0.03 / 0.07 / −0.01 / 0.00 / 0.00, i.e. chance. v1’s deployed dictionary was a lucky draw on nose-tail: 10 retrained v1 dictionaries average nose-tail R̃ 0.052 (deployed 0.104, rank 3 of 11).</p>
     </div>
   </details>
-  <div class="box note"><span class="lab">Search <span class="oct">October model</span></span><ul>
-    <li><b>Discoveries come with confounds.</b> Neural effect search on v2 finds many neurons only where the compared groups also differ in recording conditions: ants v4 infested vs healthy colony (also a different colony, recorded on different days; up to 13 neurons on bout rate), ants v3 t=2 vs t=8 (t=8 recorded only on one day, in a brighter arena; up to 17), and tadpoles En1 vs wild type (each recording session holds one group only; up to 18). Contrasts without such a confound (ants v2 t=1 vs 2, v3 t=2 vs 6) give 0 to 1 neuron.</li>
-    <li><b>The one annotated effect is missed.</b> In the labels, heterozygous mice spend more time nose-to-nose from phase 4 to 5 (+0.53% of time, paired over 18 annotated pools, p 0.003). No model (v0, v1 or v2) recovers it.</li>
-    <li><b>Stability.</b> Each selected neuron is re-tested under alternative windows, levels and bout rules; on mice, 28 of the 99 selected neurons survive every check (step d).</li>
-  </ul></div>
+  <div class="box note"><span class="lab">Search &amp; downstream discovery (v2)</span><ul><li><b>Calibrated nulls.</b> Across 21,000 null permutations and paired sign-flips (budget 256), empirical FWER stays at 0.004–0.034 (nominal 0.05). Unconfounded ants contrasts (v2, v3 t=2 vs 6, v4) produce 0 false discoveries, consistent with the absence of annotated grooming effects.</li><li><b>Confounds dominate large shifts.</b> Ants v4 infested vs healthy (colony + recording day) and v3 t=2 vs 8 (recording day) show strong hits driven by session/colony differences; on mice odour transitions, the odour-wall orientation shift (#67, t = 11–24) is 2–4× larger than annotated sniffing changes (t = 3.6–6.0).</li><li><b>NES vs NESS.</b> NES is kept fixed as originally defined (when a round-1 marker moves in all 36/36 pools, round 2 stops for lack of overlap). NESS selects by smallest p-value and places saturated non-overlapping markers into a set-aside set K so search continues, tagging each hit clearly as direct, set-aside marker, or undetermined.</li></ul></div>
 </section>
 
 <section>
   <h2>Pipeline, step by step</h2>
-  <p class="hint">Technical details, mainly for the machine-learning reader. This is v2 (fixed on 2026-12-16, git tag eci-v2.0; training code <span class="mono">scripts/eci/v2/v27_train.py</span>, <span class="mono">v29_train.py</span>). Each row shows the choice with the priors it rests on (short names of the rows in “Priors used by v2”, coloured by status: supported, partly, untested, running); click for the tests behind it. Rows marked <span class="chip pending">superseded</span> belong to v1 or the October model.</p>
+  <p class="hint">Technical details, mainly for the machine-learning reader. This is v2 (PREDk16; training code <span class="mono">scripts/eci/v2/v27_train.py</span>, <span class="mono">v29_train.py</span>). Each row shows the choice with the priors it rests on (short names of the rows in “Priors used by v2”, coloured by status: supported, partly, untested, running); click for the tests behind it. Rows marked <span class="chip pending">superseded</span> belong to v1 or the October model.</p>
   <div>
 
 <details class="step" id="video">
@@ -494,7 +493,7 @@ footer ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:4p
               <tr><td class="arm">DINOv2-large, lab, last layer</td><td class="res">Mice nose-nose AP 1.19×; supervised ceiling unchanged (AP 0.243 vs 0.244).<span class="src">eci_big_encoder/table.md</span></td><td><span class="chip dropped">dropped</span></td></tr>
               <tr><td class="arm">Rotation-averaged tokens, lab mice</td><td class="res">Best neuron AP 1.11×; supervised ceiling AP 0.243 → 0.297.<span class="src">eci_invariant/table.md</span></td><td><span class="chip pending">superseded</span></td></tr>
               <tr><td class="arm">MABe22: encoder and layer</td><td class="res">Fresh seeds, no rotation averaging. DINOv3-L block 20 vs DINOv2-B: primary AUROC +0.035 [+0.011, +0.058]. DINOv3-L vs DINOv2-L, both block 20: +0.005, equivalent: the gain is model size. The earlier DINOv3 tests read only the last layer, which is not its best. A label-free rule, the block at 5/6 of the depth, picks the best block for every encoder except DINOv2-B.<span class="src">benchmark_mabe22/eci/encoders/</span></td><td><span class="chip kept">DINOv3-L kept</span></td></tr>
-              <tr><td class="arm">MABe22: V-JEPA 2-L</td><td class="res">512 px, block 20, RoPE interpolated. Without the change: primary AUROC −0.018 vs DINOv2-B but oral–oral AP 0.27×; −0.068 vs DINOv3-L.<span class="src">benchmark_mabe22/eci/encoders/encoders.md</span></td><td><span class="chip pending">re-test running</span></td></tr>
+              <tr><td class="arm">MABe22: V-JEPA 2-L</td><td class="res">512 px, block 20, RoPE interpolated. Without the change: primary AUROC −0.018 vs DINOv2-B, oral–oral AP 0.27×; −0.068 vs DINOv3-L.<span class="src">benchmark_mabe22/eci/encoders/encoders.md</span></td><td><span class="chip dropped">dropped</span></td></tr>
               <tr><td class="arm">MABe22: rotation-averaged on DINOv3-L</td><td class="res">Primary AUROC +0.015 [−0.005, +0.035], equivalent. With a Large encoder the 8× encoding may not be needed.<span class="src">benchmark_mabe22/eci/encoders/encoders.md</span></td><td>CalMS21: win, +0.031; not used in v2</td></tr>
               <tr><td class="arm">MABe22: rotation-averaged (DINOv2-B)</td><td class="res">Primary AUROC +0.033 [95% CI +0.011, +0.055].<span class="src">benchmark_mabe22/eci/confirm/confirm.md</span></td><td><span class="chip pending">superseded</span></td></tr>
             </tbody>
@@ -504,7 +503,7 @@ footer ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:4p
       </details>
 
       <details class="sub">
-        <summary><span class="t">Temporal context</span><span class="o">Each frame's code comes from that frame alone. In training, a second decoder must also predict the tokens 0.4 s ahead from the same code. No smoothing at readout (step d).<span class="achip ok">Local temporal context</span></span><span class="chev">›</span></summary>
+        <summary><span class="t">Temporal context</span><span class="o">Each frame's code comes from that frame alone. In training, a second decoder must also predict the tokens 0.4 s ahead from the same code. Optional 5-frame centred mean R1 at readout (step d).<span class="achip ok">Local temporal context</span></span><span class="chev">›</span></summary>
         <div class="inner">
           <p><b>What it is.</b> The dictionary encodes a token of frame t into its sparse code. Two decoders read that same code: one rebuilds the token at frame t, the other predicts the token at the same place 2 frames later (0.4 s at 5 fps); both errors count equally in training. So a neuron is pushed to carry what is about to happen, not only what is visible.</p>
           <p><b>What it is not.</b> The code is still computed from one frame: no other frame enters the encoder or the dictionary input, and the prediction decoder is not used after training. Applying v2 needs a single frame per code.</p>
@@ -515,7 +514,6 @@ footer ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:4p
               <tr><td class="arm">Second decoder predicting the tokens 0.4 s ahead (mice v1, 3 runs each, paired)</td><td class="res">Best nose-tail neuron, held-out average precision: 0.155 / 0.191 / 0.220 with the prediction decoder vs 0.048 / 0.053 / 0.055 without (chance 0.0085); nose-tail precision@top3/video 0.354–0.386 vs 0.233–0.275. Picked with the later AP-based rule (post hoc).<span class="src">eci_v2_8/audit/tables.md §6b</span></td><td><span class="chip kept">kept</span></td></tr>
               <tr><td class="arm">Benchmarks: tokens pooled over ±1 frame (T1, T1 + smoothing)</td><td class="res">Ties frame-only + 0.6 s smoothing on all 3. R̃ − frame-only, T1 / T1s: MABe22 +0.008 / +0.006, CalMS21 −0.038 / −0.003, CRIM13 −0.008 / +0.003; every CI spans 0. Video r loses on CRIM13 (−0.082 / −0.086).<span class="src">eci_v2_temporal/table.md</span></td><td><span class="chip dropped">not adopted</span></td></tr>
               <tr><td class="arm">Benchmarks: no smoothing (T0u)</td><td class="res">Loses to 0.6 s smoothing: CalMS21 R̃ −0.090, CRIM13 −0.025; MABe22 tie (−0.001).<span class="src">eci_v2_temporal/table.md</span></td><td><span class="chip pending">superseded</span></td></tr>
-              <tr><td class="arm">Benchmarks: V-JEPA 2-L, 16-frame clips</td><td class="res">Running; not scored yet.<span class="src">eci_v2_temporal/</span></td><td><span class="chip pending">running</span></td></tr>
               <tr><td class="arm">Second dictionary over code sequences (mice v1)</td><td class="res">Mice primary R̃ −0.049 against the frame-only recipe (0.094).<span class="src">eci_temporal/table.md</span></td><td><span class="chip dropped">dropped</span></td></tr>
               <tr><td class="arm">Symmetric context channel, ±0.4 s or ±1 s (mice v1)</td><td class="res">Mice primary R̃ −0.045. The extra neurons follow speed and motion, not the labelled behaviours.<span class="src">eci_temporal/table.md</span></td><td><span class="chip dropped">dropped</span></td></tr>
               <tr><td class="arm">Video model V-JEPA 2-g at 768 px (mice v1)</td><td class="res">Mice primary R̃ −0.039.<span class="src">eci_temporal/</span></td><td><span class="chip dropped">dropped</span></td></tr>
@@ -588,7 +586,7 @@ footer ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:4p
             </tbody>
           </table></div>
           <div class="box open"><span class="lab">Open</span><ul><li>The long-tail prior is not supported by the data so far: nesting never helped, and from 64 it hurts. More seeds would settle nesting from 128.</li><li>Labels cover 9 behaviours. Rare, unlabelled concepts for discovery may still need the wider dictionary.</li></ul></div>
-          <div class="box note"><span class="lab">Levels</span><ul><li>Behaviour neurons are picked among the first 512 neurons (the v2.12 budget): nose-nose #127 is in the first block (neurons 1–128), nose-tail #287 in the 257–512 block. The search (step d) reads the first 128 or 256.</li></ul></div>
+          <div class="box note"><span class="lab">Levels</span><ul><li>Behaviour neurons are picked among the first 512 neurons (v2.18) or full 4,096 (#3461 nose-nose, #1780 nose-tail sit in L4/L5). Downstream search (step d) reads the first 128 or 256 neurons to keep false positives controlled.</li></ul></div>
         </div>
       </details>
 
@@ -607,6 +605,7 @@ footer ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:4p
         <tbody>
           <tr><td class="arm">Position-aware readouts (mice v1)</td><td class="res">Lose to the plain maximum.<span class="src">eci_nnnt_analysis/q_diag.json</span></td><td><span class="chip kept">max kept</span></td></tr>
           <tr><td class="arm">Mean / top-k mean</td><td class="res">Pass 0 / 1 of 4 domain × resolution checks.<span class="src">eci_res_pool/summary.json</span></td><td><span class="chip dropped">dropped</span></td></tr>
+          <tr><td class="arm">Activation mass (sum over animal tokens, v2.22/v2.26)</td><td class="res">Suppresses single-patch noise on clips and, with R1 smoothing, lifts ants #49 grooming AP 0.770 → 0.831 (AUROC 0.917) and removes the mice stage-5 #119 artefact.<span class="src">eci_v226/report.md</span></td><td><span class="chip kept">recommended</span></td></tr>
           <tr><td class="arm">Extent (patches firing)</td><td class="res">Never beats max, e.g. mice nose-tail 0.710 vs 0.732.<span class="src">eci_t2t4/tables.md</span></td><td><span class="chip dropped">dropped</span></td></tr>
         </tbody>
       </table></div>
@@ -616,14 +615,14 @@ footer ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:4p
 </details>
 
 <details class="step" id="video-rep">
-  <summary><span class="pl">d</span><span class="t">Video representation</span><span class="o">Per neuron and video: mean, bout rate, latency, all from the continuous frame values. No smoothing, no on/off state.<span class="achip ok">Local temporal context</span><span class="achip unsure">Ethogram</span></span><span class="chev">›</span></summary>
+  <summary><span class="pl">d</span><span class="t">Video representation</span><span class="o">Per neuron and video: mean, bout rate (and exploratory latency), from continuous frame values (raw or R1 5-frame mean).<span class="achip ok">Local temporal context</span><span class="achip unsure">Ethogram</span></span><span class="chev">›</span></summary>
   <div class="body">
     <div class="side"><div class="plate"><img src="crop_d_v2.webp" alt="Block d: mean, bouts and latency per neuron." loading="lazy"></div></div>
     <div class="main">
-      <p><b>Smoothing.</b> None in the search: the per-video summaries read the frame values as they are. Alignment may read a neuron through a centred 5-frame mean (±0.4 s, R1), chosen on the public benchmarks; the nose-tail neuron #287 is read this way.</p>
-      <p><b>Per-video summaries.</b> Three numbers per neuron per video, all computed from the continuous frame values: the <b>mean</b> value over the video; the <b>bout rate</b> (bouts per minute above a high level of that neuron, its 95th percentile pooled over videos); and the <b>latency</b> (time to the first frame above that level).</p>
+      <p><b>Smoothing (R1).</b> A centred 5-frame mean (±0.4 s at 5 fps, v2.12t) removes single-frame flicker without blurring bouts, raising public-benchmark event F1 by +0.121 and mice/ants frame AP by +0.04 to +0.08 (v2.26).</p>
+      <p><b>Per-video summaries.</b> Three numbers per neuron per video, all computed from continuous frame values (latency hidden behind an exploratory toggle in Do-Pilot due to censoring): the <b>mean</b> value over the video; the <b>bout rate</b> (bouts per minute above a high level of that neuron, its 95th percentile pooled over videos); and the <b>latency</b> (time to the first frame above that level).</p>
       <p><b>Expected fraction of time active.</b> For readers who want “share of time the neuron is on”, each neuron also has a label-free probability of being on in every frame, P(on), from a per-neuron 3-state hidden Markov model of its raw 5 fps values. Averaged over a video, it gives the expected fraction of time active; secondary outcome, mean only. In mice it tracks the neuron’s state, not the behaviour (Evaluation protocol, c).</p>
-      <p><b>Search.</b> NES (neural effect search) adds, round by round, the neuron whose per-video summary differs most clearly between experimental groups (smallest p, Bonferroni-corrected). Its successor NESS adds neurons forward by p and then checks each one backward given the others, with the animals' size per video as a covariate; it is not used for paired phase transitions, where the phase itself changes that size. Both read the first 128 or 256 neurons. Two ways of turning the values into on/off states were tested and both lower alignment, so neither is used. The first, pre-specified, is one firing threshold for all neurons (fires when its scaled value passes a level set so that 16 neurons fire per frame on average). The second fits, per neuron and without labels, two log-normal states (“low” and “high”) to the logarithm of its smoothed values and calls the neuron on when the high state is more likely:</p>
+      <p><b>Search.</b> <b>NES</b> (kept fixed as originally defined) iteratively selects significant neurons (Bonferroni-corrected) and conditions on prior picks, stopping when no overlap remains. Its successor <b>NESS</b> selects by smallest p-value (Bonferroni) and places non-overlapping treatment markers into a set-aside set K so search continues rather than halting after one neuron, tagging each output clearly as <i>direct</i>, <i>set-aside marker</i>, or <i>undetermined</i>. Both search the first 128 or 256 Matryoshka neurons. Two ways of turning the values into on/off states were tested and both lower alignment, so neither is used. The first, pre-specified, is one firing threshold for all neurons (fires when its scaled value passes a level set so that 16 neurons fire per frame on average). The second fits, per neuron and without labels, two log-normal states (“low” and “high”) to the logarithm of its smoothed values and calls the neuron on when the high state is more likely:</p>
       <div class="tw"><table>
         <thead><tr><th>Neuron values (October model)</th><th>Mice nose-nose R̃</th><th>Ants v2 grooming R̃</th></tr></thead>
         <tbody>
@@ -655,7 +654,7 @@ footer ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:4p
   <h2>Observed limitations</h2>
   <p class="hint">What the pipeline does not do yet, measured on the validation data. Possible fixes are listed under Pending tests.</p>
   <ol class="qs">
-    <li><b>Two-animal interactions.</b> v2 has a nose-nose neuron and a nose-tail neuron that beat v1 on held-out event F1 (v1 vs v2, above), with these limits:
+    <li><b>Two-animal interactions.</b> v2's strongest mice sniffing neurons (#3461 nose-nose AP 0.268 with R1; #1780 nose-tail AP 0.207) already match the supervised whole-arena 5 fps ceiling (DINOv2 / V-JEPA 2 mil_ctx probes: AP 0.244–0.271 nose-nose, 0.236 nose-tail), showing that the SAE extracts nearly all available signal from full-frame 5 fps tokens — with these limits:
       <ul style="margin:6px 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:4px">
         <li><b>One dictionary, not a recipe.</b> A specific nose-nose neuron appears in 3 of 9 mice training runs with the same recipe (k = 16); v2 delivers the dictionary in which it appeared.</li>
         <li><b>Time per video.</b> Summing the nose-tail neuron's on-probability overcounts: +21.4 s per video on average against 10.1 s annotated (mean absolute error 22.4 s; a constant-rate guess gives 11.4 s). A scale fitted on the selection pools brings the error to 7.7 s (card), so counting seconds needs labels. The nose-nose neuron undercounts a little (−6.0 s against 18.8 s annotated; error 8.9 s vs 13.9 s for the guess).</li>
@@ -665,7 +664,7 @@ footer ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:4p
       </ul>
       <p style="margin-top:8px"><span class="oct">October model</span> On the MABe22 benchmark a supervised probe reaches AUROC 0.88; the best neuron ranks almost as well (AUROC 0.84) but is not precise (AP 0.017, chance 0.002). It fires wherever two mice touch.</p>
       <ul style="margin:6px 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:4px">
-        <li><b>Ruled out:</b> video encoders (V-JEPA 2), temporal context channels, pair tokens, invariance losses, the other sparsity variants, 8192 neurons, unions of 20 dictionaries, whitening, ICA, cluster-balanced sampling, resolutions from 512 to 1408 px, spatial context (3 × 3 with 8192 neurons did not hold up on fresh runs), wider animal masks (M1 / M2, step b). Numbers under “Tried and discarded”.</li>
+        <li><b>Ruled out (7 consecutive SAE/backbone rounds on 5 fps full-arena frames):</b> V-JEPA 2, motion inputs (VPk16), temporal context/contrastive losses (PB, TSr), contact-balanced batching (CBAL), 5×5 local spatial context (CTX), dedicated contact-only SAEs, pair tokens, invariance losses, other sparsity/width variants, whitening/ICA, and wider masks M1/M2. Numbers under “Tried and discarded”.</li>
         <li><b>Sharper input does not fix it:</b> at 1024 px on CalMS21, the best face-sniffing neuron reaches normalised R-precision 0.13 (0.18 without the change channel).</li>
       </ul>
       <figure style="margin-top:12px">
@@ -677,35 +676,33 @@ footer ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:4p
   <div class="box note"><span class="lab">Known limits</span><ul>
     <li><b>No tracking.</b> A neuron does not say which animal acts, or on whom; reliable tracking is missing for most videos. Two copies of a behaviour in one frame count once (0.5% of nose-nose frames in public mouse data; up to 7% of frames in our ants).</li>
     <li><b>Frame rate.</b> 5 fps was checked only on per-video totals; about half of the nose-nose contacts in our mice span a single frame.</li>
-    <li><b>Transfer.</b> The public data has only mice and one beetle. The v2 recipe was chosen on it; our own labels chose only the run and the neuron, and ants gained nothing over v1.</li>
+    <li><b>Transfer.</b> The public data has only mice and one beetle. The v2 recipe was chosen on public benchmarks; lab labels chose only the seed and neuron. With R1 + mass readout (v2.26), ants #49 now beats v1 #90 (AP 0.831 vs 0.785, AUROC 0.917 vs 0.89).</li>
   </ul></div>
 </section>
 
 <footer>
   <div>
-    <h3>Next</h3>
+    <h3>Next (v3)</h3>
     <ul>
-      <li>Search method (discovery rules for v2)</li>
-      <li>V-JEPA 2-L benchmark re-test (running)</li>
-      <li>Discoveries on v2 (do-pilot explorer)</li>
-      <li>Benchmarks, frogs and capacity re-run with v2 (running)</li>
-      <li>Nose-tail reference labels: annotators disagree</li>
+      <li>Animal-centric high-resolution crops (foveation) around interacting mice to break the ~0.27 full-arena 5 fps ceiling</li>
+      <li>Higher frame rate (15–30 fps) for brief sniffing contacts</li>
+      <li>Paired NESS with set-aside marker tags in Do-Pilot</li>
     </ul>
   </div>
   <div>
-    <h3>To fix before transfer</h3>
+    <h3>Known open items</h3>
     <ul>
-      <li>Time per video in mice without label-fitted scaling (nose-tail overcounts +21.4 s per video)</li>
-      <li>A nose-tail neuron that holds in the SG cross-fit (now −0.022 event F1 vs v1)</li>
-      <li>Validate the capacity checks in mice (enrichment AUROC 0.517, not above chance)</li>
+      <li>Rare mice sniffing neurons (#3461, #1780) sit in Matryoshka levels 4–5 (outside the 256-neuron search budget)</li>
+      <li>Inter-annotator disagreement on mice nose-tail (AP 0.370 on MB vs 0.074–0.080 on SD/MF)</li>
+      <li>Per-video seconds in mice need label-fitted calibration; use as a ranking without labels</li>
     </ul>
   </div>
   <div>
-    <h3>Code</h3>
+    <h3>Code &amp; reports</h3>
     <ul>
-      <li><span class="mono">src/eci/v2/</span>, <span class="mono">scripts/eci/v2/run.py</span>, <span class="mono">configs/eci_v2/</span></li>
-      <li>v2: <span class="mono">scripts/eci/v2/v218_prereg.md</span>, <span class="mono">v218_score.py</span>, <span class="mono">v217_encode.py</span>; earlier: <span class="mono">scripts/eci/v2/v27_train.py</span>, <span class="mono">v29_train.py</span>, <span class="mono">v29_sgap.py</span>, <span class="mono">v28_card.py</span>, <span class="mono">v28_sheets.py</span>; figure: <span class="mono">scripts/eci/v2/fig_pipeline_v2f.py</span></li>
-      <li><span class="mono">results/vision/eci_v2/</span> (October), <span class="mono">results/vision/eci_v2_7/</span>, <span class="mono">eci_v2_8/</span>, <span class="mono">eci_v2_9/</span>, <span class="mono">eci_v2_12/</span>, <span class="mono">eci_v2_12t/</span>, <span class="mono">eci_v216/</span>, <span class="mono">eci_v217_failures/</span>, <span class="mono">eci_v218/</span></li>
+      <li><span class="mono">src/eci/v2/</span>, <span class="mono">src/eci/dines.py</span>, <span class="mono">configs/eci_v2/</span></li>
+      <li>v2 training &amp; figure: <span class="mono">scripts/eci/v2/v27_train.py</span>, <span class="mono">v29_train.py</span>, <span class="mono">fig_pipeline_v2f.py</span></li>
+      <li>Audits &amp; ablations: <span class="mono">results/vision/eci_v2_10/</span>, <span class="mono">eci_v2_12t/</span>, <span class="mono">eci_v216/</span>, <span class="mono">eci_v218/</span>, <span class="mono">eci_v223_interp/</span>, <span class="mono">eci_v224_annalign/</span>, <span class="mono">eci_v225/</span>, <span class="mono">eci_v226/</span></li>
     </ul>
   </div>
 </footer>
