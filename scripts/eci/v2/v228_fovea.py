@@ -25,6 +25,7 @@ import numpy as np
 import pandas as pd
 
 REPO = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'src'))
 sys.path.insert(0, str(REPO / 'scripts/eci/v2'))
 import v224_annalign as A24  # noqa: E402
@@ -218,9 +219,9 @@ def cmd_recall(args):
     log('RECALL SUMMARY:\n' + json.dumps(rec, indent=2))
 
 
-def decode_selected_frames(path, frame_indices_5fps, offset=2, step=6, fps=30.0, threads=4):
-    """Decode ONLY the selected 5-fps frame indices from native 2064x2064 video via one sequential ffmpeg select pass
-    -> dict {fi_5fps: (2064, 2064, 3) uint8}. Matches src/eci/v2/pipeline.py Series.job: s0 = offset + step * k0."""
+def decode_selected_frames(path, frame_indices_5fps, w, h, offset=2, step=6, fps=30.0, threads=4):
+    """Decode ONLY the selected 5-fps frame indices from native (w, h) video via one sequential ffmpeg select pass
+    -> dict {fi_5fps: (h, w, 3) uint8}. Matches src/eci/v2/pipeline.py Series.job: s0 = offset + step * k0."""
     fi_set = set(int(f) for f in frame_indices_5fps)
     fmin, fmax = min(fi_set), max(fi_set)
     assert all((f - fmin) % STRIDE_5FPS == 0 for f in fi_set)
@@ -234,7 +235,7 @@ def decode_selected_frames(path, frame_indices_5fps, offset=2, step=6, fps=30.0,
     cmd += ['-i', str(path), '-an', '-sn', '-vf', vf, '-fps_mode', 'passthrough',
             '-frames:v', str(n_grid), '-pix_fmt', 'rgb24', '-f', 'rawvideo', '-']
     p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    fbytes = NATIVE_S * NATIVE_S * 3
+    fbytes = int(h) * int(w) * 3
     out = {}
     for gi in range(n_grid):
         buf = p.stdout.read(fbytes)
@@ -242,10 +243,10 @@ def decode_selected_frames(path, frame_indices_5fps, offset=2, step=6, fps=30.0,
             break
         fi = fmin + gi * STRIDE_5FPS
         if fi in fi_set:
-            out[fi] = np.frombuffer(buf, np.uint8).reshape(NATIVE_S, NATIVE_S, 3).copy()
+            out[fi] = np.frombuffer(buf, np.uint8).reshape(int(h), int(w), 3).copy()
     _, err = p.communicate()
     if p.returncode != 0 or len(out) != len(fi_set):
-        raise RuntimeError(f'decode {path} s0={s0}: got {len(out)}/{len(fi_set)} frames, rc={p.returncode}, err={err.decode()[-300:]}')
+        raise RuntimeError(f'decode {path} s0={s0} ({w}x{h}): got {len(out)}/{len(fi_set)} frames, rc={p.returncode}, err={err.decode()[-300:]}')
     return out
 
 
@@ -291,8 +292,19 @@ def cmd_extract(args):
     enc = Encoder(dev)
     t1_checked = set()  # check both k_rot==0 and k_rot>0!
 
-    # Pre-allocate output arrays for all 2 * len(cdf) oriented crops (theta and theta + pi)
-    n_c = len(cdf)
+    # Optional sharding: --shard i/N splits the 144 videos into N contiguous shards for parallel GPU extraction
+    vids_all = list(cdf.groupby('obs', sort=False))
+    if args.shard:
+        si, sn = (int(x) for x in args.shard.split('/'))
+        vids = vids_all[si::sn]
+        out_npz = BEE / f'crops_384_s{si}of{sn}.npz'
+        log(f'shard {si}/{sn}: {len(vids)}/{len(vids_all)} videos -> {out_npz}')
+    else:
+        si, sn = 0, 1
+        vids = vids_all
+        out_npz = BEE / 'crops_384.npz'
+
+    n_c = sum(len(g) for _, g in vids)
     Z_ctr = np.empty((2 * n_c, 1024), np.float16)
     Z_lft = np.empty((2 * n_c, 1024), np.float16)
     Z_rgt = np.empty((2 * n_c, 1024), np.float16)
@@ -307,13 +319,12 @@ def cmd_extract(args):
     m_lft = torch.from_numpy(((rr >= 4) & (rr <= 19) & (cc >= 2) & (cc <= 11)).ravel()).to(dev)
     m_rgt = torch.from_numpy(((rr >= 4) & (rr <= 19) & (cc >= 12) & (cc <= 21)).ravel()).to(dev)
 
-    # Collect montage samples (T0 visual check: 12 nn, 6 nt, 6 other)
+    # Collect montage samples on shard 0 (T0 visual check: 12 nn, 6 nt, 6 other)
     nn_rows = set(df.index[(df['Y_nn'] > 0) | (df['Y_np'] > 0)])
     nt_rows = set(df.index[df['Y_nt'] > 0])
     mont = {'nn': [], 'nt': [], 'other': []}
 
     scale = NATIVE_S / float(G)  # 32.25 native px per 64-grid cell
-    vids = list(cdf.groupby('obs', sort=False))
     t0 = time.time()
     cursor = 0
 
@@ -322,12 +333,14 @@ def cmd_extract(args):
         v = plan[obs]
         assert not v.get('hflip', 0), f'unexpected hflip in mice video {obs}'
         fis = sorted(g['frame_idx'].unique())
-        imgs = decode_selected_frames(v['path'], fis, offset=int(v.get('offset', 2)), threads=4)
+        w, h = int(v['probe']['w']), int(v['probe']['h'])
+        imgs = decode_selected_frames(v['path'], fis, w=w, h=h, offset=int(v.get('offset', 2)), threads=5)
         return obs, g, imgs
 
-    with ThreadPoolExecutor(6) as ex:
-        futs = [ex.submit(prep_vid, vids[i]) for i in range(min(6, len(vids)))]
-        nxt = 6
+    par = 3
+    with ThreadPoolExecutor(par) as ex:
+        futs = [ex.submit(prep_vid, vids[i]) for i in range(min(par, len(vids)))]
+        nxt = par
         for vi in range(len(vids)):
             obs, g, imgs = futs[0].result()
             futs.pop(0)
@@ -346,8 +359,9 @@ def cmd_extract(args):
                 if rot_bucket not in t1_checked:
                     if verify_t1_decode(enc, img_t, obs, int(fi), k_rot) is not None:
                         t1_checked.add(rot_bucket)
-                xs = gf['x64'].values * scale
-                ys = gf['y64'].values * scale
+                H_rot, W_rot = img_t.shape[1], img_t.shape[2]
+                xs = gf['x64'].values * (W_rot / float(G))
+                ys = gf['y64'].values * (H_rot / float(G))
                 th = gf['theta'].values
                 frows = gf['frame_row'].values
                 # Symmetrize 180 deg: (theta, theta + pi)
@@ -380,32 +394,33 @@ def cmd_extract(args):
                 Z_all[cursor + b0: cursor + b1] = toks.mean(1).half().cpu().numpy()
             C_frow[cursor: cursor + m_vid] = all_fr
             cursor += m_vid
-            if vi % 12 == 0 or vi == len(vids) - 1:
+            if vi % 3 == 0 or vi == len(vids) - 1:
                 el = time.time() - t0
-                log(f'extract {vi + 1}/{len(vids)} vids, {cursor:,}/{2 * n_c:,} crops ({cursor / max(el, 1):.0f} crops/s, {el:.0f}s)')
+                log(f'extract s{si}/{sn} {vi + 1}/{len(vids)} vids, {cursor:,}/{2 * n_c:,} crops ({cursor / max(el, 1):.0f} crops/s, {el:.0f}s)')
 
     assert cursor == 2 * n_c
-    np.savez(BEE / 'crops_384.npz', Z_ctr=Z_ctr, Z_lft=Z_lft, Z_rgt=Z_rgt, Z_all=Z_all, frame_row=C_frow)
-    log(f'saved {BEE / "crops_384.npz"} ({cursor:,} oriented crops)')
+    np.savez(out_npz, Z_ctr=Z_ctr, Z_lft=Z_lft, Z_rgt=Z_rgt, Z_all=Z_all, frame_row=C_frow)
+    log(f'saved {out_npz} ({cursor:,} oriented crops)')
 
-    # Save T0 visual montage (4 rows x 6 cols)
-    import matplotlib
-    matplotlib.use('Agg')
-    import matplotlib.pyplot as plt
-    tiles = mont['nn'][:12] + mont['nt'][:6] + mont['other'][:6]
-    fig, axes = plt.subplots(4, 6, figsize=(15, 10), dpi=130)
-    for ax, (im, ttl) in zip(axes.ravel(), tiles):
-        ax.imshow(im)
-        ax.axhline(S_CROP / 2, color='yellow', lw=0.6, alpha=0.5)
-        ax.axvline(S_CROP / 2, color='yellow', lw=0.6, alpha=0.5)
-        ax.set_title(ttl, fontsize=7.5)
-        ax.axis('off')
-    for ax in axes.ravel()[len(tiles):]:
-        ax.axis('off')
-    fig.suptitle('T0 Visual Check: Native 2064px -> 384px Egocentric Pair Crops (horizontal pair axis, contact at crosshair)', fontsize=11)
-    fig.tight_layout()
-    fig.savefig(OUT / 'T0_crops_montage.jpg', dpi=130, bbox_inches='tight')
-    log(f'saved {OUT / "T0_crops_montage.jpg"} ({len(tiles)} crops)')
+    if si == 0:
+        # Save T0 visual montage (4 rows x 6 cols)
+        import matplotlib
+        matplotlib.use('Agg')
+        import matplotlib.pyplot as plt
+        tiles = mont['nn'][:12] + mont['nt'][:6] + mont['other'][:6]
+        fig, axes = plt.subplots(4, 6, figsize=(15, 10), dpi=130)
+        for ax, (im, ttl) in zip(axes.ravel(), tiles):
+            ax.imshow(im)
+            ax.axhline(S_CROP / 2, color='yellow', lw=0.6, alpha=0.5)
+            ax.axvline(S_CROP / 2, color='yellow', lw=0.6, alpha=0.5)
+            ax.set_title(ttl, fontsize=7.5)
+            ax.axis('off')
+        for ax in axes.ravel()[len(tiles):]:
+            ax.axis('off')
+        fig.suptitle('T0 Visual Check: Native 2064px -> 384px Egocentric Pair Crops (horizontal pair axis, contact at crosshair)', fontsize=11)
+        fig.tight_layout()
+        fig.savefig(OUT / 'T0_crops_montage.jpg', dpi=130, bbox_inches='tight')
+        log(f'saved {OUT / "T0_crops_montage.jpg"} ({len(tiles)} crops)')
 
 
 def frame_max_from_crops(crop_scores, crop_frows, n_frames):
@@ -557,14 +572,22 @@ def cmd_eval(args):
     for k_ in ('v2_bud256_R0', 'v2_bud256_R1', 'v2_L4L5_R0', 'v2_L4L5_R1'):
         log(f'  {k_}: ' + ', '.join(f'{b} AP={res["models"][k_][b]["cf_AP"]:.4f}' for b in labs))
 
-    # 2. Load FOVEA crop vectors
-    Z = np.load(BEE / 'crops_384.npz')
-    frows = Z['frame_row'].astype(np.int64)
-    Z_ctr = Z['Z_ctr'].astype(np.float32)
-    Z_lft = Z['Z_lft'].astype(np.float32)
-    Z_rgt = Z['Z_rgt'].astype(np.float32)
-    Z_all = Z['Z_all'].astype(np.float32)
+    # 2. Load FOVEA crop vectors (either single crops_384.npz or concatenated shards crops_384_s*of*.npz)
+    if (BEE / 'crops_384.npz').exists():
+        z_files = [BEE / 'crops_384.npz']
+    else:
+        z_files = sorted(BEE.glob('crops_384_s*of*.npz'))
+    assert z_files, f'no crops_384*.npz found in {BEE}'
+    log(f'loading {len(z_files)} crop file(s): {[p.name for p in z_files]}')
+    zs = [np.load(p) for p in z_files]
+    frows = np.concatenate([z['frame_row'].astype(np.int64) for z in zs])
+    Z_ctr = np.concatenate([z['Z_ctr'].astype(np.float32) for z in zs], axis=0)
+    Z_lft = np.concatenate([z['Z_lft'].astype(np.float32) for z in zs], axis=0)
+    Z_rgt = np.concatenate([z['Z_rgt'].astype(np.float32) for z in zs], axis=0)
+    Z_all = np.concatenate([z['Z_all'].astype(np.float32) for z in zs], axis=0)
+    del zs
     Z_3k = np.concatenate([Z_ctr, Z_lft, Z_rgt], axis=1)
+    log(f'loaded {len(frows):,} oriented crops ({Z_3k.shape})')
 
     # Supervised ceiling probes (pool-grouped 2-fold CV)
     for nm, Xc in [('probe_fovea_all1k', Z_all), ('probe_fovea_ctr1k', Z_ctr), ('probe_fovea_3zone3k', Z_3k)]:
@@ -631,6 +654,7 @@ def cmd_eval(args):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('step', choices=('recall', 'extract', 'eval'))
+    ap.add_argument('--shard', default=None, help='optional shard i/N for extract (e.g. 0/4)')
     a = ap.parse_args()
     {'recall': cmd_recall, 'extract': cmd_extract, 'eval': cmd_eval}[a.step](a)
 
