@@ -118,6 +118,10 @@ V2F_NESS = {'v2f_mice': 'mice', 'v2f_ants': 'ants_eci30', 'v2f_frogs': 'frogs', 
 V2F_TAG = {'v2f_mice': 'v2fmice', 'v2f_ants': 'v2fants', 'v2f_frogs': 'v2ffrogs', 'v2f_frogs_tad': 'v2ftad'}
 # the frozen behaviour neurons (D11) always get clips: mice nose-nose #127, nose-tail #287; ants grooming #49; frogs #122
 V2F_BEH = {'v2f_mice': (127, 287), 'v2f_ants': (49,), 'v2f_frogs': (122,)}
+if os.environ.get('ATLAS_EXTRA_NEURONS'):
+    _en = json.loads(Path(os.environ['ATLAS_EXTRA_NEURONS']).read_text())
+    for _k, _vs in _en.items():
+        V2F_BEH[_k] = tuple(sorted(set(V2F_BEH.get(_k, ())) | {int(x) for x in _vs}))
 # store geometry (index.npz S / G; scripts/eci/v2/v2f_heat.py GRID = the page heat grid)
 V2F_SPEC = {'v2f_mice': [1024, 64], 'v2f_ants': [None, 52], 'v2f_frogs': [None, None], 'v2f_frogs_tad': [None, None]}
 # the v2 model root (<domain>/best.json, manifest.json): ATLAS_V2_ROOT, default the frozen v2 (results/vision/eci_v2);
